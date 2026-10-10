@@ -1,0 +1,16 @@
+# Phase 1 reproduction target: DR-Tulu-8B as a single agent, with the settings from the
+# paper's eval script (agent/scripts/auto_search.sh): 10 tool calls, Jina browsing with the
+# Qwen3-8B page reader, temperature 1.0, 32k tokens.
+name: drtulu
+type: single_agent
+model: drtulu
+max_tool_calls: 10
+temperature: 1.0
+max_tokens: 32000
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3

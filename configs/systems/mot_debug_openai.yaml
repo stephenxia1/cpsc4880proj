@@ -1,0 +1,33 @@
+# Debugging the harness without GPUs (see debug_openai.yaml). Not comparable to any reported number.
+name: mot_debug_openai
+type: mixture_of_tools
+prompts: mot_v1
+budget:
+  total: 6
+  mode: shared
+orchestrator:
+  model: openai:gpt-4.1-mini
+  max_delegations: 5
+  temperature: 0.7
+  max_tokens: 16000
+roles:
+  ask_scholar:
+    title: literature specialist
+    model: openai:gpt-4.1-mini
+    tools: [snippet_search]
+    max_calls: 3
+  ask_web:
+    title: web research specialist
+    model: openai:gpt-4.1-mini
+    tools: [google_search, browse_webpage]
+    max_calls: 3
+  verify:
+    model: openai:gpt-4.1-mini
+    tools: [browse_webpage]
+arxiv_mode_drop: [ask_web]
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: false

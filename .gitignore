@@ -1,0 +1,19 @@
+# Secrets and per-user cluster settings
+.env
+scripts/local.sh
+
+# Pinned upstream code, fetched by scripts/setup/fetch_third_party.sh
+third_party/
+
+# Run outputs and caches (large; copy what you need into the report)
+results/
+logs/
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/

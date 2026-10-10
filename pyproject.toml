@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mot"
+version = "0.1.0"
+description = "Deep research reproduction and mixture-of-tools harness (CPSC 4880)"
+requires-python = ">=3.10"
+# dr_agent (DR Tulu's agent library) is installed separately from third_party/dr-tulu/agent
+# at a pinned commit; see scripts/setup/create_envs.sh.
+dependencies = [
+    "pyyaml",
+    "python-dotenv",
+    "requests",
+    "diskcache",
+    "pandas",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.setuptools.packages.find]
+include = ["mot*"]
+
+[tool.setuptools.package-data]
+"mot" = ["prompts/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

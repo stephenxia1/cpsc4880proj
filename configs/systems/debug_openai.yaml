@@ -1,0 +1,15 @@
+# Debugging without GPUs: the single-agent pipeline with an OpenAI model and no page reader.
+# Needs OPENAI_API_KEY plus the tool API keys and a running MCP server (python -m mot.mcp_server).
+# Not comparable to any reported number.
+name: debug_openai
+type: single_agent
+model: openai:gpt-4.1-mini
+max_tool_calls: 5
+temperature: 0.7
+max_tokens: 16000
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: false

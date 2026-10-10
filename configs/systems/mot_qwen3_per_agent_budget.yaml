@@ -1,0 +1,34 @@
+# H4 (stretch): H1, but each role gets its own 10 leaf tool calls instead of sharing 10.
+name: mot_qwen3_per_agent_budget
+type: mixture_of_tools
+prompts: mot_v1
+budget:
+  total: 10
+  mode: per_agent
+orchestrator:
+  model: qwen3
+  max_delegations: 8
+  temperature: 1.0
+  max_tokens: 32000
+roles:
+  ask_scholar:
+    title: literature specialist
+    model: qwen3
+    tools: [snippet_search]
+    max_calls: 4
+  ask_web:
+    title: web research specialist
+    model: qwen3
+    tools: [google_search, browse_webpage]
+    max_calls: 4
+  verify:
+    model: qwen3
+    tools: [browse_webpage]
+arxiv_mode_drop: [ask_web]
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3

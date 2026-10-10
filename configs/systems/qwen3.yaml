@@ -1,0 +1,15 @@
+# Untrained baseline: Qwen3-8B with DR Tulu's prompt and tools (paper: 46.3 on ResearchQA).
+# H1 compares the mixture-of-tools harness against this.
+name: qwen3
+type: single_agent
+model: qwen3
+max_tool_calls: 10
+temperature: 1.0
+max_tokens: 32000
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3
