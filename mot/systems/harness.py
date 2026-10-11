@@ -302,7 +302,8 @@ class MixtureOfToolsSystem:
         self.orch_gen = _gen(orch, {"temperature": 1.0, "max_tokens": 32000})
 
     async def __call__(self, problem: str, dataset_name: str) -> Dict[str, Any]:
-        style = instruction_style(dataset_name)
+        # A prompt set can override DR Tulu's choice per benchmark (answer_styles in the yaml).
+        style = self.prompts.get("answer_styles", {}).get(dataset_name) or instruction_style(dataset_name)
         question = problem + ("\n\n" + self.prompts["answer_instructions"][style] if style else "")
         with context.agent_scope("orchestrator"):
             result = await self.orchestrator(question=question, max_tool_calls=self.max_delegations, **self.orch_gen)

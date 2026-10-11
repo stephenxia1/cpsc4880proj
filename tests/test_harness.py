@@ -127,3 +127,17 @@ async def test_arxiv_mode_switches_off_the_web_specialist(fake_backends):
     assert isinstance(tools["ask_web"], UnavailableTool)  # a stray call is refused, not fatal
     out = await tools["ask_web"]('<call_tool name="ask_web">anything</call_tool>')
     assert "not available" in out.output and "ask_scholar" in out.output
+
+
+async def test_prompt_set_can_override_the_answer_style_per_benchmark(fake_backends):
+    asked = {}
+    for prompts in ("mot_v1", "mot_v2"):
+        system = MixtureOfToolsSystem({**CONFIG, "prompts": prompts}, tool_mode="default")
+        with query_scope(_state(system)):
+            result = await system("How fast did solar grow?", "researchqa")
+        assert "grew 30% in 2024" in result["final_response"]
+        asked[prompts] = [p for _, p in fake_backends["llm"] if "You are the lead researcher" in p][-1]
+    # v1 copies DR Tulu's short_form for ResearchQA; v2 asks for the long-form report
+    assert "short paragraph" in asked["mot_v1"] and "comprehensive" not in asked["mot_v1"]
+    assert "comprehensive, evidence-backed answer" in asked["mot_v2"] and "short paragraph" not in asked["mot_v2"]
+    assert "three to six delegations" in asked["mot_v2"]
