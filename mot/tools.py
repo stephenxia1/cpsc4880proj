@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+import re
 import time
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Union
@@ -438,16 +439,19 @@ class OpenAlexSearchTool(BaseTool):
         call = _parse(self, tool_input)
         if call is None or not call.content.strip():
             return self._error("No valid query found in tool call.", call_id, start)
+        query, params = clean_openalex_query(call.content, call.parameters)
+        if not query:
+            return self._error("No valid query found in tool call.", call_id, start)
         try:
-            limit = max(1, min(int(call.parameters.get("limit", self.number_documents_to_search)), 25))
+            limit = max(1, min(int(params.get("limit", self.number_documents_to_search)), 25))
         except (TypeError, ValueError):
             limit = self.number_documents_to_search
-        query = " ".join(call.content.split())
-        key = ("openalex-v1", query, limit)
+        years = openalex_year_filter(params.get("year"))
+        key = ("openalex-v2", query, limit, years)
         works = self.cache().get(key)
         if works is None:
             try:
-                works = await asyncio.to_thread(self._request, query, limit)
+                works = await asyncio.to_thread(self._request, query, limit, years)
             except Exception as e:
                 return self._error(f"Query failed: {e}", call_id, start)
             self.cache().set(key, works)
@@ -465,11 +469,13 @@ class OpenAlexSearchTool(BaseTool):
             runtime=time.time() - start, call_id=call_id, documents=[],
         )
 
-    def _request(self, query: str, limit: int) -> List[Dict[str, str]]:
+    def _request(self, query: str, limit: int, years: Optional[str] = None) -> List[Dict[str, str]]:
         params = {
             "search": query, "per-page": limit,
             "select": "id,doi,display_name,publication_year,abstract_inverted_index,primary_location",
         }
+        if years:
+            params["filter"] = f"publication_year:{years}"
         if key := os.environ.get("OPENALEX_API_KEY"):
             params["api_key"] = key
         for delay in (2, 5, None):
@@ -492,6 +498,34 @@ class OpenAlexSearchTool(BaseTool):
 
     def _generate_tool_schema(self) -> Dict[str, Any]:
         return {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}}, "required": ["query"]}
+
+
+_INLINE_PARAM = re.compile(r"\b(limit|year|fieldsOfStudy)\s*=\s*(\S+)", re.IGNORECASE)
+
+
+def clean_openalex_query(text: str, parameters: Dict[str, Any]) -> tuple:
+    """Make a model's query fit OpenAlex: drop double quotes (OpenAlex treats a quoted string
+    as an exact phrase, which S2 does not, so quoted queries came back empty) and move
+    parameters the model typed into the query text ("... limit=5") back into the parameters."""
+    params = dict(parameters or {})
+    for name, value in _INLINE_PARAM.findall(text):
+        params.setdefault(name.lower() if name.lower() != "fieldsofstudy" else name, value)
+    query = _INLINE_PARAM.sub(" ", text).replace('"', " ").replace("\u201c", " ").replace("\u201d", " ")
+    return " ".join(query.split()), params
+
+
+def openalex_year_filter(year: Any) -> Optional[str]:
+    """S2's year parameter ("2024", "2022-2025", "2020-", "-2019") as an OpenAlex
+    publication_year filter value, or None when it is missing or unreadable."""
+    m = re.fullmatch(r"\s*(\d{4})?\s*(-)?\s*(\d{4})?\s*", str(year or ""))
+    if not m or not (m.group(1) or m.group(3)):
+        return None
+    lo, dash, hi = m.groups()
+    if not dash:
+        return lo or hi
+    if lo and hi:
+        return f"{lo}-{hi}"
+    return f">{int(lo) - 1}" if lo else f"<{int(hi) + 1}"
 
 
 def parse_openalex_work(work: Dict[str, Any]) -> Dict[str, str]:

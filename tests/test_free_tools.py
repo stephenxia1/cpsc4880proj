@@ -79,7 +79,7 @@ async def test_openalex_rebuilds_abstracts_caches_and_does_not_cache_failures(mo
                                          "snippet": "2020 · Some Journal\nhello world again"}
     calls = []
 
-    def fake_request(self, query, limit):
+    def fake_request(self, query, limit, years=None):
         calls.append(query)
         if "budget" in query:
             raise RuntimeError("429 daily budget exceeded")
@@ -97,3 +97,14 @@ async def test_openalex_rebuilds_abstracts_caches_and_does_not_cache_failures(mo
     assert a.documents[0].url == "https://doi.org/10.1/x" and b.documents[0].title == "A Title"
     assert "Query failed" in c.error and "Query failed" in d.error
     assert calls == [unique, f"{unique} budget", f"{unique} budget"]  # success cached, failure not
+
+
+def test_openalex_query_cleanup_matches_s2_semantics():
+    from mot.tools import clean_openalex_query, openalex_year_filter
+
+    # quoted queries were exact-phrase searches on OpenAlex and came back empty
+    assert clean_openalex_query('"placental abruption BMI categories"', {}) == ("placental abruption BMI categories", {})
+    assert clean_openalex_query("d' estimates vision limit=3", {}) == ("d' estimates vision", {"limit": "3"})
+    assert clean_openalex_query("x year=2020-2024 limit=5", {"limit": "8"}) == ("x", {"limit": "8", "year": "2020-2024"})
+    assert [openalex_year_filter(y) for y in ("2024", "2022-2025", "2020-", "-2019", "", None, "soon")] == \
+        ["2024", "2022-2025", ">2019", "<2020", None, None, None]
