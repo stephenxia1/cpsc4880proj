@@ -4,7 +4,7 @@ Code for our CPSC 4880 project: reproduce published deep-research results with s
 mixture-of-tools harness (an orchestrator that delegates to tool-restricted specialists) against the
 reproduced single-agent baseline. The plan lives in the "Deep Research Implementation Plan" doc.
 
-Everything runs on Yale's Bouchet cluster: vLLM serves DR-Tulu-8B and Qwen3-8B on the `education_gpu`
+Everything runs on Yale's Bouchet cluster: vLLM serves DR-Tulu-8B and Qwen3-8B on the `gpu_devel`
 partition, and the official benchmark scorers run as CPU jobs.
 
 ## Layout
@@ -33,17 +33,17 @@ third_party/            upstream repos at pinned commits (gitignored; fetched by
 ```bash
 ssh <course>_<netid>@bouchet.ycrc.yale.edu
 git clone <this repo> cpsc4880proj && cd cpsc4880proj
-cp .env.example .env && nano .env          # Serper, Semantic Scholar, Jina, OpenAI keys
+cp .env.example .env && nano .env          # S2_API_KEY to generate; OPENAI_API_KEY to score
 mkdir -p logs
 
-# Optional: where models, caches and results go (default ~/project/cpsc4880). Use project
-# space, not scratch, which is purged after 30 days.
-echo 'export MOT_DATA=$HOME/project/cpsc4880' > scripts/local.sh
+# Where models, caches and results go (default ~/project/cpsc4880). Course accounts have
+# ~/project_cpsc4880/<account>/ instead. Use project space, not scratch (purged after 30 days).
+echo 'export MOT_DATA=$HOME/project_cpsc4880/cpsc4880_<netid>/cpsc4880' > scripts/local.sh
 
 salloc --partition=day --cpus-per-task=8 --mem=32G --time=3:00:00
 bash scripts/setup/create_envs.sh          # third_party/ + conda envs mot, mot-vllm, mot-deepscholar
 bash scripts/setup/download_models.sh      # DR-Tulu-8B, Qwen3-8B, benchmark data
-curl -sI https://google.serper.dev | head -1   # the tools need outbound internet from compute nodes
+curl -sI https://api.semanticscholar.org | head -1   # the tools need outbound internet
 exit
 ```
 
@@ -55,7 +55,8 @@ overwrites litellm's own files and breaks imports.
 
 ## Running
 
-`education_gpu` allows one job and two GPUs per user, for at most a day. Each job serves one model
+GPU jobs run on `gpu_devel`, which allows course accounts one job, two GPUs and six hours at a time
+(`education_gpu` allows only one GPU). Each job serves one model
 per GPU and runs a list of `system:benchmark:replicate` runs. Runs resume where they stopped, so
 resubmitting the same `RUNS` continues a run that hit the time limit.
 
@@ -68,7 +69,7 @@ RUNS="drtulu:researchqa:0 qwen3:researchqa:0" PARALLEL=1 sbatch scripts/slurm/ge
 RUNS="drtulu:deepscholar:0 drtulu:drb2:0" sbatch scripts/slurm/generate.sbatch
 
 # The reference: DR Tulu's own CLI and tool server on ResearchQA, untouched. It writes a normal
-# run directory (researchqa__drtulu_official_s2__r0), scored and reported like ours.
+# run directory (researchqa__drtulu_official_s2-only__r0), scored and reported like ours.
 sbatch scripts/slurm/repro_researchqa_official.sbatch
 
 # Phase 2 prompt tuning: 50 validation-split queries, disjoint from the eval set
@@ -80,7 +81,7 @@ RUNS="mot_drtulu_specialists:researchqa:0" sbatch scripts/slurm/generate.sbatch
 
 # Score (CPU job; judges are API calls), then look at the table
 RUN_IDS="researchqa__drtulu__r0 researchqa__qwen3__r0" sbatch scripts/slurm/score.sbatch
-column -s, -t < ~/project/cpsc4880/results/summary.csv | less -S
+column -s, -t < $MOT_DATA/results/summary.csv | less -S
 ```
 
 `score.sbatch` also writes `summary_by_system.csv`, which averages replicates (mean and sd), the
@@ -90,7 +91,8 @@ Watch a job with `tail -f logs/mot-gen-<jobid>.out`; server logs are in `logs/jo
 A query that runs longer than `MOT_QUERY_TIMEOUT` (default 3600 s) is abandoned, logged to
 `errors.jsonl`, and retried when the run is resubmitted.
 YCRC cancels GPU jobs that keep the GPU under 10% busy, so keep `CONCURRENCY` (default 16) high and
-score in CPU jobs. For more KV-cache room, request the 48 GB cards: `sbatch --gpus=a40:2 ...`.
+score in CPU jobs. Jobs run on the 48 GB A40 or 32 GB RTX 5000 Ada nodes; for more KV-cache room ask for the A40s:
+`sbatch --constraint=gpu:a40 ...`.
 
 ## Outputs
 
@@ -112,9 +114,12 @@ costs score before any judge runs.
 
 ## Choices that affect the numbers
 
-- **Paper search backend.** DR Tulu's paper says `snippet_search` uses Semantic Scholar; its repo
-  defaults to Serper (Google). Our configs use Semantic Scholar (`search_tool_name: s2`); set `serper`
-  to match the repo default. The official reproduction script takes `SEARCH_TOOL_NAME`.
+- **Free tools instead of the paper's.** We have no paid search, so every config uses Semantic Scholar
+  for both search tools (`search_tool_name: s2-only`, free key) and crawl4ai, a local headless browser,
+  to read pages (`browse_tool_name: crawl4ai`, what DR Tulu was trained with). The paper's evaluation
+  used Serper for web search and Jina for pages (`s2` and `jina`); with those keys, switch back in the
+  config, or set `SEARCH_TOOL_NAME`/`BROWSE_TOOL_NAME` for the official reproduction script. Our
+  DR-Tulu-8B numbers are therefore "same model, different search backend" relative to the paper's 75.7.
 - **Concurrency limit.** dr_agent puts every model call behind one 20-slot semaphore. Inner calls
   (the page reader, our specialists) then wait behind outer ones and time out after 60 s. We lift the
   limit (`mot/env.py`); the official reproduction script keeps the upstream default, so comparing the

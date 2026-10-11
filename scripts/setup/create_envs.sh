@@ -39,7 +39,10 @@ python -m playwright install chromium
 have_env "$MOT_DEEPSCHOLAR_ENV" || conda create -y -n "$MOT_DEEPSCHOLAR_ENV" python=3.10
 conda activate "$MOT_DEEPSCHOLAR_ENV"
 pip install --upgrade pip
-(cd "$MOT_THIRD_PARTY/deepscholar-bench" && pip install -r requirements.txt)
+# Current pip rejects its "git+...#egg=lotus_ai[extras]" line; rewrite it as "name[extras] @ url".
+(cd "$MOT_THIRD_PARTY/deepscholar-bench" \
+  && sed -E 's|^git\+(https://[^#]+)#egg=([A-Za-z0-9_.-]+)(\[[^]]*\])?$|\2\3 @ git+\1|' requirements.txt > /tmp/deepscholar-requirements.$$.txt \
+  && pip install -r /tmp/deepscholar-requirements.$$.txt)
 python -c "import nltk; nltk.download('punkt_tab')"   # the eval needs it but never downloads it
 
 echo "Environments ready: $MOT_VLLM_ENV, $MOT_ENV, $MOT_DEEPSCHOLAR_ENV"

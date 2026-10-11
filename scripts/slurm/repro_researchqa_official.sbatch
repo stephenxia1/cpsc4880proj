@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=mot-repro-official
-#SBATCH --partition=education_gpu
+#SBATCH --partition=gpu_devel  # 2 GPUs per user; education_gpu allows only 1
 #SBATCH --gpus=2
 #SBATCH --constraint="gpu:a40|gpu:rtx_5000_ada"  # not the 24 GB A5000s: an 8B model at 40k context does not fit
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=23:50:00
+#SBATCH --time=6:00:00        # gpu_devel maximum; runs resume when resubmitted
 #SBATCH --output=logs/%x-%j.out
 #
 # DR-Tulu-8B on ResearchQA through DR Tulu's own CLI and tool server, unmodified, as
