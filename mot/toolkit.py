@@ -18,7 +18,7 @@ from dr_agent.tool_interface.mcp_tools import (
 )
 
 from . import context, endpoints, upstream
-from .tools import TOOL_PARSER, ArxivSearchTool, GatedChain, PolicyTool, label_pages
+from .tools import TOOL_PARSER, ArxivSearchTool, GatedChain, OpenAlexSearchTool, PolicyTool, label_pages
 
 LEAF_TOOLS = ("google_search", "snippet_search", "browse_webpage")
 
@@ -32,6 +32,8 @@ class ToolSettings:
     #   "s2":      snippet_search on Semantic Scholar, google_search on Serper (the paper)
     #   "serper":  both on Serper (the repo's default)
     #   "s2-only": both on Semantic Scholar; needs only a free S2 key, no Serper
+    #   "openalex": both on OpenAlex abstracts; no key needed (~100 searches a day, ~1,000
+    #               with a free OPENALEX_API_KEY). A stand-in until the S2 key arrives.
     search_tool_name: str = "s2"
     # Page fetching: "jina" (the paper's eval, needs a Jina key) or "crawl4ai" (a local
     # headless browser, free; what DR Tulu was trained with).
@@ -130,7 +132,10 @@ def build_leaf_tools(settings: ToolSettings, label_browsed_pages: bool = False) 
                 timeout=settings.search_timeout, name=name, **mcp,
             )
 
-        backends = {"s2": (s2, serper), "serper": (serper, serper), "s2-only": (s2, s2)}
+        def openalex(name):
+            return OpenAlexSearchTool(name=name, number_documents_to_search=n)
+
+        backends = {"s2": (s2, serper), "serper": (serper, serper), "s2-only": (s2, s2), "openalex": (openalex, openalex)}
         if settings.search_tool_name not in backends:
             raise ValueError(f"search_tool_name must be one of {sorted(backends)}, got {settings.search_tool_name!r}")
         snippet_backend, google_backend = backends[settings.search_tool_name]

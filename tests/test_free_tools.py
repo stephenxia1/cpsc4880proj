@@ -67,3 +67,33 @@ async def test_crawl4ai_cache_keeps_only_successful_fetches(monkeypatch):
         assert (await c4.fetch_markdown(unique, query="q")).markdown == "page"
         assert not (await c4.fetch_markdown(unique + "/fails", query="q")).success
     assert calls == [unique, unique + "/fails", unique + "/fails"]  # success cached, failure retried
+
+
+async def test_openalex_rebuilds_abstracts_caches_and_does_not_cache_failures(monkeypatch):
+    from mot.tools import OpenAlexSearchTool, parse_openalex_work
+
+    work = {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1/x", "display_name": "A  Title",
+            "publication_year": 2020, "primary_location": {"source": {"display_name": "Some Journal"}},
+            "abstract_inverted_index": {"world": [1], "hello": [0], "again": [2]}}
+    assert parse_openalex_work(work) == {"title": "A Title", "url": "https://doi.org/10.1/x",
+                                         "snippet": "2020 · Some Journal\nhello world again"}
+    calls = []
+
+    def fake_request(self, query, limit):
+        calls.append(query)
+        if "budget" in query:
+            raise RuntimeError("429 daily budget exceeded")
+        return [parse_openalex_work(work)]
+
+    monkeypatch.setattr(OpenAlexSearchTool, "_request", fake_request)
+    tools = build_leaf_tools(ToolSettings(use_browse_agent=False, search_tool_name="openalex", browse_tool_name="crawl4ai"))
+    search = tools["snippet_search"]
+    unique = f"q{asyncio.get_running_loop().time()}"
+    with query_scope(QueryState(query_id="q")):
+        a = await search(f'<call_tool name="snippet_search">{unique}</call_tool>')
+        b = await search(f'<call_tool name="snippet_search">{unique}</call_tool>')
+        c = await search(f'<call_tool name="snippet_search">{unique} budget</call_tool>')
+        d = await search(f'<call_tool name="snippet_search">{unique} budget</call_tool>')
+    assert a.documents[0].url == "https://doi.org/10.1/x" and b.documents[0].title == "A Title"
+    assert "Query failed" in c.error and "Query failed" in d.error
+    assert calls == [unique, f"{unique} budget", f"{unique} budget"]  # success cached, failure not

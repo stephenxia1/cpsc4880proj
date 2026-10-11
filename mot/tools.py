@@ -1,6 +1,7 @@
 """Leaf tools (search and browse) with per-query policy, budget, tracing and source registry."""
 
 import asyncio
+import os
 import time
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Union
@@ -407,6 +408,107 @@ class ArxivSearchTool(BaseTool):
             "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}},
             "required": ["query"],
         }
+
+
+class OpenAlexSearchTool(BaseTool):
+    """Paper search over OpenAlex (titles and abstracts, every field), a keyless stand-in for
+    Semantic Scholar's snippet search while we have no S2 key.
+
+    OpenAlex meters searches: about 100 a day with no key and 1,000 with a free key
+    (OPENALEX_API_KEY). Every result is cached, and a 429 (daily budget spent) reaches the
+    agent as a tool error and is not cached. It returns abstracts, where S2 returns passages
+    from inside papers, so expect thinner evidence than the paper's setup.
+    """
+
+    API = "https://api.openalex.org/works"
+    _cache: Optional[Cache] = None
+
+    def __init__(self, name: str, number_documents_to_search: int = 10, timeout: int = 60):
+        super().__init__(tool_parser=TOOL_PARSER, timeout=timeout, name=name)
+        self.number_documents_to_search = number_documents_to_search
+
+    @classmethod
+    def cache(cls) -> Cache:
+        if cls._cache is None:
+            cls._cache = Cache(str(cache_dir() / "openalex"))
+        return cls._cache
+
+    async def __call__(self, tool_input: Union[str, Dict[str, Any]]) -> DocumentToolOutput:
+        call_id, start = self._generate_call_id(), time.time()
+        call = _parse(self, tool_input)
+        if call is None or not call.content.strip():
+            return self._error("No valid query found in tool call.", call_id, start)
+        try:
+            limit = max(1, min(int(call.parameters.get("limit", self.number_documents_to_search)), 25))
+        except (TypeError, ValueError):
+            limit = self.number_documents_to_search
+        query = " ".join(call.content.split())
+        key = ("openalex-v1", query, limit)
+        works = self.cache().get(key)
+        if works is None:
+            try:
+                works = await asyncio.to_thread(self._request, query, limit)
+            except Exception as e:
+                return self._error(f"Query failed: {e}", call_id, start)
+            self.cache().set(key, works)
+        documents = [Document(title=w["title"], url=w["url"], snippet=w["snippet"]) for w in works]
+        if not documents:
+            return self._error("No results found for the query.", call_id, start)
+        return DocumentToolOutput(
+            tool_name=self.name, output="\n\n".join(d.stringify() for d in documents), called=True,
+            error="", runtime=time.time() - start, call_id=call_id, documents=documents, query=query,
+        )
+
+    def _error(self, message: str, call_id: str, start: float) -> DocumentToolOutput:
+        return DocumentToolOutput(
+            tool_name=self.name, output="", called=True, error=message,
+            runtime=time.time() - start, call_id=call_id, documents=[],
+        )
+
+    def _request(self, query: str, limit: int) -> List[Dict[str, str]]:
+        params = {
+            "search": query, "per-page": limit,
+            "select": "id,doi,display_name,publication_year,abstract_inverted_index,primary_location",
+        }
+        if key := os.environ.get("OPENALEX_API_KEY"):
+            params["api_key"] = key
+        for delay in (2, 5, None):
+            response = requests.get(self.API, params=params, timeout=self.timeout)
+            if response.status_code == 429 and "budget" in response.text.lower():
+                break  # the daily budget is spent: retrying today will not help
+            if response.status_code not in (429, 500, 502, 503) or delay is None:
+                break
+            time.sleep(delay)
+        response.raise_for_status()
+        return [parse_openalex_work(w) for w in response.json().get("results", [])]
+
+    def _format_output(self, output: ToolOutput) -> str:
+        if output.error:
+            return output.error
+        return "\n".join(
+            f"<snippet id={output.call_id}-{i}>\n{doc.stringify()}\n</snippet>"
+            for i, doc in enumerate(output.documents)
+        )
+
+    def _generate_tool_schema(self) -> Dict[str, Any]:
+        return {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}}, "required": ["query"]}
+
+
+def parse_openalex_work(work: Dict[str, Any]) -> Dict[str, str]:
+    """Title, a link (DOI, else landing page, else the OpenAlex id) and 'year · venue' plus the
+    abstract, rebuilt from OpenAlex's inverted index (word -> positions)."""
+    index = work.get("abstract_inverted_index") or {}
+    positions = sorted((p, word) for word, ps in index.items() for p in ps)
+    abstract = " ".join(word for _, word in positions)
+    location = work.get("primary_location") or {}
+    venue = ((location.get("source") or {}).get("display_name")) or ""
+    url = work.get("doi") or location.get("landing_page_url") or work.get("id") or ""
+    meta = " · ".join(str(x) for x in (work.get("publication_year"), venue) if x)
+    return {
+        "title": " ".join((work.get("display_name") or "").split()),
+        "url": url,
+        "snippet": (meta + "\n" if meta else "") + (abstract[:1200] or "(no abstract available)"),
+    }
 
 
 _ATOM = "{http://www.w3.org/2005/Atom}"
