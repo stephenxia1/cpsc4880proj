@@ -18,7 +18,7 @@ from .citations import parse_cites
 HEADLINE = {
     "researchqa": ["coverage", "n_scored"],
     "researchqa_dev": ["coverage", "n_scored"],
-    "deepscholar": ["geometric_mean"],
+    "deepscholar": ["geometric_mean", "reference_coverage", "document_importance"],
     "drb2": ["total", "info_recall", "n_judged"],
 }
 

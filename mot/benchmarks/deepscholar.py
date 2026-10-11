@@ -40,6 +40,7 @@ METRICS = (
     "organization", "nugget_coverage", "reference_coverage", "document_importance",
     "cite_p", "claim_coverage", "coverage_relevance_rate",
 )
+LLM_METRICS = {"organization", "nugget_coverage", "cite_p", "claim_coverage", "coverage_relevance_rate"}
 _DATE_LINE = re.compile(r"^\d{4}-\d{2}-\d{2} · [^\n]*\n")  # ArxivSearchTool's first snippet line
 
 
@@ -141,17 +142,25 @@ class DeepScholar(Benchmark):
         out_main = (scores_dir / "deepscholar" / "gpt4o").resolve()
         out_nug = (scores_dir / "deepscholar" / "gpt41").resolve()
         log = scores_dir / "deepscholar.log"
-        others = [m for m in METRICS if m != "nugget_coverage"]
-        run_checked([python, "-m", "eval.main", *common, "--evals", *others, "--output-folder", out_main, "--model-name", JUDGE], DEEPSCHOLAR_DIR, log)
-        run_checked([python, "-m", "eval.main", *common, "--evals", "nugget_coverage", "--output-folder", out_nug, "--model-name", NUGGET_JUDGE], DEEPSCHOLAR_DIR, log)
+        # MOT_DEEPSCHOLAR_METRICS limits which metrics run, e.g. the two that need no LLM judge
+        # ("reference_coverage,document_importance") while there are no OpenAI credits.
+        wanted = [m for m in os.environ.get("MOT_DEEPSCHOLAR_METRICS", ",".join(METRICS)).split(",") if m]
+        unknown = set(wanted) - set(METRICS)
+        if unknown:
+            raise ValueError(f"Unknown DeepScholar metrics: {sorted(unknown)}")
+        others = [m for m in wanted if m != "nugget_coverage"]
+        if others:
+            run_checked([python, "-m", "eval.main", *common, "--evals", *others, "--output-folder", out_main, "--model-name", JUDGE], DEEPSCHOLAR_DIR, log)
+        if "nugget_coverage" in wanted:
+            run_checked([python, "-m", "eval.main", *common, "--evals", "nugget_coverage", "--output-folder", out_nug, "--model-name", NUGGET_JUDGE], DEEPSCHOLAR_DIR, log)
 
         means = {}
-        for metric in METRICS:
+        for metric in wanted:
             folder = out_nug if metric == "nugget_coverage" else out_main
             means[metric] = _metric_mean(folder / metric / "deepscholar_base.csv", metric, n_papers=63)
         present = [v for v in means.values() if v is not None]
         geo = math.exp(sum(math.log(max(v, 1e-9)) for v in present) / len(present)) if len(present) == len(METRICS) else None
-        return {**means, "geometric_mean": geo, **{f"export_{k}": v for k, v in stats.items()}, "judges": [JUDGE, NUGGET_JUDGE]}
+        return {**means, "geometric_mean": geo, **{f"export_{k}": v for k, v in stats.items()}, "judges": sorted({NUGGET_JUDGE if m == "nugget_coverage" else JUDGE for m in wanted if m in LLM_METRICS})}
 
 
 def _metric_mean(path: Path, metric: str, n_papers: int):
