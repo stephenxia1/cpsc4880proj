@@ -108,3 +108,24 @@ def test_openalex_query_cleanup_matches_s2_semantics():
     assert clean_openalex_query("x year=2020-2024 limit=5", {"limit": "8"}) == ("x", {"limit": "8", "year": "2020-2024"})
     assert [openalex_year_filter(y) for y in ("2024", "2022-2025", "2020-", "-2019", "", None, "soon")] == \
         ["2024", "2022-2025", ">2019", "<2020", None, None, None]
+
+
+async def test_openalex_retries_an_empty_search_as_an_or_of_its_terms(monkeypatch):
+    from mot.tools import OpenAlexSearchTool, openalex_any_terms
+
+    assert openalex_any_terms("kelp (broth) NOT kelp") == "kelp OR broth OR not"
+    assert openalex_any_terms("kelp kelp") is None
+    calls = []
+
+    def fake_request(self, query, limit, years=None):
+        calls.append(query)
+        return [{"title": "T", "url": "https://x.org/1", "snippet": "s"}] if " OR " in query else []
+
+    monkeypatch.setattr(OpenAlexSearchTool, "_request", fake_request)
+    search = build_leaf_tools(ToolSettings(use_browse_agent=False, search_tool_name="openalex", browse_tool_name="crawl4ai"))["snippet_search"]
+    unique = f"q{asyncio.get_running_loop().time()}"
+    with query_scope(QueryState(query_id="q")):
+        hit = await search(f'<call_tool name="snippet_search">{unique} broth</call_tool>')
+        miss = await search(f'<call_tool name="snippet_search">{unique}</call_tool>')
+    assert hit.documents[0].url == "https://x.org/1" and calls[:2] == [f"{unique} broth", f"{unique.lower()} OR broth"]
+    assert "No results" in miss.error and calls[2:] == [unique]  # one term: nothing to widen

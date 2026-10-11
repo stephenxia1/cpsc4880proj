@@ -447,14 +447,14 @@ class OpenAlexSearchTool(BaseTool):
         except (TypeError, ValueError):
             limit = self.number_documents_to_search
         years = openalex_year_filter(params.get("year"))
-        key = ("openalex-v2", query, limit, years)
-        works = self.cache().get(key)
-        if works is None:
-            try:
-                works = await asyncio.to_thread(self._request, query, limit, years)
-            except Exception as e:
-                return self._error(f"Query failed: {e}", call_id, start)
-            self.cache().set(key, works)
+        try:
+            works = await self._search("openalex-v2", query, limit, years)
+            # OpenAlex needs every term to match, so the long keyword queries DR Tulu learned
+            # on S2 often find nothing; retry once as an OR, which ranks by terms matched
+            if not works and (any_terms := openalex_any_terms(query)):
+                works = await self._search("openalex-or-v1", any_terms, limit, years)
+        except Exception as e:
+            return self._error(f"Query failed: {e}", call_id, start)
         documents = [Document(title=w["title"], url=w["url"], snippet=w["snippet"]) for w in works]
         if not documents:
             return self._error("No results found for the query.", call_id, start)
@@ -468,6 +468,14 @@ class OpenAlexSearchTool(BaseTool):
             tool_name=self.name, output="", called=True, error=message,
             runtime=time.time() - start, call_id=call_id, documents=[],
         )
+
+    async def _search(self, version: str, query: str, limit: int, years: Optional[str]) -> List[Dict[str, str]]:
+        key = (version, query, limit, years)
+        works = self.cache().get(key)
+        if works is None:
+            works = await asyncio.to_thread(self._request, query, limit, years)
+            self.cache().set(key, works)
+        return works
 
     def _request(self, query: str, limit: int, years: Optional[str] = None) -> List[Dict[str, str]]:
         params = {
@@ -512,6 +520,13 @@ def clean_openalex_query(text: str, parameters: Dict[str, Any]) -> tuple:
         params.setdefault(name.lower() if name.lower() != "fieldsofstudy" else name, value)
     query = _INLINE_PARAM.sub(" ", text).replace('"', " ").replace("\u201c", " ").replace("\u201d", " ")
     return " ".join(query.split()), params
+
+
+def openalex_any_terms(query: str) -> Optional[str]:
+    """The query as an OR of its terms (lowercased so a stray AND/OR/NOT is a plain word),
+    or None when it has a single term and an OR would search the same thing."""
+    terms = [t for t in re.split(r"[\s()]+", query.lower()) if t]
+    return " OR ".join(dict.fromkeys(terms)) if len(set(terms)) > 1 else None
 
 
 def openalex_year_filter(year: Any) -> Optional[str]:
