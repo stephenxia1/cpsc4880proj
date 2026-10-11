@@ -162,11 +162,15 @@ def main() -> None:
             "system": manifest["system"].get("name") or Path(manifest["system_file"]).stem,
             "replicate": manifest["replicate"],
         }
-        summary_path = run_dir / "scores" / "summary.json"
-        if summary_path.exists():
-            summary = json.loads(summary_path.read_text(encoding="utf-8"))
-            for key in HEADLINE.get(manifest["benchmark"], []):
-                row[key] = summary.get(key)
+        # Official score if there is one, else a dev score from an open-model judge.
+        for name in ("summary.json", "summary_local.json"):
+            summary_path = run_dir / "scores" / name
+            if summary_path.exists():
+                summary = json.loads(summary_path.read_text(encoding="utf-8"))
+                for key in HEADLINE.get(manifest["benchmark"], []):
+                    row[key] = summary.get(key)
+                row["judge"] = summary.get("judge")
+                break
         row.update(output_stats(run_dir))
         row.update(trace_profile(run_dir))
         rows.append(row)

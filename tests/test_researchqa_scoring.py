@@ -41,3 +41,45 @@ def test_parallel_scoring_drops_only_the_answer_whose_judging_failed(tmp_path, m
     assert summary["coverage"] == 100.0 and summary["n"] == 3 and summary["n_scored"] == 2
     saved = json.loads((run_dir / "scores" / "researchqa_dev_coverage.json").read_text(encoding="utf-8"))
     assert list(saved["failures"]) == [bad] and "KeyError" in saved["failures"][bad]
+
+
+@pytest.mark.skipif(not (DR_TULU_AGENT_DIR / "evaluation").exists(), reason="third_party/dr-tulu not fetched")
+def test_local_judge_uses_upstream_prompt_and_parsing_without_thinking(tmp_path, monkeypatch):
+    """The open-model dev judge: DR Tulu's prompt and label parsing, thinking switched off,
+    and a label that says the score is not comparable."""
+    import openai
+
+    from mot.benchmarks.researchqa import _scorer
+
+    items = _dev_items()[:2]
+    run_dir = tmp_path / "researchqa_dev__x__r0"
+    run_dir.mkdir()
+    with open(run_dir / "outputs.jsonl", "w", encoding="utf-8") as f:
+        for item in items:
+            f.write(json.dumps({"example_id": item.id, "final_response": "an answer", "original_data": item.original}) + "\n")
+    requests = []
+
+    class FakeCompletions:
+        def create(self, model, messages, temperature, extra_body):
+            requests.append((model, extra_body))
+            prompt = messages[0]["content"]
+            n = len(prompt.split("Questions:\n")[1].split("\n\nOutput:")[0].split("\n"))
+            content = "<think>\n\n</think>\n\n" + "\n".join(["Mostly"] * n)  # Qwen3's empty think block
+            message = type("M", (), {"content": content})
+            return type("R", (), {"choices": [type("C", (), {"message": message})]})
+
+    class FakeClient:
+        def __init__(self, base_url, api_key):
+            self.chat = type("Chat", (), {"completions": FakeCompletions()})
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    monkeypatch.setenv("MOT_JUDGE_BASE_URL", "http://127.0.0.1:9/v1")
+    monkeypatch.setenv("MOT_JUDGE_MODEL", "Qwen/Qwen3-8B")
+    summary = get("researchqa_dev").score(run_dir)
+
+    assert summary["coverage"] == 75.0 and summary["n_scored"] == 2  # "Mostly" = (4-1)/4
+    assert "not comparable" in summary["judge"]
+    assert all(m == "Qwen/Qwen3-8B" and e == {"chat_template_kwargs": {"enable_thinking": False}} for m, e in requests)
+    assert (run_dir / "scores" / "researchqa_dev_coverage_local.json").exists()
+    cc, _ = _scorer()
+    assert cc.call_gpt.__module__ == cc.__name__  # upstream's judge call restored afterwards

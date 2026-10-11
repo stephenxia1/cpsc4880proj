@@ -39,6 +39,31 @@ def _scorer():
     return compute_coverage, download_researchqa_dataset
 
 
+def judge_setup():
+    """(model, label, call_gpt or None). By default the official judge through DR Tulu's own
+    call_gpt. With MOT_JUDGE_BASE_URL set (scripts/slurm/score_local_judge.sbatch), an open
+    model we serve: same prompt and parsing, so only the judge changes, and the label marks
+    the score as not comparable to published numbers."""
+    base_url = os.environ.get("MOT_JUDGE_BASE_URL")
+    if not base_url:
+        return JUDGE, JUDGE, None
+    import openai
+
+    model = os.environ["MOT_JUDGE_MODEL"]
+    client = openai.OpenAI(base_url=base_url, api_key="local")
+
+    def call_gpt(prompt: str, model: str = model) -> str:
+        response = client.chat.completions.create(
+            model=model, messages=[{"role": "user", "content": prompt}], temperature=0,
+            # Qwen3 thinks first by default; the scorer expects one label per line and nothing else.
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+        )
+        text = response.choices[0].message.content or ""
+        return text.split("</think>")[-1].strip()
+
+    return model, f"local:{model} (dev only, not comparable to published scores)", call_gpt
+
+
 def _data_file(name: str) -> str:
     _, download = _scorer()
     return download(split=name, output_dir=str(DR_TULU_AGENT_DIR / "evaluation" / "research_qa_eval" / "data"))
@@ -75,6 +100,7 @@ class ResearchQA(Benchmark):
         rows = read_outputs(run_dir)
         answers = {r["original_data"]["orig_id"]: r["final_response"] for r in rows}
         cc, _ = _scorer()
+        model, judge_label, local_call = judge_setup()
         rubrics = {item.id: item for item in cc.load_researchqa_data(_data_file(self.rubric_file))}
 
         def judge(orig_id: str):
@@ -84,7 +110,7 @@ class ResearchQA(Benchmark):
             judges = []
             for i in range(0, len(rubric_items), RUBRIC_BATCH):
                 batch = rubric_items[i : i + RUBRIC_BATCH]
-                scores = cc.process_batch_with_retry(cc.build_prompt(answers[orig_id], batch), batch, JUDGE, orig_id)
+                scores = cc.process_batch_with_retry(cc.build_prompt(answers[orig_id], batch), batch, model, orig_id)
                 judges += [{"rubric": r, "score": s} for r, s in zip(batch, scores)]
             return judges, cc.compute_coverage_score(judges)
 
@@ -96,19 +122,26 @@ class ResearchQA(Benchmark):
 
         workers = max(1, int(os.environ.get("MOT_SCORE_WORKERS", 8)))
         results, coverages, failures = {}, [], {}
-        with ThreadPoolExecutor(workers) as pool:
-            for orig_id, judges, coverage, error in pool.map(safe_judge, [i for i in answers if i in rubrics]):
-                if error:
-                    failures[orig_id] = error
-                else:
-                    results[orig_id] = judges
-                    coverages.append(coverage)
+        upstream_call = cc.call_gpt
+        if local_call:
+            cc.call_gpt = local_call  # process_batch_with_retry looks it up in the module
+        try:
+            with ThreadPoolExecutor(workers) as pool:
+                for orig_id, judges, coverage, error in pool.map(safe_judge, [i for i in answers if i in rubrics]):
+                    if error:
+                        failures[orig_id] = error
+                    else:
+                        results[orig_id] = judges
+                        coverages.append(coverage)
+        finally:
+            cc.call_gpt = upstream_call
 
         coverage = sum(coverages) / len(coverages) if coverages else None
         scores_dir = run_dir / "scores"
         scores_dir.mkdir(exist_ok=True)
-        (scores_dir / f"{self.name}_coverage.json").write_text(
-            json.dumps({"task": self.name, "score": coverage, "num_examples": len(rows),
+        suffix = "_local" if local_call else ""
+        (scores_dir / f"{self.name}_coverage{suffix}.json").write_text(
+            json.dumps({"task": self.name, "judge": judge_label, "score": coverage, "num_examples": len(rows),
                         "num_scored": len(coverages), "failures": failures,
                         "per_example_results": results}, indent=2),
             encoding="utf-8",
@@ -117,5 +150,5 @@ class ResearchQA(Benchmark):
             "coverage": None if coverage is None else 100 * coverage,
             "n": len(rows),
             "n_scored": len(coverages),  # upstream averages over these only
-            "judge": JUDGE,
+            "judge": judge_label,
         }
