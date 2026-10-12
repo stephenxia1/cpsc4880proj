@@ -1,0 +1,38 @@
+# Same as mot_qwen3.yaml with the mot_v3 prompts (v2 plus: always delegate, <cite id> tags only).
+# H1: mixture-of-tools harness with Qwen3-8B in every role, 10 leaf tool calls per query
+# shared by all agents (the same budget as the single-agent baseline in qwen3.yaml).
+name: mot_qwen3_v3
+type: mixture_of_tools
+prompts: mot_v3
+budget:
+  total: 10
+  mode: shared
+orchestrator:
+  model: qwen3
+  max_delegations: 8   # specialist and verify calls; leaf calls are capped by the budget
+  temperature: 1.0
+  max_tokens: 32000
+roles:
+  ask_scholar:
+    title: literature specialist
+    model: qwen3
+    tools: [snippet_search]
+    max_calls: 4
+  ask_web:
+    title: web research specialist
+    model: qwen3
+    tools: [google_search, browse_webpage]
+    max_calls: 4
+  verify:
+    model: qwen3
+    tools: [browse_webpage]
+# DeepScholar-Bench allows arXiv search only, so the web specialist is off there (for the
+# baseline, both search tools are arXiv-backed on that benchmark).
+arxiv_mode_drop: [ask_web]
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: s2-only
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3

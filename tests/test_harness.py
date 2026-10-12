@@ -141,3 +141,12 @@ async def test_prompt_set_can_override_the_answer_style_per_benchmark(fake_backe
     assert "short paragraph" in asked["mot_v1"] and "comprehensive" not in asked["mot_v1"]
     assert "comprehensive, evidence-backed answer" in asked["mot_v2"] and "short paragraph" not in asked["mot_v2"]
     assert "three to six delegations" in asked["mot_v2"]
+
+
+async def test_v3_requires_evidence_and_cite_tags_only(fake_backends):
+    system = MixtureOfToolsSystem({**CONFIG, "prompts": "mot_v3"}, tool_mode="default")
+    with query_scope(_state(system)):
+        result = await system("How fast did solar grow?", "sqav2")
+    assert "<cite" in result["final_response"]
+    asked = [p for _, p in fake_backends["llm"] if "You are the lead researcher" in p][-1]
+    assert "Always delegate before answering" in asked and "(Smith et al., 2023)" in asked

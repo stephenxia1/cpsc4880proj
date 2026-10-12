@@ -89,3 +89,13 @@ def test_local_judge_uses_upstream_prompt_and_parsing_without_thinking(tmp_path,
     get("researchqa_dev").score(run_dir)
     assert {p.name for p in (run_dir / "scores").iterdir()} == {
         "researchqa_dev_coverage_local.json", "researchqa_dev_coverage_local_phi4.json"}
+
+
+def test_open_judge_reply_is_reduced_to_one_rating_per_line():
+    from mot.benchmarks.researchqa import rating_lines
+
+    clean = "Mostly\nNot at all\nCompletely"
+    assert rating_lines(clean) == clean
+    # phi-4 style: blank lines, numbering, bold and echoed questions around the ratings
+    noisy = "1. **Mostly**\n\nDoes the response cite X?\n2. not at all - nothing on X\n\n- Completely."
+    assert rating_lines(noisy) == "Mostly\nNot at all\nCompletely"

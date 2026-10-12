@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,6 +40,22 @@ def _scorer():
     return compute_coverage, download_researchqa_dataset
 
 
+_RATING = re.compile(r"^[\s*_>#-]*(?:\d+[.):]\s*)?[\s*_]*(not at all|barely|moderately|mostly|completely)\b", re.IGNORECASE)
+
+
+def rating_lines(text: str) -> str:
+    """An open judge's reply reduced to the scorer's format, one rating per line. Upstream
+    splits on newlines and needs exactly one line per rubric item; phi-4 adds blank or echoed
+    lines (16 lines for 8 items), which failed most items. Lines that do not start with a
+    rating (after bullets or numbering) are dropped; a clean reply comes through unchanged."""
+    ratings = []
+    for line in text.strip().splitlines():
+        m = _RATING.match(line)
+        if m:
+            ratings.append(" ".join(w.capitalize() if i == 0 else w.lower() for i, w in enumerate(m.group(1).split())))
+    return "\n".join(ratings)
+
+
 def judge_setup():
     """(model, label, call_gpt or None). By default the official judge through DR Tulu's own
     call_gpt. With MOT_JUDGE_BASE_URL set (scripts/slurm/score_local_judge.sbatch), an open
@@ -59,7 +76,7 @@ def judge_setup():
             extra_body={"chat_template_kwargs": {"enable_thinking": False}},
         )
         text = response.choices[0].message.content or ""
-        return text.split("</think>")[-1].strip()
+        return rating_lines(text.split("</think>")[-1])
 
     return model, f"local:{model} (dev only, not comparable to published scores)", call_gpt
 
