@@ -62,3 +62,15 @@ def test_parse_arxiv_feed():
     assert entry["url"] == "https://arxiv.org/abs/2501.18177"
     assert entry["title"] == "Investigating Tax Evasion"
     assert entry["published"].startswith("2025-01-30")
+
+
+def test_bare_cite_markers_are_rendered_and_do_not_swallow_the_next_citation():
+    from mot.citations import parse_cites, render
+
+    sources = {"a-0": {"url": "https://arxiv.org/abs/1", "title": "A"}, "b-1": {"url": "https://arxiv.org/abs/2", "title": "B"}}
+    # The v3 orchestrator wrote unclosed markers after its claims, mixed with normal citations.
+    text = 'Prosody improves <cite id="a-0">. Noise hurts <cite id="b-1">at high ratios</cite>.'
+    body, refs, counts = render(text, sources.get, marker=lambda n, s: f"[{n}]")
+    assert body == "Prosody improves [1]. Noise hurts at high ratios [2]."
+    assert [r["title"] for r in refs] == ["A", "B"] and counts["unknown_ids"] == 0
+    assert parse_cites(text) == [(["a-0"], ""), (["b-1"], "at high ratios")]

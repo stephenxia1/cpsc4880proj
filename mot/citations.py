@@ -3,8 +3,11 @@
 import re
 from typing import Callable, Dict, List, Optional, Tuple
 
-# DR Tulu's prompt shows both <cite id="..."> and <cite ids="...">; accept either.
-CITE = re.compile(r'<cite\s+ids?\s*=\s*"([^"]*)"\s*>(.*?)</cite>', re.S)
+# DR Tulu's prompt shows both <cite id="..."> and <cite ids="...">; accept either. The cited
+# span may not contain another <cite, so an unclosed tag cannot swallow the next citation.
+# Group 2 is None for an unclosed tag used as a marker after the claim ("... prosody
+# <cite id="x">."), which the harness orchestrator writes; it cites the text before it.
+CITE = re.compile(r'<cite\s+ids?\s*=\s*"([^"]*)"\s*(?:/>|>(?:((?:(?!<cite\b).)*?)</cite>)?)', re.S)
 _THINK_OR_ORPHAN = re.compile(r"<think>.*?</think>|</?think>", re.S)
 
 
@@ -22,9 +25,9 @@ def extract_answer(text: str) -> str:
 
 
 def parse_cites(text: str) -> List[Tuple[List[str], str]]:
-    """[(ids, cited text)] in order of appearance."""
+    """[(ids, cited text)] in order of appearance; a bare marker has no cited text."""
     return [
-        ([i.strip() for i in ids.split(",") if i.strip()], " ".join(span.split()))
+        ([i.strip() for i in ids.split(",") if i.strip()], " ".join((span or "").split()))
         for ids, span in CITE.findall(text or "")
     ]
 
@@ -60,8 +63,11 @@ def render(
             m = marker(numbered[k]["n"], numbered[k])
             if m not in markers:
                 markers.append(m)
+        if match.group(2) is None:  # bare marker: attach to the text before it
+            return "".join(" " + m if i == 0 else m for i, m in enumerate(markers)).lstrip()
         return match.group(2).strip() + ("".join(" " + m if i == 0 else m for i, m in enumerate(markers)))
 
     body = CITE.sub(replace, text or "")
+    body = body.replace("</cite>", "")  # orphan closers left by bare markers
     body = _THINK_OR_ORPHAN.sub("", body).strip()
     return body, sorted(numbered.values(), key=lambda s: s["n"]), counts
