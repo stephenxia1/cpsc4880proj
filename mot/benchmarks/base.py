@@ -48,17 +48,17 @@ def source_lookup(row: Dict[str, Any]):
     return lambda sid: sources.get(sid.strip())
 
 
-def run_checked(cmd: List[str], cwd: Path, log_path: Optional[Path] = None) -> None:
+def run_checked(cmd: List[str], cwd: Path, log_path: Optional[Path] = None, env: Optional[Dict[str, str]] = None) -> None:
     """Run an official scorer, teeing its output to a log file, and fail loudly."""
     print("$", " ".join(str(c) for c in cmd), f"(in {cwd})", flush=True)
     if log_path is None:
-        subprocess.run([str(c) for c in cmd], cwd=cwd, check=True)
+        subprocess.run([str(c) for c in cmd], cwd=cwd, check=True, env=env)
         return
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "a", encoding="utf-8") as log:
         proc = subprocess.Popen(
             [str(c) for c in cmd], cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            text=True, encoding="utf-8", errors="replace",
+            text=True, encoding="utf-8", errors="replace", env=env,
         )
         for line in proc.stdout:
             print(line, end="")

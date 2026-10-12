@@ -19,7 +19,7 @@ from typing import Any, Dict, List
 import pandas as pd
 
 from ..citations import render
-from ..env import DEEPSCHOLAR_DIR
+from ..env import DEEPSCHOLAR_DIR, cache_dir
 from ..policy import ToolPolicy, arxiv_id
 from .base import Benchmark, Item, read_outputs, run_checked, source_lookup
 
@@ -149,8 +149,11 @@ class DeepScholar(Benchmark):
         if unknown:
             raise ValueError(f"Unknown DeepScholar metrics: {sorted(unknown)}")
         others = [m for m in wanted if m != "nugget_coverage"]
+        scores_dir.mkdir(exist_ok=True)
+        failures = scores_dir / "openalex_failures.jsonl"
+        failures.unlink(missing_ok=True)
         if others:
-            run_checked([python, "-m", "eval.main", *common, "--evals", *others, "--output-folder", out_main, "--model-name", JUDGE], DEEPSCHOLAR_DIR, log)
+            run_checked([python, "-m", "eval.main", *common, "--evals", *others, "--output-folder", out_main, "--model-name", JUDGE], DEEPSCHOLAR_DIR, log, env=scorer_env(failures))
         if "nugget_coverage" in wanted:
             run_checked([python, "-m", "eval.main", *common, "--evals", "nugget_coverage", "--output-folder", out_nug, "--model-name", NUGGET_JUDGE], DEEPSCHOLAR_DIR, log)
 
@@ -158,9 +161,24 @@ class DeepScholar(Benchmark):
         for metric in wanted:
             folder = out_nug if metric == "nugget_coverage" else out_main
             means[metric] = _metric_mean(folder / metric / "deepscholar_base.csv", metric, n_papers=63)
+        # document_importance counts a failed citation-count lookup as missing and carries on,
+        # which lowers the score without a trace; report no score rather than a wrong one.
+        lookup_failures = sum(1 for _ in open(failures, encoding="utf-8")) if failures.exists() else 0
+        if lookup_failures and "document_importance" in means:
+            means["document_importance"] = None
         present = [v for v in means.values() if v is not None]
         geo = math.exp(sum(math.log(max(v, 1e-9)) for v in present) / len(present)) if len(present) == len(METRICS) else None
-        return {**means, "geometric_mean": geo, **{f"export_{k}": v for k, v in stats.items()}, "judges": sorted({NUGGET_JUDGE if m == "nugget_coverage" else JUDGE for m in wanted if m in LLM_METRICS})}
+        return {**means, "geometric_mean": geo, "openalex_lookup_failures": lookup_failures, **{f"export_{k}": v for k, v in stats.items()}, "judges": sorted({NUGGET_JUDGE if m == "nugget_coverage" else JUDGE for m in wanted if m in LLM_METRICS})}
+
+
+def scorer_env(failures: Path) -> Dict[str, str]:
+    """The scorer's environment with mot/scorer_shims on PYTHONPATH (see its sitecustomize)."""
+    shims = str(Path(__file__).resolve().parent.parent / "scorer_shims")
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(p for p in (shims, env.get("PYTHONPATH")) if p)
+    env["MOT_OA_SCORER_CACHE"] = str(cache_dir() / "openalex_scorer.sqlite")
+    env["MOT_OA_SCORER_FAILURES"] = str(failures.resolve())
+    return env
 
 
 def _metric_mean(path: Path, metric: str, n_papers: int):

@@ -111,3 +111,48 @@ def test_deepscholar_official_reference_coverage_reads_our_export(tmp_path):
     )
     per_paper = pd.read_csv(out / "reference_coverage" / "deepscholar_base.csv")
     assert per_paper["reference_coverage"].tolist() == [1.0]  # every important citation was cited
+
+
+def test_scorer_shim_keys_caches_and_records_openalex_failures(tmp_path, monkeypatch):
+    """The DeepScholar scorer's citation-count lookups get our key, a disk cache and a
+    failure log; other URLs pass through untouched."""
+    import importlib.util
+    import json as _json
+
+    import requests
+
+    from mot.benchmarks.deepscholar import scorer_env
+
+    env = scorer_env(tmp_path / "failures.jsonl")
+    assert env["PYTHONPATH"].split(os.pathsep)[0].endswith("scorer_shims")
+    monkeypatch.setenv("MOT_OA_SCORER_CACHE", str(tmp_path / "cache.sqlite"))
+    monkeypatch.setenv("MOT_OA_SCORER_FAILURES", env["MOT_OA_SCORER_FAILURES"])
+    monkeypatch.setenv("OPENALEX_API_KEY", "k")
+    calls = []
+
+    class Response:
+        def __init__(self, status, body):
+            self.status_code, self.text = status, body
+
+        def json(self):
+            return _json.loads(self.text)
+
+    def fake_get(url, params=None, timeout=None):
+        calls.append((url, params))
+        return Response(429 if "budget" in url else 200, '{"results": []}')
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    spec = importlib.util.spec_from_file_location("mot_scorer_shim", env["PYTHONPATH"].split(os.pathsep)[0] + "/sitecustomize.py")
+    spec.loader.exec_module(importlib.util.module_from_spec(spec))
+    shimmed = requests.get
+    assert shimmed is not fake_get
+
+    url = "https://api.openalex.org/works?search=a title&mailto=x"
+    assert shimmed(url, timeout=10).json() == {"results": []}
+    assert shimmed(url, timeout=10).json() == {"results": []}  # second time from the cache
+    shimmed("https://api.openalex.org/works?search=budget", timeout=10)
+    shimmed("https://export.arxiv.org/api/query", timeout=10)
+    assert calls == [(url, {"api_key": "k"}), ("https://api.openalex.org/works?search=budget", {"api_key": "k"}),
+                     ("https://export.arxiv.org/api/query", None)]
+    failed = [_json.loads(l) for l in open(tmp_path / "failures.jsonl", encoding="utf-8")]
+    assert failed == [{"url": "https://api.openalex.org/works?search=budget", "error": "HTTP 429"}]
