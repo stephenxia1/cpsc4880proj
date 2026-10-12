@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List
 
-from ..env import DR_TULU_AGENT_DIR
+from ..env import DR_TULU_AGENT_DIR, judge_suffix
 from .base import Benchmark, Item, read_outputs
 
 JUDGE = "gpt-4.1-mini-2025-04-14"  # hardcoded for researchqa in DR Tulu's scripts/evaluate.py
@@ -139,7 +139,7 @@ class ResearchQA(Benchmark):
         coverage = sum(coverages) / len(coverages) if coverages else None
         scores_dir = run_dir / "scores"
         scores_dir.mkdir(exist_ok=True)
-        suffix = "_local" if local_call else ""
+        suffix = judge_suffix() if local_call else ""
         (scores_dir / f"{self.name}_coverage{suffix}.json").write_text(
             json.dumps({"task": self.name, "judge": judge_label, "score": coverage, "num_examples": len(rows),
                         "num_scored": len(coverages), "failures": failures,

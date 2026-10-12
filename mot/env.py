@@ -37,3 +37,13 @@ def cache_dir() -> Path:
     path = Path(os.environ.get("MOT_CACHE_DIR", REPO_ROOT / ".cache"))
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def judge_suffix() -> str:
+    """File-name suffix for scores: '' for the official judge, '_local' for the open-model dev
+    judge (MOT_JUDGE_BASE_URL), '_local_<tag>' when MOT_JUDGE_TAG names a second dev judge so
+    its scores sit beside the first judge's instead of replacing them."""
+    if not os.environ.get("MOT_JUDGE_BASE_URL"):
+        return ""
+    tag = os.environ.get("MOT_JUDGE_TAG", "").strip()
+    return f"_local_{tag}" if tag else "_local"

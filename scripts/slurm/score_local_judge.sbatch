@@ -16,6 +16,9 @@
 #
 #   RUN_IDS="researchqa_dev__mot_qwen3__r0 researchqa_dev__qwen3__r0" sbatch scripts/slurm/score_local_judge.sbatch
 #   JUDGE_ALIAS=drtulu ... to judge with another served model (any alias in scripts/common.sh)
+#   A second judge, to check the first one's ranking; MOT_JUDGE_TAG keeps its scores separate
+#   (scores/summary_local_phi4.json), and phi-4 (bf16, 16k context) needs a 48 GB A40:
+#   JUDGE_ALIAS=phi4 MOT_JUDGE_TAG=phi4 MOT_MAX_MODEL_LEN=16384 RUN_IDS=... #     sbatch --constraint=gpu:a40 scripts/slurm/score_local_judge.sbatch
 #
 # One GPU is enough, so this uses education_gpu (1 GPU per user) and leaves gpu_devel free.
 set -euo pipefail
@@ -40,5 +43,5 @@ for id in $RUN_IDS; do
   "$MOT_PY" -m mot.score "$MOT_RESULTS_DIR/$id" || status=1
 done
 "$MOT_PY" -m mot.report "$MOT_RESULTS_DIR" > "$MOT_RESULTS_DIR/summary.csv"
-echo "Dev scores (judge: $MOT_JUDGE_MODEL) are in scores/summary_local.json; see $MOT_RESULTS_DIR/summary.csv"
+echo "Dev scores (judge: $MOT_JUDGE_MODEL) are in scores/summary_local${MOT_JUDGE_TAG:+_$MOT_JUDGE_TAG}.json; see $MOT_RESULTS_DIR/summary.csv"
 exit $status

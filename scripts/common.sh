@@ -29,6 +29,7 @@ declare -A MODEL_REPO=(
   [drtulu]="rl-research/DR-Tulu-8B"
   [qwen3]="Qwen/Qwen3-8B"
   [qwen3_4b]="Qwen/Qwen3-4B"
+  [phi4]="microsoft/phi-4"          # second dev judge only (16k context: MOT_MAX_MODEL_LEN=16384)
 )
 
 # API keys for child processes (python also reads .env itself)

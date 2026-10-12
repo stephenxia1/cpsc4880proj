@@ -8,7 +8,6 @@ from . import env  # noqa: F401
 
 import argparse
 import json
-import os
 import time
 from pathlib import Path
 
@@ -22,7 +21,7 @@ def score(run_dir: Path, retry_failed: bool = False) -> dict:
     summary = {"run_id": manifest["run_id"], "benchmark": manifest["benchmark"], "scored": time.strftime("%Y-%m-%dT%H:%M:%S"), **metrics}
     (run_dir / "scores").mkdir(exist_ok=True)
     # An open-model dev judge (score_local_judge.sbatch) never overwrites an official score.
-    name = "summary_local.json" if os.environ.get("MOT_JUDGE_BASE_URL") else "summary.json"
+    name = f"summary{env.judge_suffix()}.json"
     (run_dir / "scores" / name).write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     return summary

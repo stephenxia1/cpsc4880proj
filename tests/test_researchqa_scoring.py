@@ -83,3 +83,9 @@ def test_local_judge_uses_upstream_prompt_and_parsing_without_thinking(tmp_path,
     assert (run_dir / "scores" / "researchqa_dev_coverage_local.json").exists()
     cc, _ = _scorer()
     assert cc.call_gpt.__module__ == cc.__name__  # upstream's judge call restored afterwards
+
+    # A tagged second judge writes beside the first judge's scores, not over them.
+    monkeypatch.setenv("MOT_JUDGE_TAG", "phi4")
+    get("researchqa_dev").score(run_dir)
+    assert {p.name for p in (run_dir / "scores").iterdir()} == {
+        "researchqa_dev_coverage_local.json", "researchqa_dev_coverage_local_phi4.json"}
