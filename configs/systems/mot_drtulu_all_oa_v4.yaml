@@ -1,0 +1,37 @@
+# DR-Tulu-8B in every role (orchestrator, specialists, verifier): the harness built from the
+# same model as drtulu_oa_v4, so their comparison isolates the harness structure.
+# Otherwise as mot_drtulu_specialists_oa_v4 (mot_v4 prompts, citation check, shared budget of 10).
+name: mot_drtulu_all_oa_v4
+type: mixture_of_tools
+prompts: mot_v4
+budget:
+  total: 10
+  mode: shared
+orchestrator:
+  model: drtulu
+  max_delegations: 8
+  citation_check: true  # revise once if the answer cites ids nobody retrieved, then drop them
+  temperature: 1.0
+  max_tokens: 32000
+roles:
+  ask_scholar:
+    title: literature specialist
+    model: drtulu
+    tools: [snippet_search]
+    max_calls: 4
+  ask_web:
+    title: web research specialist
+    model: drtulu
+    tools: [google_search, browse_webpage]
+    max_calls: 4
+  verify:
+    model: drtulu
+    tools: [browse_webpage]
+arxiv_mode_drop: [ask_web]
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: openalex   # stand-in until the Semantic Scholar key arrives
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3

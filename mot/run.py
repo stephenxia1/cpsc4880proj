@@ -26,7 +26,7 @@ from typing import Any, Dict, List
 import requests
 import yaml
 
-from . import benchmarks, systems
+from . import benchmarks, costs, systems
 from .context import QueryState, query_scope
 from .toolkit import LEAF_TOOLS
 
@@ -226,6 +226,7 @@ def main(argv: List[str] = None) -> None:
     p.add_argument("--run-id")
     p.add_argument("--force", action="store_true", help="continue a run whose config changed")
     args = p.parse_args(argv)
+    costs.install()  # log every model call's size, so reports can put compute beside quality
     asyncio.run(run(args))
 
 

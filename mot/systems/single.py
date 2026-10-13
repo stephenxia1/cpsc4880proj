@@ -9,8 +9,13 @@ from typing import Any, Dict
 
 from dr_agent.client import LLMToolClient
 
-from .. import endpoints, upstream
+from .. import context, endpoints, upstream
+from ..citation_check import check_citations
 from ..toolkit import ToolSettings, build_leaf_tools
+from .harness import FinalAnswerAgent
+
+# DR Tulu picks its answer instructions by dataset name; one name per instruction style.
+UPSTREAM_NAME_FOR_STYLE = {"long_form": "sqav2", "short_form": "researchqa", "exact_answer": "simpleqa"}
 
 
 def _workflow_class(settings: ToolSettings):
@@ -45,6 +50,10 @@ class SingleAgentSystem:
     model: endpoint alias for the search agent (drtulu, qwen3, openai:<model>).
     max_tool_calls, temperature, max_tokens: generation settings (paper eval: 10, 1.0, 32000).
     tools: ToolSettings fields.
+    answer_styles: {benchmark dataset name: long_form | short_form | exact_answer}, overriding
+        DR Tulu's choice of answer instructions (the harness's prompt sets can do the same, so a
+        fair comparison gives both the same instructions).
+    citation_check: the harness's citation check (mot/citation_check.py) on the final answer.
     """
 
     def __init__(self, config: Dict[str, Any], tool_mode: str):
@@ -67,6 +76,25 @@ class SingleAgentSystem:
         self.workflow = _workflow_class(settings)(
             configuration=upstream.default_config_path(), skip_service_check=True, **overrides
         )
+        self.answer_styles: Dict[str, str] = dict(config.get("answer_styles", {}))
+        self.citation_check = bool(config.get("citation_check", False))
+        self.gen = {"temperature": overrides["search_agent_temperature"], "max_tokens": overrides["search_agent_max_tokens"]}
 
     async def __call__(self, problem: str, dataset_name: str) -> Dict[str, Any]:
-        return await self.workflow(problem=problem, dataset_name=dataset_name, verbose=False)
+        style = self.answer_styles.get(dataset_name)
+        name = UPSTREAM_NAME_FOR_STYLE[style] if style else dataset_name
+        result = await self.workflow(problem=problem, dataset_name=name, verbose=False)
+        state = context.current()
+        if self.citation_check and state is not None:
+            # The revision turn sees what the search agent saw: its system prompt, the question
+            # with its answer instructions, and its transcript (plus the forced answer, if any).
+            agent = self.workflow.answer_agent
+            messages = agent.prompt(question=problem, history="", dataset_name=name)
+            reviser = FinalAnswerAgent(client=agent.client, system_text=messages[0]["content"])
+            traces = result["full_traces"]
+            history = traces.generated_text
+            if "total_tool_calls" not in result and traces.tool_calls:  # the AnswerAgent answered
+                history = traces.tool_calls[0]["generated_text"] + history
+            final, info = await check_citations(reviser, messages[1]["content"], history, result["final_response"], state, self.gen)
+            result = {**result, "final_response": final, **info}
+        return result

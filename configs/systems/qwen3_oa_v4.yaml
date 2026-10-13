@@ -1,0 +1,23 @@
+# qwen3_oa.yaml plus the improvements the v4 harness also has, so the comparison isolates the
+# harness structure: long-form answer instructions on report benchmarks and the citation check.
+# OpenAlex variant of qwen3.yaml: paper search on OpenAlex abstracts (no key needed) instead of
+# Semantic Scholar, for dev-set tuning before the S2 key arrives. Not comparable to qwen3 runs.
+# Untrained baseline: Qwen3-8B with DR Tulu's prompt and tools (paper: 46.3 on ResearchQA).
+# H1 compares the mixture-of-tools harness against this.
+name: qwen3_oa_v4
+type: single_agent
+model: qwen3
+max_tool_calls: 10
+temperature: 1.0
+max_tokens: 32000
+tools:
+  # Free tools: Semantic Scholar for both searches (free key), crawl4ai for pages (no key).
+  # The paper used search_tool_name: s2 (plus Serper) and browse_tool_name: jina.
+  search_tool_name: openalex   # stand-in until the Semantic Scholar key arrives
+  browse_tool_name: crawl4ai
+  use_browse_agent: true
+  browse_model: qwen3
+answer_styles:          # DR Tulu's default here is short_form ("write a short paragraph")
+  researchqa: long_form
+  deep_research_bench: long_form
+citation_check: true    # same revision turn and cleanup as the harness (mot/citation_check.py)

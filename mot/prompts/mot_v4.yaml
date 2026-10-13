@@ -8,7 +8,7 @@
 #   orchestrator, which only sees cited findings);
 # - the final answer aims to cite 15 or more distinct evidence items;
 # - with orchestrator.citation_check in the system config, an answer citing ids nobody
-#   retrieved gets one revision turn (citation_revision_nudge), then unknown ids are dropped.
+#   retrieved gets one revision turn (mot/citation_check.py), then unknown ids are dropped.
 #
 # v3 changes from mot_v2, after DeepScholar-Bench: 19 of 63 harness answers had no <cite> tags.
 # Six never delegated, and the rest cited in author-year style ("(Peng et al., 2024)") because the
@@ -124,7 +124,5 @@ answer_instructions:
     For the given question, gather evidence through your specialists, using multiple sources where possible. Once you have enough evidence, synthesize it and write a short paragraph answering the question, with a citation for each claim. Never fabricate or make up any information, and put the answer in the <answer>content</answer> tag.
   long_form: |-
     For the given question, gather evidence through your specialists and write a comprehensive, evidence-backed answer. Ground every nontrivial claim in the evidence and cite it with <cite id="...">...</cite> using only ids from the evidence. Prefer authoritative sources (peer-reviewed papers, reputable benchmarks and documentation) and prioritize recent work in fast-moving areas. If evidence is thin or sources disagree, say so. Structure the answer with clear markdown headers and a coherent flow; in each section write 2-5 sentence paragraphs. Synthesize rather than enumerate. Never invent evidence or citations.
-
-citation_revision_nudge: Your answer {problem}. Rewrite the complete answer, keeping its content, and cite only snippet ids that appear in the evidence above, with <cite id="..."> tags. Leave out any claim no evidence item supports.
 
 final_answer_nudge: Now write the final answer based on the evidence gathered so far. Cover every aspect of the question, use every relevant evidence item and cite each one with <cite id="..."> tags (no author-year citations or reference list).

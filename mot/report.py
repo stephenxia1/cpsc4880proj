@@ -69,6 +69,7 @@ def trace_profile(run_dir: Path) -> dict:
     if not path.exists():
         return output_profile(run_dir)
     per_query, per_tool, refused, n, chain_failed = [], Counter(), Counter(), 0, 0
+    llm_calls, prompt_chars, completion_chars = [], [], []
     with open(path, encoding="utf-8") as f:
         for line in f:
             row = json.loads(line)
@@ -81,6 +82,10 @@ def trace_profile(run_dir: Path) -> dict:
             per_tool.update(e["tool"] for e in ran)
             refused.update(e["refused"] for e in calls if e.get("refused"))
             chain_failed += sum(e["kind"] == "chain_failed" for e in row["events"])
+            gens = [e for e in row["events"] if e["kind"] == "llm_call"]
+            llm_calls.append(len(gens))
+            prompt_chars.append(sum(e.get("prompt_chars") or 0 for e in gens))
+            completion_chars.append(sum(e.get("completion_chars") or 0 for e in gens))
     if not n:
         return {}
     out = {
@@ -89,6 +94,10 @@ def trace_profile(run_dir: Path) -> dict:
         "tool_calls_median": statistics.median(per_query),
         "browse_failed": round(chain_failed / n, 2),  # page reader failed; the agent saw nothing
     }
+    if any(llm_calls):  # compute per query, every model call including the page reader
+        out["llm_calls_mean"] = round(statistics.mean(llm_calls), 1)
+        out["prompt_kchars_mean"] = round(statistics.mean(prompt_chars) / 1000, 1)
+        out["completion_kchars_mean"] = round(statistics.mean(completion_chars) / 1000, 1)
     out.update({f"calls_{tool}": round(c / n, 2) for tool, c in sorted(per_tool.items())})
     out.update({f"refused_{why}": round(c / n, 2) for why, c in sorted(refused.items())})
     return out

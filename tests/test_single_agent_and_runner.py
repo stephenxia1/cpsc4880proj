@@ -113,3 +113,59 @@ def test_report_profiles_traces_and_averages_replicates(tmp_path):
     ]
     [summary] = by_system(rows)
     assert summary["replicates"] == 2 and summary["coverage"] == 47.0 and summary["coverage_sd"] == 1.414
+
+
+@needs_upstream()
+async def test_single_agent_gets_the_harness_answer_style_and_citation_check(fake_backends, monkeypatch):
+    """The fair baseline: same long-form instructions and the same citation check as the harness."""
+    import conftest
+    from mot.systems.single import SingleAgentSystem
+
+    original = conftest.scripted_reply
+
+    def reply(prompt):
+        if "Your answer cites ids that are not in the evidence: deadbeef-9" in prompt:
+            real = conftest.SNIPPET_ID.findall(prompt)[-1]
+            return f'<cite id="{real}">Solar grew 30% in 2024.</cite></answer>'
+        out = original(prompt)
+        if "research assistant who answers questions" in prompt and out.startswith("<answer>"):
+            return out.replace("</answer>", ' <cite id="deadbeef-9">Made up.</cite></answer>')
+        return out
+
+    monkeypatch.setattr(conftest, "scripted_reply", reply)
+    config = {"model": "drtulu", "tools": {"use_browse_agent": True},
+              "answer_styles": {"researchqa": "long_form"}, "citation_check": True}
+    system = SingleAgentSystem(config, tool_mode="default")
+    state = QueryState(query_id="q", problem="How fast did solar grow?")
+    with query_scope(state):
+        result = await system("How fast did solar grow?", "researchqa")
+
+    first = fake_backends["llm"][0][1]
+    assert "research assistant who answers questions" in first and "write a short paragraph" not in first
+    assert result["unknown_ids_first_answer"] == 1 and "deadbeef" not in result["final_response"]
+    assert "Solar grew 30% in 2024." in result["final_response"]
+    revision = [p for _, p in fake_backends["llm"] if "not in the evidence: deadbeef-9" in p]
+    assert len(revision) == 1 and "research assistant who answers questions" in revision[0]
+
+
+async def test_every_model_call_is_counted_for_the_cost_report(fake_backends, monkeypatch, tmp_path):
+    from dr_agent.client import LLMToolClient
+
+    from mot import costs, report
+    from mot.systems.harness import MixtureOfToolsSystem
+    from test_harness import CONFIG
+
+    method = "_generate_single_response_vllm"
+    monkeypatch.setattr(LLMToolClient, method, costs.counted(getattr(LLMToolClient, method)))
+    system = MixtureOfToolsSystem(CONFIG, tool_mode="default")
+    state = QueryState(query_id="q", problem="How fast did solar grow?", budget_total=10)
+    with query_scope(state):
+        await system("How fast did solar grow?", "researchqa")
+    counted = [e for e in state.tracer.events if e["kind"] == "llm_call"]
+    assert len(counted) == len(fake_backends["llm"]) > 3  # orchestrator, specialist, verifier turns
+    assert all(e["prompt_chars"] > 0 and e["completion_chars"] > 0 for e in counted)
+
+    (tmp_path / "traces.jsonl").write_text(json.dumps({"example_id": "q", "events": state.tracer.events}) + "\n")
+    profile = report.trace_profile(tmp_path)
+    assert profile["llm_calls_mean"] == len(counted)
+    assert profile["prompt_kchars_mean"] == round(sum(e["prompt_chars"] for e in counted) / 1000, 1)
