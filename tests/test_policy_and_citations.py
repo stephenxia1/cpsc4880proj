@@ -74,3 +74,13 @@ def test_bare_cite_markers_are_rendered_and_do_not_swallow_the_next_citation():
     assert body == "Prosody improves [1]. Noise hurts at high ratios [2]."
     assert [r["title"] for r in refs] == ["A", "B"] and counts["unknown_ids"] == 0
     assert parse_cites(text) == [(["a-0"], ""), (["b-1"], "at high ratios")]
+
+
+def test_drop_unknown_cites_keeps_text_and_known_ids():
+    from mot.citations import drop_unknown_cites
+
+    known = {"a-0", "b-1"}.__contains__
+    text = 'X <cite id="a-0,zz-9">one</cite>. Y <cite id="zz-1">two</cite>. Z <cite id="b-1">. W <cite id="qq-2">.'
+    out, dropped = drop_unknown_cites(text, known)
+    assert out == 'X <cite id="a-0">one</cite>. Y two. Z <cite id="b-1">. W .'
+    assert dropped == 3

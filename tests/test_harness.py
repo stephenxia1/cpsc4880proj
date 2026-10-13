@@ -150,3 +150,45 @@ async def test_v3_requires_evidence_and_cite_tags_only(fake_backends):
     assert "<cite" in result["final_response"]
     asked = [p for _, p in fake_backends["llm"] if "You are the lead researcher" in p][-1]
     assert "Always delegate before answering" in asked and "(Smith et al., 2023)" in asked
+
+
+async def test_citation_check_revises_invented_ids_then_drops_leftovers(fake_backends, monkeypatch):
+    import conftest
+
+    original = conftest.scripted_reply
+    turns = []
+
+    def reply(prompt):
+        if "Your answer cites ids that are not in the evidence: deadbeef-9" in prompt:
+            turns.append("revision")  # continues after the "<answer>" prefix, as a real model does
+            real = conftest.SNIPPET_ID.findall(prompt)[-1]
+            return f'Solar capacity <cite id="{real}">grew 30% in 2024</cite>. <cite id="a1b2c3d4-0">Still made up.</cite></answer>'
+        out = original(prompt)
+        if "You are the lead researcher" not in prompt or not out.startswith("<answer>"):
+            return out
+        turns.append("first")
+        return out.replace("</answer>", ' <cite id="deadbeef-9">Made up.</cite></answer>')
+
+    monkeypatch.setattr(conftest, "scripted_reply", reply)
+    config = {**CONFIG, "prompts": "mot_v4", "orchestrator": {**CONFIG["orchestrator"], "citation_check": True}}
+    system = MixtureOfToolsSystem(config, tool_mode="default")
+    state = _state(system)
+    with query_scope(state):
+        result = await system("How fast did solar grow?", "researchqa")
+
+    assert turns == ["first", "revision"]
+    assert result["unknown_ids_first_answer"] == 1 and result["unknown_ids_dropped"] == 1
+    final = result["final_response"]
+    assert "grew 30% in 2024" in final and "Still made up." in final  # text kept
+    assert "deadbeef" not in final and "a1b2c3d4" not in final  # invented ids gone
+    cited = [i for ids, _ in __import__("mot.citations", fromlist=["parse_cites"]).parse_cites(final) for i in ids]
+    assert cited and all(state.sources.get(i) for i in cited)
+
+
+async def test_citation_check_leaves_a_clean_answer_alone(fake_backends):
+    config = {**CONFIG, "prompts": "mot_v4", "orchestrator": {**CONFIG["orchestrator"], "citation_check": True}}
+    system = MixtureOfToolsSystem(config, tool_mode="default")
+    with query_scope(_state(system)):
+        result = await system("How fast did solar grow?", "researchqa")
+    assert result["unknown_ids_first_answer"] == 0 and "citation_revision_text" not in result
+    assert "grew 30% in 2024" in result["final_response"]

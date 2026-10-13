@@ -21,7 +21,7 @@ from dr_agent.tool_interface.base import BaseTool
 from dr_agent.tool_interface.data_types import ToolOutput
 
 from .. import context, endpoints
-from ..citations import extract_answer, parse_cites
+from ..citations import drop_unknown_cites, extract_answer, parse_cites
 from ..toolkit import LEAF_TOOLS, ToolSettings, build_leaf_tools
 from ..tools import TOOL_PARSER, UnavailableTool, _parse
 
@@ -73,13 +73,19 @@ class FinalAnswerAgent(BaseAgent):
     system_text: str = ""
     nudge: str = ""
 
-    def prompt(self, question: str, history: str) -> List[Dict[str, str]]:
+    def prompt(self, question: str, history: str, nudge: Optional[str] = None) -> List[Dict[str, str]]:
         return [
             {"role": "system", "content": self.system_text},
             {"role": "user", "content": question},
             {"role": "assistant", "content": history},
-            {"role": "user", "content": self.nudge},
+            {"role": "user", "content": nudge or self.nudge},
         ]
+
+
+def unknown_cite_ids(answer: str, sources: "context.SourceRegistry") -> List[str]:
+    """Cited ids that no tool retrieved in this query, in order, without repeats."""
+    ids = [i for cited, _ in parse_cites(answer) for i in cited]
+    return list(dict.fromkeys(i for i in ids if not sources.get(i)))
 
 
 def _budget_note(state: Optional["context.QueryState"], agent: str) -> str:
@@ -299,7 +305,31 @@ class MixtureOfToolsSystem:
         self.orchestrator = PromptedAgent(client=client, tools=delegates, system_text=system_text)
         self.finalizer = FinalAnswerAgent(client=client, system_text=system_text, nudge=self.prompts["final_answer_nudge"])
         self.max_delegations = orch.get("max_delegations", 8)
+        # citation_check: one revision turn when the answer cites ids nobody retrieved (or cites
+        # nothing despite evidence), then any ids still unknown are dropped from the answer.
+        self.citation_check = bool(orch.get("citation_check", False))
         self.orch_gen = _gen(orch, {"temperature": 1.0, "max_tokens": 32000})
+
+    async def _check_citations(self, question: str, history: str, final: str, state: "context.QueryState"):
+        """(answer, trace fields). One revision turn if the answer cites unknown ids, or cites
+        nothing although specialists returned evidence; then unknown ids are dropped."""
+        bad = unknown_cite_ids(final, state.sources)
+        uncited = not parse_cites(final) and bool(state.sources.by_id)
+        info: Dict[str, Any] = {"unknown_ids_first_answer": len(bad), "uncited_first_answer": uncited}
+        if bad or uncited:
+            problem = (f"cites ids that are not in the evidence: {', '.join(bad[:20])}" if bad
+                       else "cites none of the evidence")
+            nudge = self.prompts["citation_revision_nudge"].format(problem=problem)
+            revised = await self.finalizer(
+                question=question, history=history, nudge=nudge, generation_prefix="<answer>", **self.orch_gen
+            )
+            final = extract_answer(revised.generated_text)
+            info["citation_revision_text"] = revised.generated_text
+        final, dropped = drop_unknown_cites(final, state.sources.get)
+        info["unknown_ids_dropped"] = dropped
+        state.tracer.log("citation_check", role="orchestrator", **{k: v for k, v in info.items() if k != "citation_revision_text"},
+                         revised=bool(bad or uncited))
+        return final, info
 
     async def __call__(self, problem: str, dataset_name: str) -> Dict[str, Any]:
         # A prompt set can override DR Tulu's choice per benchmark (answer_styles in the yaml).
@@ -316,6 +346,13 @@ class MixtureOfToolsSystem:
                 )
                 final = extract_answer(forced.generated_text)
                 extra["forced_answer_text"] = forced.generated_text
+            state = context.current()
+            if self.citation_check and state is not None:
+                history = result.generated_text
+                if "forced_answer_text" in extra:
+                    history += "<answer>" + extra["forced_answer_text"]
+                final, check = await self._check_citations(question, history, final, state)
+                extra.update(check)
         state = context.current()
         if state is not None:
             state.tracer.log(
