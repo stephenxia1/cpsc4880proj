@@ -1,6 +1,7 @@
 # Fair-comparison runs for mot_v4 (see the plan doc's "Fair comparison" section), as a plan for
 # scripts/slurm/driver.sbatch. Already done before this plan: ResearchQA dev for drtulu_oa r1 and
 # the v4 harness (job 29442099, both judges), and DeepScholar v4 harness (job 29448410).
+# Ends with the ResearchQA test-set reproduction, once the S2 key arrived (2026-10-13).
 #
 #   C_JOB=29448410 PLAN=scripts/plans/fair_v4.sh sbatch scripts/slurm/driver.sbatch
 
@@ -38,3 +39,12 @@ I=$(submit MOT_DEEPSCHOLAR_METRICS=document_importance \
 wait_done "$PB"
 wait_done "$SC"
 wait_done "$SD"
+
+# Phase 1 reproduction: DR-Tulu-8B and Qwen3-8B on the 776-question ResearchQA test set with
+# Semantic Scholar (free key, 1 request/s across all our jobs: this is the only S2 job in the
+# plan). Scored with the open Qwen3 judge for now; the official gpt-4.1-mini score needs credits.
+R=$(submit RUNS="drtulu:researchqa:0 qwen3:researchqa:0" PARALLEL=1 CONCURRENCY=8 \
+  sbatch --parsable scripts/slurm/generate.sbatch)
+wait_done "$R"
+QR=$(submit RUN_IDS="researchqa__drtulu__r0 researchqa__qwen3__r0" sbatch --parsable scripts/slurm/score_local_judge.sbatch)
+wait_done "$QR"
