@@ -36,15 +36,18 @@ SD=$(submit MOT_DEEPSCHOLAR_METRICS=reference_coverage \
 I=$(submit MOT_DEEPSCHOLAR_METRICS=document_importance \
   RUN_IDS="deepscholar__drtulu_v4__r0 deepscholar__mot_drtulu_all_v4__r0 deepscholar__mot_drtulu_specialists_v4__r0" \
   sbatch --parsable --begin="$(after_reset)" --dependency=afterany:"$SD" scripts/slurm/score.sbatch)
-wait_done "$PB"
-wait_done "$SC"
-wait_done "$SD"
-
 # Phase 1 reproduction: DR-Tulu-8B and Qwen3-8B on the 776-question ResearchQA test set with
 # Semantic Scholar (free key, 1 request/s across all our jobs: this is the only S2 job in the
-# plan). Scored with the open Qwen3 judge for now; the official gpt-4.1-mini score needs credits.
-R=$(submit RUNS="drtulu:researchqa:0 qwen3:researchqa:0" PARALLEL=1 CONCURRENCY=8 \
-  sbatch --parsable scripts/slurm/generate.sbatch)
-wait_done "$R"
+# plan). A run that hits gpu_devel's 6-hour limit resumes where it stopped, so resubmit on a
+# timeout. Scored with the open Qwen3 judge for now; the official gpt-4.1-mini score needs credits.
+for attempt in 1 2 3; do
+  R=$(submit RUNS="drtulu:researchqa:0 qwen3:researchqa:0" PARALLEL=1 CONCURRENCY=8 \
+    sbatch --parsable scripts/slurm/generate.sbatch)
+  wait_done "$R"
+  [ "$(sacct -j "$R" -X -n -o State | head -1 | tr -d ' ')" = "TIMEOUT" ] || break
+done
+wait_done "$PB"   # education_gpu takes one job at a time
 QR=$(submit RUN_IDS="researchqa__drtulu__r0 researchqa__qwen3__r0" sbatch --parsable scripts/slurm/score_local_judge.sbatch)
 wait_done "$QR"
+wait_done "$SC"
+wait_done "$SD"
