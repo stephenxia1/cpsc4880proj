@@ -166,9 +166,15 @@ class DeepScholar(Benchmark):
         lookup_failures = sum(1 for _ in open(failures, encoding="utf-8")) if failures.exists() else 0
         if lookup_failures and "document_importance" in means:
             means["document_importance"] = None
+        # A run scored for some metrics keeps the others from its previous summary (named in
+        # carried_over), so scoring one metric later does not erase the rest.
+        previous = scores_dir / "summary.json"
+        prior = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
+        carried = [m for m in METRICS if m not in wanted and prior.get(m) is not None]
+        means.update({m: prior[m] for m in carried})
         present = [v for v in means.values() if v is not None]
         geo = math.exp(sum(math.log(max(v, 1e-9)) for v in present) / len(present)) if len(present) == len(METRICS) else None
-        return {**means, "geometric_mean": geo, "openalex_lookup_failures": lookup_failures, **{f"export_{k}": v for k, v in stats.items()}, "judges": sorted({NUGGET_JUDGE if m == "nugget_coverage" else JUDGE for m in wanted if m in LLM_METRICS})}
+        return {**means, "carried_over": carried, "geometric_mean": geo, "openalex_lookup_failures": lookup_failures, **{f"export_{k}": v for k, v in stats.items()}, "judges": sorted({NUGGET_JUDGE if m == "nugget_coverage" else JUDGE for m in wanted if m in LLM_METRICS})}
 
 
 def scorer_env(failures: Path) -> Dict[str, str]:

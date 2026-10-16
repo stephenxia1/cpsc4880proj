@@ -79,3 +79,23 @@ def test_fixed_nuggets_match_each_row(tmp_path):
     ids = pd.read_csv(DEEPSCHOLAR_DIR / "dataset" / "papers_with_related_works.csv")["arxiv_id"]
     for row, aid in enumerate(ids):
         assert json.loads((dest / str(row) / "res.json").read_text(encoding="utf-8"))["qid"] == aid
+
+
+def test_deepscholar_scoring_one_metric_keeps_the_others(tmp_path, monkeypatch):
+    """A document-importance-only rescore once erased reference coverage from summary.json."""
+    import json
+
+    from mot.benchmarks import deepscholar as ds
+
+    run_dir = tmp_path / "deepscholar__x__r0"
+    _write_outputs(run_dir, [{"example_id": "2506.02838v1", "final_response": "No citations.",
+                              "original_data": {"row_index": 0}, "sources": {}}])
+    (run_dir / "scores").mkdir()
+    (run_dir / "scores" / "summary.json").write_text(json.dumps({"reference_coverage": 0.05, "document_importance": None}))
+    monkeypatch.setattr(ds, "run_checked", lambda *a, **k: None)
+    monkeypatch.setattr(ds, "fixed_nugget_dir", lambda path: tmp_path)
+    monkeypatch.setattr(ds, "_metric_mean", lambda path, metric, n_papers: {"document_importance": 0.2}.get(metric))
+    monkeypatch.setenv("MOT_DEEPSCHOLAR_METRICS", "document_importance")
+    summary = DeepScholar().score(run_dir)
+    assert summary["document_importance"] == 0.2 and summary["reference_coverage"] == 0.05
+    assert summary["carried_over"] == ["reference_coverage"]
