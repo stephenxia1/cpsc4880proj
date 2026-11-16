@@ -1,0 +1,46 @@
+% Matched 300k comparison on one ResearchQA development question.
+% Source: results/retained-matched-300k-v{1,2}/REFERENCE.json
+% Requires: \usepackage{booktabs} and \usepackage[table]{xcolor}
+\begin{table}[t]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \caption{Four-arm comparison under a shared 300k-token ceiling (25k reserved
+    for synthesis), Qwen3-8B backbone, single ResearchQA development question.
+    \textbf{Highlight (shaded):} at matched cost (122.2k vs.\ 121.2k tokens,
+    $+0.8\%$), MoT keeps the most filtered sources (5 vs.\ 3 for DeepScholar-base),
+    and cites all five. Coverage is the 8-item ResearchQA rubric scored by local
+    judges. \textbf{Bold} marks the best kept-source count among filtered
+    arms, the most cited source IDs, and the best coverage under each judge.}
+  \label{tab:matched-300k}
+  \vspace{4pt}
+  \begin{tabular}{lrrcrrrr}
+    \toprule
+    & & & \multicolumn{1}{c}{Sources} & & \multicolumn{1}{c}{Cited}
+      & \multicolumn{2}{c}{Rubric coverage (\%)} \\
+    \cmidrule(l){7-8}
+    Arm & Tokens & Calls & acq.\,$\to$\,kept & Words & IDs & Qwen3-8B & Phi-4 \\
+    \midrule
+    \multicolumn{8}{l}{\emph{Baselines}} \\
+    DeepScholar-base            & 121.2k & 119 & 112\,$\to$\,3            & 690 & 3 & 84.38 & \textbf{68.75} \\
+    Simple RAG                  & 10.5k  & 2   & 154\,$\to$\,30$^\dagger$ & 494 & \textbf{5} & 96.88 & 65.63 \\
+    \midrule
+    \multicolumn{8}{l}{\emph{v1: specialist notes passed as draft}} \\
+    \rowcolor{blue!8}
+    MoT                         & 122.2k & 118 & 100\,$\to$\,\textbf{5}   & 392 & \textbf{5} & 81.25 & 56.25 \\
+    MoT, no specialization      & 102.3k & 87  & 72\,$\to$\,4             & 451 & 4 & \textbf{100.00} & 62.50 \\
+    \midrule
+    \multicolumn{8}{l}{\emph{v2: + per-round section summary as draft}} \\
+    MoT                         & 172.1k & 115 & 97\,$\to$\,4             & 603 & 2 & 87.50 & 53.13 \\
+    MoT, no specialization      & 156.4k & 104 & 89\,$\to$\,3             & 395 & 2 & 87.50 & 50.00 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{\linewidth}{\footnotesize
+    $^\dagger$Simple RAG skips filtering and ranking and keeps the first 30
+    admitted sources, so its kept count is not comparable and is not bolded.
+    All arms completed native filtering, ranking and synthesis with no budget
+    fallback. Single question ($n=1$); one rubric step changes coverage by
+    3.125 points.}
+\end{table}
