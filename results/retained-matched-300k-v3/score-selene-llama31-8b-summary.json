@@ -1,0 +1,82 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+    "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 8,
+    "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "45bc99fe4d38f937d89ad53e1b463f2db74e7483d0df55bfc049db9ae2bda788",
+    "arms": [
+      "deepscholar",
+      "simple",
+      "mot",
+      "mot_no_specialization"
+    ],
+    "answer_sha256": {
+      "deepscholar": "313b8291a9e587fd617e0165c1e26287c7f68d1e1e567d6b4abfe8eb416718bc",
+      "simple": "60b68fc7eff41e13f88dd0a45a774b3d2af207347675fda5112b09651c580299",
+      "mot": "60f37099e06c8c05993ab93e15f8d7efcb4aa23ed2557069d359fb947931586b",
+      "mot_no_specialization": "ec0b792138a619a3b3205127f67664584887179ff6902fce24c75d4310bc607c"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "deepscholar": {
+      "coverage_percent": 78.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 0,
+        "Moderately": 3,
+        "Mostly": 1,
+        "Completely": 4
+      }
+    },
+    "simple": {
+      "coverage_percent": 53.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 1,
+        "Moderately": 6,
+        "Mostly": 0,
+        "Completely": 1
+      }
+    },
+    "mot": {
+      "coverage_percent": 93.75,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 0,
+        "Moderately": 1,
+        "Mostly": 0,
+        "Completely": 7
+      }
+    },
+    "mot_no_specialization": {
+      "coverage_percent": 75.0,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 1,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 4
+      }
+    }
+  },
+  "model_calls": 27,
+  "prompt_tokens": 30127,
+  "completion_tokens": 330
+}

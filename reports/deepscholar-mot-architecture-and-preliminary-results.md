@@ -121,18 +121,18 @@ Under the 300,000-token ceiling, **every arm completed native filtering, ranking
 | **`mot` (v3: specialist-selected draft + `prior_queries`)** | `33578232` | **142,089** | 118 | 81.91 | 98 → **5** | **510** | **10 (4)** | 0 |
 | **`mot_no_specialization` (v3)** | `33578233` | **142,392** | 132 | 76.19 | **113** → **5** | **517** | 5 (3) | 0 |
 
-#### Local-Judge ResearchQA Rubric Coverage (8-Item Official Rubric)
+#### Multi-Judge ResearchQA Rubric Coverage on `v3` (8-Item Official Rubric)
 
-Answers were scored with the official ResearchQA evaluator (`compute_coverage.py`) swapping `call_gpt` to locally served `Qwen/Qwen3-8B` (jobs `33566305`, `33574363`, `33578236`) and `microsoft/phi-4` (jobs `33566306`, `33574364`, `33578237`) with `rating_lines()` formatting normalization:
+To test for judge-family and scale sensitivity, `v3` answers were scored across **four open-weight judges from four distinct model families** (`Mistral-Small-24B-Instruct-2501`, `AtlaAI/Selene-1-Mini-Llama-3.1-8B`, `microsoft/phi-4`, and `Qwen/Qwen3-8B`):
 
-| Arm | `v1` Qwen3-8B (%) | `v1` Phi-4 (%) | `v2` Qwen3-8B (%) | `v2` Phi-4 (%) | **`v3` Qwen3-8B (%)** | **`v3` Phi-4 (%)** |
-|---|---:|---:|---:|---:|---:|---:|
-| **`deepscholar`** | 84.38% | **68.75%** | 84.38% | **68.75%** | 84.38% | **68.75%** |
-| **`simple`** | 96.88% | 65.63% | 96.88% | 65.63% | 96.88% | 65.63% |
-| **`mot`** | 81.25% | 56.25% | 87.50% | 53.13% | **100.00%** *(8/8 Completely)* | **62.50%** *(+9.38 vs v2)* |
-| **`mot_no_specialization`** | **100.00%** | 62.50% | 87.50% | 50.00% | **100.00%** *(8/8 Completely)* | 56.25% |
+| Arm (`v3`) | **Mistral-Small-24B (%)** *(job `33583274`)* | **Selene-Llama-3.1-8B (%)** *(job `33582034`)* | **Phi-4 14B (%)** *(job `33578237`)* | **Qwen3-8B (%)** *(job `33578236`)* | **4-Judge Mean (%)** |
+|---|---:|---:|---:|---:|---:|
+| **`mot` (Mixture-of-Tools)** | **81.25%** *(Rank #1)* | **93.75%** *(Rank #1)* | 62.50% *(Rank #3)* | **100.00%** *(Tied #1)* | **84.38%** *(Rank #1)* |
+| **`deepscholar` (Reference baseline)** | 68.75% *(Rank #2)* | 78.13% *(Rank #2)* | **68.75%** *(Rank #1)* | 84.38% *(Rank #4)* | 75.00% *(Rank #2)* |
+| **`mot_no_specialization` (Ablation)** | 56.25% *(Tied #3)* | 75.00% *(Rank #3)* | 56.25% *(Rank #4)* | **100.00%** *(Tied #1)* | 71.88% *(Rank #3)* |
+| **`simple` (Simple RAG)** | 56.25% *(Tied #3)* | 53.13% *(Rank #4)* | 65.63% *(Rank #2)* | 96.88% *(Rank #3)* | 67.97% *(Rank #4)* |
 
-*(Full reference artifacts: [`results/retained-matched-300k-v1/REFERENCE.json`](../results/retained-matched-300k-v1/REFERENCE.json), [`results/retained-matched-300k-v2/REFERENCE.json`](../results/retained-matched-300k-v2/REFERENCE.json), and [`results/retained-matched-300k-v3/REFERENCE.json`](../results/retained-matched-300k-v3/REFERENCE.json).)*
+*(Historical `v1` → `v2` → `v3` progression on Qwen3-8B / Phi-4: `mot` rose from `81.25% / 56.25%` in `v1` → `87.50% / 53.13%` in `v2` → `100.00% / 62.50%` in `v3`. Full reference artifacts: [`results/retained-matched-300k-v1/REFERENCE.json`](../results/retained-matched-300k-v1/REFERENCE.json), [`results/retained-matched-300k-v2/REFERENCE.json`](../results/retained-matched-300k-v2/REFERENCE.json), and [`results/retained-matched-300k-v3/REFERENCE.json`](../results/retained-matched-300k-v3/REFERENCE.json).)*
 
 ---
 

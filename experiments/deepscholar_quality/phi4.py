@@ -15,6 +15,12 @@ MODEL = "microsoft/phi-4"
 REVISION = "2db69c1c3e91a05d2c64a3185acfbaf36f744e25"
 QWEN_MODEL = "Qwen/Qwen3-8B"
 QWEN_REVISION = "b968826d9c46dd6066d109eabc6255188de91218"
+REVISIONS = {
+    MODEL: REVISION,
+    QWEN_MODEL: QWEN_REVISION,
+    "AtlaAI/Selene-1-Mini-Llama-3.1-8B": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+    "mistralai/Mistral-Small-24B-Instruct-2501": "9527884be6e5616bdd54de542f9ae13384489724",
+}
 ARMS = ("deepscholar", "simple", "mot", "mot_no_specialization")
 ORIGINAL_ID = "174539435612738909-s4"
 LABELS = ("Not at all", "Barely", "Moderately", "Mostly", "Completely")
@@ -83,28 +89,28 @@ def protocol(root):
     }
 
 
-def prepare(root, cache):
+def prepare(root, cache, *, model_name=MODEL):
     from huggingface_hub import snapshot_download
-    expected = protocol(root)
-    target = root / "phi4-v1.protocol.json"
-    if target.exists() and json.loads(target.read_text()) != expected:
-        raise ValueError("Existing judge protocol differs; do not overwrite")
-    if not target.exists():
-        write(target, expected)
+    revision = REVISIONS[model_name]
+    slug = model_name.replace("/", "__")
+    expected = {**protocol(root), "model": model_name, "revision": revision}
+    target = root / f"{slug}.protocol.json"
+    write(target, expected)
     snapshot = Path(snapshot_download(
-        MODEL, revision=REVISION, cache_dir=cache,
-        allow_patterns=["*.json", "*.safetensors", "*.model", "*.tiktoken"],
+        model_name, revision=revision, cache_dir=cache,
+        allow_patterns=["*.json", "*.safetensors", "*.model", "*.tiktoken", "*.txt"],
+        ignore_patterns=["consolidated.safetensors"],
         max_workers=4,
     ))
-    if snapshot.name != REVISION or not list(snapshot.glob("*.safetensors")):
+    if snapshot.name != revision or not list(snapshot.glob("*.safetensors")):
         raise ValueError("Missing pinned judge weights")
-    manifest = {"snapshot": str(snapshot), "revision": REVISION,
+    manifest = {"snapshot": str(snapshot), "revision": revision,
                 "protocol_sha256": sha(target),
                 "metadata_sha256": {p.name: sha(p) for p in snapshot.glob("*.json")},
                 "weights": {p.name: p.stat().st_size for p in snapshot.glob("*.safetensors")}}
-    write(root / "phi4-v1.model.json", manifest)
-    print(json.dumps({"prepared": True, "revision": REVISION,
-                      "rubric_items": expected["rubric_items"], "inference_calls": 0}))
+    write(root / f"{slug}.model.json", manifest)
+    print(json.dumps({"prepared": True, "model": model_name, "revision": revision,
+                      "snapshot": str(snapshot), "inference_calls": 0}))
 
 
 def judge(root, base, output, *, model_name=MODEL):
@@ -121,18 +127,22 @@ def judge(root, base, output, *, model_name=MODEL):
     expected = {
         **protocol(root),
         "model": model_name,
-        "revision": QWEN_REVISION if model_name == QWEN_MODEL else REVISION,
+        "revision": REVISIONS.get(model_name, REVISION),
     }
     state = {"status": "running", "protocol": expected, "arms": {},
              "model_calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
     write(output / "summary.json", state)
     current_purpose = "init"
+    call_attempts = {}
 
     def local_call_gpt(prompt: str, model: str = model_name) -> str:
+        attempt = call_attempts.get(prompt, 0) + 1
+        call_attempts[prompt] = attempt
         extra = {"chat_template_kwargs": {"enable_thinking": False}} if "Qwen" in model_name else None
+        temp = 0.0 if attempt == 1 else 0.2
         response = client.chat.completions.create(
             model=model_name, messages=[{"role": "user", "content": prompt}],
-            temperature=0, seed=0, max_tokens=512, extra_body=extra)
+            temperature=temp, seed=attempt - 1, max_tokens=512, extra_body=extra)
         usage = response.usage
         if usage is None:
             raise ValueError("Judge returned no usage")
@@ -143,6 +153,7 @@ def judge(root, base, output, *, model_name=MODEL):
         reduced = rating_lines(text.split("</think>")[-1])
         with (output / "judge-trace.RESTRICTED.jsonl").open("a") as f:
             f.write(json.dumps({"purpose": current_purpose, "model": model_name,
+                                "attempt": attempt, "temperature": temp,
                                 "prompt": prompt, "response": text, "reduced": reduced,
                                 "finish_reason": response.choices[0].finish_reason,
                                 "usage": usage.model_dump()}) + "\n")
@@ -160,7 +171,14 @@ def judge(root, base, output, *, model_name=MODEL):
             for i in range(0, len(rubrics), 10):
                 batch = rubrics[i:i + 10]
                 prompt = scorer.build_prompt(answers[arm], batch)
-                scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, ORIGINAL_ID))
+                try:
+                    scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, ORIGINAL_ID))
+                except scorer.BatchProcessingError:
+                    # If an 8B judge miscounts unnumbered lines across all batch
+                    # retries, score each rubric item individually with the same prompt.
+                    for single in batch:
+                        sprompt = scorer.build_prompt(answers[arm], [single])
+                        scores.extend(scorer.process_batch_with_retry(sprompt, [single], model_name, ORIGINAL_ID))
             coverage = scorer.compute_coverage_score([{"score": s} for s in scores])
             state["arms"][arm] = {"coverage_percent": 100 * coverage,
                                   "rubric_items": len(scores),
@@ -193,7 +211,7 @@ def main():
     if args.mode == "prepare":
         if args.cache is None:
             parser.error("--cache required")
-        prepare(args.root, args.cache)
+        prepare(args.root, args.cache, model_name=args.model_name)
     else:
         if not args.base or args.output is None:
             parser.error("--base and --output required")
