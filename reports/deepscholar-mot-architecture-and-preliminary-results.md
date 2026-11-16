@@ -104,7 +104,7 @@ In our first four-arm run under a 150,000-token ceiling with a 30,000-token synt
 
 To ensure all arms run DeepScholar’s native `sem_filter` + `sem_topk` to completion without fallback truncation, we removed the unranked fallback and raised the shared per-question safety ceiling to **300,000 tokens** (with **25,000 reserved for synthesis**).
 
-### 3.3 Clean 300k Matched Comparison (`matched-300k-v1` and `matched-300k-v2`)
+### 3.3 Clean 300k Matched Comparison (`v1` → `v2` → `v3`)
 
 Under the 300,000-token ceiling, **every arm completed native filtering, ranking, and synthesis with zero fallback**.
 
@@ -116,41 +116,38 @@ Under the 300,000-token ceiling, **every arm completed native filtering, ranking
 | **`simple` (v1)** | `33562591` | 10,532 | 2 | 23.46 | 154 → **30** *(unfiltered)* | 494 | 11 (5) | 0 |
 | **`mot` (v1: raw specialist notes as draft)** | `33562592` | 122,197 | 118 | 50.11 | 100 → **5** | 392 | 9 (5) | 0 |
 | **`mot_no_specialization` (v1)** | `33562593` | 102,261 | 87 | 37.78 | 72 → **4** | 451 | 9 (4) | 0 |
-| **`mot` (v2: + `generate_section_summary`)** | `33574360` | 172,084 | 115 | 86.94 | 97 → **4** | **603** | 3 (2) | 0 |
+| **`mot` (v2: + unfiltered `generate_section_summary`)** | `33574360` | 172,084 | 115 | 86.94 | 97 → **4** | 603 | 3 (2) | 0 |
 | **`mot_no_specialization` (v2)** | `33574361` | 156,376 | 104 | 55.11 | 89 → **3** | 395 | 4 (2) | 0 |
+| **`mot` (v3: specialist-selected draft + `prior_queries`)** | `33578232` | **142,089** | 118 | 81.91 | 98 → **5** | **510** | **10 (4)** | 0 |
+| **`mot_no_specialization` (v3)** | `33578233` | **142,392** | 132 | 76.19 | **113** → **5** | **517** | 5 (3) | 0 |
 
 #### Local-Judge ResearchQA Rubric Coverage (8-Item Official Rubric)
 
-Answers were scored with the official ResearchQA evaluator (`compute_coverage.py`) swapping `call_gpt` to locally served `Qwen/Qwen3-8B` (jobs `33566305`, `33574363`) and `microsoft/phi-4` (jobs `33566306`, `33574364`) with `rating_lines()` formatting normalization:
+Answers were scored with the official ResearchQA evaluator (`compute_coverage.py`) swapping `call_gpt` to locally served `Qwen/Qwen3-8B` (jobs `33566305`, `33574363`, `33578236`) and `microsoft/phi-4` (jobs `33566306`, `33574364`, `33578237`) with `rating_lines()` formatting normalization:
 
-| Arm | `v1` Qwen3-8B Judge (%) | `v1` Phi-4 Judge (%) | `v2` Qwen3-8B Judge (%) | `v2` Phi-4 Judge (%) |
-|---|---:|---:|---:|---:|
-| **`deepscholar`** | 84.38% | **68.75%** | 84.38% | **68.75%** |
-| **`simple`** | 96.88% | 65.63% | **96.88%** | 65.63% |
-| **`mot`** | 81.25% | 56.25% | **87.50%** *(+6.25)* | **53.13%** |
-| **`mot_no_specialization`** | **100.00%** | 62.50% | 87.50% | 50.00% |
+| Arm | `v1` Qwen3-8B (%) | `v1` Phi-4 (%) | `v2` Qwen3-8B (%) | `v2` Phi-4 (%) | **`v3` Qwen3-8B (%)** | **`v3` Phi-4 (%)** |
+|---|---:|---:|---:|---:|---:|---:|
+| **`deepscholar`** | 84.38% | **68.75%** | 84.38% | **68.75%** | 84.38% | **68.75%** |
+| **`simple`** | 96.88% | 65.63% | 96.88% | 65.63% | 96.88% | 65.63% |
+| **`mot`** | 81.25% | 56.25% | 87.50% | 53.13% | **100.00%** *(8/8 Completely)* | **62.50%** *(+9.38 vs v2)* |
+| **`mot_no_specialization`** | **100.00%** | 62.50% | 87.50% | 50.00% | **100.00%** *(8/8 Completely)* | 56.25% |
 
-*(Full reference artifacts: [`results/retained-matched-300k-v1/REFERENCE.json`](../results/retained-matched-300k-v1/REFERENCE.json) and [`results/retained-matched-300k-v2/REFERENCE.json`](../results/retained-matched-300k-v2/REFERENCE.json).)*
+*(Full reference artifacts: [`results/retained-matched-300k-v1/REFERENCE.json`](../results/retained-matched-300k-v1/REFERENCE.json), [`results/retained-matched-300k-v2/REFERENCE.json`](../results/retained-matched-300k-v2/REFERENCE.json), and [`results/retained-matched-300k-v3/REFERENCE.json`](../results/retained-matched-300k-v3/REFERENCE.json).)*
 
 ---
 
 ## 4. Diagnostic Findings and Next Steps
 
 ### 4.1 What the Preliminary Experiments Show
-1. **Specialist workflows improve filtered evidence yield at matched cost (`v1`):**
-   - In `matched-300k-v1`, `mot` used **122,197 tokens** (within **0.8%** of `deepscholar`’s **121,222 tokens**) and yielded **5 filtered sources** (all 5 cited) compared with **3** for `deepscholar` and **4** for `mot_no_specialization`.
-2. **Why `mot` v1 produced a short report (392 words) and how `v2` fixed it:**
-   - DeepScholar’s final writer (`generate_intro_section`) places `background` into `<Existing section content>` and instructs the model to enhance that draft. Passing raw specialist shorthand (`0: mechanism; outcome`) in `v1` caused the writer to produce a short 392-word report.
-   - Adding `generate_section_summary` in `v2` restored `mot`’s report length to **603 words**, improved its Qwen3-8B rubric coverage from **81.25% → 87.50%** (surpassing `deepscholar`’s 84.38%), and put `mot` ahead of `mot_no_specialization` on Phi-4 (**53.13% vs. 50.00%**).
-3. **Why `generate_section_summary` in `v2` diluted the draft and added ~50k tokens:**
-   - In `v2`, `generate_section_summary` was called on `source_frame(retrieval)`—all **97 unfiltered papers** in the retrieval pool—rather than the **$\le 10$ papers selected by each specialist**. Summarizing ~90 unfiltered abstracts diluted the rough draft, ignored the specialists’ extracted findings, and increased search-stage consumption from `62,865` to `116,682` tokens.
-   - Additionally, specialist query prompts did not include previously issued queries, resulting in slightly higher query overlap (`97` distinct papers in `mot` v2 vs. `112` in `deepscholar`).
+1. **Specialist workflows improve filtered evidence yield and citation density:**
+   - Across both `v1` and `v3`, `mot` yielded **5 filtered sources** through DeepScholar’s identical `sem_filter` + `sem_topk` stage, compared with **3** for `deepscholar`.
+   - In `v3`, `mot` produced **10 in-line citations across 4 unique papers** (with 0 out-of-pool citations), beating both `mot_no_specialization` (5 citations across 3 papers) and `deepscholar` (7 citations across 3 papers).
+2. **Progressive gains from `v1` → `v2` → `v3` draft and query conditioning:**
+   - **`v1` → `v2`:** Adding `generate_section_summary` fixed the short-report issue (`392 → 603` words) and raised Qwen3-8B coverage from `81.25% → 87.50%`, but summarizing all ~97 unfiltered papers diluted citation density and added ~50k tokens (`122k → 172k`).
+   - **`v2` → `v3`:** Restricting `generate_section_summary` to **only the specialist-selected papers (`selected_urls`) + source-linked specialist findings** and conditioning queries on `prior_queries` cut search token usage by **~32k tokens** (`172,084 → 142,089`, back under 150k), restored filtered source yield (`4 → 5`) and citations (`3 → 10`), and improved `mot` to **100.00% on Qwen3-8B** and **62.50% on Phi-4** (beating `mot_no_specialization`’s 56.25% on Phi-4 by +6.25 points).
 
 ### 4.2 Concrete Next Steps
-1. **Refine MoT Draft & Query Conditioning (`v3`):**
-   - Pass only the **specialist-selected papers (`selected_sources`)** into `generate_section_summary` when building the intermediate `background` draft (while still sending the full retrieved pool to `sem_filter` + `sem_topk`). This preserves specialist selectivity in the draft and saves ~35k–45k tokens per question.
-   - Include previously issued `queries` and DeepScholar’s 1–10 keyword arXiv query constraints in the specialist query prompt to reduce cross-task query overlap.
-2. **Expand from Single-Question Calibration to Multi-Question Development Set:**
-   - Run the four comparison arms on a multi-question subset of `researchqa_dev` and **DeepScholar-Bench** (including DeepScholar-Bench’s judge-free citation metrics `reference_coverage` and `document_importance` alongside local-judge rubric/nugget metrics).
-3. **Cross-Benchmark Evaluation:**
+1. **Expand from Single-Question Calibration to Multi-Question Development Set:**
+   - Run the frozen `v3` four-arm comparison on a multi-question subset of `researchqa_dev` and **DeepScholar-Bench** (including DeepScholar-Bench’s judge-free citation metrics `reference_coverage` and `document_importance` alongside local-judge rubric/nugget metrics).
+2. **Cross-Benchmark Evaluation:**
    - Execute matched-backbone comparisons across **ResearchQA**, **DeepScholar-Bench**, and **DeepResearch Bench II**, spot-checking automated judge outputs against retrieved citations.
