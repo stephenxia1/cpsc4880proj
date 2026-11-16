@@ -1,0 +1,6 @@
+# Development-readiness ceiling, NOT a final benchmark budget.
+total_model_tokens: 262144
+model_calls: 64
+retrieval_calls: 12
+context_tokens: 40960
+output_tokens: 4096

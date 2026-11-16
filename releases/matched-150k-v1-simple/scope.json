@@ -1,0 +1,10 @@
+{
+  "scope": "approved_nonbiological_development",
+  "request_sha256": "c7801e74be60e7ec38feed97ffec8056e81ed2a82f2b76fd13156d87c5195060",
+  "existing_dataset_provenance": "ResearchQA development; prior immutable span-selection release; repeated diagnostic, not fresh evaluation",
+  "approval_reference": "Prior selected-case approval and manual-scope-verification.json for this exact battery-engineering ID",
+  "historical_selection_sha256": "11663398dc99fba8912e550c99bd60ca482bb61d14a02c80a34b02584239b61a",
+  "historical_manual_scope_sha256": "5a329f35d92331945b698ede7c86a4e2ff19a5b1daad7a8e08f0c759a96ee361",
+  "original_id": "174539435612738909-s4",
+  "non_biological_scope_confirmed": true
+}

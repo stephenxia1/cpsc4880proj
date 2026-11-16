@@ -6,7 +6,7 @@ scripts/local.sh
 third_party/
 
 # Run outputs and caches (large; copy what you need into the report)
-results/
+results/*
 logs/
 .cache/
 
@@ -16,4 +16,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .venv/
+.bootstrap/
 venv/
+*.RESTRICTED.*
+!results/retained-*/
+results/retained-*/*
+!results/retained-*/REFERENCE.json
+!results/retained-*/*summary.json

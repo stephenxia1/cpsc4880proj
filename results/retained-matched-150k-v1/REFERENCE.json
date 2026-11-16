@@ -1,0 +1,76 @@
+{
+  "reference_id": "matched-150k-v1-single-development-case",
+  "scope": "One approved ResearchQA development case, not a benchmark average or quality evaluation.",
+  "example_id": "9968f52a0b54b78fa1d43048a1d5a70f",
+  "model": "Qwen/Qwen3-8B",
+  "total_model_token_ceiling": 150000,
+  "synthesis_reserve_tokens": 30000,
+  "acquisition_queries_per_arm": 4,
+  "preflight_requests_per_arm": 1,
+  "quality_evaluation_performed": false,
+  "runs": [
+    {
+      "architecture": "deepscholar",
+      "job_id": "33552190",
+      "result_directory": "matched-150k-v1-deepscholar-r0",
+      "status": "completed",
+      "prompt_tokens": 112097,
+      "completion_tokens": 15751,
+      "total_tokens": 127848,
+      "model_calls": 90,
+      "pipeline_seconds": 107.86353904940188,
+      "gpu_allocation_seconds": 207,
+      "final_source_count": 30,
+      "filter_budget_fallback": true
+    },
+    {
+      "architecture": "simple",
+      "job_id": "33552191",
+      "result_directory": "matched-150k-v1-simple-r0",
+      "status": "completed",
+      "prompt_tokens": 9846,
+      "completion_tokens": 686,
+      "total_tokens": 10532,
+      "model_calls": 2,
+      "pipeline_seconds": 27.14339096378535,
+      "gpu_allocation_seconds": 188,
+      "final_source_count": 30,
+      "filter_budget_fallback": false
+    },
+    {
+      "architecture": "mot",
+      "job_id": "33552192",
+      "result_directory": "matched-150k-v1-mot-r0",
+      "status": "completed",
+      "prompt_tokens": 110491,
+      "completion_tokens": 16553,
+      "total_tokens": 127044,
+      "model_calls": 114,
+      "pipeline_seconds": 107.34324566274881,
+      "gpu_allocation_seconds": 165,
+      "final_source_count": 30,
+      "filter_budget_fallback": true
+    },
+    {
+      "architecture": "mot_no_specialization",
+      "job_id": "33552193",
+      "result_directory": "matched-150k-v1-mot_no_specialization-r0",
+      "status": "completed",
+      "prompt_tokens": 91843,
+      "completion_tokens": 11568,
+      "total_tokens": 103411,
+      "model_calls": 88,
+      "pipeline_seconds": 53.40666946955025,
+      "gpu_allocation_seconds": 110,
+      "final_source_count": 4,
+      "filter_budget_fallback": false
+    }
+  ],
+  "caveats": [
+    "DeepScholar and MoT interrupted filtering at the pre-synthesis reservation boundary and used first-admitted-source fallback. Their 30 sources are not a completed relevance-filtered ranking.",
+    "Equal resource ceilings do not imply equal actual resource consumption.",
+    "Pipeline time excludes model startup and provider preflight; GPU allocation time includes startup and other overhead.",
+    "Native answers and restricted evidence/model traces remain preserved on Bouchet and were not manually inspected.",
+    "No answer-quality scores, quality improvement claims, or additional benchmark runs."
+  ]
+}
