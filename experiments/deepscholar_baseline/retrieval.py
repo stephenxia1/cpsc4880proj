@@ -68,7 +68,12 @@ class Retrieval:
                     return False
             except ValueError:
                 return False  # Unknown dates are never accepted under a cutoff.
-        self.sources[normalize_url(url)] = dict(row)
+        key = normalize_url(url)
+        existing = self.sources.get(key)
+        updated = dict(row)
+        if existing and len(str(existing.get("snippet", ""))) > len(str(updated.get("snippet", ""))):
+            updated["snippet"] = existing["snippet"]
+        self.sources[key] = updated
         return True
 
     @staticmethod
@@ -87,12 +92,15 @@ class Retrieval:
             except (ValueError, TypeError, OverflowError):
                 return None
 
-    def _request(self, method, url, *, allow_redirect_response=False, **kwargs):
-        retryable = method == "GET" and urlsplit(url).hostname == "export.arxiv.org"
+    def _request(self, method, url, *, allow_redirect_response=False,
+                 allow_missing=False, **kwargs):
+        retryable = method == "GET" and urlsplit(url).hostname in {
+            "export.arxiv.org", "arxiv.org", "www.arxiv.org"}
         for attempt in range(1, 3 if retryable else 2):
             try:
                 return self._request_once(
                     method, url, allow_redirect_response=allow_redirect_response,
+                    allow_missing=allow_missing,
                     retry_timeout=retryable and attempt == 1, attempt=attempt, **kwargs)
             except (httpx.ReadTimeout, httpx.ConnectTimeout):
                 # _request_once only propagates the first retryable timeout.
@@ -101,9 +109,10 @@ class Retrieval:
                     self.sleep(max(3.0, self.arxiv_interval))
 
     def _request_once(self, method, url, *, allow_redirect_response=False,
-                      retry_timeout=False, attempt=1, **kwargs):
-        provider = "arxiv" if urlsplit(url).hostname == "export.arxiv.org" else (
-            "tavily" if urlsplit(url).hostname == "api.tavily.com" else "web_read")
+                      allow_missing=False, retry_timeout=False, attempt=1, **kwargs):
+        host = urlsplit(url).hostname
+        provider = "arxiv" if host in {"export.arxiv.org", "arxiv.org", "www.arxiv.org"} else (
+            "tavily" if host == "api.tavily.com" else "web_read")
         with self.request_lock:
             self.ledger._check()
             if provider == "arxiv" and self.last_arxiv_end is not None:
@@ -138,12 +147,15 @@ class Retrieval:
                 # Stop, do not hold a GPU through a cooldown/retry. Record the
                 # provider's requested cooldown for a subsequent authorized run.
                 self.ledger.provider_failure(record)
-            if not (allow_redirect_response and response.is_redirect):
+            if not (allow_redirect_response and response.is_redirect) and not (
+                    allow_missing and response.status_code == 404):
                 response.raise_for_status()
             return response
 
-    def _get(self, url, *, allow_redirect_response=False, **kwargs):
-        return self._request("GET", url, allow_redirect_response=allow_redirect_response, **kwargs)
+    def _get(self, url, *, allow_redirect_response=False, allow_missing=False, **kwargs):
+        return self._request(
+            "GET", url, allow_redirect_response=allow_redirect_response,
+            allow_missing=allow_missing, **kwargs)
 
     def search(self, corpus, query, K=10, **kwargs):
         corpus = self._corpus(corpus)
@@ -168,6 +180,9 @@ class Retrieval:
                 "title": " ".join(entry.findtext(ATOM + "title", "").split()),
                 "snippet": " ".join(entry.findtext(ATOM + "summary", "").split()),
                 "date": entry.findtext(ATOM + "published", ""),
+                "authors": [" ".join(a.findtext(ATOM + "name", "").split())
+                            for a in entry.findall(ATOM + "author")
+                            if a.findtext(ATOM + "name", "").strip()],
             } for entry in tree.findall(ATOM + "entry")]
         elif corpus == "TAVILY" and self.enable_web and self.tavily_key:
             response = self._request("POST", "https://api.tavily.com/search", json={
@@ -229,3 +244,70 @@ class Retrieval:
             self.audit.append({"operation": "read", "redirect_checked": True})
             return pd.DataFrame([dict(url=doc_id, full_text=text)])
         raise GuardError("Redirect limit reached")
+
+    def citation_hop(self, seed_url, query, K=50):
+        """Expand an admitted seed paper's citation and terminology lineage on arXiv."""
+        key = normalize_url(seed_url)
+        if key not in self.sources:
+            raise GuardError("Citation hop requires an already admitted source")
+        frame = self.search("ARXIV", query, K)
+        self.audit.append({"operation": "citation_hop", "seed_url": key,
+                           "accepted": len(frame)})
+        return frame
+
+    def read_fulltext(self, seed_url, candidate_urls=()):
+        """Fetch bounded arXiv HTML body sections for an admitted paper with abstract fallback."""
+        key = normalize_url(seed_url)
+        if key not in self.sources:
+            raise GuardError("Full-text read requires an already admitted source")
+        if hasattr(self.ledger, "acquire_query"):
+            self.ledger.acquire_query()
+        seed = self.sources[key]
+        raw_id = str(seed.get("url", "")).rstrip("/").split("/abs/")[-1] or arxiv_id(seed_url)
+        html_url = f"https://arxiv.org/html/{raw_id}"
+        if not self._safe_url(html_url):
+            raise GuardError("Blocked full-text target")
+        response = self._get(html_url, allow_redirect_response=True, allow_missing=True)
+        extracted = ""
+        if response.status_code == 200 and "<section" in response.text:
+            soup = BeautifulSoup(response.text, "html.parser")
+            title = soup.title.get_text(" ", strip=True) if soup.title else ""
+            if self.policy.is_blocked(html_url, title):
+                raise GuardError("Blocked final source/title")
+            for tag in soup(["script", "style", "nav", "footer", "figure", "table"]):
+                tag.decompose()
+            sections = [
+                s for s in soup.find_all("section")
+                if s.find_parent("section") is None and "bib" not in " ".join(s.get("class", [])).lower()
+            ]
+            chunks = []
+            keywords = ("result", "compar", "discussion", "conclu", "limit", "method", "proposed", "experiment")
+            for sec in sections:
+                head = sec.find(["h1", "h2", "h3", "h4"])
+                htext = head.get_text(" ", strip=True).lower() if head else ""
+                if any(k in htext for k in keywords):
+                    text = sec.get_text(" ", strip=True)
+                    if len(text) > 120:
+                        chunks.append(text[:1600])
+                if sum(len(c) for c in chunks) >= 3200:
+                    break
+            extracted = " ".join(chunks)[:3200].replace("{", "(").replace("}", ")")
+        if extracted and "[Full-Text Evidence]" not in seed["snippet"]:
+            seed["snippet"] = f"{seed['snippet']} [Full-Text Evidence] {extracted}"
+        self.audit.append({"operation": "read_fulltext", "seed_url": key,
+                           "html_extracted": bool(extracted)})
+        ordered_keys = [key]
+        for u in candidate_urls:
+            ckey = normalize_url(u)
+            if ckey in self.sources and ckey not in ordered_keys:
+                ordered_keys.append(ckey)
+        rows = [self.sources[k] for k in ordered_keys[:10]]
+        return pd.DataFrame(rows, columns=COLUMNS).rename(
+            columns={"url": "link", "snippet": "abstract", "date": "published"})
+
+    def enrich_source(self, url, note):
+        """Attach verified specialist findings to an admitted paper's snippet."""
+        key = normalize_url(url)
+        clean = " ".join(str(note).split()).replace("{", "(").replace("}", ")")[:600]
+        if key in self.sources and clean and clean not in self.sources[key]["snippet"]:
+            self.sources[key]["snippet"] = f"{self.sources[key]['snippet']} [Verified Note] {clean}"

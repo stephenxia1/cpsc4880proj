@@ -90,8 +90,11 @@ def test_all_arms_native_outputs_and_shared_budget(tmp_path, architecture):
     audit = metrics["comparison_audit"]
     if architecture.startswith("mot"):
         executed = {a["executed_workflow"] for a in audit if "executed_workflow" in a}
+        tools = {a["executed_tool"] for a in audit if "executed_tool" in a}
         assert executed == ({"broad"} if architecture.endswith("specialization") else
                             {"mechanism", "contrast"})
+        assert tools == ({"arxiv_search"} if architecture.endswith("specialization") else
+                         {"arxiv_search", "read_fulltext", "citation_hop"})
         assert resources["acquisition_queries"] == 4
     assert not any(a.get("fallback") for a in audit)
 
@@ -260,3 +263,45 @@ def test_invalid_specialist_source_is_not_silently_accepted(tmp_path):
     ))
     assert outcome["status"] == "failed"
     assert "unknown source" in outcome["error"]
+
+
+def test_heterogeneous_tools_html_enrichment_and_pinning():
+    """Verify full-text HTML extraction, citation hop, snippet enrichment, and pinning."""
+    ledger = MatchedLedger(MatchedLimits())
+    html = (
+        "<html><head><title>Opaque source 1</title></head><body>"
+        "<section><h2>Results and Comparison</h2><p>" + ("Empirical gain 18%. " * 10) + "</p></section>"
+        "</body></html>"
+    )
+    def transport(req):
+        if "/html/" in req.url.path:
+            return httpx.Response(200, headers={"content-type": "text/html"}, text=html)
+        return fixture_retrieval(req)
+    retrieval = Retrieval(Request("fixture", "researchqa", "OPAQUE"), ledger,
+                          client=httpx.Client(transport=httpx.MockTransport(transport)))
+    retrieval.search("ARXIV", "opaque_A", 50)
+    retrieval.search("ARXIV", "opaque_B", 50)
+    hop = retrieval.citation_hop("http://arxiv.org/abs/2001.00001", "opaque_B", 50)
+    assert len(hop) == 1
+    full = retrieval.read_fulltext("http://arxiv.org/abs/2001.00001", ["http://arxiv.org/abs/2001.00002"])
+    assert len(full) == 2
+    retrieval.enrich_source("http://arxiv.org/abs/2001.00002", "Pinned mechanism finding")
+    frame = source_frame(retrieval)
+    assert "[Full-Text Evidence]" in frame.loc[frame["url"].str.endswith("00001"), "snippet"].iloc[0]
+    assert "[Verified Note]" in frame.loc[frame["url"].str.endswith("00002"), "snippet"].iloc[0]
+    retrieval.pinned_urls = ["http://arxiv.org/abs/2001.00002"]
+    async def search(*args):
+        return [], frame, "background"
+    async def synth(topic, docs, background, configs):
+        return "Narrative"
+    async def rep(docs, cat, intro, configs):
+        return intro
+    module = SimpleNamespace(
+        search=search, filter=lambda c, d, t: d.iloc[:1].copy(),
+        generate_intro_section=synth, generate_final_report=rep,
+    )
+    _, docs, _ = asyncio.run(run_pipeline(
+        module, ledger, retrieval, [], topic="OPAQUE", end_date=None,
+        configs=SimpleNamespace(final_max_results_count=30),
+    ))
+    assert set(docs["url"]) == {"http://arxiv.org/abs/2001.00001", "http://arxiv.org/abs/2001.00002"}
