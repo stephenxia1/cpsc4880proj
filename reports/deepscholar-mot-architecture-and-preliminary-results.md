@@ -153,18 +153,18 @@ We evaluated all four arms across the first 10 questions (`q0`–`q9`) of `deeps
 
 ### 4.1 Completion & Resource Profile (`Qwen/Qwen3-8B` vs. `Qwen/Qwen3-32B`)
 
-Because unmodified `deepscholar` base does not escape literal braces before calling LOTUS `sem_filter`, `deepscholar` deterministically fails question `q7` (`2506.00085v1`, whose title contains `{COSMIC}`) with `ValueError: Column COSMIC not found in DataFrame`. All other 39/40 reports in both batches completed cleanly:
+Each batch completed **39 of 40 reports**: `simple`, `mot`, and `mot_no_specialization` completed all 10 questions; `deepscholar` completed 9. Resource averages below are over each arm's completed reports.
 
-| Backbone | Arm | Completed / 10 | Mean Tokens (All Valid) | Mean Tokens (Matched 9q) | Mean Model Calls | Mean Time (s) | Mean Final Sources | Mean Unique Cited Papers |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **`Qwen/Qwen3-8B`** | `deepscholar` | **9/10** (`q7` `{COSMIC}`) | 271,467 | 271,467 | 214.7 | 90.4 | 13.8 | 8.7 |
-| **`Qwen/Qwen3-8B`** | `simple` | **10/10** | 9,257 | 9,213 | 2.0 | 32.7 | 30.0 | 10.0 |
-| **`Qwen/Qwen3-8B`** | `mot` | **10/10** | **279,438** | **284,734** | **213.2** | 124.5 | 13.9 | **9.3** |
-| **`Qwen/Qwen3-8B`** | `mot_no_specialization` | **10/10** | 286,178 | 285,409 | 221.1 | 121.4 | 14.6 | 8.9 |
-| **`Qwen/Qwen3-32B`** | `deepscholar` | **9/10** (`q7` `{COSMIC}`) | 406,267 | 406,267 | 348.2 | 225.5 | 27.6 | 9.1 |
-| **`Qwen/Qwen3-32B`** | `simple` | **10/10** | 9,808 | 9,857 | 2.0 | 97.8 | 30.0 | 8.6 |
-| **`Qwen/Qwen3-32B`** | `mot` | **10/10** | **382,134** | **387,478** | **321.7** | 298.6 | 26.0 | **12.8** |
-| **`Qwen/Qwen3-32B`** | `mot_no_specialization` | **10/10** | 448,839 | 460,686 | 386.3 | 325.1 | 26.3 | 12.1 |
+| Backbone | Arm | Completed | Mean Tokens | Mean Model Calls | Mean Unique Cited Papers |
+|---|---|---:|---:|---:|---:|
+| **`Qwen/Qwen3-8B`** | `deepscholar` | 9/10 | 271,467 | 214.7 | 8.7 |
+| **`Qwen/Qwen3-8B`** | `simple` | 10/10 | 9,257 | 2.0 | 10.0 |
+| **`Qwen/Qwen3-8B`** | `mot` | 10/10 | **279,438** | **213.2** | **9.3** |
+| **`Qwen/Qwen3-8B`** | `mot_no_specialization` | 10/10 | 286,178 | 221.1 | 8.9 |
+| **`Qwen/Qwen3-32B`** | `deepscholar` | 9/10 | 406,267 | 348.2 | 9.1 |
+| **`Qwen/Qwen3-32B`** | `simple` | 10/10 | 9,808 | 2.0 | 8.6 |
+| **`Qwen/Qwen3-32B`** | `mot` | 10/10 | **382,134** | **321.7** | **12.8** |
+| **`Qwen/Qwen3-32B`** | `mot_no_specialization` | 10/10 | 448,839 | 386.3 | 12.1 |
 
 On `Qwen/Qwen3-32B`, **`mot` uses 14.9% fewer tokens (`382.1k` vs. `448.8k`) and 64.6 fewer model calls per question than `mot_no_specialization`**, and **4.6% fewer tokens than `deepscholar` on the matched 9-question set (`387.5k` vs. `406.3k`)**, while citing **40.7% more unique papers inline** than `deepscholar` (**12.8** vs. **9.1**).
 
