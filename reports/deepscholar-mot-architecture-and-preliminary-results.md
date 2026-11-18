@@ -168,22 +168,9 @@ Each batch completed **39 of 40 reports**: `simple`, `mot`, and `mot_no_speciali
 
 On `Qwen/Qwen3-32B`, **`mot` uses 14.9% fewer tokens (`382.1k` vs. `448.8k`) and 64.6 fewer model calls per question than `mot_no_specialization`**, and **4.6% fewer tokens than `deepscholar` on the matched 9-question set (`387.5k` vs. `406.3k`)**, while citing **40.7% more unique papers inline** than `deepscholar` (**12.8** vs. **9.1**).
 
-### 4.2 `Qwen/Qwen3-32B` Quality Results (Full Batch & Strictly Matched 9-Question Set)
+### 4.2 `Qwen/Qwen3-32B` Quality Results (Matched Questions)
 
-#### All Completed Reports (`per_metric_valid_mean`: $N=10$ for `simple`/`mot`/`mot_no_specialization`, $N=9$ for `deepscholar`)
-
-| Judge | Arm | $N$ | `reference_coverage` | `organization` | `nugget_coverage` | `cite_p` | `claim_coverage` | `coverage_relevance_rate` |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **Selene-8B** | `deepscholar` | 9 | **0.1548** | 0.7222 | **0.1692** | 0.2490 | 0.1556 | **0.6332** |
-| **Selene-8B** | `simple` | 10 | 0.0191 | 0.7000 | 0.1168 | **0.3858** | **0.2541** | 0.5342 |
-| **Selene-8B** | `mot` | 10 | 0.0240 | **0.8000** | 0.1219 | 0.2948 | 0.2130 | 0.5901 |
-| **Selene-8B** | `mot_no_specialization` | 10 | 0.0169 | 0.7000 | 0.1476 | 0.2146 | 0.1945 | 0.5670 |
-| **Mistral-24B** | `deepscholar` | 9 | **0.1548** | 0.5000 | 0.2998 | 0.3058 | 0.4109 | 0.5033 |
-| **Mistral-24B** | `simple` | 10 | 0.0191 | 0.5000 | 0.2598 | **0.4203** | **0.4916** | 0.3827 |
-| **Mistral-24B** | `mot` | 10 | 0.0240 | 0.5000 | 0.2331 | 0.3767 | 0.4441 | 0.5151 |
-| **Mistral-24B** | `mot_no_specialization` | 10 | 0.0169 | 0.5000 | **0.3014** | 0.2995 | 0.3801 | **0.5361** |
-
-#### Strictly Matched 9-Question Subset (`q0`–`q6`, `q8`, `q9` — Excluding `q7`)
+For a fair arm-to-arm comparison, the table shows the **same nine questions (`q0`–`q6`, `q8`, `q9`) for every arm**. This excludes the one question that `deepscholar` could not complete. The all-completed-report means (10 questions for the other arms) are available in the linked score artifacts.
 
 | Judge | Arm | `reference_coverage` | `organization` | `nugget_coverage` | `cite_p` | `claim_coverage` | `coverage_relevance_rate` |
 |---|---|---:|---:|---:|---:|---:|---:|
