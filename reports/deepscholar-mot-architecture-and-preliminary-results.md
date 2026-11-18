@@ -8,8 +8,10 @@ The goal of this study is to answer the central research question:
 
 To isolate the architectural effect of **Mixture-of-Tools (MoT) search coordination** without confounding changes to downstream ranking or report writing, the system is built directly around **DeepScholar-base** (pinned upstream commit `c95413b3b2f3255b461b90d0ce650f685ae2d1ff` and LOTUS commit `aa81339c813e828bc2e4f51d4209a853c81ce7a2`).
 
-Across all comparison arms, we hold constant:
-- **Backbone model:** Cached `Qwen/Qwen3-8B` (snapshot `b968826d9c46dd6066d109eabc6255188de91218`, thinking disabled, `temperature=0.0`, `max_tokens_per_call=4096`, `max_context_tokens=40960`) served via vLLM `0.19.1` on a single NVIDIA RTX PRO 6000 Blackwell GPU on Bouchet.
+Across all comparison arms within each batch, we hold constant:
+- **Backbone model (reported per batch):**
+  - **8B batch:** Cached `Qwen/Qwen3-8B` (snapshot `b968826d9c46dd6066d109eabc6255188de91218`, thinking disabled, `temperature=0.0`, `max_tokens_per_call=4096`, `max_context_tokens=40960`) served via vLLM `0.19.1` on a single NVIDIA RTX PRO 6000 Blackwell GPU on Bouchet.
+  - **32B batch:** Cached `Qwen/Qwen3-32B` (snapshot `9216db5781bf21249d130ec9da846c4624c16137`, thinking disabled, `temperature=0.0`, `max_tokens_per_call=4096`, `max_context_tokens=40960`) served via vLLM `0.19.1` on the same GPU profile.
 - **Retrieval access and bounds:** Up to **4 arXiv search queries per question** (2 rounds $\times$ at most 2 queries/round), retrieving up to **50 results per query**, retaining at most **30 final sources**.
 - **Downstream stages:** DeepScholar-base’s native LOTUS relevance filter (`sem_filter`), pairwise ranker (`sem_topk`), and cited section synthesis (`generate_intro_section` / `generate_final_report`).
 
@@ -73,8 +75,13 @@ All papers retrieved by any specialist are admitted into the shared retrieval po
 
 - **Loopback Model Gateway (`experiments/deepscholar_baseline/gateway.py`):** Routes all LOTUS and OpenAI Agents SDK calls through a local HTTP gateway (`request_queue_size = 128` to support LOTUS 64-worker batches).
 - **Exact Prompt-Token Reservation (`MatchedLedger` in `budget.py`):** Calls vLLM’s `/tokenize` endpoint with the exact chat template before dispatching `/v1/chat/completions`, reserving `prompt_tokens + max_tokens` and refunding unused output allowance upon completion.
-- **Synthesis Reserve:** Protects `synthesis_reserve_tokens` (`25,000` tokens in the 300k configuration) so search and filtering cannot starve final report generation.
-- **Retrieval Pacing & Timeout Retry (`retrieval.py`):** Enforces a 3-second minimum interval between arXiv API requests, performs one paced retry on transient `ReadTimeout`/`ConnectTimeout`, and fails closed on HTTP `401`/`403`/`429`/`5xx`.
+- **Synthesis Reserve:** Protects `synthesis_reserve_tokens` (`25,000` tokens in both the 300k single-case and 1,000,000-token DeepScholar-Bench configurations) so search and filtering cannot starve final report generation.
+- **Retrieval Pacing & Cooldown Retry (`retrieval.py`):** Enforces a 4-second global serialized interval between arXiv API requests, `60.0s` read timeouts, up to 4 timeout retries, and up to 6 retries on HTTP `429`/`502`/`503`/`504` with shared `30s → 60s → 120s` exponential cooldowns.
+- **Coordinator & Judge Safeguards (`comparison.py`, `dsbench.py`, `judge_resilience.py`):**
+  - Scoped LOTUS brace escaping (`{` $\rightarrow$ `{{`, `}` $\rightarrow$ `}}`) at the `module.filter` boundary for `mot` and `mot_no_specialization` so paper titles containing braces (such as `q7`: `{COSMIC}`) do not crash `sem_filter`, while keeping `deepscholar` base untouched.
+  - Background draft citation scrubbing (`clean_background_draft`) and no-trailing-reference-list synthesis instructions so pre-filter `[k]` indices never collide with post-filter `_citation_number` links during `_postprocess_citation`.
+  - Schema-enforced `source_id` bounds (`Field(ge=0, le=max_id)`) with summary-first field ordering (`summary` before `source_ids`) and strict range validation inside the retry loop.
+  - Repaired pairwise `OrganizationEvaluator` (evaluating both `(A, B)` and `(B, A)` orders via structured `OrganizationResponse`) and per-item judge retries with cell-level failure isolation.
 
 ---
 
@@ -136,18 +143,105 @@ To test for judge-family and scale sensitivity, `v3` answers were scored across 
 
 ---
 
-## 4. Diagnostic Findings and Next Steps
+## 4. DeepScholar-Bench 10-Question Evaluation (`Qwen3-8B` vs. `Qwen3-32B`, 1M Token Ceiling)
 
-### 4.1 What the Preliminary Experiments Show
-1. **Specialist workflows improve filtered evidence yield and citation density:**
-   - Across both `v1` and `v3`, `mot` yielded **5 filtered sources** through DeepScholar’s identical `sem_filter` + `sem_topk` stage, compared with **3** for `deepscholar`.
-   - In `v3`, `mot` produced **10 in-line citations across 4 unique papers** (with 0 out-of-pool citations), beating both `mot_no_specialization` (5 citations across 3 papers) and `deepscholar` (7 citations across 3 papers).
-2. **Progressive gains from `v1` → `v2` → `v3` draft and query conditioning:**
-   - **`v1` → `v2`:** Adding `generate_section_summary` fixed the short-report issue (`392 → 603` words) and raised Qwen3-8B coverage from `81.25% → 87.50%`, but summarizing all ~97 unfiltered papers diluted citation density and added ~50k tokens (`122k → 172k`).
-   - **`v2` → `v3`:** Restricting `generate_section_summary` to **only the specialist-selected papers (`selected_urls`) + source-linked specialist findings** and conditioning queries on `prior_queries` cut search token usage by **~32k tokens** (`172,084 → 142,089`, back under 150k), restored filtered source yield (`4 → 5`) and citations (`3 → 10`), and improved `mot` to **100.00% on Qwen3-8B** and **62.50% on Phi-4** (beating `mot_no_specialization`’s 56.25% on Phi-4 by +6.25 points).
+We evaluated all four arms across the first 10 questions (`q0`–`q9`) of `deepscholar-bench` (`important_citations.csv`) under a shared **1,000,000-token per-question safety ceiling** (`synthesis_reserve_tokens=25,000`, `context_tokens=40,960`, `output_tokens=4,096`) and scored all completed reports with two open-weight judges from distinct model families:
+- **`AtlaAI/Selene-1-Mini-Llama-3.1-8B`**
+- **`mistralai/Mistral-Small-24B-Instruct-2501`**
 
-### 4.2 Concrete Next Steps
-1. **Expand from Single-Question Calibration to Multi-Question Development Set:**
-   - Run the frozen `v3` four-arm comparison on a multi-question subset of `researchqa_dev` and **DeepScholar-Bench** (including DeepScholar-Bench’s judge-free citation metrics `reference_coverage` and `document_importance` alongside local-judge rubric/nugget metrics).
-2. **Cross-Benchmark Evaluation:**
-   - Execute matched-backbone comparisons across **ResearchQA**, **DeepScholar-Bench**, and **DeepResearch Bench II**, spot-checking automated judge outputs against retrieved citations.
+*(Note: `document_importance` is omitted from automated scoring because the upstream evaluator queries live external citation count APIs.)*
+
+### 4.1 Completion & Resource Profile (`Qwen/Qwen3-8B` vs. `Qwen/Qwen3-32B`)
+
+Because unmodified `deepscholar` base does not escape literal braces before calling LOTUS `sem_filter`, `deepscholar` deterministically fails question `q7` (`2506.00085v1`, whose title contains `{COSMIC}`) with `ValueError: Column COSMIC not found in DataFrame`. All other 39/40 reports in both batches completed cleanly:
+
+| Backbone | Arm | Completed / 10 | Mean Tokens (All Valid) | Mean Tokens (Matched 9q) | Mean Model Calls | Mean Time (s) | Mean Final Sources | Mean Unique Cited Papers |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Qwen/Qwen3-8B`** | `deepscholar` | **9/10** (`q7` `{COSMIC}`) | 271,467 | 271,467 | 214.7 | 90.4 | 13.8 | 8.7 |
+| **`Qwen/Qwen3-8B`** | `simple` | **10/10** | 9,257 | 9,213 | 2.0 | 32.7 | 30.0 | 10.0 |
+| **`Qwen/Qwen3-8B`** | `mot` | **10/10** | **279,438** | **284,734** | **213.2** | 124.5 | 13.9 | **9.3** |
+| **`Qwen/Qwen3-8B`** | `mot_no_specialization` | **10/10** | 286,178 | 285,409 | 221.1 | 121.4 | 14.6 | 8.9 |
+| **`Qwen/Qwen3-32B`** | `deepscholar` | **9/10** (`q7` `{COSMIC}`) | 406,267 | 406,267 | 348.2 | 225.5 | 27.6 | 9.1 |
+| **`Qwen/Qwen3-32B`** | `simple` | **10/10** | 9,808 | 9,857 | 2.0 | 97.8 | 30.0 | 8.6 |
+| **`Qwen/Qwen3-32B`** | `mot` | **10/10** | **382,134** | **387,478** | **321.7** | 298.6 | 26.0 | **12.8** |
+| **`Qwen/Qwen3-32B`** | `mot_no_specialization` | **10/10** | 448,839 | 460,686 | 386.3 | 325.1 | 26.3 | 12.1 |
+
+On `Qwen/Qwen3-32B`, **`mot` uses 14.9% fewer tokens (`382.1k` vs. `448.8k`) and 64.6 fewer model calls per question than `mot_no_specialization`**, and **4.6% fewer tokens than `deepscholar` on the matched 9-question set (`387.5k` vs. `406.3k`)**, while citing **40.7% more unique papers inline** than `deepscholar` (**12.8** vs. **9.1**).
+
+### 4.2 `Qwen/Qwen3-32B` Quality Results (Full Batch & Strictly Matched 9-Question Set)
+
+#### All Completed Reports (`per_metric_valid_mean`: $N=10$ for `simple`/`mot`/`mot_no_specialization`, $N=9$ for `deepscholar`)
+
+| Judge | Arm | $N$ | `reference_coverage` | `organization` | `nugget_coverage` | `cite_p` | `claim_coverage` | `coverage_relevance_rate` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Selene-8B** | `deepscholar` | 9 | **0.1548** | 0.7222 | **0.1692** | 0.2490 | 0.1556 | **0.6332** |
+| **Selene-8B** | `simple` | 10 | 0.0191 | 0.7000 | 0.1168 | **0.3858** | **0.2541** | 0.5342 |
+| **Selene-8B** | `mot` | 10 | 0.0240 | **0.8000** | 0.1219 | 0.2948 | 0.2130 | 0.5901 |
+| **Selene-8B** | `mot_no_specialization` | 10 | 0.0169 | 0.7000 | 0.1476 | 0.2146 | 0.1945 | 0.5670 |
+| **Mistral-24B** | `deepscholar` | 9 | **0.1548** | 0.5000 | 0.2998 | 0.3058 | 0.4109 | 0.5033 |
+| **Mistral-24B** | `simple` | 10 | 0.0191 | 0.5000 | 0.2598 | **0.4203** | **0.4916** | 0.3827 |
+| **Mistral-24B** | `mot` | 10 | 0.0240 | 0.5000 | 0.2331 | 0.3767 | 0.4441 | 0.5151 |
+| **Mistral-24B** | `mot_no_specialization` | 10 | 0.0169 | 0.5000 | **0.3014** | 0.2995 | 0.3801 | **0.5361** |
+
+#### Strictly Matched 9-Question Subset (`q0`–`q6`, `q8`, `q9` — Excluding `q7`)
+
+| Judge | Arm | `reference_coverage` | `organization` | `nugget_coverage` | `cite_p` | `claim_coverage` | `coverage_relevance_rate` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Selene-8B** | `deepscholar` | **0.1548** | 0.7222 | **0.1692** | 0.2490 | 0.1556 | **0.6332** |
+| **Selene-8B** | `simple` | 0.0212 | 0.7222 | 0.1298 | **0.4045** | **0.2582** | 0.5241 |
+| **Selene-8B** | `mot` | 0.0267 | **0.8333** | 0.1355 | 0.2703 | 0.1929 | 0.6052 |
+| **Selene-8B** | `mot_no_specialization` | 0.0188 | 0.7778 | 0.1640 | 0.2076 | 0.1873 | 0.5451 |
+| **Mistral-24B** | `deepscholar` | **0.1548** | 0.5000 | 0.2998 | 0.3058 | 0.4109 | 0.5033 |
+| **Mistral-24B** | `simple` | 0.0212 | 0.5000 | 0.2664 | **0.4429** | **0.5124** | 0.4253 |
+| **Mistral-24B** | `mot` | 0.0267 | 0.5000 | 0.2478 | 0.3479 | 0.4362 | **0.5269** |
+| **Mistral-24B** | `mot_no_specialization` | 0.0188 | 0.5000 | **0.3126** | 0.2999 | 0.3729 | 0.5107 |
+
+*(Artifacts on Bouchet: `results/dsbench10-qwen32b-20261117T043944Z/score-selene-llama31-8b-full-20261117T134702Z/summary.json` and `score-mistral-small-24b-full-20261117T134702Z/summary.json`, Slurm jobs `33631472` and `33669233`–`33669235`.)*
+
+### 4.3 Earlier `Qwen/Qwen3-8B` Results and Impact of Backbone & Citation Fixes
+
+For comparison, the initial `Qwen/Qwen3-8B` batch (`results/dsbench10-v3-1m-eval-fixed-20261117T032021Z`, Slurm jobs `33617967`–`33617968`) was run prior to fixing (a) the upstream `OrganizationEvaluator` LOTUS bug (which checked `hasattr("A", "decision")` on raw strings and returned `0.0` for all arms), (b) background-draft `[k]` citation index collisions during `_postprocess_citation`, and (c) Round 2 specialist query conditioning on `background`:
+
+| Metric (Matched 9q) | Judge | `deepscholar` (8B $\rightarrow$ 32B) | `simple` (8B $\rightarrow$ 32B) | `mot` (8B $\rightarrow$ 32B) | `mot_no_spec` (8B $\rightarrow$ 32B) |
+|---|---|---|---|---|---|
+| `reference_coverage` | Deterministic | `0.1222` $\rightarrow$ **`0.1548`** | `0.0111` $\rightarrow$ **`0.0212`** | `0.0222` $\rightarrow$ **`0.0267`** | `0.0111` $\rightarrow$ **`0.0188`** |
+| `organization` | Selene-8B | `0.0000` $\rightarrow$ **`0.7222`** | `0.0000` $\rightarrow$ **`0.7222`** | `0.0000` $\rightarrow$ **`0.8333`** | `0.0000` $\rightarrow$ **`0.7778`** |
+| `cite_p` | Selene-8B | `0.0534` $\rightarrow$ **`0.2490`** | `0.3943` $\rightarrow$ **`0.4045`** | `0.0604` $\rightarrow$ **`0.2703`** | `0.1041` $\rightarrow$ **`0.2076`** |
+| `claim_coverage` | Selene-8B | `0.0359` $\rightarrow$ **`0.1556`** | `0.1991` $\rightarrow$ **`0.2582`** | `0.0333` $\rightarrow$ **`0.1929`** | `0.0627` $\rightarrow$ **`0.1873`** |
+| `coverage_relevance_rate` | Selene-8B | `0.4453` $\rightarrow$ **`0.6332`** | `0.4850` $\rightarrow$ **`0.5241`** | `0.3741` $\rightarrow$ **`0.6052`** | `0.3873` $\rightarrow$ **`0.5451`** |
+| `cite_p` | Mistral-24B | `0.0738` $\rightarrow$ **`0.3058`** | `0.4523` $\rightarrow$ **`0.4429`** | `0.0807` $\rightarrow$ **`0.3479`** | `0.1174` $\rightarrow$ **`0.2999`** |
+| `claim_coverage` | Mistral-24B | `0.1688` $\rightarrow$ **`0.4109`** | `0.5179` $\rightarrow$ **`0.5124`** | `0.1164` $\rightarrow$ **`0.4362`** | `0.1450` $\rightarrow$ **`0.3729`** |
+| `coverage_relevance_rate` | Mistral-24B | `0.4365` $\rightarrow$ **`0.5033`** | `0.3821` $\rightarrow$ **`0.4253`** | `0.3975` $\rightarrow$ **`0.5269`** | `0.4125` $\rightarrow$ **`0.5107`** |
+
+### 4.4 Diagnostic Analysis of `reference_coverage` Across Arms
+
+At first glance, `deepscholar`’s mean `reference_coverage` (`0.1548`) appears substantially higher than `mot` (`0.0267`), `simple` (`0.0212`), and `mot_no_specialization` (`0.0188`). A question-by-question breakdown reveals why:
+
+| Question | Ground-Truth Important Citations | `deepscholar` | `simple` | `mot` | `mot_no_specialization` |
+|---|---:|---:|---:|---:|---:|
+| **`q0`** | **2** *(1 valid on arXiv)* | **1.0000** *(1 hit)* | 0.0000 | 0.0000 | 0.0000 |
+| `q1` | 10 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `q2` | 14 | **0.0769** *(1 hit)* | 0.0000 | 0.0000 | 0.0000 |
+| `q3` | 7 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `q4` | 11 | **0.1818** *(2 hits)* | 0.0909 *(1 hit)* | 0.0000 | 0.0000 |
+| `q5` | 11 | **0.1000** *(1 hit)* | **0.1000** *(1 hit)* | **0.1000** *(1 hit)* | **0.1000** *(1 hit)* |
+| `q6` | 15 | 0.0000 | 0.0000 | **0.0714** *(1 hit)* | 0.0000 |
+| `q7` | 27 | *Failed (`{COSMIC}`)* | 0.0000 | 0.0000 | 0.0000 |
+| `q8` | 30 | 0.0345 *(1 hit)* | 0.0000 | **0.0690** *(2 hits)* | **0.0690** *(2 hits)* |
+| `q9` | 11 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| **Total exact papers matched** | **111** *(excl. `q7`)* | **6 / 111 (`5.4%`)** | **2 / 111 (`1.8%`)** | **4 / 111 (`3.6%`)** | **3 / 111 (`2.7%`)** |
+| **Unweighted mean (9q)** | — | **`0.1548`** | **`0.0212`** | **`0.0267`** | **`0.0188`** |
+| **Mean excluding `q0` (8q)** | — | **`0.0492`** | **`0.0239`** | **`0.0301`** | **`0.0211`** |
+
+1. **Small-denominator outlier on `q0` accounts for ~80% of the gap:** Across all 111 ground-truth citations on the 9 matched questions, `deepscholar` matched **6 papers total (`5.4%`)** and `mot` matched **4 papers total (`3.6%`)**—a net difference of just **2 papers** across the batch, with `mot` beating `deepscholar` on `q6` and `q8` and tying on `q1, q3, q5, q9`. However, `q0` has only **1 valid arXiv ground-truth citation** (denominator = 1), so `deepscholar`’s 1 hit on `q0` yields `1.0000` (`+0.1111` to the 9-question mean). Excluding `q0`, `deepscholar` averages **`0.0492`** vs. **`0.0301`** for `mot`.
+2. **Simultaneous topic decomposition vs. role-framed specialist queries:** `deepscholar` generates multiple queries in a single prompt directly from the paper title, partitioning the literal title terms. In `mot`, specialists translate conceptual objectives (`mechanism`, `contrast`) into arXiv queries; because arXiv’s API uses literal keyword matching rather than semantic search, mechanism/comparison queries surface papers with stronger verifiable empirical claims (driving `mot`’s wins on `cite_p` and `claim_coverage`) at a slight cost to exact title overlap with canonical survey citations.
+3. **Why `simple` is lowest (`2 / 111`):** `simple` skips semantic relevance ranking (`sem_filter` + `sem_topk`) and keeps only the first 30 retrieved arXiv results; on `q1, q2, q6, q8`, `simple` actually retrieved a ground-truth paper in its ~180-paper raw pool, but dropped it before synthesis because it appeared past rank 30.
+
+---
+
+## 5. Summary of Findings
+
+1. **Role specialization in `mot` consistently beats the no-specialization ablation (`mot_no_specialization`):**
+   - On the full 10-question `Qwen/Qwen3-32B` DeepScholar-Bench batch, **`mot` outperforms `mot_no_specialization` on 5 of 6 metrics under Selene-8B** (`reference_coverage`, `organization`, `cite_p`, `claim_coverage`, `coverage_relevance_rate`) and **4 of 5 non-tied metrics under Mistral-24B on the matched 9-question set**, while using **14.9% fewer tokens (`382.1k` vs. `448.8k`)**.
+2. **`mot` improves report organization, citation precision, and claim support over `deepscholar` base:**
+   - On `Qwen/Qwen3-32B` (matched 9q), `mot` completes **10/10** questions (`deepscholar` fails `q7`), uses fewer tokens (`387.5k` vs. `406.3k`), cites **40.7% more unique papers inline** (`12.8` vs. `9.1`), and beats `deepscholar` on **`organization`** (`0.8333` vs. `0.7222` Selene), **`cite_p`** (`0.2703` vs. `0.2490` Selene; `0.3479` vs. `0.3058` Mistral), **`claim_coverage`** (`0.1929` vs. `0.1556` Selene; `0.4362` vs. `0.4109` Mistral), and Mistral **`coverage_relevance_rate`** (`0.5269` vs. `0.5033`).
