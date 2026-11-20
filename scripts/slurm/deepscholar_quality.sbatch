@@ -18,8 +18,8 @@ cd "$DS_ROOT"
 export PYTHONPATH="$DS_QUALITY_ROOT/dependencies:$DS_ROOT"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1
 PY="$DS_ROOT/.venv/bin/python"
-MODEL="${DS_JUDGE_SNAPSHOT:-$("$PY" -c 'import json,os; from pathlib import Path; print(json.loads((Path(os.environ["DS_QUALITY_ROOT"])/"phi4-v1.model.json").read_text())["snapshot"])')}"
 SERVED_MODEL="${DS_JUDGE_MODEL:-microsoft/phi-4}"
+MODEL="${DS_JUDGE_SNAPSHOT:-$("$PY" -c 'import json,os; from pathlib import Path; q=Path(os.environ["DS_QUALITY_ROOT"]); m=os.environ.get("DS_JUDGE_MODEL","microsoft/phi-4").replace("/","__")+".model.json"; p=q/m if (q/m).exists() else q/"phi4-v1.model.json"; print(json.loads(p.read_text())["snapshot"])')}"
 [[ ! -e "$DS_QUALITY_OUTPUT" ]]
 PORT="$("$PY" -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
 SERVER_PID=""
@@ -27,8 +27,12 @@ cleanup() {
   if [[ -n "$SERVER_PID" ]]; then kill "$SERVER_PID" 2>/dev/null || true; wait "$SERVER_PID" 2>/dev/null || true; fi
 }
 trap cleanup EXIT
+TOK_ARGS=()
+if [[ "$SERVED_MODEL" == mistralai/* ]]; then
+  TOK_ARGS=(--tokenizer-mode mistral)
+fi
 "$DS_VLLM_BIN/vllm" serve "$MODEL" --served-model-name "$SERVED_MODEL" \
-  --host 127.0.0.1 --port "$PORT" --max-model-len 16384 \
+  "${TOK_ARGS[@]}" --host 127.0.0.1 --port "$PORT" --max-model-len 16384 \
   --dtype bfloat16 --gpu-memory-utilization 0.85 \
   > "logs/phi4-quality-vllm-${SLURM_JOB_ID}.log" 2>&1 &
 SERVER_PID=$!
