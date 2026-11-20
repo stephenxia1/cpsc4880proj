@@ -1,0 +1,66 @@
+"""Sweep summary over real (offline, scripted) run directories."""
+import asyncio
+import json
+from pathlib import Path
+
+import httpx
+import yaml
+
+from experiments.deepscholar_baseline.budget import MatchedLimits
+from experiments.deepscholar_baseline.exports import export
+from experiments.deepscholar_baseline.integration import Request, Settings
+from experiments.deepscholar_baseline.runtime import run_guarded
+from experiments.deepscholar_quality.summarize_sweep import summarize
+from experiments.deepscholar_baseline.tests.test_citation_hop import HopBackend, chain_provider
+from experiments.deepscholar_baseline.tests.test_comparison import MatchedBackend
+from experiments.deepscholar_baseline.tests.test_end_to_end import tokenizer
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def run(output, config, backend, provider):
+    settings = Settings(**yaml.safe_load((ROOT / "configs/deepscholar_baseline" / config).read_text()))
+    return asyncio.run(run_guarded(
+        Request("fixture", "researchqa", "OPAQUE_OFFLINE", original_id="174539435612738909-s4"),
+        settings, MatchedLimits(), ROOT / "third_party/deepscholar-bench",
+        ROOT / ".cache/deepscholar-overlays", output, tokenizer=tokenizer(),
+        model_key="local", model_client=httpx.Client(transport=httpx.MockTransport(backend)),
+        retrieval_client=httpx.Client(transport=httpx.MockTransport(provider)), s2_key="k",
+    ))
+
+
+def test_summary_picks_completed_attempts_and_reports_depths(tmp_path):
+    sweep = tmp_path / "matched-300k-hop-v1"
+    sweep.mkdir()
+    assert run(sweep / "mot-a1", "matched_mot.yaml", MatchedBackend(), chain_provider())["status"] == "completed"
+    for depth in (1, 2):
+        out = sweep / f"mot_hop_d{depth}-a1"
+        assert run(out, f"matched_mot_hop_d{depth}.yaml", HopBackend(), chain_provider())["status"] == "completed"
+    # A later failed attempt must not hide an earlier completed one.
+    bad = sweep / "mot_hop_d2-a2"
+    bad.mkdir()
+    (bad / "outcome.json").write_text(json.dumps({"status": "failed", "error": "ProviderUnavailable"}))
+    export(sweep / "mot_hop_d1-a1", sweep / "mot_hop_d1-a1-export")  # exports are ignored
+    score = sweep / "score-microsoft__phi-4-a1"
+    score.mkdir()
+    (score / "summary.json").write_text(json.dumps({
+        "status": "completed", "protocol": {"revision": "r", "rubric_sha256": "x"},
+        "arms": {"mot": {"coverage_percent": 62.5}, "mot_hop_d1": {"coverage_percent": 68.75}}}))
+    reference, table = summarize(sweep, tmp_path / "retained", tmp_path / "report.md")
+    rows = {r["arm"]: r for r in reference["runs"]}
+    assert rows["mot"]["status"] == "completed" and "citation_hop" not in rows["mot"]
+    assert rows["deepscholar"]["status"] == "missing"
+    assert rows["mot_hop_d2"]["status"] == "completed"
+    assert rows["mot_hop_d2"]["result_directory"] == "mot_hop_d2-a1"
+    hop = rows["mot_hop_d2"]["citation_hop"]
+    assert (hop["max_hop_depth"], hop["hops_executed"], hop["max_depth_reached"]) == (2, 2, 2)
+    assert hop["pool_depth_counts"] == {"0": 1, "1": 1, "2": 1}
+    assert sum(hop["final_source_depth_counts"].values()) == rows["mot_hop_d2"]["final_source_count"]
+    assert hop["citation_graph_keyed"] is True and hop["stopped_early"] is True
+    assert rows["mot_hop_d1"]["coverage_phi4_percent"] == 68.75
+    assert rows["mot"]["coverage_phi4_percent"] == 62.5
+    assert rows["mot_hop_d1"]["acquisition_queries"] == 2
+    assert rows["mot_hop_d1"]["total_tokens"] == rows["mot_hop_d1"]["prompt_tokens"] + rows["mot_hop_d1"]["completion_tokens"]
+    assert (tmp_path / "retained/score-phi4-summary.json").exists()
+    assert "| mot_hop_d2 | 2 | 2 | 2 | d0: 1, d1: 1, d2: 1 |" in table
+    assert (tmp_path / "report.md").read_text().endswith(table)
