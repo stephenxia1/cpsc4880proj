@@ -105,6 +105,43 @@ The DeepScholar export is tested through the actual official parser using
 fixture metadata. ResearchQA/DRB II exports are schema/file-contract tests;
 their full judges have NOT been run. No gold/rubric dataset is read by generation.
 
+## Citation-hop arm (`mot_hop`)
+
+`mot_hop` is the MoT v3 coordinator with round 2's searches replaced by citation hops.
+A hop follows the reference list of a paper a specialist selected and admits the arXiv
+papers it cites. The papers selected from a hop can be followed in turn, up to a set
+maximum hop depth. Filtering, ranking and synthesis are unchanged.
+
+- **Round 1:** the router delegates `seed_searches` arXiv search tasks, exactly as in `mot`.
+- **Round 2:** the router spends up to `hop_actions` hops. For each one, the router
+  chooses a seed and a workflow. The seed must be a selected paper that hasn't been
+  followed yet and whose depth is below `max_hop_depth`. The specialist then reads the
+  cited papers exactly as it reads search results.
+- **Depth:** search results are depth 0. A paper cited by a depth-d paper is depth d+1.
+  A paper reached more than one way keeps its smallest depth. The phase stops early if
+  no eligible seed remains.
+- **Budget:** each search and each hop is one of the same four acquisition actions, so
+  `seed_searches + hop_actions <= 4`. A hop goes at most one link deeper, so
+  `max_hop_depth <= hop_actions`.
+- **Data sources:** reference lists come from the Semantic Scholar graph
+  (`api.semanticscholar.org`, keyed by `S2_API_KEY`, paced at one request per second).
+  Each cited paper's title, abstract and date come from the arXiv API. Hop rows
+  therefore pass the same blocked-source and date-cutoff admission as search rows.
+- **Direction:** only backward references are followed, never forward citations, so a
+  hop cannot reach a paper newer than its seed.
+- **Cost:** a hop costs two physical requests (graph plus arXiv `id_list`), or one if
+  every cited paper is already in the pool. A seed missing from the graph is an empty
+  hop. A 401/403/429/5xx response from either provider stops the run, as for search.
+- **Outputs:**
+  - `profile-metrics.json`: per-hop audit (seed depth, results, selections) and a
+    `hop_summary` (hops executed, deepest depth reached, pool papers per depth).
+  - `stats.json`: `citation_hop.final_source_depth_counts`, how many final sources
+    came from each depth after native filtering and ranking.
+  - `citation-hops.RESTRICTED.json`: the seed-to-cited-papers chains.
+- **Depth sweep:** `matched_mot_hop_d{1,2,3}.yaml` fix the budget at 1 search plus 3
+  hops and differ only in `max_hop_depth`. `launch execute` refuses a `mot_hop` bundle
+  unless `S2_API_KEY` is set. Export it before `sbatch`, which passes the environment on.
+
 ## Release and live boundary
 
 `launch.py freeze/check` hashes runtime sources, dependency locks, the upstream

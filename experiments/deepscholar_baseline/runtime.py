@@ -67,7 +67,7 @@ async def run_guarded(
     request, settings, limits, upstream, cache, output, *,
     tokenizer, model_key, tavily_key=None, model_client=None, retrieval_client=None,
     provider_preflight=None,
-    profile=False,
+    profile=False, s2_key=None,
 ):
     """One task per process; caller must explicitly authorize any live transports.
 
@@ -102,7 +102,7 @@ async def run_guarded(
         ledger.retrieval_calls = prior["retrieval_calls"]
         ledger.events = list(prior["events"])
     retrieval = Retrieval(request, ledger, enable_web=settings.enable_web_search,
-                          tavily_key=tavily_key, client=retrieval_client)
+                          tavily_key=tavily_key, client=retrieval_client, s2_key=s2_key)
     if provider_preflight is not None:
         retrieval.audit = [{"operation": "preflight", "charged_attempts": ledger.retrieval_calls}]
     frontend_key = secret_tokens.token_urlsafe(24)
@@ -112,7 +112,7 @@ async def run_guarded(
     # A local placeholder is not a secret: replacing "local" in source prose
     # would silently corrupt the native answer.
     secrets = (model_key if model_key not in {"local", "gateway-local"} else "",
-               tavily_key or "", frontend_key)
+               tavily_key or "", frontend_key, s2_key or "")
     owned = False
     artifact_lock = threading.Lock()
     def append(name, value):
@@ -135,11 +135,12 @@ async def run_guarded(
     from .profiling import instrument_stages, bound_paper_queries
     stage_metrics = []
     comparison_audit = []
-    from .comparison import install_search, run_pipeline
+    from .comparison import HopSettings, install_search, run_pipeline
     pipeline_seconds = None
     try:
         with gateway.serve() as base, bind_retrieval(retrieval), \
-                (install_search(module, settings.architecture, retrieval, ledger, comparison_audit)
+                (install_search(module, settings.architecture, retrieval, ledger, comparison_audit,
+                                HopSettings.from_settings(settings))
                  if matched else nullcontext()), \
                 instrument_stages(module, ledger, stage_metrics), bound_paper_queries(profile or matched):
             routed = replace(settings, api_base=base)
@@ -177,6 +178,11 @@ async def run_guarded(
             if matched:
                 _write_json(output / "comparison-source-pool.RESTRICTED.json",
                             list(retrieval.sources.values()), secrets)
+            if retrieval.hop_log:
+                # Seed -> cited papers for every hop, plus each pooled paper's depth.
+                _write_json(output / "citation-hops.RESTRICTED.json", {
+                    "hops": retrieval.hop_log, "pool_depth": retrieval.hop_depth,
+                }, secrets)
             _write_json(output / "resources.json", ledger.snapshot(), secrets)
             _write_json(output / "retrieval-audit.json", retrieval.audit, secrets)
             _write_json(output / "upstream-overlay.json", manifest, secrets)

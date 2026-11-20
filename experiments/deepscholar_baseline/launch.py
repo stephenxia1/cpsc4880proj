@@ -116,9 +116,28 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "ablation": "same router, tasks and backbone; all specialist workflows replaced with broad mapping",
             "fallback": "none; interrupted filter_rank or synthesis fails rather than substituting unranked sources",
             "quality_evaluation_performed": False,
+            **(hop_contract(settings) if settings.architecture == "mot_hop" else {}),
         } if isinstance(limits, MatchedLimits) else None),
     })
     return check(destination)
+
+
+def hop_contract(settings):
+    """Contract fields that differ for the citation-hop arm."""
+    return {
+        "evidence_access": ("arXiv titles and abstracts; reference lists from the Semantic Scholar "
+                            "graph, cited papers' metadata from arXiv; no full-paper access"),
+        "delegation_bound": (f"round 1: at most {settings.seed_searches} search task(s), one query each; "
+                             f"round 2: at most {settings.hop_actions} citation hop(s), one seed each; "
+                             "no recursion"),
+        "citation_hop": {
+            "seed_searches": settings.seed_searches, "hop_actions": settings.hop_actions,
+            "max_hop_depth": settings.max_hop_depth,
+            "accounting": "each search and each hop is one of the four acquisition actions",
+            "direction": "backward references only (papers the seed cites), never forward citations",
+            "results_per_hop_max": 50,
+        },
+    }
 
 
 def check(bundle):
@@ -186,6 +205,10 @@ def main():
             api_base=args.backend,
         )
         limits = load_limits(args.bundle / "limits.yaml")
+        if settings.architecture == "mot_hop" and not os.environ.get("S2_API_KEY"):
+            # Unkeyed Semantic Scholar requests share a global rate limit; a 429 mid-run is
+            # terminal, so refuse before loading the runtime rather than after the GPU is busy.
+            raise GuardError("mot_hop needs S2_API_KEY in the environment for citation-graph lookups")
         from .provider_preflight import validate
         preflight = validate(json.loads(args.provider_preflight.read_text()), limits, sha(args.bundle / "freeze.json"))
         load_runtime(ROOT / "third_party/deepscholar-bench", ROOT / ".cache/deepscholar-overlays")
@@ -193,6 +216,7 @@ def main():
             request, settings, limits, ROOT / "third_party/deepscholar-bench",
             ROOT / ".cache/deepscholar-overlays", args.output, tokenizer=tokenizer,
             model_key="local", tavily_key=os.environ.get("TAVILY_API_KEY"),
+            s2_key=os.environ.get("S2_API_KEY"),  # citation-graph lookups (mot_hop only)
             provider_preflight=preflight,
             profile=isinstance(limits, ObservationLimits),
         ))

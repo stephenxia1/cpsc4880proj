@@ -76,10 +76,27 @@ class Settings:
     generate_insights: bool = True
     max_report_tokens: int | None = 4096
     architecture: str = "deepscholar"
+    # mot_hop only: round 1 runs `seed_searches` arXiv searches, then the router spends
+    # `hop_actions` citation hops. A hop may follow a paper's references only while the
+    # paper's hop depth (citation links from a search result) is below `max_hop_depth`.
+    seed_searches: int | None = None
+    hop_actions: int | None = None
+    max_hop_depth: int | None = None
 
     def __post_init__(self):
-        if self.architecture not in {"deepscholar", "simple", "mot", "mot_no_specialization"}:
+        if self.architecture not in {"deepscholar", "simple", "mot", "mot_no_specialization", "mot_hop"}:
             raise ValueError("Unknown comparison architecture")
+        hop = (self.seed_searches, self.hop_actions, self.max_hop_depth)
+        if self.architecture == "mot_hop":
+            if any(type(v) is not int or v <= 0 for v in hop):
+                raise ValueError("mot_hop needs positive integer seed_searches, hop_actions and max_hop_depth")
+            if self.seed_searches + self.hop_actions > 4:
+                raise ValueError("Searches plus citation hops share the four-acquisition limit")
+            if self.max_hop_depth > self.hop_actions:
+                # Each hop goes at most one link deeper, so this depth could never bind.
+                raise ValueError("max_hop_depth cannot exceed hop_actions")
+        elif any(v is not None for v in hop):
+            raise ValueError("Citation-hop settings apply only to the mot_hop architecture")
         if not self.model or not self.api_base.startswith(("http://", "https://")):
             raise ValueError("An explicit model and API endpoint are required")
         if self.search_mode not in {"agentic", "recursive"}:
