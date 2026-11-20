@@ -1,4 +1,8 @@
-"""Fixed open-weight judge for four saved answers, not benchmark expansion."""
+"""Fixed open-weight judge for a few saved answers, not benchmark expansion.
+
+The arms judged are quality-status.json's `arm_order` when present (see build_root.py),
+otherwise the original four comparison arms.
+"""
 import argparse
 import hashlib
 import importlib.util
@@ -59,7 +63,7 @@ def inputs(root):
     if len(rows) != 1 or rows[0].id != ORIGINAL_ID:
         raise ValueError("Expected exactly the approved development rubric")
     answers = {}
-    for arm in ARMS:
+    for arm in status.get("arm_order", ARMS):
         rows_out = [json.loads(line) for line in (root / arm / "outputs.jsonl").read_text().splitlines()]
         if len(rows_out) != 1 or rows_out[0]["original_data"]["orig_id"] != ORIGINAL_ID:
             raise ValueError("Unexpected scoring scope")
@@ -80,7 +84,7 @@ def protocol(root):
         "rubric_sha256": sha(vendor / "data/valid.json"),
         "scorer_sha256": sha(vendor / "compute_coverage.py"),
         "parser_sha256": sha(Path(__file__)),
-        "arms": list(ARMS),
+        "arms": list(answers),
         "answer_sha256": {arm: hashlib.sha256(answer.encode()).hexdigest()
                           for arm, answer in answers.items()},
         "scope": "one approved ResearchQA validation case; development only",
@@ -165,7 +169,7 @@ def judge(root, base, output, *, model_name=MODEL):
     try:
         # Official compute_coverage loop body with swapped call_gpt.
         rubrics = [r.rubric_item for r in item.rubric]
-        for arm in ARMS:
+        for arm in answers:
             current_purpose = arm
             scores = []
             for i in range(0, len(rubrics), 10):

@@ -195,6 +195,8 @@ async def run_guarded(
                 "comparison_audit": comparison_audit,
                 "shared_resource_caps_enforced": limits.total_model_tokens is not None,
             }, secrets)
+    if settings.architecture == "mot_hop":
+        outcome["citation_graph_keyed"] = bool(s2_key)
     outcome.update(retrieval_policy_enforced=True, architecture=settings.architecture,
                    global_budget_enforced=limits.total_model_tokens is not None,
                    output_limit_enforced=settings.max_report_tokens is not None, overlay=manifest["version"])

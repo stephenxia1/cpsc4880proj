@@ -205,10 +205,13 @@ def main():
             api_base=args.backend,
         )
         limits = load_limits(args.bundle / "limits.yaml")
-        if settings.architecture == "mot_hop" and not os.environ.get("S2_API_KEY"):
+        if (settings.architecture == "mot_hop" and not os.environ.get("S2_API_KEY")
+                and os.environ.get("DS_ALLOW_UNKEYED_S2") != "yes"):
             # Unkeyed Semantic Scholar requests share a global rate limit; a 429 mid-run is
-            # terminal, so refuse before loading the runtime rather than after the GPU is busy.
-            raise GuardError("mot_hop needs S2_API_KEY in the environment for citation-graph lookups")
+            # terminal, so refuse before loading the runtime rather than after the GPU is busy,
+            # unless the caller explicitly accepts that risk. outcome.json records which it was.
+            raise GuardError("mot_hop needs S2_API_KEY for citation-graph lookups "
+                             "(or DS_ALLOW_UNKEYED_S2=yes to accept the shared unkeyed rate limit)")
         from .provider_preflight import validate
         preflight = validate(json.loads(args.provider_preflight.read_text()), limits, sha(args.bundle / "freeze.json"))
         load_runtime(ROOT / "third_party/deepscholar-bench", ROOT / ".cache/deepscholar-overlays")

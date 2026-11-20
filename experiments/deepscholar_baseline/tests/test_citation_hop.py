@@ -288,6 +288,7 @@ def test_max_hop_depth_bounds_how_far_the_router_can_follow_a_chain(tmp_path, de
     stats = json.loads((output / "stats.json").read_text())
     assert stats["citation_hop"]["pool_depth_counts"] == summary["pool_depth_counts"]
     assert sum(stats["citation_hop"]["final_source_depth_counts"].values()) == outcome["source_count"]
+    assert outcome["citation_graph_keyed"] is True
     hop_file = json.loads((output / "citation-hops.RESTRICTED.json").read_text())
     assert [h["seed_depth"] for h in hop_file["hops"]] == list(range(depth))
     assert all(r.headers["x-api-key"] == "fixture-s2-key" for r in provider.requests

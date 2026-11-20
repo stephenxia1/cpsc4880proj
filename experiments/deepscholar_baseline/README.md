@@ -140,7 +140,9 @@ maximum hop depth. Filtering, ranking and synthesis are unchanged.
   - `citation-hops.RESTRICTED.json`: the seed-to-cited-papers chains.
 - **Depth sweep:** `matched_mot_hop_d{1,2,3}.yaml` fix the budget at 1 search plus 3
   hops and differ only in `max_hop_depth`. `launch execute` refuses a `mot_hop` bundle
-  unless `S2_API_KEY` is set. Export it before `sbatch`, which passes the environment on.
+  unless `S2_API_KEY` is set or `DS_ALLOW_UNKEYED_S2=yes` explicitly accepts the shared
+  unkeyed rate limit; `outcome.json` records which (`citation_graph_keyed`). Export it
+  before `sbatch`, which passes the environment on.
 
 ## Release and live boundary
 
