@@ -27,6 +27,8 @@ RESEARCHQA_REVISION=87cdd81df0c5ea96de293859233e8e64dac3d168
 QWEN_REVISION=b968826d9c46dd6066d109eabc6255188de91218
 
 source scripts/common.sh   # MOT_DATA, HF_HOME, conda helpers, and .env (S2_API_KEY)
+# A fresh clone lacks the gitignored scripts/local.sh that points MOT_DATA at project space.
+[ -d "$MOT_DATA" ] || { log "MOT_DATA=$MOT_DATA does not exist; copy scripts/local.sh from your setup"; exit 1; }
 : "${S2_API_KEY:?Citation hops need S2_API_KEY (put it in .env)}"
 export DS_ROOT="$PWD" HF_HUB_DISABLE_TELEMETRY=1
 PY="$DS_ROOT/.venv/bin/python"
