@@ -7,36 +7,60 @@
 # and writes results/retained-matched-300k-hop-v1/ plus reports/citation-hop-depth-sweep-results.md.
 # Rerunning the plan skips arms and judges that already completed.
 #
-# From the repo root on a Bouchet login node, with the same paths the v1-v3 runs used:
+# From the repo checkout on a Bouchet login node (the one with .env and scripts/local.sh):
 #
 #   git fetch origin claude/tender-gauss-iel9s5 && git checkout claude/tender-gauss-iel9s5
-#   DS_MODEL_SNAPSHOT=<.../snapshots/b968826d9c46dd6066d109eabc6255188de91218> \
-#   DS_VLLM_BIN=<vLLM 0.19.1 env>/bin \
-#   PLAN=scripts/plans/hop_sweep.sh sbatch scripts/slurm/driver.sbatch
+#   HOP_SWEEP_PUSH=1 PLAN=scripts/plans/hop_sweep.sh sbatch --mem=8G --cpus-per-task=2 scripts/slurm/driver.sbatch
 #
-# Optional: DS_TOKENIZER (default: tokenizer.json in the snapshot), DS_JUDGE_CACHE (Hugging Face
-# cache for judge weights; default $MOT_DATA/hf-judges), HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES to run
-# a subset, HOP_SWEEP_PUSH=1 to commit and push the summary at the end. S2_API_KEY comes from .env.
+# Prerequisites are found or prepared on the driver's CPU node: the pinned third_party code
+# (scripts/setup/fetch_third_party.sh), the vLLM 0.19.1 env (conda env mot-vllm, as built by
+# scripts/setup/create_envs.sh), the harness's own Python 3.12 .venv from the lock, and the
+# pinned Qwen3-8B snapshot in $HF_HOME. Override with DS_VLLM_BIN, DS_MODEL_SNAPSHOT,
+# DS_TOKENIZER. Optional: DS_JUDGE_CACHE (judge weights; default $MOT_DATA/hf-judges),
+# HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_PUSH=1 to commit and push the
+# summary at the end. S2_API_KEY comes from .env.
 
 SWEEP=matched-300k-hop-v1
 ARMS="${HOP_SWEEP_ARMS:-deepscholar simple mot mot_no_specialization mot_hop_d1 mot_hop_d2 mot_hop_d3}"
 JUDGES="${HOP_SWEEP_JUDGES:-Qwen/Qwen3-8B microsoft/phi-4 AtlaAI/Selene-1-Mini-Llama-3.1-8B mistralai/Mistral-Small-24B-Instruct-2501}"
 RESEARCHQA_REVISION=87cdd81df0c5ea96de293859233e8e64dac3d168
+QWEN_REVISION=b968826d9c46dd6066d109eabc6255188de91218
 
-[ -f scripts/local.sh ] && source scripts/local.sh
-if [ -f .env ]; then set -a; source .env; set +a; fi
-: "${DS_MODEL_SNAPSHOT:?Set DS_MODEL_SNAPSHOT to the cached Qwen3-8B snapshot directory}"
-: "${DS_VLLM_BIN:?Set DS_VLLM_BIN to the bin directory of the vLLM 0.19.1 environment}"
+source scripts/common.sh   # MOT_DATA, HF_HOME, conda helpers, and .env (S2_API_KEY)
 : "${S2_API_KEY:?Citation hops need S2_API_KEY (put it in .env)}"
-export DS_ROOT="$PWD" DS_TOKENIZER="${DS_TOKENIZER:-$DS_MODEL_SNAPSHOT/tokenizer.json}"
-export DS_MODEL_SNAPSHOT DS_VLLM_BIN S2_API_KEY DS_AUTHORIZE_LIVE=yes DS_AUTHORIZE_JUDGE=yes
-export HF_HUB_DISABLE_TELEMETRY=1
+export DS_ROOT="$PWD" HF_HUB_DISABLE_TELEMETRY=1
 PY="$DS_ROOT/.venv/bin/python"
 OUT="results/$SWEEP"
 JOBS="$OUT/jobs.jsonl"
 QROOT="$OUT/quality-root"
-JUDGE_CACHE="${DS_JUDGE_CACHE:-${MOT_DATA:-$HOME/project/cpsc4880}/hf-judges}"
+JUDGE_CACHE="${DS_JUDGE_CACHE:-$MOT_DATA/hf-judges}"
 mkdir -p "$OUT" logs
+
+# 0. Prerequisites.
+bash scripts/setup/fetch_third_party.sh >/dev/null   # pinned upstream code; safe to re-run
+if [ -z "${DS_VLLM_BIN:-}" ]; then
+  conda_init
+  env_dir=$(conda env list | awk -v e="$MOT_VLLM_ENV" '$1 == e {print $NF}')
+  [ -n "$env_dir" ] || { log "conda env $MOT_VLLM_ENV not found; run scripts/setup/create_envs.sh or set DS_VLLM_BIN"; exit 1; }
+  DS_VLLM_BIN="$env_dir/bin"
+fi
+"$DS_VLLM_BIN/python" -c 'import importlib.metadata as m, sys; v = m.version("vllm"); sys.exit(v != "0.19.1" and f"vLLM {v}, need 0.19.1")'
+if [ ! -x "$PY" ]; then
+  log "building the harness .venv from the lock (Python 3.12 from the vLLM env)"
+  "$DS_VLLM_BIN/python" -m venv .bootstrap
+  .bootstrap/bin/python -m pip install --quiet uv==0.12.5
+  .bootstrap/bin/uv venv --python "$DS_VLLM_BIN/python" .venv
+  .bootstrap/bin/uv pip sync --python "$PY" experiments/deepscholar_baseline/requirements-linux.lock
+fi
+"$PY" -c 'from experiments.deepscholar_baseline.environment import lock_path, verify_environment
+verify_environment(lock_path())'
+if [ -z "${DS_MODEL_SNAPSHOT:-}" ]; then
+  DS_MODEL_SNAPSHOT=$("$PY" -c 'import sys; from huggingface_hub import snapshot_download as s
+print(s("Qwen/Qwen3-8B", revision=sys.argv[1], allow_patterns=["*.json", "*.safetensors", "*.txt"]))' "$QWEN_REVISION" | tail -1)
+fi
+export DS_MODEL_SNAPSHOT DS_VLLM_BIN S2_API_KEY DS_AUTHORIZE_LIVE=yes DS_AUTHORIZE_JUDGE=yes
+export DS_TOKENIZER="${DS_TOKENIZER:-$DS_MODEL_SNAPSHOT/tokenizer.json}"
+log "vLLM $DS_VLLM_BIN; model $DS_MODEL_SNAPSHOT; harness $PY"
 
 # Fail before any GPU job if this checkout does not match the frozen bundles.
 for arm in $ARMS; do
