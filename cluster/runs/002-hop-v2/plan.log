@@ -1,0 +1,37 @@
+11-21 16:02 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1385.40it/s]
+11-21 16:02 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-21 16:02 bundles verified at 6c6f0bd
+11-21 16:02 deepscholar already completed
+11-21 16:02 simple already completed
+11-21 16:02 mot already completed
+11-21 16:02 mot_no_specialization already completed
+11-21 16:02 mot_hop_d1 already completed
+11-21 16:02 mot_hop_d2 already completed
+11-21 16:02 mot_hop_d3 already completed
+11-21 16:02 Qwen/Qwen3-8B already scored
+11-21 16:02 microsoft/phi-4 already scored
+11-21 16:02 AtlaAI/Selene-1-Mini-Llama-3.1-8B already scored
+11-21 16:02 mistralai/Mistral-Small-24B-Instruct-2501 already scored
+## Generation and rubric coverage
+
+| Arm | Status | Tokens | Calls | Pool → final | Words | Cites (unique) | qwen3-8b (%) | phi4 (%) | selene-llama31-8b (%) | mistral-small-24b (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deepscholar | completed | 122,842 | 121 | 112 → 4 | 707 | 4 (4) | 90.62 | 68.75 | 71.88 | 78.12 |
+| simple | completed | 10,505 | 2 | 154 → 30 | 474 | 8 (2) | 87.50 | 65.62 | 87.50 | 62.50 |
+| mot | completed | 171,573 | 176 | 156 → 5 | 706 | 18 (8) | 84.38 | 50.00 | 93.75 | 68.75 |
+| mot_no_specialization | completed | 133,953 | 115 | 96 → 5 | 652 | 11 (4) | 75.00 | 62.50 | 68.75 | 46.88 |
+| mot_hop_d1 | completed | 64,813 | 68 | 53 → 4 | 443 | 4 (3) | 100.00 | 53.12 | 93.75 | 65.62 |
+| mot_hop_d2 | completed | 69,530 | 73 | 58 → 4 | 439 | 4 (3) | 93.75 | 71.88 | 93.75 | 65.62 |
+| mot_hop_d3 | completed | 72,288 | 76 | 58 → 5 | 444 | 4 (3) | 96.88 | 65.62 | 93.75 | 65.62 |
+
+## Citation-hop depth
+
+| Arm | Max depth | Hops run | Deepest reached | Pool per depth | Final sources per depth | Stopped early |
+|---|---|---|---|---|---|---|
+| mot_hop_d1 | 1 | 3 | 1 | d0: 50, d1: 3 | d0: 4 | no |
+| mot_hop_d2 | 2 | 3 | 2 | d0: 50, d1: 3, d2: 5 | d0: 4 | no |
+| mot_hop_d3 | 3 | 3 | 2 | d0: 50, d1: 3, d2: 5 | d0: 5 | no |
+
+11-21 16:02 plan done

@@ -1,0 +1,9 @@
+{
+  "request": "002-hop-v2",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "6c6f0bd5f5cc29c7f8297ad9cf14758ba0bc0757",
+  "finished": "2026-11-21T21:02:33.034908+00:00"
+}
