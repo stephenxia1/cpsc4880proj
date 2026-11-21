@@ -31,8 +31,9 @@ source scripts/common.sh   # MOT_DATA, HF_HOME, conda helpers, and .env (S2_API_
 # A fresh clone lacks the gitignored scripts/local.sh that points MOT_DATA at project space.
 [ -d "$MOT_DATA" ] || { log "MOT_DATA=$MOT_DATA does not exist; copy scripts/local.sh from your setup"; exit 1; }
 if [ "${HOP_SWEEP_UNKEYED_S2:-}" = 1 ]; then
-  unset S2_API_KEY
-  export DS_ALLOW_UNKEYED_S2=yes
+  # Empty, not unset: the harness imports mot.env, whose load_dotenv() would otherwise
+  # restore the key from .env inside every job.
+  export S2_API_KEY= DS_ALLOW_UNKEYED_S2=yes
 else
   : "${S2_API_KEY:?Citation hops need S2_API_KEY in .env (or HOP_SWEEP_UNKEYED_S2=1)}"
 fi

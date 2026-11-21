@@ -1,8 +1,9 @@
 # Citation-Hop Depth Sweep (`matched-300k-hop-v2`): Design
 
-**Status:** v2 is frozen and offline-verified, with live runs pending on Bouchet. In the v1
-attempt the baseline arms completed but every hop run stopped on Semantic Scholar rate limits
-(section 7). The results tables are generated into
+**Status:** complete. The v2 sweep (2026-11-21) finished all seven arms on Bouchet, and all
+four local judges scored them; results and findings are in section 8. In the v1 attempt the
+baselines completed but every hop run stopped on Semantic Scholar rate limits (section 7).
+The raw tables are generated into
 [`citation-hop-depth-sweep-results.md`](./citation-hop-depth-sweep-results.md) by
 `experiments/deepscholar_quality/summarize_sweep.py` when the sweep finishes.
 
@@ -153,4 +154,83 @@ Baseline numbers from the v1 run log; these artifacts were not committed:
   filter and change the report. For the control paper "Attention Is All You Need", 30 of 41
   references are on arXiv, so the depth effect is better tested on a question whose
   literature lives on arXiv (such as DeepScholar-Bench).
+
+## 8. Results (v2)
+
+All seven arms completed on the same day, at one commit, on RTX PRO 6000 Blackwell nodes.
+All four judges used the same rubric file as v1–v3 (SHA-256 `250cfe8d…`). Source:
+[`results/retained-matched-300k-hop-v2/REFERENCE.json`](../results/retained-matched-300k-hop-v2/REFERENCE.json).
+
+| Arm | Tokens (% of DeepScholar) | Pool → final | Words | Qwen3-8B | Phi-4 | Selene | Mistral | 4-judge mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| deepscholar | 122,842 (100%) | 112 → 4 | 707 | 90.62 | 68.75 | 71.88 | 78.12 | 77.34 |
+| simple | 10,505 (9%) | 154 → 30 | 474 | 87.50 | 65.62 | 87.50 | 62.50 | 75.78 |
+| mot | 171,573 (140%) | 156 → 5 | 706 | 84.38 | 50.00 | 93.75 | 68.75 | 74.22 |
+| mot_no_specialization | 133,953 (109%) | 96 → 5 | 652 | 75.00 | 62.50 | 68.75 | 46.88 | 63.28 |
+| mot_hop_d1 | 64,813 (53%) | 53 → 4 | 443 | 100.00 | 53.12 | 93.75 | 65.62 | 78.12 |
+| mot_hop_d2 | 69,530 (57%) | 58 → 4 | 439 | 93.75 | 71.88 | 93.75 | 65.62 | 81.25 |
+| mot_hop_d3 | 72,288 (59%) | 58 → 5 | 444 | 96.88 | 65.62 | 93.75 | 65.62 | 80.47 |
+
+What the hops did, step by step (identical for d2 and d3):
+
+| Arm | Hop 1 (seed depth → returned) | Hop 2 | Hop 3 | Pool per depth | Final sources per depth |
+|---|---|---|---|---|---|
+| mot_hop_d1 | d0 → 0 papers | d0 → 3 | d0 → 0 | d0: 50, d1: 3 | d0: 4 |
+| mot_hop_d2 | d0 → 0 | d0 → 3 | d1 → 5 | d0: 50, d1: 3, d2: 5 | d0: 4 |
+| mot_hop_d3 | d0 → 0 | d0 → 3 | d1 → 5 | d0: 50, d1: 3, d2: 5 | d0: 5 |
+
+### Findings
+
+1. **Citation hops added almost no evidence on this question, and none of it reached the
+   report.** Two of the three hops from search results found no cited paper on arXiv,
+   consistent with only 3% of this question's references being on arXiv (section 7). The
+   hops admitted 3 papers (d1) or 8 (d2, d3). Every final source in all three hop arms is a
+   depth-0 search result: no hop-found paper survived DeepScholar's native filter and ranker.
+2. **Raising the depth limit changed the path only where a deeper seed existed.** With depth 2
+   allowed, the router followed a depth-1 paper on its third hop (5 more papers). With depth 3,
+   it took exactly the same path, because no depth-2 paper was a selected candidate in time.
+   So d2 and d3 differ only by run-to-run noise. That gives a direct noise estimate: the same
+   retrieval path produced 4 vs 5 final sources and judge differences of up to 6.25 points.
+3. **The hop arms were the cheapest multi-step arms, at similar or better judged coverage.**
+   They used 53–59% of DeepScholar's tokens and 38–42% of MoT's, because a hop returns 0–5
+   papers where a search returns 50, which shrinks the filter/rank stage (31–35k tokens versus
+   58–82k). Their four-judge means (78.1–81.3) are the highest in the sweep, but no arm leads
+   under every judge. The leaders were hop arms under Qwen3-8B, d2 then DeepScholar under
+   Phi-4, MoT under Selene, and DeepScholar under Mistral. The answers are also about 35%
+   shorter (≈440 words versus ≈700).
+4. **Judge noise is as large as most of the differences.** The `mot` answer text was
+   byte-identical in v1 and v2 (same SHA-256), yet Phi-4 scored it 37.50 and then 50.00,
+   Selene 87.50 then 93.75, and Mistral 75.00 then 68.75. The `simple` answer, also identical,
+   scored identically. A likely source is the judge's format-retry path, which re-asks at
+   temperature 0.2 when the first reply cannot be parsed. Differences of one or two rubric
+   steps (3–12 points) are not evidence on their own.
+
+### Interpretation
+
+On this question, a `mot_hop` arm is effectively **MoT with one search plus a draft built from
+a smaller, more focused pool**. Its reports were judged as well as or better than the
+four-search arms at about half the cost, but the citation hops are not what made them better:
+no hop-found evidence reached the final sources. The depth question remains open; this
+question cannot answer it because its literature is mostly off arXiv.
+
+### Next steps
+
+1. **Separate "fewer searches" from "hops":** add a control with one search and no hops (the
+   same round 1 and draft as `mot_hop`). If it matches the hop arms, the gain comes from the
+   smaller pool, not from citation hopping.
+2. **Test depth where references resolve:** run the d1–d3 sweep on DeepScholar-Bench, whose
+   arXiv-only computer-science literature is heavily cited on arXiv. For example, 30 of 41
+   references of "Attention Is All You Need" resolve to arXiv.
+3. **Replicate:** use several development questions, and at least two judge passes per
+   answer, before treating any one-to-two-step coverage difference as real.
+
+### Process notes
+
+- **Semantic Scholar throttling:** the key was throttled (429) in v1. In v2, the bounded
+  retry rescued every hop run: the request counts imply 2, 6 and 3 retries for d1, d2 and d3.
+- **Keyed status:** the hop runs used the key (`citation_graph_keyed: true`). The plan's
+  unkeyed switch was undone inside each job by `mot.env` reloading `.env`. The plan now sets
+  the key to an empty value instead, which survives the reload.
+- **Watcher:** these v2 results were summarized and pushed by the Bouchet watcher (request
+  `002-hop-v2`; see `cluster/runs/`).
 

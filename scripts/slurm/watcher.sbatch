@@ -169,6 +169,13 @@ run_request() {
 }
 
 log "watcher $JOB on branch $BRANCH"
+# Only one watcher per account: if an older one is running, leave it in charge.
+for other in $(squeue -h -u "$USER" -n cpsc4880-watcher -t RUNNING -o %i 2>/dev/null); do
+  if [ "$other" != "$JOB" ] && [[ "$other" =~ ^[0-9]+$ ]] && [[ "$JOB" =~ ^[0-9]+$ ]] && [ "$other" -lt "$JOB" ]; then
+    log "older watcher $other is running; exiting"
+    exit 0
+  fi
+done
 publish_status started
 while true; do
   [ $(( $(date +%s) - START )) -ge "$LIMIT" ] && handover
