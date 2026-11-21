@@ -259,4 +259,5 @@ def test_invalid_specialist_source_is_not_silently_accepted(tmp_path):
         retrieval_client=httpx.Client(transport=httpx.MockTransport(fixture_retrieval)),
     ))
     assert outcome["status"] == "failed"
-    assert "unknown source" in outcome["error"]
+    # The response schema (ids as an enum) or the explicit check rejects it; never accepted.
+    assert "unknown source" in outcome["error"] or "source_id" in outcome["error"]

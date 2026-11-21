@@ -26,6 +26,16 @@ S2_REFERENCES = "https://" + S2_HOST + "/graph/v1/paper/arXiv:{aid}/references"
 S2_REFERENCE_LIMIT = 100  # references read per seed; a longer list is truncated and audited
 ARXIV_ID = re.compile(r"[0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7}")
 HOP_RESULTS_MAX = 50  # same per-action ceiling as an arXiv search
+# Semantic Scholar throttles bursts with 429s even for keyed clients. Unlike arXiv (where a 429
+# stays terminal), wait and retry a few times; every attempt is a charged, audited physical
+# attempt, and the total wait is bounded (about two minutes) before the 429 becomes terminal.
+S2_RATE_LIMIT_BACKOFF = (4, 8, 16, 32, 60)
+
+
+class _RateLimited(Exception):
+    def __init__(self, retry_after):
+        super().__init__("rate limited")
+        self.retry_after = retry_after
 
 
 class Retrieval:
@@ -108,21 +118,31 @@ class Retrieval:
                 return None
 
     def _request(self, method, url, *, allow_redirect_response=False, allow_missing=False, **kwargs):
-        retryable = method == "GET" and urlsplit(url).hostname in {"export.arxiv.org", S2_HOST}
-        for attempt in range(1, 3 if retryable else 2):
+        host = urlsplit(url).hostname
+        retryable = method == "GET" and host in {"export.arxiv.org", S2_HOST}
+        timeout_retried = False
+        backoff = list(S2_RATE_LIMIT_BACKOFF) if method == "GET" and host == S2_HOST else []
+        attempt = 0
+        while True:
+            attempt += 1
             try:
                 return self._request_once(
                     method, url, allow_redirect_response=allow_redirect_response,
-                    allow_missing=allow_missing,
-                    retry_timeout=retryable and attempt == 1, attempt=attempt, **kwargs)
+                    allow_missing=allow_missing, rate_limit_retry=bool(backoff),
+                    retry_timeout=retryable and not timeout_retried, attempt=attempt, **kwargs)
             except (httpx.ReadTimeout, httpx.ConnectTimeout):
                 # _request_once only propagates the first retryable timeout.
                 # Hold the shared lock while waiting, preserving provider pacing.
+                timeout_retried = True
                 with self.request_lock:
                     self.sleep(max(3.0, self.arxiv_interval))
+            except _RateLimited as limited:
+                wait = min(60.0, max(float(backoff.pop(0)), limited.retry_after or 0.0))
+                with self.request_lock:
+                    self.sleep(wait)
 
     def _request_once(self, method, url, *, allow_redirect_response=False, allow_missing=False,
-                      retry_timeout=False, attempt=1, **kwargs):
+                      retry_timeout=False, rate_limit_retry=False, attempt=1, **kwargs):
         host = urlsplit(url).hostname
         provider = ("arxiv" if host == "export.arxiv.org" else "semantic_scholar" if host == S2_HOST
                     else "tavily" if host == "api.tavily.com" else "web_read")
@@ -161,6 +181,13 @@ class Retrieval:
                     self.last_s2_end = self.clock()
             record.update(status=response.status_code, elapsed_seconds=round(self.clock()-started, 3),
                           retry_after_seconds=self._retry_after(response.headers.get("retry-after")))
+            if response.status_code == 429 and rate_limit_retry:
+                record["will_retry"] = True
+                self.audit.append(record)
+                with self.ledger.lock:
+                    self.ledger.events.append({"kind": "provider_rate_limit_retry", **record})
+                    self.ledger._record("provider_rate_limit_retry")
+                raise _RateLimited(record["retry_after_seconds"])
             self.audit.append(record)
             if response.status_code in {401, 403, 429} or response.status_code >= 500:
                 # Stop, do not hold a GPU through a cooldown/retry. Record the

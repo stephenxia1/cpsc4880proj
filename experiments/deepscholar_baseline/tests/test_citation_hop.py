@@ -163,16 +163,76 @@ def test_seed_missing_from_citation_graph_is_an_empty_hop_not_a_failure():
     assert retrieval.audit[-1]["seed_in_citation_graph"] is False
 
 
-def test_citation_graph_rate_limit_is_terminal():
+def rate_limited(graph_responses):
+    """Semantic Scholar answers from the given list in order; arXiv is the normal fixture."""
     def transport(request):
         if request.url.host == "api.semanticscholar.org":
-            return httpx.Response(429, headers={"retry-after": "30"})
+            return graph_responses.pop(0)
         return Provider({})(request)
-    retrieval, ledger = adapter(transport)
+    return transport
+
+
+def test_transient_citation_graph_429s_are_retried_with_backoff():
+    waits = []
+    ok = httpx.Response(200, json=s2_refs("2001.00002"))
+    retrieval, ledger = adapter(rate_limited([httpx.Response(429), httpx.Response(429), ok]),
+                                sleep=waits.append)
+    retrieval.search("ARXIV", "opaque", 50)
+    assert len(retrieval.citation_hop(SEED, max_depth=1)) == 1
+    assert waits == [4.0, 8.0] and ledger.fatal is None
+    assert ledger.acquisition_queries == 2  # one hop, however many physical attempts
+    kinds = [e["kind"] for e in ledger.events]
+    assert kinds.count("citation_graph") == 3 and kinds.count("provider_rate_limit_retry") == 2
+    graph = [a for a in retrieval.audit if a.get("provider") == "semantic_scholar"]
+    assert [(a["status"], a.get("will_retry")) for a in graph] == [(429, True), (429, True), (200, None)]
+
+
+def test_citation_graph_honors_retry_after_up_to_a_minute():
+    waits = []
+    ok = httpx.Response(200, json=s2_refs())
+    retrieval, _ = adapter(rate_limited([httpx.Response(429, headers={"retry-after": "30"}),
+                                         httpx.Response(429, headers={"retry-after": "600"}), ok]),
+                           sleep=waits.append)
+    retrieval.search("ARXIV", "opaque", 50)
+    retrieval.citation_hop(SEED, max_depth=1)
+    assert waits == [30.0, 60.0]
+
+
+def test_persistent_citation_graph_429_becomes_terminal():
+    waits = []
+    retrieval, ledger = adapter(rate_limited([httpx.Response(429) for _ in range(10)]), sleep=waits.append)
     retrieval.search("ARXIV", "opaque", 50)
     with pytest.raises(ProviderUnavailable):
         retrieval.citation_hop(SEED, max_depth=1)
+    assert waits == [4.0, 8.0, 16.0, 32.0, 60.0]
     assert ledger.fatal.startswith("Provider unavailable: semantic_scholar (429)")
+    assert [e["kind"] for e in ledger.events].count("citation_graph") == 6
+
+
+def test_arxiv_429_stays_terminal_without_waiting():
+    waits = []
+    retrieval, ledger = adapter(lambda request: httpx.Response(429), sleep=waits.append)
+    with pytest.raises(ProviderUnavailable):
+        retrieval.search("ARXIV", "opaque", 50)
+    assert waits == [] and ledger.retrieval_calls == 1
+
+
+def test_specialist_schemas_only_admit_existing_ids():
+    from experiments.deepscholar_baseline.comparison import (
+        Mechanisms, Selection, hop_choice_schema, mechanisms_schema, selection_schema)
+    schema = selection_schema(range(2))
+    assert issubclass(schema, Selection)
+    assert schema.model_json_schema()["properties"]["source_ids"]["items"]["enum"] == [0, 1]
+    with pytest.raises(ValueError):
+        schema.model_validate_json('{"source_ids": [2], "summary": "x"}')
+    assert selection_schema([]) is Selection
+    assert issubclass(mechanisms_schema(1), Mechanisms)
+    with pytest.raises(ValueError):
+        mechanisms_schema(1).model_validate_json(
+            '{"findings": [{"source_id": 1, "mechanism": "m", "measured_outcome": "o"}]}')
+    props = hop_choice_schema(3).model_json_schema()["properties"]
+    assert props["seed_id"]["enum"] == [0, 1, 2]
+    assert props["workflow"]["enum"] == ["broad", "mechanism", "contrast"]
 
 
 def test_hops_share_the_four_acquisition_limit_with_searches():
@@ -325,7 +385,8 @@ def test_invalid_hop_choice_fails_closed(tmp_path):
     backend = HopBackend(choose=lambda candidates: 99)
     outcome, output = run_hop_arm(tmp_path, "matched_mot_hop_d2.yaml", backend, chain_provider())
     assert outcome["status"] == "failed"
-    assert "Invalid citation hop choice" in outcome["error"]
+    # The response schema (seed ids as an enum) or the explicit check rejects it.
+    assert "Invalid citation hop choice" in outcome["error"] or "seed_id" in outcome["error"]
     assert not (output / "intro.md").exists()
 
 

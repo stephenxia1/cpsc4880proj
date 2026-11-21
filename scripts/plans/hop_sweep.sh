@@ -1,10 +1,10 @@
-# Citation-hop depth sweep (matched-300k-hop-v1), as a plan for scripts/slurm/driver.sbatch.
+# Citation-hop depth sweep (matched-300k-hop-v2), as a plan for scripts/slurm/driver.sbatch.
 #
-# Regenerates all seven arms of releases/matched-300k-hop-v1-* on the v3 development question
+# Regenerates all seven arms of releases/matched-300k-hop-v2-* on the v3 development question
 # (deepscholar, simple, mot, mot_no_specialization, and mot_hop at max depth 1, 2, 3), one
 # GPU job per arm through the audited scripts/slurm/deepscholar_comparison.sbatch. It then
 # scores every answer with the four local judges through scripts/slurm/deepscholar_quality.sbatch
-# and writes results/retained-matched-300k-hop-v1/ plus reports/citation-hop-depth-sweep-results.md.
+# and writes results/retained-matched-300k-hop-v2/ plus reports/citation-hop-depth-sweep-results.md.
 # Rerunning the plan skips arms and judges that already completed.
 #
 # From the repo checkout on a Bouchet login node (the one with .env and scripts/local.sh):
@@ -18,9 +18,10 @@
 # pinned Qwen3-8B snapshot in $HF_HOME. Override with DS_VLLM_BIN, DS_MODEL_SNAPSHOT,
 # DS_TOKENIZER. Optional: DS_JUDGE_CACHE (judge weights; default $MOT_DATA/hf-judges),
 # HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_PUSH=1 to commit and push the
-# summary at the end. S2_API_KEY comes from .env.
+# summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
+# lookups without it (outcome.json records citation_graph_keyed either way).
 
-SWEEP=matched-300k-hop-v1
+SWEEP="${HOP_SWEEP_ID:-matched-300k-hop-v2}"
 ARMS="${HOP_SWEEP_ARMS:-deepscholar simple mot mot_no_specialization mot_hop_d1 mot_hop_d2 mot_hop_d3}"
 JUDGES="${HOP_SWEEP_JUDGES:-Qwen/Qwen3-8B microsoft/phi-4 AtlaAI/Selene-1-Mini-Llama-3.1-8B mistralai/Mistral-Small-24B-Instruct-2501}"
 RESEARCHQA_REVISION=87cdd81df0c5ea96de293859233e8e64dac3d168
@@ -29,7 +30,12 @@ QWEN_REVISION=b968826d9c46dd6066d109eabc6255188de91218
 source scripts/common.sh   # MOT_DATA, HF_HOME, conda helpers, and .env (S2_API_KEY)
 # A fresh clone lacks the gitignored scripts/local.sh that points MOT_DATA at project space.
 [ -d "$MOT_DATA" ] || { log "MOT_DATA=$MOT_DATA does not exist; copy scripts/local.sh from your setup"; exit 1; }
-: "${S2_API_KEY:?Citation hops need S2_API_KEY (put it in .env)}"
+if [ "${HOP_SWEEP_UNKEYED_S2:-}" = 1 ]; then
+  unset S2_API_KEY
+  export DS_ALLOW_UNKEYED_S2=yes
+else
+  : "${S2_API_KEY:?Citation hops need S2_API_KEY in .env (or HOP_SWEEP_UNKEYED_S2=1)}"
+fi
 export DS_ROOT="$PWD" HF_HUB_DISABLE_TELEMETRY=1
 PY="$DS_ROOT/.venv/bin/python"
 OUT="results/$SWEEP"
@@ -63,6 +69,14 @@ fi
 export DS_MODEL_SNAPSHOT DS_VLLM_BIN S2_API_KEY DS_AUTHORIZE_LIVE=yes DS_AUTHORIZE_JUDGE=yes
 export DS_TOKENIZER="${DS_TOKENIZER:-$DS_MODEL_SNAPSHOT/tokenizer.json}"
 log "vLLM $DS_VLLM_BIN; model $DS_MODEL_SNAPSHOT; harness $PY"
+# One citation-graph request with this run's credentials, so the log shows how Semantic
+# Scholar answers before any GPU time is spent (the runs retry 429s, then stop).
+"$PY" -c 'import os, httpx
+key = os.environ.get("S2_API_KEY")
+r = httpx.get("https://api.semanticscholar.org/graph/v1/paper/arXiv:1706.03762/references",
+              params={"fields": "externalIds", "limit": 5}, headers={"x-api-key": key} if key else {}, timeout=30)
+mode = "keyed" if key else "unkeyed"
+print(f"Semantic Scholar check ({mode}): HTTP {r.status_code}")' || true
 
 # Fail before any GPU job if this checkout does not match the frozen bundles.
 for arm in $ARMS; do
