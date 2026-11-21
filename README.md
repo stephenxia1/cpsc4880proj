@@ -94,6 +94,31 @@ YCRC cancels GPU jobs that keep the GPU under 10% busy, so keep `CONCURRENCY` (d
 score in CPU jobs. Jobs run on the 48 GB A40 or 32 GB RTX 5000 Ada nodes; for more KV-cache room ask for the A40s:
 `sbatch --constraint=gpu:a40 ...`.
 
+### Running plans without logging in (the watcher)
+
+A session that can't reach Bouchet (a cloud Claude session, say) can still run plans through
+`scripts/slurm/watcher.sbatch`, a small CPU job that polls this checkout's branch.
+
+- **Request:** commit `cluster/requests/<id>.env` with `PLAN=scripts/plans/<plan>.sh` and,
+  optionally, `HOP_SWEEP_*` / `DS_*` settings. The watcher runs it exactly as `driver.sbatch`
+  would.
+- **Results:** when the plan finishes, the watcher commits `results/`, `reports/` and
+  `cluster/runs/<id>/` (`result.json`, `plan.log`) and pushes them.
+- **Live status:** while a plan runs, `status.json`, `log-tail.txt` and `squeue.txt` are on
+  the branch `watcher-status`.
+- **Control:** push `cluster/cancel/<id>` to stop a request, or `cluster/STOP` to end the
+  watcher.
+- **Safety:** the watcher waits while a hand-submitted `mot-driver` is queued, and resubmits
+  itself before the 24-hour limit.
+- **Trust:** anyone who can push to the branch can start jobs under the watcher's account.
+
+One-time setup, from the checkout:
+
+```bash
+git config --global credential.helper store && git pull   # enter a token scoped to this repo
+mkdir -p logs && sbatch scripts/slurm/watcher.sbatch
+```
+
 ## Outputs
 
 Each run writes `$MOT_DATA/results/<benchmark>__<system>__r<replicate>/`:
