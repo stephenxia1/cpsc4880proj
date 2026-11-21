@@ -182,22 +182,24 @@ What the hops did, step by step (identical for d2 and d3):
 ### Findings
 
 1. **Citation hops added almost no evidence on this question, and none of it reached the
-   report.** Two of the three hops from search results found no cited paper on arXiv,
-   consistent with only 3% of this question's references being on arXiv (section 7). The
+   report.** Most hops from search results found no cited paper on arXiv (2 of 3 in d1, 1 of
+   2 in d2 and d3), consistent with only 3% of this question's references being on arXiv
+   (section 7). The
    hops admitted 3 papers (d1) or 8 (d2, d3). Every final source in all three hop arms is a
    depth-0 search result: no hop-found paper survived DeepScholar's native filter and ranker.
 2. **Raising the depth limit changed the path only where a deeper seed existed.** With depth 2
    allowed, the router followed a depth-1 paper on its third hop (5 more papers). With depth 3,
-   it took exactly the same path, because no depth-2 paper was a selected candidate in time.
-   So d2 and d3 differ only by run-to-run noise. That gives a direct noise estimate: the same
+   it took exactly the same path: hop 1 came back empty, so the three-hop budget ran out at
+   depth 2 (depth 3 needs all three hops to find papers). So d2 and d3 differ only by
+   run-to-run noise. That gives a direct noise estimate: the same
    retrieval path produced 4 vs 5 final sources and judge differences of up to 6.25 points.
 3. **The hop arms were the cheapest multi-step arms, at similar or better judged coverage.**
    They used 53–59% of DeepScholar's tokens and 38–42% of MoT's, because a hop returns 0–5
    papers where a search returns 50, which shrinks the filter/rank stage (31–35k tokens versus
-   58–82k). Their four-judge means (78.1–81.3) are the highest in the sweep, but no arm leads
+   53–82k). Their four-judge means (78.1–81.3) are the highest in the sweep, but no arm leads
    under every judge. The leaders were hop arms under Qwen3-8B, d2 then DeepScholar under
-   Phi-4, MoT under Selene, and DeepScholar under Mistral. The answers are also about 35%
-   shorter (≈440 words versus ≈700).
+   Phi-4, MoT under Selene, and DeepScholar under Mistral. The answers are also about a third
+   shorter (≈440 words versus 650–710).
 4. **Judge noise is as large as most of the differences.** The `mot` answer text was
    byte-identical in v1 and v2 (same SHA-256), yet Phi-4 scored it 37.50 and then 50.00,
    Selene 87.50 then 93.75, and Mistral 75.00 then 68.75. The `simple` answer, also identical,
