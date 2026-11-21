@@ -1,7 +1,8 @@
-# Citation-Hop Depth Sweep (`matched-300k-hop-v1`): Design
+# Citation-Hop Depth Sweep (`matched-300k-hop-v2`): Design
 
-**Status:** design frozen and offline-verified; live runs pending on Bouchet. The results
-tables are generated into
+**Status:** v2 is frozen and offline-verified, with live runs pending on Bouchet. In the v1
+attempt the baseline arms completed but every hop run stopped on Semantic Scholar rate limits
+(section 7). The results tables are generated into
 [`citation-hop-depth-sweep-results.md`](./citation-hop-depth-sweep-results.md) by
 `experiments/deepscholar_quality/summarize_sweep.py` when the sweep finishes.
 
@@ -43,7 +44,7 @@ round 2's arXiv searches replaced by citation hops.
 ## 3. Arms and what is held fixed
 
 All seven arms are regenerated in this sweep from bundles frozen at one commit
-(`releases/matched-300k-hop-v1-*`), on the same hardware type. This matters because the
+(`releases/matched-300k-hop-v2-*`), on the same hardware type. This matters because the
 question has no date cutoff: arXiv returns today's results, so re-scoring the November v3
 answers would mix corpus drift into the comparison.
 
@@ -70,7 +71,7 @@ router that keeps choosing shallow seeds stays shallow.
 
 ## 4. Measurements
 
-From `results/retained-matched-300k-hop-v1/REFERENCE.json`:
+From `results/retained-matched-300k-hop-v2/REFERENCE.json`:
 
 - **Quality:** ResearchQA 8-item rubric coverage from four local judges (Qwen3-8B, Phi-4,
   Selene-Llama-3.1-8B, Mistral-Small-24B). They use the official `compute_coverage.py` with
@@ -112,3 +113,44 @@ mkdir -p logs && PLAN=scripts/plans/hop_sweep.sh sbatch --mem=8G --cpus-per-task
 The plan (`scripts/plans/hop_sweep.sh`) prepares its own prerequisites, verifies the frozen
 bundles, and runs one GPU job per arm and one per judge. It then writes the reference files
 and the results tables. Rerunning skips completed work.
+
+## 7. Attempt history and observations so far
+
+### v1 (`matched-300k-hop-v1`, 2026-11-20)
+
+- **Baselines:** all four completed and were scored by all four judges. The judge rubric file
+  matched the v1–v3 file byte for byte (`rubric_matches_recorded_runs: true`).
+- **Hop arms:** all six attempts (three depths, two attempts each) stopped with
+  `GuardError: Provider unavailable: semantic_scholar (429)`. The keyed Semantic Scholar
+  requests were throttled, and the harness treated a 429 as terminal, as it does for arXiv.
+- **v2 changes:**
+  - Semantic Scholar 429s get up to five audited, charged retries (about two minutes in
+    total) before stopping. arXiv 429s stay terminal.
+  - Specialist and hop-router response schemas only admit IDs that exist.
+  - The plan logs one Semantic Scholar request with the run's credentials before any GPU
+    job, and offers an unkeyed mode.
+
+Baseline numbers from the v1 run log; these artifacts were not committed:
+
+| Arm | Tokens | Pool → final | Qwen3-8B | Phi-4 | Selene | Mistral |
+|---|---:|---:|---:|---:|---:|---:|
+| deepscholar | 122,622 | 111 → 4 | 100.00 | 71.88 | 84.38 | 71.88 |
+| simple | 10,505 | 154 → 30 | 87.50 | 65.62 | 87.50 | 62.50 |
+| mot | 171,503 | 156 → 5 | 84.38 | 37.50 | 87.50 | 75.00 |
+| mot_no_specialization | 133,142 | 96 → 4 | 75.00 | 62.50 | 68.75 | 43.75 |
+
+### Observations that shape how v2 should be read
+
+- **Run-to-run drift is large.** Against v3 four days earlier, `mot` fell from 62.50 to 37.50
+  under Phi-4, and its token use rose from 142k to 172k. The same harness gets different
+  arXiv results on a question with no date cutoff. Hop arms should be compared only with the
+  baselines from the same sweep.
+- **Little of this question's literature is on arXiv.** Across the top 12 arXiv search
+  results for the question, 11 of 381 references (3%) resolve to arXiv papers. Hops can only
+  admit arXiv papers, because every arm uses arXiv evidence only. So each hop here adds at most
+  a few papers (0–3 in a live check), and depth beyond 1 has little to follow. On this
+  question the sweep mainly measures whether a few citation-linked papers survive the native
+  filter and change the report. For the control paper "Attention Is All You Need", 30 of 41
+  references are on arXiv, so the depth effect is better tested on a question whose
+  literature lives on arXiv (such as DeepScholar-Bench).
+

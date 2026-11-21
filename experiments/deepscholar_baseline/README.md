@@ -143,13 +143,13 @@ maximum hop depth. Filtering, ranking and synthesis are unchanged.
   unless `S2_API_KEY` is set or `DS_ALLOW_UNKEYED_S2=yes` explicitly accepts the shared
   unkeyed rate limit; `outcome.json` records which (`citation_graph_keyed`). Export it
   before `sbatch`, which passes the environment on.
-- **Running the sweep on Bouchet:** `releases/matched-300k-hop-v1-*` freezes all seven
+- **Running the sweep on Bouchet:** `releases/matched-300k-hop-v2-*` freezes all seven
   arms at one commit: the four earlier arms plus depths 1–3, on the v3 development question.
   `scripts/plans/hop_sweep.sh` runs them through `driver.sbatch`:
   - One `deepscholar_comparison.sbatch` job per arm, retried once after a provider refusal.
   - One `deepscholar_quality.sbatch` job per local judge.
   - Then `experiments/deepscholar_quality/summarize_sweep.py`, which writes
-    `results/retained-matched-300k-hop-v1/` and `reports/citation-hop-depth-sweep-results.md`.
+    `results/retained-matched-300k-hop-v2/` and `reports/citation-hop-depth-sweep-results.md`.
 
   Rerunning the plan skips completed work. The plan's header has the exact command.
 
