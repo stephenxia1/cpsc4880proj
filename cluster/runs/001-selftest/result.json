@@ -1,0 +1,9 @@
+{
+  "request": "001-selftest",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "05ca68d08f04be054b8218c35a1fc64b791d87e5",
+  "finished": "2026-11-21T20:12:01.346652+00:00"
+}

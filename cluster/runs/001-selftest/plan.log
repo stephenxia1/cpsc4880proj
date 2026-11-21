@@ -1,0 +1,8 @@
+11-21 15:11 plan scripts/plans/selftest.sh
+11-21 15:11 selftest on c1102u07n03.mghpcc.ycrc.yale.edu at 05ca68d as cpsc4880_sx279
+11-21 15:11 partitions: priority priority_long priority_gpu priority_mpi devel gpu_devel agent day* bigmem mpi week gpu gpu_h200 gpu_rtx6000 gpu_b200 gpu_h100 scavenge scavenge_gpu pi_co54 education education_gpu 
+11-21 15:11 queue: 3 job(s)
+11-21 15:11 harness: Python 3.12.15
+11-21 15:11 note: first watcher round trip
+11-21 15:11 selftest done
+11-21 15:11 plan done
