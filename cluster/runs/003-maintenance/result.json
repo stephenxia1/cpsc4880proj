@@ -1,0 +1,9 @@
+{
+  "request": "003-maintenance",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "8e9e3085db8190e655c05ac366700f536ed19449",
+  "finished": "2026-11-22T01:49:59.841767+00:00"
+}

@@ -1,0 +1,11 @@
+11-21 20:48 plan scripts/plans/watcher_maintenance.sh
+11-21 20:48 running watchers: 34146710; keeping 34146710
+arXiv search (unkeyed): 200 200 200
+S2 references (unkeyed): 200 200 200
+S2 references (keyed): 429 429 200
+S2 relevance search (unkeyed): 200 429 429
+S2 relevance search (keyed): 429 429 429
+S2 bulk search (unkeyed): 200 200 429
+S2 bulk search (keyed): 429 200 429
+11-21 20:49 maintenance done
+11-21 20:49 plan done
