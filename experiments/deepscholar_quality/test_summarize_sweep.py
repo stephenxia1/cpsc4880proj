@@ -63,5 +63,35 @@ def test_summary_picks_completed_attempts_and_reports_depths(tmp_path):
     assert rows["mot_hop_d1"]["acquisition_queries"] == 2
     assert rows["mot_hop_d1"]["total_tokens"] == rows["mot_hop_d1"]["prompt_tokens"] + rows["mot_hop_d1"]["completion_tokens"]
     assert (tmp_path / "retained/score-phi4-summary.json").exists()
-    assert "| mot_hop_d2 | 2 | 2 | 2 | d0: 1, d1: 1, d2: 1 |" in table
+    assert "| mot_hop_d2 | 2 | router | 2 | 2 | d0: 1, d1: 1, d2: 1 |" in table
     assert (tmp_path / "report.md").read_text().endswith(table)
+    assert "Replicate means" not in table and "single replicate" in reference["caveats"][0]
+
+
+def test_replicates_are_named_runs_with_a_per_arm_mean_table(tmp_path):
+    sweep = tmp_path / "matched-300k-hop-depth-v2"
+    sweep.mkdir()
+    for k in (1, 2):
+        out = sweep / f"mot_hop_chain_d2_r{k}-a1"
+        assert run(out, "matched_mot_hop_chain_d2.yaml", HopBackend(), chain_provider())["status"] == "completed"
+    assert run(sweep / "mot_search1_r1-a1", "matched_mot_search1.yaml", HopBackend(),
+               chain_provider())["status"] == "completed"
+    score = sweep / "score-microsoft__phi-4-a1"
+    score.mkdir()
+    (score / "summary.json").write_text(json.dumps({
+        "status": "completed", "protocol": {"revision": "r", "rubric_sha256": "x"},
+        "arms": {"mot_hop_chain_d2_r1": {"coverage_percent": 50.0},
+                 "mot_hop_chain_d2_r2": {"coverage_percent": 75.0},
+                 "mot_search1_r1": {"coverage_percent": 25.0}}}))
+    names = ["mot_hop_chain_d2_r1", "mot_search1_r1", "mot_hop_chain_d2_r2", "mot_search1_r2"]
+    reference, table = summarize(sweep, tmp_path / "retained", names=names)
+    rows = {r["arm"]: r for r in reference["runs"]}
+    assert list(rows) == names
+    assert rows["mot_hop_chain_d2_r2"]["replicate_of"] == "mot_hop_chain_d2"
+    assert rows["mot_hop_chain_d2_r2"]["citation_hop"]["seed_policy"] == "deepest"
+    assert rows["mot_search1_r2"]["status"] == "missing"
+    assert rows["mot_search1_r1"]["citation_hop"]["hops_executed"] == 0
+    assert "| mot_hop_chain_d2_r1 | 2 | deepest |" in table
+    assert "| mot_hop_chain_d2 | 2/2 |" in table and "| 62.50 | 62.50 | 50.00–75.00 |" in table
+    assert "| mot_search1 | 1/2 |" in table and "| 25.00 | 25.00 | 25.00–25.00 |" in table
+    assert "4 runs" in reference["scope"] and "replicates" in reference["caveats"][0]

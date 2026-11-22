@@ -3,9 +3,11 @@
     python -m experiments.deepscholar_quality.summarize_sweep --sweep-dir results/matched-300k-hop-v1 \
         --output results/retained-matched-300k-hop-v1 --report reports/citation-hop-depth-sweep-results.md
 
-Reads each arm's newest completed attempt (<sweep-dir>/<arm>-a<N>/) and each judge's
+Reads each run's newest completed attempt (<sweep-dir>/<run>-a<N>/) and each judge's
 newest completed score (<sweep-dir>/score-<model>-a<N>/summary.json). Only aggregate,
 non-restricted numbers are written; answers and traces stay in the sweep directory.
+Runs default to the seven v1-v3 arms; --runs names others. Replicates of one arm are named
+<arm>_r<K> and also get a per-arm table of means and ranges.
 """
 import argparse
 from collections import Counter
@@ -24,6 +26,7 @@ JUDGE_SHORT = {
     "mistralai/Mistral-Small-24B-Instruct-2501": "mistral-small-24b",
 }
 URL_LINK = re.compile(r"https?://[^\s)\]>\"']+")
+REPLICATE = re.compile(r"^(.+)_r(\d+)$")
 
 
 def _json(path):
@@ -85,23 +88,31 @@ def run_metrics(run):
     return row
 
 
-def summarize(sweep, output, report=None, jobs=None):
+def base_arm(run):
+    match = REPLICATE.match(run)
+    return match.group(1) if match else run
+
+
+def summarize(sweep, output, report=None, jobs=None, names=None):
+    names = list(names or ARMS)
     sweep, output = Path(sweep), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     job_rows = [json.loads(line) for line in Path(jobs).read_text().splitlines()] if jobs and Path(jobs).exists() else []
     job_of = {(j.get("kind"), j.get("name"), j.get("output")): j for j in job_rows}
     runs = []
-    for arm in ARMS:
+    for arm in names:
+        replicate = {"replicate_of": base_arm(arm)} if base_arm(arm) != arm else {}
         run = newest_completed(sweep, arm, "outcome.json",
                                lambda p: _json(p / "outcome.json")["status"] == "completed")
         if run is None:
-            attempts = sorted(sweep.glob(f"{arm}-a*"), key=_attempt)
+            attempts = sorted((p for p in sweep.glob(f"{arm}-a*") if p.is_dir()), key=_attempt)
             last = attempts[-1] if attempts else None
-            runs.append({"arm": arm, "architecture": arm, "status": "missing" if last is None else "failed",
+            runs.append({"arm": arm, **replicate, "architecture": base_arm(arm),
+                         "status": "missing" if last is None else "failed",
                          "error": (_json(last / "outcome.json").get("error")
                                    if last and (last / "outcome.json").exists() else None)})
             continue
-        row = {"arm": arm, **run_metrics(run)}
+        row = {"arm": arm, **replicate, **run_metrics(run)}
         job = job_of.get(("generate", arm, str(run)))
         if job:
             row.update(job_id=job.get("job_id"), gpu_allocation=job.get("elapsed"))
@@ -127,7 +138,7 @@ def summarize(sweep, output, report=None, jobs=None):
     reference = {
         "reference_id": f"{sweep.name}-single-development-case",
         "scope": (f"One approved ResearchQA development case (example {example}); "
-                  "all seven arms regenerated at one commit on the same allocation type. "
+                  f"all {len(names)} runs regenerated at one commit on the same allocation type. "
                   "Not a benchmark average or quality evaluation."),
         "example_id": example, "original_id": requests[0].get("original_id") if requests else None,
         "model": "Qwen/Qwen3-8B",
@@ -145,7 +156,10 @@ def summarize(sweep, output, report=None, jobs=None):
             "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
         },
         "caveats": [
-            "Single question, single replicate; one rubric step moves coverage by 100/(4*items) points.",
+            ("Single question, single replicate" if not any("replicate_of" in r for r in runs) else
+             "Single question; replicates share the bundle and temperature 0, so they differ only "
+             "through serving and provider nondeterminism")
+            + "; one rubric step moves coverage by 100/(4*items) points.",
             "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
             "Local open-weight judges; not comparable to published GPT-judge scores.",
             "Structural citation counts do not establish factual citation support.",
@@ -184,15 +198,49 @@ def markdown(runs, judges):
     hop_rows = [r for r in runs if "citation_hop" in r]
     if hop_rows:
         lines += ["", "## Citation-hop depth", "",
-                  "| Arm | Max depth | Hops run | Deepest reached | Pool per depth | Final sources per depth | Stopped early |",
-                  "|---|---|---|---|---|---|---|"]
+                  "| Arm | Max depth | Policy | Hops run | Deepest reached | Pool per depth | Final sources per depth | Stopped early |",
+                  "|---|---|---|---|---|---|---|---|"]
         for row in hop_rows:
             h = row["citation_hop"]
             fmt = lambda d: ", ".join(f"d{k}: {v}" for k, v in sorted((d or {}).items())) or "—"
-            lines.append(f"| {row['arm']} | {h['max_hop_depth']} | "
+            lines.append(f"| {row['arm']} | {h['max_hop_depth']} | {h.get('seed_policy', 'router')} | "
                          f"{h['hops_executed']} | {h['max_depth_reached']} | {fmt(h['pool_depth_counts'])} | "
                          f"{fmt(h['final_source_depth_counts'])} | {'yes' if h['stopped_early'] else 'no'} |")
+    if any("replicate_of" in r for r in runs):
+        lines += ["", *replicate_table(runs, shorts)]
     return "\n".join(lines) + "\n"
+
+
+def _mean(values):
+    values = [v for v in values if v is not None]
+    return sum(values) / len(values) if values else None
+
+
+def replicate_table(runs, shorts):
+    """Per-arm means over completed replicates; the judge mean also shows its range."""
+    groups = {}
+    for row in runs:
+        groups.setdefault(row.get("replicate_of", row["arm"]), []).append(row)
+    head = ["Arm", "Completed", "Tokens (mean)", "Pool → final (mean)", "Final from hops (mean)",
+            "Deepest reached", *[f"{s} (mean %)" for s in shorts], "Judge mean (%)", "Range across runs"]
+    lines = ["## Replicate means", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for arm, rows in groups.items():
+        done = [r for r in rows if r["status"] == "completed"]
+        hops = [r["citation_hop"] for r in done if "citation_hop" in r]
+        from_hops = [sum(v for k, v in (h.get("final_source_depth_counts") or {}).items() if k != "0")
+                     for h in hops if h.get("hop_actions_budget")]
+        per_run = [_mean([r.get(f"coverage_{s.replace('-', '_')}_percent") for s in shorts]) for r in done]
+        per_run = [v for v in per_run if v is not None]
+        cells = [arm, f"{len(done)}/{len(rows)}", _fmt(_mean([r.get("total_tokens") for r in done])),
+                 f"{_fmt(_mean([r.get('acquired_source_count') for r in done]))} → "
+                 f"{_fmt(_mean([r.get('final_source_count') for r in done]))}",
+                 _fmt(_mean(from_hops), 1) if from_hops else "—",
+                 ", ".join(str(h["max_depth_reached"]) for h in hops) or "—",
+                 *[_fmt(_mean([r.get(f"coverage_{s.replace('-', '_')}_percent") for r in done]), 2) for s in shorts],
+                 _fmt(_mean(per_run), 2),
+                 f"{min(per_run):.2f}–{max(per_run):.2f}" if per_run else "—"]
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
 
 
 def main():
@@ -201,8 +249,10 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--report")
     parser.add_argument("--jobs")
+    parser.add_argument("--runs", help="space-separated run names (default: the seven v1-v3 arms)")
     args = parser.parse_args()
-    _, table = summarize(args.sweep_dir, args.output, args.report, args.jobs)
+    _, table = summarize(args.sweep_dir, args.output, args.report, args.jobs,
+                         args.runs.split() if args.runs else None)
     print(table)
 
 

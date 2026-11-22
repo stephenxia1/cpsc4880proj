@@ -17,12 +17,20 @@
 # scripts/setup/create_envs.sh), the harness's own Python 3.12 .venv from the lock, and the
 # pinned Qwen3-8B snapshot in $HF_HOME. Override with DS_VLLM_BIN, DS_MODEL_SNAPSHOT,
 # DS_TOKENIZER. Optional: DS_JUDGE_CACHE (judge weights; default $MOT_DATA/hf-judges),
-# HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_PUSH=1 to commit and push the
-# summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
+# HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_REPLICATES=N to run every arm N
+# times from its one bundle (runs <arm>_r1..<arm>_rN, interleaved r1 of every arm first),
+# HOP_SWEEP_PUSH=1 to commit and push the summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
 # lookups without it (outcome.json records citation_graph_keyed either way).
 
 SWEEP="${HOP_SWEEP_ID:-matched-300k-hop-v2}"
 ARMS="${HOP_SWEEP_ARMS:-deepscholar simple mot mot_no_specialization mot_hop_d1 mot_hop_d2 mot_hop_d3}"
+REPLICATES="${HOP_SWEEP_REPLICATES:-1}"
+[[ "$REPLICATES" =~ ^[1-9]$ ]] || { echo "HOP_SWEEP_REPLICATES must be 1-9"; exit 1; }
+RUNS=""   # run name -> bundle arm: <arm> alone, or <arm>_r<K> for replicate K
+for k in $(seq 1 "$REPLICATES"); do
+  for arm in $ARMS; do RUNS+="$([ "$REPLICATES" = 1 ] && echo "$arm" || echo "${arm}_r$k") "; done
+done
+arm_of() { [ "$REPLICATES" = 1 ] && echo "$1" || echo "${1%_r*}"; }
 JUDGES="${HOP_SWEEP_JUDGES:-Qwen/Qwen3-8B microsoft/phi-4 AtlaAI/Selene-1-Mini-Llama-3.1-8B mistralai/Mistral-Small-24B-Instruct-2501}"
 RESEARCHQA_REVISION=87cdd81df0c5ea96de293859233e8e64dac3d168
 QWEN_REVISION=b968826d9c46dd6066d109eabc6255188de91218
@@ -104,23 +112,24 @@ next_attempt() {  # next_attempt <prefix>: 1 + the highest existing -a<N>
 completed() { "$PY" -c 'import json, sys; sys.exit(json.load(open(sys.argv[1]))["status"] != "completed")' "$1" 2>/dev/null; }
 done_already() { local p; for p in "$1"-a*/"$2"; do completed "$p" && return 0; done; return 1; }
 
-# 1. Generation: one job per arm; one retry after a cooldown if a provider refused.
-for arm in $ARMS; do
-  done_already "$OUT/$arm" outcome.json && { log "$arm already completed"; continue; }
+# 1. Generation: one job per run; one retry after a cooldown if a provider refused.
+for run in $RUNS; do
+  arm=$(arm_of "$run")
+  done_already "$OUT/$run" outcome.json && { log "$run already completed"; continue; }
   for try in 1 2; do
-    n=$(next_attempt "$OUT/$arm")
-    dest="$OUT/$arm-a$n"
+    n=$(next_attempt "$OUT/$run")
+    dest="$OUT/$run-a$n"
     id=$(submit DS_BUNDLE="releases/$SWEEP-$arm" DS_OUTPUT="$dest" \
       sbatch --parsable scripts/slurm/deepscholar_comparison.sbatch)
     wait_done "$id"
-    record generate "$arm" "$n" "$id" "$dest"
+    record generate "$run" "$n" "$id" "$dest"
     if [ -f "$dest/outcome.json" ] && completed "$dest/outcome.json"; then
       "$PY" -c 'import sys; from pathlib import Path
 from experiments.deepscholar_baseline.exports import export
 export(Path(sys.argv[1]), Path(sys.argv[2]))' "$dest" "$dest-export"
       break
     fi
-    log "$arm attempt $n did not complete ($(state_of "$id"))"
+    log "$run attempt $n did not complete ($(state_of "$id"))"
     # Why, in this log (the watcher pushes it): the run's error, else the job log's tail.
     if [ -f "$dest/outcome.json" ]; then
       "$PY" -c 'import json, sys; print("    error:", json.load(open(sys.argv[1])).get("error"))' "$dest/outcome.json"
@@ -145,8 +154,8 @@ if [ ! -f "$QROOT/quality-status.json" ]; then
   [ -f "$RUBRIC" ] || RUBRIC=$("$PY" -c 'import sys; from huggingface_hub import hf_hub_download as d
 print(d("realliyifei/ResearchQA", "valid.json", repo_type="dataset", revision=sys.argv[1]))' "$RESEARCHQA_REVISION")
   EXPORTS=()
-  for arm in $ARMS; do
-    for e in "$OUT/$arm"-a*-export; do [ -f "$e/outputs.jsonl" ] && EXPORTS+=(--export "$arm=$e"); done
+  for run in $RUNS; do
+    for e in "$OUT/$run"-a*-export; do [ -f "$e/outputs.jsonl" ] && EXPORTS+=(--export "$run=$e"); done
   done
   [ ${#EXPORTS[@]} -gt 0 ] || { log "no completed answers to judge"; exit 1; }
   ORIGINAL_ID=$("$PY" -c 'import json, sys; print(json.load(open(sys.argv[1]))["original_id"])' \
@@ -185,7 +194,7 @@ done
 REPORT=reports/citation-hop-depth-sweep-results.md
 [ "$SWEEP" = matched-300k-hop-v2 ] || { mkdir -p reports/sweeps; REPORT="reports/sweeps/$SWEEP.md"; }
 "$PY" -m experiments.deepscholar_quality.summarize_sweep --sweep-dir "$OUT" --jobs "$JOBS" \
-  --output "results/retained-$SWEEP" --report "$REPORT"
+  --output "results/retained-$SWEEP" --report "$REPORT" --runs "$RUNS"
 if [ "${HOP_SWEEP_PUSH:-}" = 1 ]; then
   git add "results/retained-$SWEEP" "$REPORT"
   git commit -m "Record the citation-hop depth sweep results ($SWEEP)" && \

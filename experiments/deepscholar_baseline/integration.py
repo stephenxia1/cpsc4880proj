@@ -79,9 +79,14 @@ class Settings:
     # mot_hop only: round 1 runs `seed_searches` arXiv searches, then the router spends
     # `hop_actions` citation hops. A hop may follow a paper's references only while the
     # paper's hop depth (citation links from a search result) is below `max_hop_depth`.
+    # hop_actions = max_hop_depth = 0 is the one-search control: round 1 only, no hops.
     seed_searches: int | None = None
     hop_actions: int | None = None
     max_hop_depth: int | None = None
+    # Which papers the router may follow: "router" (default) offers every eligible seed;
+    # "deepest" (forced chain) offers only the eligible seeds at the greatest hop depth, so
+    # the chain goes deeper whenever the last hop yielded a selected paper.
+    hop_policy: str | None = None
     # Evidence corpus for every arm's paper search and for citation hops: "arxiv" (arXiv
     # papers only), or a wide index of papers with abstracts, arXiv or not:
     # "semantic_scholar" or "openalex".
@@ -94,14 +99,21 @@ class Settings:
             raise ValueError("corpus must be arxiv, semantic_scholar or openalex")
         hop = (self.seed_searches, self.hop_actions, self.max_hop_depth)
         if self.architecture == "mot_hop":
-            if any(type(v) is not int or v <= 0 for v in hop):
-                raise ValueError("mot_hop needs positive integer seed_searches, hop_actions and max_hop_depth")
+            if (any(type(v) is not int for v in hop) or self.seed_searches <= 0
+                    or self.hop_actions < 0 or self.max_hop_depth < 0
+                    or (self.hop_actions == 0) != (self.max_hop_depth == 0)):
+                raise ValueError("mot_hop needs positive integer seed_searches, hop_actions and "
+                                 "max_hop_depth (or hop_actions = max_hop_depth = 0 for the one-search control)")
             if self.seed_searches + self.hop_actions > 4:
                 raise ValueError("Searches plus citation hops share the four-acquisition limit")
             if self.max_hop_depth > self.hop_actions:
                 # Each hop goes at most one link deeper, so this depth could never bind.
                 raise ValueError("max_hop_depth cannot exceed hop_actions")
-        elif any(v is not None for v in hop):
+            if self.hop_policy not in (None, "router", "deepest"):
+                raise ValueError("hop_policy must be router or deepest")
+            if self.hop_policy == "deepest" and self.hop_actions == 0:
+                raise ValueError("A seed policy needs citation hops")
+        elif any(v is not None for v in (*hop, self.hop_policy)):
             raise ValueError("Citation-hop settings apply only to the mot_hop architecture")
         if not self.model or not self.api_base.startswith(("http://", "https://")):
             raise ValueError("An explicit model and API endpoint are required")

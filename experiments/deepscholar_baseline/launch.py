@@ -147,11 +147,16 @@ def hop_contract(settings):
             "arXiv titles and abstracts; reference lists from the Semantic Scholar graph, cited "
             "papers found on arXiv by linked id or verified title search; no full-paper access"),
         "delegation_bound": (f"round 1: at most {settings.seed_searches} search task(s), one query each; "
-                             f"round 2: at most {settings.hop_actions} citation hop(s), one seed each; "
-                             "no recursion"),
+                             + (f"round 2: at most {settings.hop_actions} citation hop(s), one seed each; "
+                                if settings.hop_actions else "no round 2 (one-search control); ")
+                             + "no recursion"),
         "citation_hop": {
             "seed_searches": settings.seed_searches, "hop_actions": settings.hop_actions,
             "max_hop_depth": settings.max_hop_depth,
+            "seed_policy": (None if not settings.hop_actions else
+                            "forced chain: only the eligible seeds at the greatest hop depth are offered"
+                            if settings.hop_policy == "deepest" else
+                            "router: any selected, not yet followed seed below max_hop_depth"),
             "accounting": "each search and each hop is one of the four acquisition actions",
             "direction": "backward references only (papers the seed cites), never forward citations",
             "results_per_hop_max": 50,

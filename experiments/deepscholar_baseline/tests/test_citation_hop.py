@@ -268,6 +268,13 @@ def base_settings(**overrides):
     (dict(architecture="mot_hop", seed_searches=2, hop_actions=3, max_hop_depth=1), "four-acquisition"),
     (dict(architecture="mot_hop", seed_searches=1, hop_actions=2, max_hop_depth=3), "cannot exceed"),
     (dict(architecture="mot", max_hop_depth=2), "only to the mot_hop"),
+    (dict(architecture="mot_hop", seed_searches=0, hop_actions=3, max_hop_depth=1), "positive integer"),
+    (dict(architecture="mot_hop", seed_searches=1, hop_actions=0, max_hop_depth=1), "positive integer"),
+    (dict(architecture="mot_hop", seed_searches=1, hop_actions=3, max_hop_depth=2, hop_policy="widest"),
+     "router or deepest"),
+    (dict(architecture="mot_hop", seed_searches=1, hop_actions=0, max_hop_depth=0, hop_policy="deepest"),
+     "needs citation hops"),
+    (dict(architecture="mot", hop_policy="deepest"), "only to the mot_hop"),
 ])
 def test_hop_settings_are_validated(overrides, message):
     with pytest.raises(ValueError, match=message):
@@ -282,6 +289,20 @@ def test_depth_sweep_configs_differ_only_in_max_hop_depth():
                 settings.max_hop_depth) == ("mot_hop", 1, 3, depth)
         assert {k: v for k, v in values.items() if k != "max_hop_depth"} == {
             k: v for k, v in loaded[1].items() if k != "max_hop_depth"}
+
+
+@pytest.mark.parametrize("corpus", ["", "openalex_"])
+def test_chain_and_control_configs_differ_from_the_router_arms_only_where_declared(corpus):
+    load = lambda name: yaml.safe_load((CONFIGS / f"matched_{corpus}{name}.yaml").read_text())
+    for depth in (2, 3):
+        chain, router = load(f"mot_hop_chain_d{depth}"), load(f"mot_hop_d{depth}")
+        assert Settings(**chain).hop_policy == "deepest" and "hop_policy" not in router
+        assert {k: v for k, v in chain.items() if k != "hop_policy"} == router
+    control, router = load("mot_search1"), load("mot_hop_d3")
+    assert (control["hop_actions"], control["max_hop_depth"]) == (0, 0)
+    Settings(**control)
+    assert {k: v for k, v in control.items() if k not in ("hop_actions", "max_hop_depth")} == {
+        k: v for k, v in router.items() if k not in ("hop_actions", "max_hop_depth")}
 
 
 class HopBackend(MatchedBackend):
@@ -339,7 +360,7 @@ def test_max_hop_depth_bounds_how_far_the_router_can_follow_a_chain(tmp_path, de
     audit = json.loads((output / "profile-metrics.json").read_text())["comparison_audit"]
     summary = [a["hop_summary"] for a in audit if "hop_summary" in a][0]
     assert summary == {
-        "seed_searches": 1, "hop_actions_budget": 3, "max_hop_depth": depth,
+        "seed_searches": 1, "hop_actions_budget": 3, "max_hop_depth": depth, "seed_policy": "router",
         "hops_executed": depth, "max_depth_reached": depth,
         "pool_depth_counts": {str(d): 1 for d in range(depth + 1)},
     }
@@ -368,21 +389,34 @@ def test_max_hop_depth_bounds_how_far_the_router_can_follow_a_chain(tmp_path, de
         assert "fixture-s2-key" not in artifact.read_text()
 
 
-def test_breadth_first_router_spends_all_hops_on_search_results(tmp_path):
-    # Depth 3 is a limit, not a target: a router that keeps picking shallow seeds stays shallow.
+class ThreeFindings(HopBackend):
+    """Specialists select up to three papers per step."""
+
+    def __call__(self, request):
+        response = super().__call__(request)
+        if (request.url.path.endswith("/chat/completions") and '"findings"' in
+                json.dumps(json.loads(request.content).get("response_format", {}))):
+            data = response.json()
+            data["choices"][0]["message"]["content"] = json.dumps({"findings": [
+                {"source_id": i, "mechanism": "M", "measured_outcome": "O"} for i in range(3)]})
+            return httpx.Response(200, json=data)
+        return response
+
+
+def shallowest(candidates):
+    return min(range(len(candidates)), key=lambda i: candidates[i]["hop_depth"])
+
+
+def three_search_results():
     provider = chain_provider()
     provider.search = ("2001.00001", "2001.00011", "2001.00021")
-    class ThreeFindings(HopBackend):
-        def __call__(self, request):
-            response = super().__call__(request)
-            if (request.url.path.endswith("/chat/completions") and '"findings"' in
-                    json.dumps(json.loads(request.content).get("response_format", {}))):
-                data = response.json()
-                data["choices"][0]["message"]["content"] = json.dumps({"findings": [
-                    {"source_id": i, "mechanism": "M", "measured_outcome": "O"} for i in range(3)]})
-                return httpx.Response(200, json=data)
-            return response
-    backend = ThreeFindings(choose=lambda c: min(range(len(c)), key=lambda i: c[i]["hop_depth"]))
+    return provider
+
+
+def test_breadth_first_router_spends_all_hops_on_search_results(tmp_path):
+    # Depth 3 is a limit, not a target: a router that keeps picking shallow seeds stays shallow.
+    provider = three_search_results()
+    backend = ThreeFindings(choose=shallowest)
     outcome, output = run_hop_arm(tmp_path, "matched_mot_hop_d3.yaml", backend, provider)
     assert outcome["status"] == "completed", (output / "stats.json").read_text()
     audit = json.loads((output / "profile-metrics.json").read_text())["comparison_audit"]
@@ -390,6 +424,55 @@ def test_breadth_first_router_spends_all_hops_on_search_results(tmp_path):
     assert summary["hops_executed"] == 3 and summary["max_depth_reached"] == 1
     assert summary["pool_depth_counts"] == {"0": 3, "1": 3}
     assert [a["seed_depth"] for a in audit if a.get("executed_tool") == "citation_hop"] == [0, 0, 0]
+
+
+@pytest.mark.parametrize("depth, seed_depths", [(3, [0, 1, 2]), (2, [0, 1, 0])])
+def test_forced_chain_offers_only_the_deepest_eligible_seeds(tmp_path, depth, seed_depths):
+    # The same breadth-first router as above, but the chain policy hides shallower seeds: it
+    # follows the chain while a deeper seed is eligible, then falls back to the next depth.
+    backend = ThreeFindings(choose=shallowest)
+    outcome, output = run_hop_arm(tmp_path, f"matched_mot_hop_chain_d{depth}.yaml", backend,
+                                  three_search_results())
+    assert outcome["status"] == "completed", (output / "stats.json").read_text()
+    audit = json.loads((output / "profile-metrics.json").read_text())["comparison_audit"]
+    hops = [a for a in audit if a.get("executed_tool") == "citation_hop"]
+    assert [h["seed_depth"] for h in hops] == seed_depths
+    assert {h["seed_policy"] for h in hops} == {"deepest"}
+    # Each prompt offered one depth only: the deepest eligible one.
+    offered = [{c["hop_depth"] for c in p["candidates"]} for p in backend.hop_prompts]
+    assert offered == [{d} for d in seed_depths]
+    assert [h["seed_candidates"] for h in hops] == [len(p["candidates"]) for p in backend.hop_prompts]
+    summary = [a["hop_summary"] for a in audit if "hop_summary" in a][0]
+    assert summary["seed_policy"] == "deepest" and summary["max_depth_reached"] == depth
+    # Apart from the candidate list, the router sees the same instruction as the router policy.
+    router_backend = ThreeFindings(choose=shallowest)
+    run_hop_arm(tmp_path, f"matched_mot_hop_d{depth}.yaml", router_backend, three_search_results(),
+                name="router")
+    assert ([sorted(k for k in p if k != "candidates") for p in backend.hop_prompts]
+            == [sorted(k for k in p if k != "candidates") for p in router_backend.hop_prompts])
+
+
+def test_one_search_control_runs_round_one_only(tmp_path):
+    seen = []
+    class Recording(HopBackend):
+        def __call__(self, request):
+            if request.method == "POST" and request.url.path.endswith("/chat/completions"):
+                seen.append(json.loads(request.content)["messages"][0]["content"])
+            return super().__call__(request)
+    backend, provider = Recording(), chain_provider()
+    outcome, output = run_hop_arm(tmp_path, "matched_mot_search1.yaml", backend, provider)
+    assert outcome["status"] == "completed", (output / "stats.json").read_text()
+    audit = json.loads((output / "profile-metrics.json").read_text())["comparison_audit"]
+    assert [a["executed_tool"] for a in audit if a.get("round") == 1] == ["arxiv_search"]
+    assert {"round": 2, "hop_stop": "no_hop_budget"} in audit
+    assert not [a for a in audit if a.get("executed_tool") == "citation_hop"] and not backend.hop_prompts
+    summary = [a["hop_summary"] for a in audit if "hop_summary" in a][0]
+    assert (summary["hop_actions_budget"], summary["hops_executed"], summary["max_depth_reached"]) == (0, 0, 0)
+    assert not any("reference lists" in s for s in seen)
+    resources = json.loads((output / "resources.json").read_text())
+    assert resources["acquisition_queries"] == 1 and resources["fatal"] is None
+    assert not any(r.url.host == "api.semanticscholar.org" for r in provider.requests)
+    assert not (output / "citation-hops.RESTRICTED.json").exists()
 
 
 def test_invalid_hop_choice_fails_closed(tmp_path):
@@ -439,7 +522,15 @@ def test_frozen_hop_release_records_the_depth_contract(tmp_path):
     assert contract["architecture"] == "mot_hop" and contract["acquisition_queries_max"] == 4
     assert contract["citation_hop"]["max_hop_depth"] == 3
     assert contract["citation_hop"]["hop_actions"] == 3
+    assert contract["citation_hop"]["seed_policy"].startswith("router")
     assert "Semantic Scholar" in contract["evidence_access"]
+    chain = freeze(request, scope, CONFIGS / "matched_mot_hop_chain_d3.yaml",
+                   CONFIGS / "matched_300k.yaml", tmp_path / "chain")["comparison_contract"]
+    assert chain["citation_hop"]["seed_policy"].startswith("forced chain")
+    control = freeze(request, scope, CONFIGS / "matched_mot_search1.yaml",
+                     CONFIGS / "matched_300k.yaml", tmp_path / "control")["comparison_contract"]
+    assert control["citation_hop"]["hop_actions"] == 0 and control["citation_hop"]["seed_policy"] is None
+    assert "no round 2" in control["delegation_bound"]
 
 
 # ---- Title fallback (arXiv corpus) -------------------------------------------------------
