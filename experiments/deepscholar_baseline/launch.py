@@ -117,9 +117,10 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "fallback": "none; interrupted filter_rank or synthesis fails rather than substituting unranked sources",
             "quality_evaluation_performed": False,
             "corpus": settings.corpus,
-            **({"evidence_access": "Semantic Scholar papers with abstracts (arXiv or not), for every arm's "
-                                   "search and for citation hops; no full-paper access"}
-               if settings.corpus == "semantic_scholar" else {}),
+            **({"evidence_access": f"{'OpenAlex' if settings.corpus == 'openalex' else 'Semantic Scholar'} "
+                                   "papers with abstracts (arXiv or not), for every arm's search and for "
+                                   "citation hops; no full-paper access"}
+               if settings.corpus != "arxiv" else {}),
             **(hop_contract(settings) if settings.architecture == "mot_hop" else {}),
         } if isinstance(limits, MatchedLimits) else None),
     })
@@ -130,6 +131,8 @@ def hop_contract(settings):
     """Contract fields that differ for the citation-hop arm."""
     return {
         "evidence_access": (
+            "OpenAlex papers with abstracts for search and hops; reference lists from OpenAlex; "
+            "no full-paper access" if settings.corpus == "openalex" else
             "Semantic Scholar papers with abstracts for search and hops; reference lists from the "
             "Semantic Scholar graph; no full-paper access" if settings.corpus == "semantic_scholar" else
             "arXiv titles and abstracts; reference lists from the Semantic Scholar graph, cited "
@@ -194,7 +197,8 @@ def main():
         query = json.loads((args.bundle / "probe-query.json").read_text())["query"]
         corpus = Settings(**yaml.safe_load((args.bundle / "config.yaml").read_text())).corpus
         state = probe(request, limits, query, args.output, bundle_digest=sha(args.bundle / "freeze.json"),
-                      corpus=corpus, s2_key=os.environ.get("S2_API_KEY") or None)
+                      corpus=corpus, s2_key=os.environ.get("S2_API_KEY") or None,
+                      openalex_key=os.environ.get("OPENALEX_API_KEY") or None)
         print(json.dumps({"provider_preflight": state["status"], "charged_retrievals": state["resources"]["retrieval_calls"]}))
         return 0 if state["status"] == "completed" else 1
     else:
@@ -214,7 +218,11 @@ def main():
             api_base=args.backend,
         )
         limits = load_limits(args.bundle / "limits.yaml")
-        if ((settings.architecture == "mot_hop" or settings.corpus != "arxiv") and not os.environ.get("S2_API_KEY")
+        if settings.corpus == "openalex" and not os.environ.get("OPENALEX_API_KEY"):
+            # Keyless OpenAlex allows about 100 searches a day, fewer than one sweep needs.
+            raise GuardError("The OpenAlex corpus needs OPENALEX_API_KEY in the environment")
+        if ((settings.architecture == "mot_hop" or settings.corpus == "semantic_scholar")
+                and not os.environ.get("S2_API_KEY")
                 and os.environ.get("DS_ALLOW_UNKEYED_S2") != "yes"):
             # Unkeyed Semantic Scholar requests share a global rate limit; a 429 mid-run is
             # terminal, so refuse before loading the runtime rather than after the GPU is busy,
@@ -229,6 +237,7 @@ def main():
             ROOT / ".cache/deepscholar-overlays", args.output, tokenizer=tokenizer,
             model_key="local", tavily_key=os.environ.get("TAVILY_API_KEY"),
             s2_key=os.environ.get("S2_API_KEY"),  # citation graph (mot_hop) and wide-corpus search
+            openalex_key=os.environ.get("OPENALEX_API_KEY") or None,  # OpenAlex corpus
             provider_preflight=preflight,
             profile=isinstance(limits, ObservationLimits),
         ))

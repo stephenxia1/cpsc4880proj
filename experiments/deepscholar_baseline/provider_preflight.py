@@ -8,10 +8,12 @@ from .budget import GuardError, Ledger
 from .retrieval import Retrieval
 
 
-def probe(request, limits, query, output, *, bundle_digest, client=None, corpus="arxiv", s2_key=None):
+def probe(request, limits, query, output, *, bundle_digest, client=None, corpus="arxiv", s2_key=None,
+          openalex_key=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(limits)
-    retrieval = Retrieval(request, ledger, client=client, corpus=corpus, s2_key=s2_key)
+    retrieval = Retrieval(request, ledger, client=client, corpus=corpus, s2_key=s2_key,
+                          openalex_key=openalex_key)
     state = {
         "bundle_sha256": bundle_digest,
         "query_sha256": hashlib.sha256(query.encode()).hexdigest(),

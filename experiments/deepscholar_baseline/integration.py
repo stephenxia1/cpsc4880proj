@@ -83,14 +83,15 @@ class Settings:
     hop_actions: int | None = None
     max_hop_depth: int | None = None
     # Evidence corpus for every arm's paper search and for citation hops: "arxiv" (arXiv
-    # papers only) or "semantic_scholar" (any Semantic Scholar paper with an abstract).
+    # papers only), or a wide index of papers with abstracts, arXiv or not:
+    # "semantic_scholar" or "openalex".
     corpus: str = "arxiv"
 
     def __post_init__(self):
         if self.architecture not in {"deepscholar", "simple", "mot", "mot_no_specialization", "mot_hop"}:
             raise ValueError("Unknown comparison architecture")
-        if self.corpus not in {"arxiv", "semantic_scholar"}:
-            raise ValueError("corpus must be arxiv or semantic_scholar")
+        if self.corpus not in {"arxiv", "semantic_scholar", "openalex"}:
+            raise ValueError("corpus must be arxiv, semantic_scholar or openalex")
         hop = (self.seed_searches, self.hop_actions, self.max_hop_depth)
         if self.architecture == "mot_hop":
             if any(type(v) is not int or v <= 0 for v in hop):

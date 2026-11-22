@@ -67,7 +67,7 @@ async def run_guarded(
     request, settings, limits, upstream, cache, output, *,
     tokenizer, model_key, tavily_key=None, model_client=None, retrieval_client=None,
     provider_preflight=None,
-    profile=False, s2_key=None,
+    profile=False, s2_key=None, openalex_key=None,
 ):
     """One task per process; caller must explicitly authorize any live transports.
 
@@ -103,7 +103,7 @@ async def run_guarded(
         ledger.events = list(prior["events"])
     retrieval = Retrieval(request, ledger, enable_web=settings.enable_web_search,
                           tavily_key=tavily_key, client=retrieval_client, s2_key=s2_key,
-                          corpus=settings.corpus)
+                          corpus=settings.corpus, openalex_key=openalex_key)
     if provider_preflight is not None:
         retrieval.audit = [{"operation": "preflight", "charged_attempts": ledger.retrieval_calls}]
     frontend_key = secret_tokens.token_urlsafe(24)
@@ -113,7 +113,7 @@ async def run_guarded(
     # A local placeholder is not a secret: replacing "local" in source prose
     # would silently corrupt the native answer.
     secrets = (model_key if model_key not in {"local", "gateway-local"} else "",
-               tavily_key or "", frontend_key, s2_key or "")
+               tavily_key or "", frontend_key, s2_key or "", openalex_key or "")
     owned = False
     artifact_lock = threading.Lock()
     def append(name, value):
@@ -199,6 +199,8 @@ async def run_guarded(
     if settings.architecture == "mot_hop" or settings.corpus != "arxiv":
         outcome["citation_graph_keyed"] = bool(s2_key)
     outcome["corpus"] = settings.corpus
+    if settings.corpus == "openalex":
+        outcome["openalex_keyed"] = bool(openalex_key)
     outcome.update(retrieval_policy_enforced=True, architecture=settings.architecture,
                    global_budget_enforced=limits.total_model_tokens is not None,
                    output_limit_enforced=settings.max_report_tokens is not None, overlay=manifest["version"])

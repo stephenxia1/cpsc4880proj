@@ -589,5 +589,5 @@ def test_wide_corpus_is_refused_for_deepscholar_and_unknown_corpora_fail():
         wide_adapter(WideProvider([], {}), Request("x", "deepscholar", "q", "2025-01-01", 0,
                                                    blocked_urls=("https://arxiv.org/abs/2001.00009",)))
     with pytest.raises(GuardError, match="Unknown evidence corpus"):
-        adapter(WideProvider([], {}), corpus="openalex")
+        adapter(WideProvider([], {}), corpus="crossref")
 
