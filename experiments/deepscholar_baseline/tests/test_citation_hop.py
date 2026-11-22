@@ -90,12 +90,13 @@ def test_hop_admits_cited_arxiv_papers_one_link_deeper():
     assert [e["kind"] for e in ledger.events] == ["http_get", "citation_graph", "http_get"]
     graph_request = provider.requests[1]
     assert graph_request.headers["x-api-key"] == "fixture-s2-key"
-    assert graph_request.url.params["fields"] == "externalIds,title"
+    assert graph_request.url.params["fields"] == "externalIds,title,year,authors"
     assert provider.requests[2].url.params["id_list"] == "2001.00002"
     record = [a for a in retrieval.audit if a.get("operation") == "citation_hop"][0]
     assert record == {
-        "operation": "citation_hop", "seed_depth": 0, "result_depth": 1,
+        "operation": "citation_hop", "corpus": "arxiv", "seed_depth": 0, "result_depth": 1,
         "seed_in_citation_graph": True, "references_returned": 6, "references_truncated": True,
+        "title_lookups": 0, "title_matches": 0,  # "Opaque reference" is too short to look up
         "arxiv_resolvable": 1, "requested_new": 1, "accepted_new": 1, "already_in_pool": 0,
         "returned": 1,
     }
@@ -429,3 +430,154 @@ def test_frozen_hop_release_records_the_depth_contract(tmp_path):
     assert contract["citation_hop"]["max_hop_depth"] == 3
     assert contract["citation_hop"]["hop_actions"] == 3
     assert "Semantic Scholar" in contract["evidence_access"]
+
+
+# ---- Title fallback (arXiv corpus) -------------------------------------------------------
+
+def atom_with_authors(rows):
+    from xml.sax.saxutils import escape
+    body = "".join(
+        "<entry><id>{id}</id><title>{title}</title><summary>s</summary><published>{published}</published>{authors}</entry>".format(
+            id=escape(r["id"]), title=escape(r["title"]), published=r["published"],
+            authors="".join(f"<author><name>{escape(a)}</name></author>" for a in r["authors"]))
+        for r in rows)
+    return ('<feed xmlns="http://www.w3.org/2005/Atom">' + body + "</feed>").encode()
+
+
+def ref(title, authors, year, arxiv=None):
+    return {"citedPaper": {"paperId": "p", "title": title, "year": year,
+                           "externalIds": {"ArXiv": arxiv} if arxiv else {"DOI": "10.1/x"},
+                           "authors": [{"authorId": "a", "name": n} for n in authors]}}
+
+
+class TitleProvider(Provider):
+    """Provider whose arXiv title searches (ti:...) return the given entries."""
+
+    def __init__(self, references, titled):
+        super().__init__({"2001.00001": {"offset": 0, "data": references}})
+        self.titled = titled
+
+    def __call__(self, request):
+        if "ti:" in request.url.params.get("search_query", ""):
+            self.requests.append(request)
+            return httpx.Response(200, content=atom_with_authors(self.titled))
+        return super().__call__(request)
+
+
+TITLE = "Learning Thermal Models for Battery Packs: A Study"
+
+
+def test_reference_without_arxiv_link_is_found_by_verified_title_search():
+    provider = TitleProvider([ref(TITLE, ["Ada Lovelace", "C. Babbage"], 2021)], [
+        {"id": "http://arxiv.org/abs/2003.00007v2", "title": "Learning thermal models for battery packs -- a study",
+         "published": "2020-03-02T00:00:00Z", "authors": ["Ada Lovelace", "Grace Hopper"]}])
+    retrieval, ledger = adapter(provider)
+    retrieval.search("ARXIV", "opaque", 50)
+    frame = retrieval.citation_hop(SEED, max_depth=1)
+    assert frame["link"].tolist() == ["http://arxiv.org/abs/2003.00007v2"]
+    assert retrieval.hop_depth["arxiv.org/abs/2003.00007"] == 1
+    query = provider.requests[-1].url.params["search_query"]
+    assert query == 'ti:"learning thermal models for battery packs a study"'
+    record = retrieval.audit[-1]
+    assert (record["title_lookups"], record["title_matches"], record["accepted_new"]) == (1, 1, 1)
+    assert ledger.acquisition_queries == 2 and ledger.retrieval_calls == 3  # no id_list needed
+
+
+def test_title_matches_need_the_same_first_author_and_nearby_years():
+    entry = {"id": "http://arxiv.org/abs/2003.00007v1", "title": TITLE, "published": "2020-03-02T00:00:00Z",
+             "authors": ["Someone Else"]}
+    for references, titled in [
+        ([ref(TITLE, ["Ada Lovelace"], 2021)], [entry]),                                   # other authors
+        ([ref(TITLE, ["Ada Lovelace"], 2026)], [{**entry, "authors": ["Ada Lovelace"]}]),  # 6 years apart
+        ([ref(TITLE, [], 2020)], [{**entry, "authors": ["Ada Lovelace"]}]),               # no author to check
+        ([ref(TITLE, ["Ada Lovelace"], 2020)], [{**entry, "title": "A different paper on battery packs",
+                                                  "authors": ["Ada Lovelace"]}]),          # title differs
+    ]:
+        retrieval, _ = adapter(TitleProvider(references, titled))
+        retrieval.search("ARXIV", "opaque", 50)
+        assert retrieval.citation_hop(SEED, max_depth=1).empty
+        assert retrieval.audit[-1]["title_matches"] == 0
+
+
+def test_linked_and_title_found_references_keep_reference_order():
+    provider = TitleProvider([ref(TITLE, ["Ada Lovelace"], 2020), ref("x", [], 2019, arxiv="2001.00002")], [
+        {"id": "http://arxiv.org/abs/2003.00007v1", "title": TITLE, "published": "2020-01-01T00:00:00Z",
+         "authors": ["Ada Lovelace"]}])
+    retrieval, ledger = adapter(provider)
+    retrieval.search("ARXIV", "opaque", 50)
+    frame = retrieval.citation_hop(SEED, max_depth=1)
+    assert frame["link"].tolist() == ["http://arxiv.org/abs/2003.00007v1", "http://arxiv.org/abs/2001.00002v1"]
+    assert provider.requests[-1].url.params["id_list"] == "2001.00002"  # only the linked one
+    assert ledger.retrieval_calls == 4  # search, graph, title search, id_list
+
+
+# ---- Wide corpus (Semantic Scholar) ------------------------------------------------------
+
+def s2_paper(pid, title, abstract, arxiv=None, doi=None, date="2020-05-01"):
+    ids = {k: v for k, v in (("ArXiv", arxiv), ("DOI", doi)) if v}
+    return {"paperId": pid, "title": title, "abstract": abstract, "externalIds": ids,
+            "publicationDate": date, "year": int(date[:4]), "url": f"https://www.semanticscholar.org/paper/{pid}"}
+
+
+class WideProvider:
+    """Semantic Scholar search and references; any arXiv request is a test failure."""
+
+    def __init__(self, search, references):
+        self.search, self.references, self.requests = search, references, []
+
+    def __call__(self, request):
+        self.requests.append(request)
+        assert request.url.host == "api.semanticscholar.org", "wide mode must not call arXiv"
+        if request.url.path.endswith("/paper/search"):
+            return httpx.Response(200, json={"total": len(self.search), "data": self.search})
+        pid = request.url.path.split("/paper/")[1].removesuffix("/references")
+        if pid not in self.references:
+            return httpx.Response(404, json={"error": "Paper not found"})
+        return httpx.Response(200, json={"offset": 0, "data": [{"citedPaper": p} for p in self.references[pid]]})
+
+
+def wide_adapter(provider, request=None):
+    return adapter(provider, request, corpus="semantic_scholar")
+
+
+def test_wide_search_admits_any_paper_with_an_abstract():
+    provider = WideProvider([
+        s2_paper("a" * 40, "An arXiv paper", "Abstract A.", arxiv="2001.00001"),
+        s2_paper("b" * 40, "A journal paper", "Abstract B.", doi="10.1016/j.x.2020.1"),
+        s2_paper("c" * 40, "No abstract", None, doi="10.1016/j.x.2020.2"),
+    ], {})
+    retrieval, ledger = wide_adapter(provider)
+    frame = retrieval.search("ARXIV", "opaque", 50)
+    assert frame["link"].tolist() == ["http://arxiv.org/abs/2001.00001", "https://doi.org/10.1016/j.x.2020.1"]
+    assert retrieval.s2_ids["doi.org/10.1016/j.x.2020.1"] == "b" * 40
+    assert retrieval.audit[-1] == {"operation": "search", "corpus": "SEMANTIC_SCHOLAR", "returned": 2, "accepted": 2}
+    assert provider.requests[0].url.params["fields"] == "title,abstract,externalIds,publicationDate,year,url"
+    assert ledger.acquisition_queries == 1
+
+
+def test_wide_hop_follows_a_journal_seed_and_admits_cited_papers_with_abstracts():
+    provider = WideProvider([s2_paper("b" * 40, "A journal paper", "Abstract B.", doi="10.1016/j.x.2020.1")], {
+        "b" * 40: [
+            s2_paper("d" * 40, "Cited journal paper", "Abstract D.", doi="10.1016/j.y.2018.3", date="2018-01-01"),
+            s2_paper("e" * 40, "Cited arXiv paper", "Abstract E.", arxiv="1801.00005", date="2018-01-02"),
+            s2_paper("f" * 40, "Cited without abstract", None, doi="10.1016/j.z.2017.4"),
+        ]})
+    retrieval, ledger = wide_adapter(provider)
+    retrieval.search("ARXIV", "opaque", 50)
+    frame = retrieval.citation_hop("https://doi.org/10.1016/j.x.2020.1", max_depth=1)
+    assert frame["link"].tolist() == ["https://doi.org/10.1016/j.y.2018.3", "http://arxiv.org/abs/1801.00005"]
+    assert provider.requests[-1].url.path.endswith("/paper/" + "b" * 40 + "/references")
+    assert retrieval.hop_depth["doi.org/10.1016/j.y.2018.3"] == 1
+    record = retrieval.audit[-1]
+    assert (record["corpus"], record["with_abstract"], record["accepted_new"], record["returned"]) == (
+        "semantic_scholar", 2, 2, 2)
+    assert ledger.acquisition_queries == 2 and ledger.retrieval_calls == 2  # no arXiv call at all
+
+
+def test_wide_corpus_is_refused_for_deepscholar_and_unknown_corpora_fail():
+    with pytest.raises(GuardError, match="arXiv-only"):
+        wide_adapter(WideProvider([], {}), Request("x", "deepscholar", "q", "2025-01-01", 0,
+                                                   blocked_urls=("https://arxiv.org/abs/2001.00009",)))
+    with pytest.raises(GuardError, match="Unknown evidence corpus"):
+        adapter(WideProvider([], {}), corpus="openalex")
+

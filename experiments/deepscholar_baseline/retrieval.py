@@ -1,9 +1,11 @@
 """Audited adapters; one explicit, paced retry for arXiv and citation-graph GET timeouts."""
 
 from datetime import datetime, timezone
+import difflib
 from email.utils import parsedate_to_datetime
 import ipaddress
 import re
+import unicodedata
 import threading
 import time
 from urllib.parse import urljoin, urlsplit
@@ -22,8 +24,18 @@ COLUMNS = ["title", "url", "snippet", "date"]
 S2_HOST = "api.semanticscholar.org"
 # Reference lists come from the Semantic Scholar graph, which merges a paper's arXiv and
 # published versions, so a reference to the journal version still resolves to its arXiv id.
-S2_REFERENCES = "https://" + S2_HOST + "/graph/v1/paper/arXiv:{aid}/references"
+S2_GRAPH = "https://" + S2_HOST + "/graph/v1/paper/"
+S2_SEARCH = S2_GRAPH + "search"
 S2_REFERENCE_LIMIT = 100  # references read per seed; a longer list is truncated and audited
+S2_PAPER_FIELDS = "title,abstract,externalIds,publicationDate,year,url"
+CORPORA = ("arxiv", "semantic_scholar")
+# Title fallback (arXiv corpus): a reference without an arXiv link is looked up on arXiv by
+# title and admitted only if the title matches closely, the first author's surname is among
+# the arXiv paper's authors, and the years are within two (titles alone collide).
+TITLE_BATCH = 6
+TITLE_LOOKUPS_MAX = 48
+TITLE_SIMILARITY_MIN = 0.9
+TITLE_YEARS_MAX_APART = 2
 ARXIV_ID = re.compile(r"[0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7}")
 HOP_RESULTS_MAX = 50  # same per-action ceiling as an arXiv search
 # Semantic Scholar throttles bursts with 429s even for keyed clients. Unlike arXiv (where a 429
@@ -38,12 +50,29 @@ class _RateLimited(Exception):
         self.retry_after = retry_after
 
 
+def _norm_title(text):
+    """Lowercase ASCII words only, for comparing titles across catalogs."""
+    text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", text.lower()).split())
+
+
+def _surname(name):
+    parts = _norm_title(name).split()
+    return parts[-1] if parts else ""
+
+
 class Retrieval:
     def __init__(self, request, ledger, *, enable_web=False, tavily_key=None, client=None,
                  arxiv_interval=None, clock=time.monotonic, sleep=time.sleep,
-                 s2_key=None, s2_interval=None):
+                 s2_key=None, s2_interval=None, corpus="arxiv"):
         self.request, self.ledger, self.enable_web, self.tavily_key = request, ledger, enable_web, tavily_key
         self.s2_key = s2_key
+        if corpus not in CORPORA:
+            raise GuardError("Unknown evidence corpus")
+        if request.benchmark == "deepscholar" and corpus != "arxiv":
+            raise GuardError("DeepScholar-Bench requires arXiv-only evidence")
+        self.corpus = corpus
+        self.s2_ids = {}  # admitted source -> Semantic Scholar paperId, for citation lookups
         self.policy = ToolPolicy.build(
             blocked_urls=[*request.blocked_urls, *ALWAYS_BLOCKED],
             blocked_titles=request.blocked_titles,
@@ -203,14 +232,54 @@ class Retrieval:
                              allow_missing=allow_missing, **kwargs)
 
     @staticmethod
-    def _atom_rows(content):
+    def _atom_rows(content, authors=False):
         tree = ElementTree.fromstring(content)
-        return [{
-            "url": entry.findtext(ATOM + "id", ""),
-            "title": " ".join(entry.findtext(ATOM + "title", "").split()),
-            "snippet": " ".join(entry.findtext(ATOM + "summary", "").split()),
-            "date": entry.findtext(ATOM + "published", ""),
-        } for entry in tree.findall(ATOM + "entry")]
+        rows = []
+        for entry in tree.findall(ATOM + "entry"):
+            row = {
+                "url": entry.findtext(ATOM + "id", ""),
+                "title": " ".join(entry.findtext(ATOM + "title", "").split()),
+                "snippet": " ".join(entry.findtext(ATOM + "summary", "").split()),
+                "date": entry.findtext(ATOM + "published", ""),
+            }
+            if authors:
+                row["authors"] = [a.findtext(ATOM + "name", "") for a in entry.findall(ATOM + "author")]
+            rows.append(row)
+        return rows
+
+    def _s2_headers(self):
+        return {"x-api-key": self.s2_key} if self.s2_key else {}
+
+    @staticmethod
+    def _s2_row(paper):
+        """A Semantic Scholar paper as a source row, or None without a title and abstract.
+
+        arXiv papers keep their canonical abstract URL; others use their DOI, then their
+        Semantic Scholar page. `_s2_id` (removed before admission) keeps the paperId.
+        """
+        title, abstract = " ".join((paper.get("title") or "").split()), " ".join((paper.get("abstract") or "").split())
+        if not title or not abstract:
+            return None
+        ids = paper.get("externalIds") or {}
+        aid = str(ids.get("ArXiv") or "").strip()
+        if ARXIV_ID.fullmatch(aid):
+            url = f"http://arxiv.org/abs/{aid}"
+        elif ids.get("DOI"):
+            url = f"https://doi.org/{ids['DOI']}"
+        elif paper.get("paperId"):
+            url = paper.get("url") or f"https://www.semanticscholar.org/paper/{paper['paperId']}"
+        else:
+            return None
+        date = paper.get("publicationDate") or (f"{paper['year']}-01-01" if paper.get("year") else "")
+        return {"url": url, "title": title, "snippet": abstract, "date": date, "_s2_id": paper.get("paperId")}
+
+    def _admit_s2(self, row, depth=0):
+        pid = row.pop("_s2_id", None)
+        if not self._admit(row, depth):
+            return False
+        if pid:
+            self.s2_ids[normalize_url(row["url"])] = pid
+        return True
 
     def search(self, corpus, query, K=10, **kwargs):
         corpus = self._corpus(corpus)
@@ -220,7 +289,14 @@ class Retrieval:
             if corpus != "ARXIV" or K > 50:
                 raise GuardError("Matched comparison requires arXiv and at most 50 results")
             self.ledger.acquire_query()
-        if corpus == "ARXIV":
+        wide = corpus == "ARXIV" and self.corpus == "semantic_scholar"
+        if wide:
+            # Wide-corpus mode serves every arm's paper search from Semantic Scholar, so all
+            # arms (and citation hops) draw on the same set of papers, arXiv or not.
+            response = self._get(S2_SEARCH, headers=self._s2_headers(),
+                                 params={"query": query, "limit": K, "fields": S2_PAPER_FIELDS})
+            rows = [r for r in map(self._s2_row, response.json().get("data") or []) if r]
+        elif corpus == "ARXIV":
             params = {"search_query": query, "start": 0, "max_results": K}
             cutoff = kwargs.get("end_date")
             # Bound retrieval on the provider side too; the local admission check
@@ -241,13 +317,16 @@ class Retrieval:
             } for row in response.json().get("results", [])]
         else:
             raise GuardError("Corpus disabled or missing explicit search credentials")
-        accepted = [
-            row for row in rows[:K]
-            if (corpus != "ARXIV" or urlsplit(row["url"]).hostname in {"arxiv.org", "www.arxiv.org"})
-            and self._admit(row)
-        ]
+        accepted = []
+        for row in rows[:K]:
+            if wide:
+                if self._admit_s2(row):
+                    accepted.append(row)
+            elif ((corpus != "ARXIV" or urlsplit(row["url"]).hostname in {"arxiv.org", "www.arxiv.org"})
+                    and self._admit(row)):
+                accepted.append(row)
         # Do not log rejected text, query contents, titles, or provider keys.
-        self.audit.append({"operation": "search", "corpus": corpus,
+        self.audit.append({"operation": "search", "corpus": "SEMANTIC_SCHOLAR" if wide else corpus,
                            "returned": len(rows), "accepted": len(accepted)})
         frame = pd.DataFrame(accepted, columns=COLUMNS)
         if corpus == "ARXIV":
@@ -292,16 +371,17 @@ class Retrieval:
         raise GuardError("Redirect limit reached")
 
     def citation_hop(self, seed_url, *, max_depth, K=HOP_RESULTS_MAX):
-        """Admit the arXiv papers an admitted seed paper cites; one acquisition action.
+        """Admit the papers an admitted seed paper cites; one acquisition action.
 
-        The reference list comes from the Semantic Scholar graph. Each cited paper's
-        title, abstract and date come from arXiv itself, so hop rows pass exactly the
-        same admission policy (blocked sources, date cutoff) as search rows. A cited
-        paper sits one citation link deeper than its seed. Search results are depth 0,
-        and a paper reached more than one way keeps its smallest depth. Only backward
-        references are followed, never forward citations, so a hop cannot reach a paper
-        newer than its seed. Returns the cited papers that are in the pool, in
-        reference-list order, in the arXiv search frame format.
+        The reference list comes from the Semantic Scholar graph. In the arXiv corpus a cited
+        paper is admitted only from arXiv itself (title, abstract, date), found by its linked
+        arXiv id or, failing that, by a verified title search, so hop rows pass exactly the
+        same admission policy as search rows. In the Semantic Scholar corpus every cited paper
+        with an abstract is admitted, as wide-corpus searches admit them. A cited paper sits one
+        citation link deeper than its seed; search results are depth 0, and a paper reached more
+        than one way keeps its smallest depth. Only backward references are followed, never
+        forward citations, so a hop cannot reach a paper newer than its seed. Returns the cited
+        papers that are in the pool, in reference-list order, in the arXiv search frame format.
         """
         key = normalize_url(seed_url)
         if key not in self.sources:
@@ -316,31 +396,85 @@ class Retrieval:
         if key in self.expanded:
             raise GuardError("This seed's references were already followed")
         aid = arxiv_id("https://" + key)
-        if not aid:
-            raise GuardError("Citation hop requires an arXiv seed")
+        ident = self.s2_ids.get(key) or (f"arXiv:{aid}" if aid else None)
+        if not ident:
+            raise GuardError("Citation hop requires a seed the citation graph can identify")
         if hasattr(self.ledger, "acquire_query"):
             self.ledger.acquire_query()
         self.expanded.add(key)
-        headers = {"x-api-key": self.s2_key} if self.s2_key else {}
-        response = self._get(S2_REFERENCES.format(aid=aid), allow_missing=True, headers=headers,
-                             params={"fields": "externalIds,title", "limit": S2_REFERENCE_LIMIT})
+        fields = S2_PAPER_FIELDS if self.corpus == "semantic_scholar" else "externalIds,title,year,authors"
+        response = self._get(S2_GRAPH + ident + "/references", allow_missing=True,
+                             headers=self._s2_headers(),
+                             params={"fields": fields, "limit": S2_REFERENCE_LIMIT})
         found = response.status_code != 404
         body = response.json() if found else {}
-        references = body.get("data") or []
-        cited = []
-        for item in references:
-            paper = (item or {}).get("citedPaper") or {}
+        papers = [(item or {}).get("citedPaper") or {} for item in body.get("data") or []]
+        # Like search audits, no URLs, titles or query text outside RESTRICTED artifacts.
+        record = {"operation": "citation_hop", "corpus": self.corpus, "seed_depth": depth,
+                  "result_depth": depth + 1, "seed_in_citation_graph": found,
+                  "references_returned": len(papers), "references_truncated": bool(body.get("next"))}
+        if self.corpus == "semantic_scholar":
+            keys = self._hop_semantic_scholar(papers, key, depth, K, record)
+        else:
+            keys = self._hop_arxiv(papers, aid, depth, K, record)
+        for ref_key in keys:
+            self.hop_depth[ref_key] = min(self.hop_depth.get(ref_key, depth + 1), depth + 1)
+        rows = [self.sources[ref_key] for ref_key in keys]
+        record["returned"] = len(rows)
+        self.hop_log.append({"seed_url": key, "seed_depth": depth, "cited_urls": keys})
+        self.audit.append(record)
+        return pd.DataFrame(rows, columns=COLUMNS).rename(
+            columns={"url": "link", "snippet": "abstract", "date": "published"})
+
+    def _hop_semantic_scholar(self, papers, seed_key, depth, K, record):
+        keys, accepted, usable = [], 0, 0
+        for paper in papers:
+            row = self._s2_row(paper)
+            if not row:
+                continue
+            ref_key = normalize_url(row["url"])
+            if ref_key == seed_key or ref_key in keys:
+                continue
+            usable += 1
+            if len(keys) >= K:
+                continue
+            if ref_key not in self.sources:
+                if not self._admit_s2(row, depth + 1):
+                    continue
+                accepted += 1
+            keys.append(ref_key)
+        record.update(with_abstract=usable, accepted_new=accepted, already_in_pool=len(keys) - accepted)
+        return keys
+
+    def _hop_arxiv(self, papers, seed_aid, depth, K, record):
+        order = []
+        for paper in papers:
             ref = str((paper.get("externalIds") or {}).get("ArXiv") or "").strip()
-            if ARXIV_ID.fullmatch(ref) and ref != aid and ref not in cited:
+            if ARXIV_ID.fullmatch(ref):
+                order.append(ref)
+            elif len(_norm_title(paper.get("title")).split()) >= 4:
+                order.append(paper)  # no arXiv link: a candidate for the title fallback
+        matched = self._match_titles([x for x in order if isinstance(x, dict)][:TITLE_LOOKUPS_MAX], record)
+        cited, title_rows = [], {}
+        for item in order:
+            if isinstance(item, dict):
+                if id(item) not in matched:
+                    continue
+                ref, row = matched[id(item)]
+                title_rows[ref] = row
+            else:
+                ref = item
+            if ref != seed_aid and ref not in cited:
                 cited.append(ref)
-        resolvable = len(cited)
+        record["arxiv_resolvable"] = len(cited)
         cited = cited[:K]
         new = [ref for ref in cited if f"arxiv.org/abs/{ref}" not in self.sources]
-        accepted_new = 0
-        if new:
+        accepted_new = sum(1 for ref in new if ref in title_rows and self._admit(title_rows[ref], depth + 1))
+        by_id = [ref for ref in new if ref not in title_rows]
+        if by_id:
             response = self._get("https://export.arxiv.org/api/query",
-                                 params={"id_list": ",".join(new), "max_results": len(new)})
-            wanted = set(new)
+                                 params={"id_list": ",".join(by_id), "max_results": len(by_id)})
+            wanted = set(by_id)
             for row in self._atom_rows(response.content):
                 parts, ref = urlsplit(row["url"]), arxiv_id(row["url"])
                 # id_list reports unknown ids as entries under /api/errors; skip those.
@@ -348,21 +482,35 @@ class Retrieval:
                         and ref in wanted and self._admit(row, depth + 1)):
                     wanted.discard(ref)
                     accepted_new += 1
-        rows, cited_keys = [], []
-        for ref in cited:
-            ref_key = f"arxiv.org/abs/{ref}"
-            if ref_key in self.sources:
-                self.hop_depth[ref_key] = min(self.hop_depth.get(ref_key, depth + 1), depth + 1)
-                rows.append(self.sources[ref_key])
-                cited_keys.append(ref_key)
-        self.hop_log.append({"seed_url": key, "seed_depth": depth, "cited_urls": cited_keys})
-        # Like search audits, no URLs, titles or query text outside RESTRICTED artifacts.
-        self.audit.append({
-            "operation": "citation_hop", "seed_depth": depth, "result_depth": depth + 1,
-            "seed_in_citation_graph": found, "references_returned": len(references),
-            "references_truncated": bool(body.get("next")), "arxiv_resolvable": resolvable,
-            "requested_new": len(new), "accepted_new": accepted_new,
-            "already_in_pool": len(cited) - len(new), "returned": len(rows),
-        })
-        return pd.DataFrame(rows, columns=COLUMNS).rename(
-            columns={"url": "link", "snippet": "abstract", "date": "published"})
+        record.update(requested_new=len(new), accepted_new=accepted_new,
+                      already_in_pool=len(cited) - len(new))
+        return [f"arxiv.org/abs/{ref}" for ref in cited if f"arxiv.org/abs/{ref}" in self.sources]
+
+    def _match_titles(self, papers, record):
+        """{id(paper): (arXiv id, row)} for references found on arXiv by a verified title search."""
+        matches = {}
+        for start in range(0, len(papers), TITLE_BATCH):
+            batch = papers[start:start + TITLE_BATCH]
+            query = " OR ".join('ti:"%s"' % " ".join(_norm_title(p["title"]).split()[:12]) for p in batch)
+            response = self._get("https://export.arxiv.org/api/query",
+                                 params={"search_query": query, "start": 0, "max_results": 5 * len(batch)})
+            entries = self._atom_rows(response.content, authors=True)
+            for paper in batch:
+                want = _norm_title(paper.get("title"))
+                first = _surname(((paper.get("authors") or [{}])[0] or {}).get("name", ""))
+                year = paper.get("year")
+                for entry in entries:
+                    parts, ref = urlsplit(entry["url"]), arxiv_id(entry["url"])
+                    if not ref or parts.hostname not in {"arxiv.org", "www.arxiv.org"} or not parts.path.startswith("/abs/"):
+                        continue
+                    if difflib.SequenceMatcher(None, want, _norm_title(entry["title"])).ratio() < TITLE_SIMILARITY_MIN:
+                        continue
+                    if not first or first not in {_surname(name) for name in entry["authors"]}:
+                        continue
+                    published = entry["date"][:4]
+                    if year and published.isdigit() and abs(int(year) - int(published)) > TITLE_YEARS_MAX_APART:
+                        continue
+                    matches[id(paper)] = (ref, {k: entry[k] for k in COLUMNS})
+                    break
+        record.update(title_lookups=len(papers), title_matches=len(matches))
+        return matches

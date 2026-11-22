@@ -8,16 +8,17 @@ from .budget import GuardError, Ledger
 from .retrieval import Retrieval
 
 
-def probe(request, limits, query, output, *, bundle_digest, client=None):
+def probe(request, limits, query, output, *, bundle_digest, client=None, corpus="arxiv", s2_key=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(limits)
-    retrieval = Retrieval(request, ledger, client=client)
+    retrieval = Retrieval(request, ledger, client=client, corpus=corpus, s2_key=s2_key)
     state = {
         "bundle_sha256": bundle_digest,
         "query_sha256": hashlib.sha256(query.encode()).hexdigest(),
         "started_at": datetime.now(timezone.utc).isoformat(),
         "status": "failed",
         "max_results": 50,
+        "corpus": corpus,
     }
     with output.open("x") as file:
         try:
@@ -45,7 +46,8 @@ def validate(state, limits, bundle_digest):
         raise GuardError("Provider preflight is stale")
     resources = state["resources"]
     if (resources["limits"] != asdict(limits) or resources["model_calls"] != 0
-            or resources["retrieval_calls"] not in {1, 2} or resources["charged_tokens"] != 0
+            # One search, plus a timeout retry (arXiv) or rate-limit retries (Semantic Scholar).
+            or not 1 <= resources["retrieval_calls"] <= 7 or resources["charged_tokens"] != 0
             or resources["fatal"] is not None):
         raise GuardError("Invalid provider preflight accounting")
     return state

@@ -53,7 +53,7 @@ def bind_retrieval(retrieval):
 
 def validate_request(request, settings):
     if request.benchmark == "deepscholar":
-        if settings.enable_web_search or not request.blocked_urls:
+        if settings.enable_web_search or not request.blocked_urls or settings.corpus != "arxiv":
             raise GuardError("DeepScholar requires arXiv-only access and explicit query-paper exclusion")
     if request.benchmark == "researchqa" and not request.original_id:
         raise GuardError("ResearchQA requires its original scoring ID")
@@ -102,7 +102,8 @@ async def run_guarded(
         ledger.retrieval_calls = prior["retrieval_calls"]
         ledger.events = list(prior["events"])
     retrieval = Retrieval(request, ledger, enable_web=settings.enable_web_search,
-                          tavily_key=tavily_key, client=retrieval_client, s2_key=s2_key)
+                          tavily_key=tavily_key, client=retrieval_client, s2_key=s2_key,
+                          corpus=settings.corpus)
     if provider_preflight is not None:
         retrieval.audit = [{"operation": "preflight", "charged_attempts": ledger.retrieval_calls}]
     frontend_key = secret_tokens.token_urlsafe(24)
@@ -195,8 +196,9 @@ async def run_guarded(
                 "comparison_audit": comparison_audit,
                 "shared_resource_caps_enforced": limits.total_model_tokens is not None,
             }, secrets)
-    if settings.architecture == "mot_hop":
+    if settings.architecture == "mot_hop" or settings.corpus != "arxiv":
         outcome["citation_graph_keyed"] = bool(s2_key)
+    outcome["corpus"] = settings.corpus
     outcome.update(retrieval_policy_enforced=True, architecture=settings.architecture,
                    global_budget_enforced=limits.total_model_tokens is not None,
                    output_limit_enforced=settings.max_report_tokens is not None, overlay=manifest["version"])

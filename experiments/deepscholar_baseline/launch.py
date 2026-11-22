@@ -116,6 +116,10 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "ablation": "same router, tasks and backbone; all specialist workflows replaced with broad mapping",
             "fallback": "none; interrupted filter_rank or synthesis fails rather than substituting unranked sources",
             "quality_evaluation_performed": False,
+            "corpus": settings.corpus,
+            **({"evidence_access": "Semantic Scholar papers with abstracts (arXiv or not), for every arm's "
+                                   "search and for citation hops; no full-paper access"}
+               if settings.corpus == "semantic_scholar" else {}),
             **(hop_contract(settings) if settings.architecture == "mot_hop" else {}),
         } if isinstance(limits, MatchedLimits) else None),
     })
@@ -125,8 +129,11 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
 def hop_contract(settings):
     """Contract fields that differ for the citation-hop arm."""
     return {
-        "evidence_access": ("arXiv titles and abstracts; reference lists from the Semantic Scholar "
-                            "graph, cited papers' metadata from arXiv; no full-paper access"),
+        "evidence_access": (
+            "Semantic Scholar papers with abstracts for search and hops; reference lists from the "
+            "Semantic Scholar graph; no full-paper access" if settings.corpus == "semantic_scholar" else
+            "arXiv titles and abstracts; reference lists from the Semantic Scholar graph, cited "
+            "papers found on arXiv by linked id or verified title search; no full-paper access"),
         "delegation_bound": (f"round 1: at most {settings.seed_searches} search task(s), one query each; "
                              f"round 2: at most {settings.hop_actions} citation hop(s), one seed each; "
                              "no recursion"),
@@ -185,7 +192,9 @@ def main():
         request = Request.from_dict(json.loads((args.bundle / "request.json").read_text()))
         limits = load_limits(args.bundle / "limits.yaml")
         query = json.loads((args.bundle / "probe-query.json").read_text())["query"]
-        state = probe(request, limits, query, args.output, bundle_digest=sha(args.bundle / "freeze.json"))
+        corpus = Settings(**yaml.safe_load((args.bundle / "config.yaml").read_text())).corpus
+        state = probe(request, limits, query, args.output, bundle_digest=sha(args.bundle / "freeze.json"),
+                      corpus=corpus, s2_key=os.environ.get("S2_API_KEY") or None)
         print(json.dumps({"provider_preflight": state["status"], "charged_retrievals": state["resources"]["retrieval_calls"]}))
         return 0 if state["status"] == "completed" else 1
     else:
@@ -205,12 +214,12 @@ def main():
             api_base=args.backend,
         )
         limits = load_limits(args.bundle / "limits.yaml")
-        if (settings.architecture == "mot_hop" and not os.environ.get("S2_API_KEY")
+        if ((settings.architecture == "mot_hop" or settings.corpus != "arxiv") and not os.environ.get("S2_API_KEY")
                 and os.environ.get("DS_ALLOW_UNKEYED_S2") != "yes"):
             # Unkeyed Semantic Scholar requests share a global rate limit; a 429 mid-run is
             # terminal, so refuse before loading the runtime rather than after the GPU is busy,
             # unless the caller explicitly accepts that risk. outcome.json records which it was.
-            raise GuardError("mot_hop needs S2_API_KEY for citation-graph lookups "
+            raise GuardError("mot_hop and the wide corpus need S2_API_KEY for Semantic Scholar "
                              "(or DS_ALLOW_UNKEYED_S2=yes to accept the shared unkeyed rate limit)")
         from .provider_preflight import validate
         preflight = validate(json.loads(args.provider_preflight.read_text()), limits, sha(args.bundle / "freeze.json"))
@@ -219,7 +228,7 @@ def main():
             request, settings, limits, ROOT / "third_party/deepscholar-bench",
             ROOT / ".cache/deepscholar-overlays", args.output, tokenizer=tokenizer,
             model_key="local", tavily_key=os.environ.get("TAVILY_API_KEY"),
-            s2_key=os.environ.get("S2_API_KEY"),  # citation-graph lookups (mot_hop only)
+            s2_key=os.environ.get("S2_API_KEY"),  # citation graph (mot_hop) and wide-corpus search
             provider_preflight=preflight,
             profile=isinstance(limits, ObservationLimits),
         ))
