@@ -1,0 +1,8 @@
+# Declared 600k ceiling, accepted only for the OpenAlex corpus (see launch.freeze): its long
+# abstracts made filter/rank exceed 300k for three arms in matched-300k-openalex-v1.
+total_model_tokens: 600000
+context_tokens: 40960
+output_tokens: 4096
+synthesis_reserve_tokens: 25000
+model_calls: null
+retrieval_calls: null

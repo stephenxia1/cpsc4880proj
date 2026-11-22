@@ -1,0 +1,25 @@
+# Forced-chain variant of matched_openalex_mot_hop_d3.yaml: the router may follow only the eligible
+# seeds at the greatest hop depth, so each hop goes one link deeper whenever the previous
+# hop yielded a selected paper. Nothing else differs.
+architecture: mot_hop
+model: openai/Qwen/Qwen3-8B
+api_base: http://127.0.0.1:30002/v1
+search_mode: recursive
+max_tokens_per_call: 4096
+max_context_tokens: 40960
+enable_web_search: false
+search_steps: 2
+queries_per_step: 2
+results_per_query: 50
+final_sources: 30
+search_attempts: 1
+temperature: 0.0
+categorize_references: false
+generate_category_summary: false
+generate_insights: false
+max_report_tokens: 4096
+seed_searches: 1
+hop_actions: 3
+max_hop_depth: 3
+corpus: openalex
+hop_policy: deepest
