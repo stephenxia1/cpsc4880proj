@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import shutil
 
-from mot.policy import arxiv_id
+from mot.policy import normalize_url
 
 ARMS = ["deepscholar", "simple", "mot", "mot_no_specialization", "mot_hop_d1", "mot_hop_d2", "mot_hop_d3"]
 JUDGE_SHORT = {
@@ -23,7 +23,7 @@ JUDGE_SHORT = {
     "AtlaAI/Selene-1-Mini-Llama-3.1-8B": "selene-llama31-8b",
     "mistralai/Mistral-Small-24B-Instruct-2501": "mistral-small-24b",
 }
-ARXIV_LINK = re.compile(r"https?://(?:www\.)?arxiv\.org/abs/[^\s)\]>\"']+")
+URL_LINK = re.compile(r"https?://[^\s)\]>\"']+")
 
 
 def _json(path):
@@ -48,9 +48,11 @@ def run_metrics(run):
     sources = _json(run / "sources.json")
     pool = run / "comparison-source-pool.RESTRICTED.json"
     events = [e for e in resources["events"] if e.get("kind") == "model" and e.get("status") == "completed"]
-    links = ARXIV_LINK.findall(intro)
-    cited = {arxiv_id(link) for link in links} - {None}
-    final_ids = {arxiv_id(str(s.get("url", ""))) for s in sources} - {None}
+    # Any source link counts (wide-corpus answers cite DOI and Semantic Scholar URLs too);
+    # normalize_url maps every arXiv abs/pdf/version link to one key.
+    links = URL_LINK.findall(intro)
+    cited = {normalize_url(link.rstrip(".,;")) for link in links} - {""}
+    final_ids = {normalize_url(str(s.get("url", ""))) for s in sources} - {""}
     audit = metrics.get("comparison_audit", [])
     row = {
         "architecture": outcome.get("architecture"), "result_directory": run.name,
@@ -130,9 +132,9 @@ def summarize(sweep, output, report=None, jobs=None):
         "judges": {m: {"revision": s["protocol"]["revision"], "rubric_sha256": s["protocol"]["rubric_sha256"]}
                    for m, s in judges.items()},
         "metric_definitions": {
-            "explicit_url_citations": "arXiv abstract links in intro.md",
-            "unique_cited_arxiv_ids": "distinct arXiv ids among those links",
-            "uncited_outside_final": "cited arXiv ids not among the final sources",
+            "explicit_url_citations": "source links (any URL) in intro.md",
+            "unique_cited_arxiv_ids": "distinct cited sources among those links (normalized URLs; name kept for v1-v3 compatibility)",
+            "uncited_outside_final": "cited sources not among the final sources",
             "acquired_source_count": "papers admitted to the shared pool before filtering",
             "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
             "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
