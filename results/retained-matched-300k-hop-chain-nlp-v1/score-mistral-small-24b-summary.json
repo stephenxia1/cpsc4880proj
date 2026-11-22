@@ -1,0 +1,265 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 7,
+    "rubric_sha256": "b9a9addebc179900ca7a985d3f6052cf889bb37570ccc5391e637ee156927bbd",
+    "original_id": "237353268-s8",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "52581b5cb6812423e45e18b2c698244bf22044a46d1b0152946543ab7bbcf6fc",
+    "arms": [
+      "mot_hop_d1_r1",
+      "mot_hop_d2_r1",
+      "mot_hop_d3_r1",
+      "mot_hop_chain_d2_r1",
+      "mot_hop_chain_d3_r1",
+      "mot_search1_r1",
+      "mot_hop_d1_r2",
+      "mot_hop_d2_r2",
+      "mot_hop_d3_r2",
+      "mot_hop_chain_d2_r2",
+      "mot_hop_chain_d3_r2",
+      "mot_search1_r2",
+      "mot_hop_d1_r3",
+      "mot_hop_d2_r3",
+      "mot_hop_d3_r3",
+      "mot_hop_chain_d2_r3",
+      "mot_hop_chain_d3_r3",
+      "mot_search1_r3"
+    ],
+    "answer_sha256": {
+      "mot_hop_d1_r1": "32922ad5c34d65fb25862b03f66a7bfc0355c303e5d7240876cb618355d1d6ea",
+      "mot_hop_d2_r1": "916de0a8e75596332522952387253e6adcb866ec5faf21cd2623bc44636e30da",
+      "mot_hop_d3_r1": "c064f45f25363bd3bdeb32db1433ddb53579ac7fd27ead5078effd0b2d36123c",
+      "mot_hop_chain_d2_r1": "a32f1846720121370f871d19877fda8ca215e5cacf65bf3e4406cc3f6ec5047e",
+      "mot_hop_chain_d3_r1": "6f9d4b06672fd7265d7cff5970f1da2d093b48e66a69a243ed7e2df5ad05252f",
+      "mot_search1_r1": "a87a5b6f2d007954f76734e1d1d41c5653e6fedd8d3eb3eb59f89b455345a108",
+      "mot_hop_d1_r2": "0e7fb4000a89d9c5de761f871d6e77d409a816b4703c2df8149e0123bc33be77",
+      "mot_hop_d2_r2": "04527f5088c1d10fa11ec1c937776b065129be7731a46054075544f03bd4bee9",
+      "mot_hop_d3_r2": "2ccf0a10abaca3c5b92ea58cb5a9f5eb9889c9c0f45223e84dd8af35e7683d67",
+      "mot_hop_chain_d2_r2": "92c6dad9c08cc7310845c26d69ee8df993a886dcffd1277e660c97206753d50a",
+      "mot_hop_chain_d3_r2": "f9fb7ebfb6d2be358d0566ada07486a0d8c947bcfbd4b0b5a1f6ce0a94bb30f2",
+      "mot_search1_r2": "698c45d68c3dbae1818ff93aef84e575798aa8d5e3a434031b75f998dd6acfb6",
+      "mot_hop_d1_r3": "f524d72fdf240925b18c8a8cebd9e815662d0f247fce8a25b06ec45a3279ddaf",
+      "mot_hop_d2_r3": "dd2311fcf9ea1c158685c1755e5f8c0ef5ef9e3210f683042a6ad96ac03dd837",
+      "mot_hop_d3_r3": "1f7de381d23c99c78cc34ea5644b7d9935f4a3c0fb4e5ea49a12c9d8123a23bb",
+      "mot_hop_chain_d2_r3": "ef07915fb187a36981d5d670921dbad88378f3ddc88af9637d14120979ddf3c2",
+      "mot_hop_chain_d3_r3": "298f14c79b03267bee3d63ec0b95aadba853b73ab4c6156ca7a5f0562769a45e",
+      "mot_search1_r3": "698c45d68c3dbae1818ff93aef84e575798aa8d5e3a434031b75f998dd6acfb6"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "mot_hop_d1_r1": {
+      "coverage_percent": 50.0,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 2,
+        "Moderately": 1,
+        "Mostly": 2,
+        "Completely": 1
+      }
+    },
+    "mot_hop_d2_r1": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 1
+      }
+    },
+    "mot_hop_d3_r1": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 1
+      }
+    },
+    "mot_hop_chain_d2_r1": {
+      "coverage_percent": 50.0,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 3,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_chain_d3_r1": {
+      "coverage_percent": 60.71428571428571,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 1,
+        "Mostly": 3,
+        "Completely": 1
+      }
+    },
+    "mot_search1_r1": {
+      "coverage_percent": 46.42857142857143,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_d1_r2": {
+      "coverage_percent": 53.57142857142857,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 1,
+        "Mostly": 2,
+        "Completely": 1
+      }
+    },
+    "mot_hop_d2_r2": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 1
+      }
+    },
+    "mot_hop_d3_r2": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 1,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_hop_chain_d2_r2": {
+      "coverage_percent": 50.0,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 3,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_chain_d3_r2": {
+      "coverage_percent": 42.857142857142854,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 4,
+        "Moderately": 1,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_search1_r2": {
+      "coverage_percent": 46.42857142857143,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_d1_r3": {
+      "coverage_percent": 46.42857142857143,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_d2_r3": {
+      "coverage_percent": 50.0,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 1
+      }
+    },
+    "mot_hop_d3_r3": {
+      "coverage_percent": 50.0,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 1
+      }
+    },
+    "mot_hop_chain_d2_r3": {
+      "coverage_percent": 42.857142857142854,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 4,
+        "Moderately": 1,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_chain_d3_r3": {
+      "coverage_percent": 32.142857142857146,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 6,
+        "Moderately": 0,
+        "Mostly": 1,
+        "Completely": 0
+      }
+    },
+    "mot_search1_r3": {
+      "coverage_percent": 46.42857142857143,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    }
+  },
+  "model_calls": 18,
+  "prompt_tokens": 23014,
+  "completion_tokens": 461
+}
