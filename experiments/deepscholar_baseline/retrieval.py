@@ -519,11 +519,21 @@ class Retrieval:
         record.update(seed_in_citation_graph=found, references_returned=len(refs),
                       references_truncated=len(refs) > OA_REFERENCE_LIMIT)
         works = []
-        if ids:
-            response = self._get(OA_WORKS, params=self._oa_params(
-                filter="openalex:" + "|".join(ids), select=OA_SELECT, **{"per-page": len(ids)}))
+        # Two documented spellings of the id filter: if the first is rejected (400) or finds
+        # nothing for a non-empty list, the second is tried once. The audit records which won.
+        for form in ("openalex", "ids.openalex") if ids else ():
+            try:
+                response = self._get(OA_WORKS, params=self._oa_params(
+                    filter=f"{form}:" + "|".join(ids), select=OA_SELECT, **{"per-page": len(ids)}))
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code == 400 and form == "openalex":
+                    continue
+                raise
             by_id = {str(w.get("id", "")).rsplit("/", 1)[-1]: w for w in response.json().get("results") or []}
             works = [by_id[i] for i in ids if i in by_id]  # reference-list order
+            record["id_filter"] = form
+            if works:
+                break
         return self._admit_cited([self._oa_row(w) for w in works], seed_key, depth, K, record)
 
     def _admit_cited(self, rows, seed_key, depth, K, record):

@@ -182,3 +182,25 @@ def test_frozen_openalex_release_records_the_corpus(tmp_path):
                       CONFIGS / "matched_300k.yaml", tmp_path / "bundle")["comparison_contract"]
     assert contract["corpus"] == "openalex"
     assert contract["evidence_access"].startswith("OpenAlex papers with abstracts")
+
+
+def test_hop_falls_back_to_the_other_id_filter_spelling():
+    cited = [work("W7", "Cited", "cited words", doi="10.1016/j.y.2018.3")]
+    class Picky(OpenAlex):
+        def __call__(self, request):
+            f = request.url.params.get("filter", "")
+            if f.startswith("openalex:"):
+                self.requests.append(request)
+                return httpx.Response(400, json={"error": "Invalid query parameters"})
+            if f.startswith("ids.openalex:"):
+                self.requests.append(request)
+                ids = f.removeprefix("ids.openalex:").split("|")
+                return httpx.Response(200, json={"results": [self.works[i] for i in ids if i in self.works]})
+            return super().__call__(request)
+    provider = Picky([work("W3", "Seed", "seed words", doi="10.1016/j.x.2020.1", refs=["W7"])], cited)
+    retrieval, ledger = adapter(provider)
+    retrieval.search("ARXIV", "seed", 50)
+    frame = retrieval.citation_hop("https://doi.org/10.1016/j.x.2020.1", max_depth=1)
+    assert frame["link"].tolist() == ["https://doi.org/10.1016/j.y.2018.3"]
+    assert retrieval.audit[-1]["id_filter"] == "ids.openalex" and ledger.fatal is None
+
