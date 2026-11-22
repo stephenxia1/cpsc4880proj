@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 7,
+    "rubric_sha256": "b9a9addebc179900ca7a985d3f6052cf889bb37570ccc5391e637ee156927bbd",
+    "original_id": "237353268-s8",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "52581b5cb6812423e45e18b2c698244bf22044a46d1b0152946543ab7bbcf6fc",
+    "arms": [
+      "mot_no_specialization",
+      "mot_hop_d1",
+      "mot_hop_d3"
+    ],
+    "answer_sha256": {
+      "mot_no_specialization": "5f3577a1c35652a028713c51526c8ed9d4702e2b1a7390744fedc24f009d06c8",
+      "mot_hop_d1": "f4cb47e2c46dc31e4959f7801b934d1a9054cf88f569d55f670b210cf1b26db1",
+      "mot_hop_d3": "c45d1c87c5459e615ccf2554aa568bdc02de6e517f86ecb9292da233588ee928"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "mot_no_specialization": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 1,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_hop_d1": {
+      "coverage_percent": 46.42857142857143,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 3,
+        "Moderately": 2,
+        "Mostly": 2,
+        "Completely": 0
+      }
+    },
+    "mot_hop_d3": {
+      "coverage_percent": 57.14285714285714,
+      "rubric_items": 7,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 1,
+        "Mostly": 4,
+        "Completely": 0
+      }
+    }
+  },
+  "model_calls": 3,
+  "prompt_tokens": 3685,
+  "completion_tokens": 75
+}
