@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 8,
+    "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d",
+    "original_id": "174539435612738909-s4",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "52581b5cb6812423e45e18b2c698244bf22044a46d1b0152946543ab7bbcf6fc",
+    "arms": [
+      "mot_hop_d3"
+    ],
+    "answer_sha256": {
+      "mot_hop_d3": "ac7e420339859761184ca6396f114536cecb59de08cc598c8644891308be0258"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "mot_hop_d3": {
+      "coverage_percent": 78.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 1,
+        "Moderately": 0,
+        "Mostly": 0,
+        "Completely": 6
+      }
+    }
+  },
+  "model_calls": 1,
+  "prompt_tokens": 1170,
+  "completion_tokens": 26
+}

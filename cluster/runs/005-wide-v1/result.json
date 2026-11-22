@@ -1,0 +1,9 @@
+{
+  "request": "005-wide-v1",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "3e114088c7c22629f04d29c34b57dd8005792e9a",
+  "finished": "2026-11-22T05:34:24.490977+00:00"
+}

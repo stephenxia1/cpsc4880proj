@@ -1,0 +1,299 @@
+{
+  "reference_id": "matched-300k-wide-v1-single-development-case",
+  "scope": "One approved ResearchQA development case (example 9968f52a0b54b78fa1d43048a1d5a70f); all seven arms regenerated at one commit on the same allocation type. Not a benchmark average or quality evaluation.",
+  "example_id": "9968f52a0b54b78fa1d43048a1d5a70f",
+  "original_id": "174539435612738909-s4",
+  "model": "Qwen/Qwen3-8B",
+  "total_model_token_ceiling": 300000,
+  "synthesis_reserve_tokens": 25000,
+  "acquisition_actions_per_arm": 4,
+  "runs": [
+    {
+      "arm": "deepscholar",
+      "architecture": "deepscholar",
+      "status": "failed",
+      "error": "BadRequestError: litellm.BadRequestError: OpenAIException - GuardError"
+    },
+    {
+      "arm": "simple",
+      "architecture": "simple",
+      "status": "failed",
+      "error": "ProviderUnavailable: Provider unavailable: semantic_scholar (429)"
+    },
+    {
+      "arm": "mot",
+      "architecture": "mot",
+      "status": "failed",
+      "error": null
+    },
+    {
+      "arm": "mot_no_specialization",
+      "architecture": "mot_no_specialization",
+      "status": "failed",
+      "error": "GuardError: Provider unavailable: semantic_scholar (429)"
+    },
+    {
+      "arm": "mot_hop_d1",
+      "architecture": "mot_hop_d1",
+      "status": "failed",
+      "error": null
+    },
+    {
+      "arm": "mot_hop_d2",
+      "architecture": "mot_hop_d2",
+      "status": "failed",
+      "error": null
+    },
+    {
+      "arm": "mot_hop_d3",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_d3-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 235296,
+      "completion_tokens": 13107,
+      "total_tokens": 248403,
+      "model_calls": 311,
+      "retrieval_calls": 9,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 67.23454970959574,
+      "stage_tokens": {
+        "search": 45899,
+        "filter_rank": 191007,
+        "synthesis": 11497,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 67,
+      "final_source_count": 30,
+      "word_count": 457,
+      "explicit_url_citations": 0,
+      "unique_cited_arxiv_ids": 0,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 3,
+        "hops_executed": 3,
+        "max_depth_reached": 1,
+        "pool_depth_counts": {
+          "0": 37,
+          "1": 30
+        },
+        "final_source_depth_counts": {
+          "0": 24,
+          "1": 6
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "contrast",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 18,
+            "selected_sources": 7
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 0,
+            "selected_sources": 0
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 12,
+            "selected_sources": 6
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34184330",
+      "gpu_allocation": "00:02:38",
+      "coverage_qwen3_8b_percent": 78.125,
+      "coverage_phi4_percent": 65.625,
+      "coverage_selene_llama31_8b_percent": 87.5,
+      "coverage_mistral_small_24b_percent": 75.0
+    }
+  ],
+  "judges": {
+    "Qwen/Qwen3-8B": {
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d"
+    },
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d"
+    },
+    "AtlaAI/Selene-1-Mini-Llama-3.1-8B": {
+      "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+      "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d"
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d"
+    }
+  },
+  "metric_definitions": {
+    "explicit_url_citations": "arXiv abstract links in intro.md",
+    "unique_cited_arxiv_ids": "distinct arXiv ids among those links",
+    "uncited_outside_final": "cited arXiv ids not among the final sources",
+    "acquired_source_count": "papers admitted to the shared pool before filtering",
+    "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
+    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank"
+  },
+  "caveats": [
+    "Single question, single replicate; one rubric step moves coverage by 100/(4*items) points.",
+    "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
+    "Local open-weight judges; not comparable to published GPT-judge scores.",
+    "Structural citation counts do not establish factual citation support."
+  ],
+  "jobs": [
+    {
+      "kind": "generate",
+      "name": "deepscholar",
+      "attempt": 1,
+      "job_id": "34174992",
+      "output": "results/matched-300k-wide-v1/deepscholar-a1",
+      "state": "FAILED",
+      "elapsed": "00:08:27",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "generate",
+      "name": "deepscholar",
+      "attempt": 2,
+      "job_id": "34176485",
+      "output": "results/matched-300k-wide-v1/deepscholar-a2",
+      "state": "FAILED",
+      "elapsed": "00:04:18",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "simple",
+      "attempt": 1,
+      "job_id": "34177249",
+      "output": "results/matched-300k-wide-v1/simple-a1",
+      "state": "FAILED",
+      "elapsed": "00:07:41",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "simple",
+      "attempt": 2,
+      "job_id": "34179372",
+      "output": "results/matched-300k-wide-v1/simple-a2",
+      "state": "FAILED",
+      "elapsed": "00:04:21",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot",
+      "attempt": 1,
+      "job_id": "34179926",
+      "output": "results/matched-300k-wide-v1/mot-a1",
+      "state": "FAILED",
+      "elapsed": "00:04:18",
+      "node": "a1112u17n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_no_specialization",
+      "attempt": 1,
+      "job_id": "34180472",
+      "output": "results/matched-300k-wide-v1/mot_no_specialization-a1",
+      "state": "FAILED",
+      "elapsed": "00:06:13",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_no_specialization",
+      "attempt": 2,
+      "job_id": "34182565",
+      "output": "results/matched-300k-wide-v1/mot_no_specialization-a2",
+      "state": "FAILED",
+      "elapsed": "00:05:11",
+      "node": "a1112u17n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1",
+      "attempt": 1,
+      "job_id": "34183155",
+      "output": "results/matched-300k-wide-v1/mot_hop_d1-a1",
+      "state": "FAILED",
+      "elapsed": "00:04:18",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d2",
+      "attempt": 1,
+      "job_id": "34183831",
+      "output": "results/matched-300k-wide-v1/mot_hop_d2-a1",
+      "state": "FAILED",
+      "elapsed": "00:04:18",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d3",
+      "attempt": 1,
+      "job_id": "34184330",
+      "output": "results/matched-300k-wide-v1/mot_hop_d3-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:38",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "judge",
+      "name": "Qwen/Qwen3-8B",
+      "attempt": 1,
+      "job_id": "34184609",
+      "output": "results/matched-300k-wide-v1/score-Qwen__Qwen3-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:43",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34184842",
+      "output": "results/matched-300k-wide-v1/score-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:47",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "attempt": 1,
+      "job_id": "34185030",
+      "output": "results/matched-300k-wide-v1/score-AtlaAI__Selene-1-Mini-Llama-3.1-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:47",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34185198",
+      "output": "results/matched-300k-wide-v1/score-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:54",
+      "node": "a1112u05n01"
+    }
+  ]
+}
