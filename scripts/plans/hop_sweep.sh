@@ -170,10 +170,14 @@ for model in $JUDGES; do
 done
 
 # 4. Aggregate numbers only (no answers or traces) into the committed results folder.
+# v2 kept its results table at reports/citation-hop-depth-sweep-results.md; later sweeps each
+# get their own file so one sweep never overwrites another's.
+REPORT=reports/citation-hop-depth-sweep-results.md
+[ "$SWEEP" = matched-300k-hop-v2 ] || { mkdir -p reports/sweeps; REPORT="reports/sweeps/$SWEEP.md"; }
 "$PY" -m experiments.deepscholar_quality.summarize_sweep --sweep-dir "$OUT" --jobs "$JOBS" \
-  --output "results/retained-$SWEEP" --report reports/citation-hop-depth-sweep-results.md
+  --output "results/retained-$SWEEP" --report "$REPORT"
 if [ "${HOP_SWEEP_PUSH:-}" = 1 ]; then
-  git add "results/retained-$SWEEP" reports/citation-hop-depth-sweep-results.md
+  git add "results/retained-$SWEEP" "$REPORT"
   git commit -m "Record the citation-hop depth sweep results ($SWEEP)" && \
     GIT_TERMINAL_PROMPT=0 git push origin HEAD || log "commit/push failed; push results/retained-$SWEEP by hand"
 fi

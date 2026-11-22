@@ -38,10 +38,11 @@ TITLE_SIMILARITY_MIN = 0.9
 TITLE_YEARS_MAX_APART = 2
 ARXIV_ID = re.compile(r"[0-9]{4}\.[0-9]{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/[0-9]{7}")
 HOP_RESULTS_MAX = 50  # same per-action ceiling as an arXiv search
-# Semantic Scholar throttles bursts with 429s even for keyed clients. Unlike arXiv (where a 429
-# stays terminal), wait and retry a few times; every attempt is a charged, audited physical
-# attempt, and the total wait is bounded (about two minutes) before the 429 becomes terminal.
-S2_RATE_LIMIT_BACKOFF = (4, 8, 16, 32, 60)
+# Semantic Scholar throttles bursts with 429s even for keyed clients (from Bouchet on
+# 2026-11-22, a third to two thirds of requests spaced 4 s apart). Unlike arXiv (where a 429
+# stays terminal), wait and retry; every attempt is a charged, audited physical attempt, and
+# the total wait is bounded (about four minutes) before the 429 becomes terminal.
+S2_RATE_LIMIT_BACKOFF = (5, 10, 20, 40, 60, 60, 60)
 
 
 class _RateLimited(Exception):

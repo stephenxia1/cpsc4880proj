@@ -180,7 +180,7 @@ def test_transient_citation_graph_429s_are_retried_with_backoff():
                                 sleep=waits.append)
     retrieval.search("ARXIV", "opaque", 50)
     assert len(retrieval.citation_hop(SEED, max_depth=1)) == 1
-    assert waits == [4.0, 8.0] and ledger.fatal is None
+    assert waits == [5.0, 10.0] and ledger.fatal is None
     assert ledger.acquisition_queries == 2  # one hop, however many physical attempts
     kinds = [e["kind"] for e in ledger.events]
     assert kinds.count("citation_graph") == 3 and kinds.count("provider_rate_limit_retry") == 2
@@ -205,9 +205,9 @@ def test_persistent_citation_graph_429_becomes_terminal():
     retrieval.search("ARXIV", "opaque", 50)
     with pytest.raises(ProviderUnavailable):
         retrieval.citation_hop(SEED, max_depth=1)
-    assert waits == [4.0, 8.0, 16.0, 32.0, 60.0]
+    assert waits == [5.0, 10.0, 20.0, 40.0, 60.0, 60.0, 60.0]
     assert ledger.fatal.startswith("Provider unavailable: semantic_scholar (429)")
-    assert [e["kind"] for e in ledger.events].count("citation_graph") == 6
+    assert [e["kind"] for e in ledger.events].count("citation_graph") == 8
 
 
 def test_arxiv_429_stays_terminal_without_waiting():

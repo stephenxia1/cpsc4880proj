@@ -47,7 +47,7 @@ def validate(state, limits, bundle_digest):
     resources = state["resources"]
     if (resources["limits"] != asdict(limits) or resources["model_calls"] != 0
             # One search, plus a timeout retry (arXiv) or rate-limit retries (Semantic Scholar).
-            or not 1 <= resources["retrieval_calls"] <= 7 or resources["charged_tokens"] != 0
+            or not 1 <= resources["retrieval_calls"] <= 9 or resources["charged_tokens"] != 0
             or resources["fatal"] is not None):
         raise GuardError("Invalid provider preflight accounting")
     return state
