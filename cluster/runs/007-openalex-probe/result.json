@@ -1,0 +1,9 @@
+{
+  "request": "007-openalex-probe",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "0587ff44b678080783ab01b25609b785680f935c",
+  "finished": "2026-11-22T06:31:22.342747+00:00"
+}

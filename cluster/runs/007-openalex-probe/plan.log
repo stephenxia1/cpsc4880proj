@@ -1,0 +1,9 @@
+11-22 01:31 plan scripts/plans/openalex_probe.sh
+OPENALEX_API_KEY in .env: yes
+search: HTTP 200
+search results: 50; with references: 49
+seed W2423652313: 12 refs | openalex: HTTP 200, 12 found, 0 with abstract | ids.openalex: HTTP 200, 12 found, 0 with abstract
+seed W4415717786: 53 refs | openalex: HTTP 200, 53 found, 18 with abstract | ids.openalex: HTTP 200, 53 found, 18 with abstract
+seed W3193729219: 30 refs | openalex: HTTP 200, 30 found, 6 with abstract | ids.openalex: HTTP 200, 30 found, 6 with abstract
+11-22 01:31 openalex probe done
+11-22 01:31 plan done
