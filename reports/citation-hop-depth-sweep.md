@@ -226,6 +226,25 @@ question cannot answer it because its literature is mostly off arXiv.
 3. **Replicate:** use several development questions, and at least two judge passes per
    answer, before treating any one-to-two-step coverage difference as real.
 
+### Would finding cited papers by title help?
+
+Hops admit a cited paper only when Semantic Scholar links it to an arXiv ID. If many cited
+papers were on arXiv without that link, searching arXiv by title would recover them. Tested on
+the references of the same 12 top search results (2026-11-22):
+
+- **The title search works.** It recovered 40 of 41 references whose arXiv IDs were already
+  known (this question's 11, plus the control paper's).
+- **But it found nothing genuinely new here.** Of the 355 references without an arXiv ID, only
+  one title matched (similarity ≥ 0.9), and that was a 2021 paper by different authors reusing
+  the title of a 2019 *Nature Energy* article: a false positive.
+- **This question's references really are off arXiv.** They are mostly in engineering
+  journals (*Applied Thermal Engineering*, *Energy*, *IEEE Transactions on Vehicular
+  Technology*, *Journal of Energy Storage*).
+
+Resolving references by title would not change this sweep. It could still be a fallback on
+literatures where Semantic Scholar misses arXiv links, but only with an author and year check,
+since titles alone collide.
+
 ### Process notes
 
 - **Semantic Scholar throttling:** the key was throttled (429) in v1. In v2, the bounded
