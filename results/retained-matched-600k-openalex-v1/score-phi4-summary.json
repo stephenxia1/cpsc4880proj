@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "microsoft/phi-4",
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 8,
+    "rubric_sha256": "250cfe8da81ba7ba484bb32276908014630aa27303abfde31f8ea6262735539d",
+    "original_id": "174539435612738909-s4",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "52581b5cb6812423e45e18b2c698244bf22044a46d1b0152946543ab7bbcf6fc",
+    "arms": [
+      "deepscholar",
+      "simple",
+      "mot",
+      "mot_no_specialization",
+      "mot_hop_d1",
+      "mot_hop_d2",
+      "mot_hop_d3"
+    ],
+    "answer_sha256": {
+      "deepscholar": "292478a138ce638a417753b3f45932e3946ebd6c502e17743dc43db6050d506a",
+      "simple": "f183ab7d050f95ced0594bb12ca65660587d7b167e8b29576771198d5efa97fe",
+      "mot": "0afaf9a19b4e29cd4d8d63015823307f8b1af9169350e29dd0180f1d440f6586",
+      "mot_no_specialization": "335b82fcdd13ab2e886b2931b4a850d3b54706fd05d5b4b2e1f1731ebe5fa05f",
+      "mot_hop_d1": "2167166ec3e8732844f0cdc33f27be6e30b0fb9ab9dc3de822916a6d6a36fa78",
+      "mot_hop_d2": "ad3af23f01173bb732bc0c90eaa43b36e766de7b2cd1caa7550073bda8c1b7d4",
+      "mot_hop_d3": "70114eff1916192ba0aac7d6ef83248121300344e6718b452f07360d4aa69f02"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "deepscholar": {
+      "coverage_percent": 75.0,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 1,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 4
+      }
+    },
+    "simple": {
+      "coverage_percent": 75.0,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 0,
+        "Moderately": 3,
+        "Mostly": 2,
+        "Completely": 3
+      }
+    },
+    "mot": {
+      "coverage_percent": 59.375,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 2,
+        "Moderately": 3,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_no_specialization": {
+      "coverage_percent": 75.0,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 1,
+        "Moderately": 1,
+        "Mostly": 3,
+        "Completely": 3
+      }
+    },
+    "mot_hop_d1": {
+      "coverage_percent": 68.75,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 1,
+        "Moderately": 1,
+        "Mostly": 1,
+        "Completely": 4
+      }
+    },
+    "mot_hop_d2": {
+      "coverage_percent": 62.5,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 0,
+        "Barely": 1,
+        "Moderately": 4,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_hop_d3": {
+      "coverage_percent": 65.625,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 1,
+        "Moderately": 1,
+        "Mostly": 2,
+        "Completely": 3
+      }
+    }
+  },
+  "model_calls": 7,
+  "prompt_tokens": 8265,
+  "completion_tokens": 1620
+}
