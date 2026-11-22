@@ -1,7 +1,10 @@
 # Citation-Hop Depth Sweep (`matched-300k-hop-v2`): Design
 
 **Status:** complete. The v2 sweep (2026-11-21) finished all seven arms on Bouchet, and all
-four local judges scored them; results and findings are in section 8. In the v1 attempt the
+four local judges scored them; results and findings are in section 8. Section 9 adds an
+arXiv-heavy question and wider corpora. Section 10 makes depth a real variable with a forced
+chain, adds a one-search control and three replicates per arm, and gives the answer to the
+depth question: beyond one link, depth adds little evidence and no measurable coverage. In the v1 attempt the
 baselines completed but every hop run stopped on Semantic Scholar rate limits (section 7).
 The raw tables are generated into
 [`citation-hop-depth-sweep-results.md`](./citation-hop-depth-sweep-results.md) by
@@ -407,3 +410,187 @@ Notes:
    questions. The observed 13-point run-to-run spread swamps most single-run differences.
 3. **Separate "fewer searches" from "hops".** Add a one-search, no-hop control. It matters most
    on OpenAlex, where the hop arms' lower cost may simply come from ranking smaller pools.
+
+Section 10 carries out all three.
+
+## 10. Depth as a variable: forced chain, one-search control, replicates (2026-11-22)
+
+This section runs the three next steps of section 9.5:
+- **Depth was not really varied.** The router almost never chose a deeper seed.
+- **Single runs moved by up to 13 points.**
+- **Cost was unexplained.** The hop arms' lower cost on OpenAlex might come only from ranking
+  smaller pools.
+
+Both follow-up questions were rerun with a forced-chain policy, a one-search control and three
+replicates per arm. Per-run tables:
+- [`matched-300k-hop-chain-nlp-v1`](./sweeps/matched-300k-hop-chain-nlp-v1.md)
+- [`matched-600k-hop-chain-openalex-v1`](./sweeps/matched-600k-hop-chain-openalex-v1.md)
+
+All 36 runs completed on the first attempt, and all four judges scored every run.
+
+### 10.1 What changed
+
+- **Forced chain (`hop_policy: deepest`).**
+  - Each hop is offered only the eligible seeds at the greatest hop depth reached so far.
+  - A seed is eligible if a specialist selected it, it has not been followed yet, and it is
+    below `max_hop_depth`.
+  - So whenever the previous hop yielded a selected paper, the chain goes one level deeper.
+  - Only the list of seeds offered differs. The prompt, budgets and everything else match the
+    router arms.
+  - The default policy (`router`) offers every eligible seed, as before.
+- **One-search control (`mot_search1`).**
+  - One search and no hops: `hop_actions = max_hop_depth = 0`, and the second round is skipped.
+  - It measures what the first round alone yields and costs.
+- **Replicates.**
+  - Each arm ran three times (`<arm>_r1..r3`), interleaved by replicate, from the same frozen
+    bundle.
+  - Decoding is at temperature 0, so replicates differ only through serving and provider
+    nondeterminism.
+- **Arms.** Every hop arm runs one search, then three hops (`seed_searches: 1, hop_actions: 3`):
+  - router, depth limits 1, 2 and 3 (`mot_hop_d1/d2/d3`);
+  - forced chain, depth limits 2 and 3 (`mot_hop_chain_d2/d3`);
+  - the control, `mot_search1`.
+- **Token ceiling.** 300k on the arXiv corpus and 600k on OpenAlex, shared by every arm as
+  before.
+
+### 10.2 Results
+
+Values are means over three replicates. The 4-judge mean shows the lowest and highest
+replicate in parentheses. The last column leaves out Selene, for the reason given in 10.3
+finding 5.
+
+**Neuron-ablation question, arXiv corpus, 300k:**
+
+| Arm | Policy | Tokens | Pool → final | Final from hops | Deepest reached | Qwen3-8B | Phi-4 | Selene | Mistral | 4-judge mean (range) | 3-judge mean, no Selene |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| mot_hop_d1 | router | 165,339 | 130 → 18 | 15.3 | 1, 1, 1 | 75.00 | 36.90 | 48.81 | 50.00 | 52.68 (49.1–55.4) | 53.97 |
+| mot_hop_d2 | router | 173,465 | 130 → 20 | 16.3 | 1, 1, 1 | 66.67 | 35.71 | 39.29 | 54.76 | 49.11 (43.8–52.7) | 52.38 |
+| mot_hop_d3 | router | 168,839 | 130 → 20 | 17.0 | 1, 1, 1 | 63.10 | 44.05 | 50.00 | 54.76 | 52.98 (45.5–57.1) | 53.97 |
+| mot_hop_chain_d2 | deepest | 179,000 | 127 → 21 | 17.7 | 2, 2, 2 | 72.62 | 50.00 | 42.86 | 47.62 | 53.27 (50.9–55.4) | 56.75 |
+| mot_hop_chain_d3 | deepest | 116,430 | 105 → 8 | 4.3 | 3, 3, 3 | 60.71 | 38.10 | 69.05 | 45.24 | 53.27 (42.9–58.9) | 48.02 |
+| mot_search1 | none | 44,069 | 49 → 3 | – | 0, 0, 0 | 58.33 | 28.57 | 71.43 | 46.43 | 51.19 (50.0–52.7) | 44.44 |
+
+**Battery question, OpenAlex corpus, 600k:**
+
+| Arm | Policy | Tokens | Pool → final | Final from hops | Deepest reached | Qwen3-8B | Phi-4 | Selene | Mistral | 4-judge mean (range) | 3-judge mean, no Selene |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| mot_hop_d1 | router | 233,152 | 77 → 30 | 4.3 | 1, 1, 1 | 91.67 | 67.71 | 92.71 | 80.21 | 83.07 (76.6–89.1) | 79.86 |
+| mot_hop_d2 | router | 237,578 | 73 → 30 | 4.0 | 1, 2, 1 | 88.54 | 63.54 | 83.33 | 69.79 | 76.30 (72.7–82.0) | 73.96 |
+| mot_hop_d3 | router | 221,038 | 78 → 30 | 3.3 | 1, 1, 1 | 94.79 | 65.62 | 85.42 | 76.04 | 80.47 (76.6–85.2) | 78.82 |
+| mot_hop_chain_d2 | deepest | 241,039 | 89 → 30 | 3.0 | 2, 2, 2 | 91.67 | 67.71 | 89.58 | 77.08 | 81.51 (78.1–83.6) | 78.82 |
+| mot_hop_chain_d3 | deepest | 228,609 | 82 → 30 | 3.3 | 3, 3, 3 | 94.79 | 62.50 | 93.75 | 79.17 | 82.55 (82.0–83.6) | 78.82 |
+| mot_search1 | none | 168,482 | 50 → 30 | – | 0, 0, 0 | 93.75 | 64.58 | 93.75 | 76.04 | 82.03 (79.7–84.4) | 78.12 |
+
+**Where the evidence came from, by hop depth:**
+
+| Question | Arm | Runs | Pool per depth | Final sources per depth |
+|---|---|---|---|---|
+| NLP | router d1–d3 | all 9 | d0: 49, d1: 81 | d0: 3–4, d1: 14–18 |
+| NLP | chain_d2 | r1, r2 | d0: 49, d1: 22, d2: 75 | d0: 3–4, d1: 2–3, d2: 22–23 |
+| NLP | chain_d2 | r3 | d0: 49, d1: 22, d2: 17 | d0: 3, d1: 3, d2: 0 |
+| NLP | chain_d3 | r1 | d0: 49, d1: 22, d2: 29, d3: 19 | d0: 3, d1: 3, d2: 0, d3: 2 |
+| NLP | chain_d3 | r2, r3 | d0: 49, d1: 22, d2: 16, d3: 11 | d0: 3–4, d1: 4, deeper: 0 |
+| OpenAlex | router d1–d3 | 8 of 9 | d0: 50, d1: 21–39 | d0: 24–28, d1: 2–6 |
+| OpenAlex | router d2 | r2 | d0: 50, d1: 17, d2: 10 | d0: 26, d1: 4, d2: 0 |
+| OpenAlex | chain_d2 | all 3 | d0: 50, d1: 18, d2: 16–32 | d0: 27, d1: 2, d2: 1 |
+| OpenAlex | chain_d3 | all 3 | d0: 50, d1: 18, d2: 8, d3: 2–15 | d0: 26–27, d1: 2, d2: 1–2, d3: 0 |
+
+**Where the tokens went.** Means per arm. Filter/rank is the stage that screens and ranks the
+candidate pool. The four-search rows are single runs from earlier sweeps of the same questions
+(`matched-300k-hop-nlp-v3`, `matched-600k-openalex-v1`):
+
+| Question | Arm | Pool | Search stage | Filter/rank | Filter/rank per candidate | Total |
+|---|---|---:|---:|---:|---:|---:|
+| NLP | mot_search1 | 49 | 16.5k | 25.2k | 0.51k | 44.1k |
+| NLP | router hop arms | 130 | 58–62k | 100–104k | 0.77–0.80k | 165–173k |
+| NLP | mot_hop_chain_d2 | 127 | 64.9k | 106.2k | 0.84k | 179.0k |
+| NLP | mot_hop_chain_d3 | 105 | 53.4k | 58.6k | 0.56k | 116.4k |
+| NLP | deepscholar (four searches) | 117 | 60.9k | 65.4k | 0.56k | 131.1k |
+| NLP | mot (four searches) | 147 | 79.4k | 73.8k | 0.50k | 156.6k |
+| OpenAlex | mot_search1 | 50 | 20.0k | 136.8k | 2.74k | 168.5k |
+| OpenAlex | hop arms (all five) | 73–89 | 45–52k | 161–180k | 1.98–2.47k | 221–241k |
+| OpenAlex | deepscholar (four searches) | 111 | 80.5k | 223.4k | 2.01k | 316.7k |
+| OpenAlex | mot (four searches) | 150 | 92.7k | 284.5k | 1.90k | 391.1k |
+| OpenAlex | mot_no_specialization (four searches) | 139 | 83.0k | 363.8k | 2.62k | 459.6k |
+
+### 10.3 Findings
+
+1. **The forced chain makes depth a real variable. The router does not.**
+   - The chain reached its depth limit in 12 of 12 runs (depth 2 six times, depth 3 six times).
+   - The router went past depth 1 in 1 of the 12 runs that allowed it (OpenAlex `mot_hop_d2_r2`).
+   - Adding the 12 runs counted in 9.4, the router has chosen a deeper seed in 3 of 24 runs
+     that allowed one.
+2. **Deeper links yield little evidence.** Reference lists two and three links from a search
+   result are smaller, and the specialists keep few of their papers.
+   - NLP: the depth-2 chain added 22–23 final sources at depth 2 in two runs and none in the
+     third. The depth-3 chain ended with 7–8 final sources in total, 0–2 of them from depth 3.
+   - OpenAlex: depths 2 and 3 together gave 1–2 of the 30 final sources in every chain run.
+     Depth 3 gave none.
+   - What a chain yields depends on the paper it commits to. Within each question, all six
+     chain runs took the same first hop (a pool of 22 papers on NLP, 18 on OpenAlex) and
+     diverged only after that.
+3. **No arm's coverage stands out beyond replicate spread, the one-search control included.**
+   - Four-judge means: 49.1–53.3 on NLP, with the control at 51.2; 76.3–83.1 on OpenAlex,
+     with the control at 82.0.
+   - The same arm's replicates span up to 16 points (NLP `mot_hop_chain_d3`, 42.9–58.9) and
+     12.5 points (OpenAlex `mot_hop_d1`).
+   - Maximum depth has no consistent direction on either question, whether comparing router
+     d1, d2 and d3 or chain d2 and d3.
+4. **The hop arms' lower cost on OpenAlex comes from smaller pools, not from cheaper papers.**
+   - Per candidate, the hop arms filter and rank at the same rate as the four-search arms:
+     about 2.0–2.5k tokens per paper against 1.9–2.6k.
+   - They are cheaper because three hops add 23–39 papers with abstracts, where three more
+     searches add 60–100. Their search stage is also smaller (45–52k against 80–93k).
+   - Total tokens track pool size: r = 0.98 over the 18 NLP runs and 0.93 over all
+     non-`simple` OpenAlex runs.
+   - The one-search control matches the hop arms' coverage at 168k tokens on OpenAlex. That is
+     72% of the hop arms' cost and 37–53% of the four-search arms'. On NLP it costs 44k, about
+     a quarter of the hop arms.
+   - On arXiv, hop-found papers cost more per candidate than search results (0.77–0.84k against
+     0.50–0.56k), because more of them pass the filter and have to be ranked.
+5. **The judges disagree on whether more evidence is better.**
+   - On the NLP question, Selene's score falls as the final source count rises (r = −0.76
+     over 18 runs). Qwen3-8B, Phi-4 and Mistral rise with it (r = 0.37–0.49). Pairwise
+     correlations between judges range from −0.49 to 0.56.
+   - With all four judges, the 15 NLP hop runs and the control are level: 52.3 against 51.2
+     (exact one-sided permutation test, p = 0.38).
+   - Without Selene, the hop runs average 8.6 points higher: 53.0 against 44.4, p = 0.034.
+     This exclusion was decided after seeing the data, so treat that result as exploratory.
+   - On OpenAlex every run ends with 30 final sources, and the split does not appear: 78.1
+     against 78.1 without Selene.
+6. **Rubric coverage does not check citations.**
+   - Four of the 18 OpenAlex reports contain no source links at all, yet Qwen3-8B scored each
+     of them 96.9%.
+   - Two of them are router arms whose configuration has not changed since earlier sweeps. So
+     this is variability in the synthesis stage, not an effect of the seed policy.
+
+### 10.4 Interpretation
+
+- **Depth.** With the forced chain, depth is now varied and measured. On both questions, going
+  beyond one link adds few papers and no measurable coverage, because second- and third-degree
+  reference lists are small and the specialists reject most of what is in them. For this
+  harness and these two questions, the maximum hop depth does not matter.
+- **Hops against a single search.**
+  - Hops change the evidence base: on the NLP question, 15–18 of about 20 final sources were
+    found by hopping.
+  - The four-judge rubric mean does not register that change. Three of the four judges see a
+    modest gain on the NLP question, and none see one on OpenAlex.
+  - On OpenAlex, a single search with 30 final sources matches every other arm's coverage. It
+    is the cheapest arm in this sweep; in the earlier sweep only single-shot `simple` (11k
+    tokens) was cheaper.
+- **Limits.** These are two questions with three replicates each. That is enough to show that
+  depth beyond 1 adds little, but not enough for general claims about hops against searches.
+
+### 10.5 Next steps
+
+1. **Measure grounding, not only rubric coverage.** Check whether each cited claim is supported
+   by the cited source's abstract. Rubric coverage gave full marks to reports with no
+   citations, and grounding is where hop-found evidence should show up if it helps at all.
+2. **Run more questions rather than more replicates.**
+   - Replicate standard deviation was 1–9 points per arm. The two questions differ by about 30.
+   - A sweep of 8–10 arXiv-heavy questions × 2 replicates over three arms (router d1, chain d2,
+     control) would test hops against a single search directly.
+3. **Fix the judge panel before the next sweep.** Selene scores in the opposite direction on
+   evidence volume. Decide whether it stays, and which aggregate is primary, before seeing
+   results.
+4. **Drop depth 3.** It never contributed a final source on OpenAlex and at most 2 on NLP.
