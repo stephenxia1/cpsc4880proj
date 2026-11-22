@@ -139,9 +139,11 @@ print(d("realliyifei/ResearchQA", "valid.json", repo_type="dataset", revision=sy
     for e in "$OUT/$arm"-a*-export; do [ -f "$e/outputs.jsonl" ] && EXPORTS+=(--export "$arm=$e"); done
   done
   [ ${#EXPORTS[@]} -gt 0 ] || { log "no completed answers to judge"; exit 1; }
+  ORIGINAL_ID=$("$PY" -c 'import json, sys; print(json.load(open(sys.argv[1]))["original_id"])' \
+    "releases/$SWEEP-$(echo $ARMS | cut -d" " -f1)/request.json")
   "$PY" -m experiments.deepscholar_quality.build_root \
     --scorer-dir third_party/dr-tulu/agent/evaluation/research_qa_eval --rubric "$RUBRIC" \
-    "${EXPORTS[@]}" --output "$QROOT"
+    "${EXPORTS[@]}" --output "$QROOT" --original-id "$ORIGINAL_ID"
   # The pinned scorer imports `retry`; the judge sbatch puts $QROOT/dependencies on PYTHONPATH.
   if command -v uv >/dev/null; then uv pip install --python "$PY" --target "$QROOT/dependencies" retry==0.9.2
   else "$DS_VLLM_BIN/python" -m pip install --quiet --target "$QROOT/dependencies" retry==0.9.2; fi

@@ -89,3 +89,31 @@ def test_judge_scores_every_arm_in_the_root(tmp_path, monkeypatch):
     # Completely=1, Mostly=0.75, Barely=0.25 under the official score map: 2/3 coverage.
     assert all(abs(a["coverage_percent"] - 100 * 2 / 3) < 1e-9 for a in summary["arms"].values())
     assert len(Stub.calls) == 3
+
+
+def test_root_and_judge_work_for_another_question(tmp_path):
+    rubric = tmp_path / "valid.json"
+    rubric.write_text(json.dumps([
+        {"id": ORIGINAL_ID, "general_domain": "x", "subdomain": "x", "field": "x", "query": "q",
+         "date": "2025", "rubric": [{"rubric_item": "battery", "type": "x"}]},
+        {"id": "other-question", "general_domain": "x", "subdomain": "x", "field": "x", "query": "q2",
+         "date": "2025", "rubric": [{"rubric_item": f"OPAQUE_ITEM_{i}", "type": "x"} for i in range(3)]},
+    ]))
+    folder = tmp_path / "export-mot"
+    folder.mkdir()
+    (folder / "outputs.jsonl").write_text(json.dumps({
+        "example_id": "fixture", "final_response": "OPAQUE_ANSWER",
+        "original_data": {"orig_id": "other-question"}, "sources": {}}) + "\n")
+    status = build(SCORER, rubric, [("mot", folder)], tmp_path / "root", original_id="other-question")
+    assert status["original_id"] == "other-question" and status["rubric_matches_recorded_runs"] is None
+    with pytest.raises(ValueError, match="approved question"):
+        build(SCORER, rubric, [("mot", folder)], tmp_path / "root2")  # default id: the battery question
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Stub)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        judge(tmp_path / "root", f"http://127.0.0.1:{server.server_port}/v1", tmp_path / "out")
+    finally:
+        server.shutdown()
+    summary = json.loads((tmp_path / "out/summary.json").read_text())
+    assert summary["status"] == "completed" and summary["protocol"]["original_id"] == "other-question"
+    assert summary["arms"]["mot"]["rubric_items"] == 3

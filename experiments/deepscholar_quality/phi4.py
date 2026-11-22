@@ -1,7 +1,8 @@
 """Fixed open-weight judge for a few saved answers, not benchmark expansion.
 
 The arms judged are quality-status.json's `arm_order` when present (see build_root.py),
-otherwise the original four comparison arms.
+otherwise the original four comparison arms; the question is its `original_id`, otherwise
+the battery-engineering development question of the v1-v3 runs.
 """
 import argparse
 import hashlib
@@ -59,13 +60,14 @@ def inputs(root):
     spec.loader.exec_module(scorer)
     # Upstream malformed-output warnings can echo raw rubric text.
     scorer.logger.disabled = True
+    original_id = status.get("original_id", ORIGINAL_ID)
     rows = scorer.load_researchqa_data(str(vendor / "data/valid.json"))
-    if len(rows) != 1 or rows[0].id != ORIGINAL_ID:
+    if len(rows) != 1 or rows[0].id != original_id:
         raise ValueError("Expected exactly the approved development rubric")
     answers = {}
     for arm in status.get("arm_order", ARMS):
         rows_out = [json.loads(line) for line in (root / arm / "outputs.jsonl").read_text().splitlines()]
-        if len(rows_out) != 1 or rows_out[0]["original_data"]["orig_id"] != ORIGINAL_ID:
+        if len(rows_out) != 1 or rows_out[0]["original_data"]["orig_id"] != original_id:
             raise ValueError("Unexpected scoring scope")
         answer = rows_out[0]["final_response"]
         if hashlib.sha256(answer.encode()).hexdigest() != status["arms"][arm]["answer_sha256"]:
@@ -82,6 +84,7 @@ def protocol(root):
         "temperature": 0, "seed": 0, "max_format_attempts": 3,
         "rubric_batch_size": 10, "rubric_items": len(item.rubric),
         "rubric_sha256": sha(vendor / "data/valid.json"),
+        "original_id": item.id,
         "scorer_sha256": sha(vendor / "compute_coverage.py"),
         "parser_sha256": sha(Path(__file__)),
         "arms": list(answers),
@@ -176,13 +179,13 @@ def judge(root, base, output, *, model_name=MODEL):
                 batch = rubrics[i:i + 10]
                 prompt = scorer.build_prompt(answers[arm], batch)
                 try:
-                    scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, ORIGINAL_ID))
+                    scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, item.id))
                 except scorer.BatchProcessingError:
                     # If an 8B judge miscounts unnumbered lines across all batch
                     # retries, score each rubric item individually with the same prompt.
                     for single in batch:
                         sprompt = scorer.build_prompt(answers[arm], [single])
-                        scores.extend(scorer.process_batch_with_retry(sprompt, [single], model_name, ORIGINAL_ID))
+                        scores.extend(scorer.process_batch_with_retry(sprompt, [single], model_name, item.id))
             coverage = scorer.compute_coverage_score([{"score": s} for s in scores])
             state["arms"][arm] = {"coverage_percent": 100 * coverage,
                                   "rubric_items": len(scores),

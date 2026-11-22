@@ -116,11 +116,15 @@ def summarize(sweep, output, report=None, jobs=None):
         for row in runs:
             if row["arm"] in summary["arms"]:
                 row[f"coverage_{short.replace('-', '_')}_percent"] = summary["arms"][row["arm"]]["coverage_percent"]
+    requests = [json.loads((sweep / r["result_directory"] / "request.json").read_text())
+                for r in runs if r.get("result_directory")]
+    example = requests[0]["example_id"] if requests else None
     reference = {
         "reference_id": f"{sweep.name}-single-development-case",
-        "scope": ("One approved ResearchQA development case (example 9968f52a0b54b78fa1d43048a1d5a70f); "
+        "scope": (f"One approved ResearchQA development case (example {example}); "
                   "all seven arms regenerated at one commit on the same allocation type. "
                   "Not a benchmark average or quality evaluation."),
+        "example_id": example, "original_id": requests[0].get("original_id") if requests else None,
         "model": "Qwen/Qwen3-8B", "total_model_token_ceiling": 300000, "synthesis_reserve_tokens": 25000,
         "acquisition_actions_per_arm": 4, "runs": runs,
         "judges": {m: {"revision": s["protocol"]["revision"], "rubric_sha256": s["protocol"]["rubric_sha256"]}
