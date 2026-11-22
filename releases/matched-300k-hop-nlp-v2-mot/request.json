@@ -1,0 +1,13 @@
+{
+  "example_id": "fcc6987e44ca14c321973ed847cffbf8",
+  "benchmark": "researchqa",
+  "prompt": "How do causation-based methods like ablation determine and assess the significance of neurons in deep NLP models?",
+  "original_id": "237353268-s8",
+  "blocked_urls": [
+    "https://arxiv.org/abs/2108.13138",
+    "https://doi.org/10.1162/tacl_a_00519"
+  ],
+  "blocked_titles": [
+    "Neuron-level Interpretation of Deep NLP Models: A Survey"
+  ]
+}
