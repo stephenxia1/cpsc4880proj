@@ -97,7 +97,8 @@ print(json.dumps({"kind": kind, "name": name, "attempt": int(attempt), "job_id":
 }
 next_attempt() {  # next_attempt <prefix>: 1 + the highest existing -a<N>
   local n=0 path
-  for path in "$1"-a*; do [[ "$path" =~ -a([0-9]+)$ ]] && (( BASH_REMATCH[1] > n )) && n=${BASH_REMATCH[1]}; done
+  # Count side files too (<arm>-a1.provider-preflight.json survives a job that failed early).
+  for path in "$1"-a*; do [[ "$path" =~ -a([0-9]+)($|\.) ]] && (( BASH_REMATCH[1] > n )) && n=${BASH_REMATCH[1]}; done
   echo $((n + 1))
 }
 completed() { "$PY" -c 'import json, sys; sys.exit(json.load(open(sys.argv[1]))["status"] != "completed")' "$1" 2>/dev/null; }

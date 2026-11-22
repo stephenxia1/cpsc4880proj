@@ -1,0 +1,10 @@
+{
+  "scope": "approved_nonbiological_development",
+  "request_sha256": "db5aa7c44c5fcc283036907b32509065e3e70580c834736a05924ba2470a59e3",
+  "existing_dataset_provenance": "ResearchQA validation split (realliyifei/ResearchQA @87cdd81df0c5ea96de293859233e8e64dac3d168, valid.json), row 237353268-s8; development data, not the test set; outside the fixed 50-question researchqa_dev sample",
+  "approval_reference": "Project owner's go-ahead (2026-11-22, Claude Code session_016WiKqmfYuxdq2vQujGmAW4) to run the citation-hop depth sweep on a question whose literature is on arXiv",
+  "selection_rationale": "Chosen from question text and field metadata only (rubric not read): among non-biological ML/NLP validation questions, 61% of the references of its top arXiv search results resolve to arXiv (battery question: 3%), and the title fallback recovers further references",
+  "original_id": "237353268-s8",
+  "source_paper_blocked": "arXiv 2108.13138 / TACL 10.1162/tacl_a_00519",
+  "non_biological_scope_confirmed": true
+}
