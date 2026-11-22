@@ -347,5 +347,63 @@ four-judge mean moves between runs:
 
 - **OpenAlex is the first corpus where a deeper hop happened.** With depth 2 allowed, the third
   hop followed a depth-1 paper and three depth-2 papers reached the final sources.
-- **A matched rerun is pending.** It uses a declared 600k ceiling shared by every arm, accepted
-  only for this corpus (`matched-600k-openalex-v1`, request `010`).
+
+**OpenAlex at a 600k ceiling (`matched-600k-openalex-v1`), all seven arms.** The ceiling is
+shared by every arm and declared for this corpus only. Every arm completed on the first attempt.
+The arXiv-corpus column is the same question's v2 sweep (section 8):
+
+| Arm | Tokens | Pool → final | Final sources from hops | Qwen3-8B | Phi-4 | Selene | Mistral | 4-judge mean | arXiv corpus (v2) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| deepscholar | 316,694 | 111 → 30 | – | 96.88 | 75.00 | 87.50 | 84.38 | 85.94 | 77.34 |
+| simple | 10,878 | 170 → 30 | – | 96.88 | 75.00 | 81.25 | 81.25 | 83.59 | 75.78 |
+| mot | 391,143 | 150 → 30 | – | 71.88 | 59.38 | 87.50 | 68.75 | 71.88 | 74.22 |
+| mot_no_specialization | 459,629 | 139 → 30 | – | 87.50 | 75.00 | 81.25 | 62.50 | 76.56 | 63.28 |
+| mot_hop_d1 | 232,940 | 89 → 30 | 6 of 30 | 78.12 | 68.75 | 81.25 | 71.88 | 75.00 | 78.12 |
+| mot_hop_d2 | 189,163 | 73 → 30 | 2 of 30 | 96.88 | 62.50 | 93.75 | 78.12 | 82.81 | 81.25 |
+| mot_hop_d3 | 215,169 | 73 → 30 | 3 of 30 | 81.25 | 65.62 | 81.25 | 71.88 | 75.00 | 80.47 |
+
+Notes:
+- **What the hops did.** 0–19 cited works per hop had abstracts, and 2–6 of each hop arm's 30
+  final sources came from hops.
+- **The router stayed at depth 1 in this run.** In the 300k run it took one depth-2 hop.
+- **d2 and d3 differ only by noise.** Both had the same 73-paper pool.
+
+### 9.4 Findings across the follow-up sweeps
+
+1. **Whether hops matter depends on whether the cited literature is reachable.**
+   - Battery question, arXiv corpus: hops add nothing (3% of references on arXiv).
+   - Battery question, OpenAlex: hops add a few final sources (2–6 of 30).
+   - NLP question, arXiv corpus: hops supply most of the final evidence (16–17 of 19–21).
+   - The verified title fallback adds little beyond Semantic Scholar's own arXiv links: 0 of
+     355 genuine matches on the battery question, a few per 30 on the NLP question.
+2. **The maximum depth almost never binds, because the router rarely chooses a deeper seed.**
+   - Across twelve completed hop runs with depth ≥ 2 allowed (NLP v1–v3, OpenAlex 300k and
+     600k), the router followed a depth-1 paper exactly twice: OpenAlex 300k, at depth limits
+     2 and 3.
+   - Every other hop started from a search result.
+   - So depth 1, 2 and 3 are nearly the same condition for this router. What these sweeps
+     measure is "citation hops vs. searches", not depth.
+3. **On rubric coverage, no arm is reliably better.**
+   - Run-to-run spread for the same arm reaches 13 points on the four-judge mean, as large as
+     most differences between arms. One exception: `simple` trails on the NLP question.
+   - On the battery question, OpenAlex raised DeepScholar (77 → 86), simple (76 → 84) and
+     MoT-without-specialization (63 → 77). The MoT and hop arms stayed within noise of their
+     arXiv-corpus scores.
+4. **Hops are a cheaper way to fill the second round on wide corpora.**
+   - With 50 long OpenAlex abstracts per search, the four-search arms spent 317–460k tokens,
+     mostly in filter/rank. The hop arms spent 189–233k at similar coverage.
+   - Single-shot `simple` (11k tokens) scored within noise of DeepScholar (317k).
+5. **Wide corpora need a provider that can take the load.**
+   - Semantic Scholar's unauthenticated and introductory-key rate limits stopped most runs.
+   - OpenAlex with a key handled a full sweep, but its long abstracts need a larger token
+     ceiling to rank 100+ papers.
+
+### 9.5 Next steps
+
+1. **Make depth a real variable.** Add a hop policy that must follow the deepest eligible seed
+   (a forced chain), or more hop actions per question, so depth 2–3 is actually reached. Then
+   compare forced-chain vs. router-chosen hops at matched budget.
+2. **Replicate before claiming coverage differences.** Run 3+ replicates per arm, or several
+   questions. The observed 13-point run-to-run spread swamps most single-run differences.
+3. **Separate "fewer searches" from "hops".** Add a one-search, no-hop control. It matters most
+   on OpenAlex, where the hop arms' lower cost may simply come from ranking smaller pools.
