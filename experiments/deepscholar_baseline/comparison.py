@@ -5,7 +5,7 @@ import json
 from typing import Annotated, Literal
 
 import pandas as pd
-from pydantic import BaseModel, Field, StrictInt, create_model
+from pydantic import BaseModel, Field, StrictInt, ValidationError, create_model
 
 from mot.policy import normalize_url
 from .budget import BudgetExhausted
@@ -137,8 +137,28 @@ def workflow_steps(first, workflow):
             else [first, "map_evidence"])
 
 
+def _truncated(exc):
+    """True when a structured reply could not be parsed as JSON at all: at temperature 0 a
+    specialist can run on (one summary looped to the 4,096-token output cap and was cut off)."""
+    return isinstance(exc, ValidationError) and any(e.get("type") == "json_invalid" for e in exc.errors())
+
+
 def run_specialist(configs, topic, objective, workflow, frame, summaries):
-    """One bounded specialist pass over retrieved papers: (selection, selected row ids)."""
+    """One bounded specialist pass over retrieved papers: (selection, selected row ids, status).
+
+    status is "ok", or "unparseable" when a reply was cut off before it was valid JSON: that
+    step then selects nothing (and is audited) instead of ending the run. Replies that parse
+    but break the rules (unknown sources) still fail closed.
+    """
+    try:
+        return _specialist(configs, topic, objective, workflow, frame, summaries) + ("ok",)
+    except ValidationError as exc:
+        if not _truncated(exc):
+            raise
+        return Selection(source_ids=[], summary=""), [], "unparseable"
+
+
+def _specialist(configs, topic, objective, workflow, frame, summaries):
     evidence = [{"source_id": i, "title": row["title"], "abstract": row["snippet"]}
                 for i, row in enumerate(frame.to_dict(orient="records"))]
     payload = {"question": topic, "objective": objective, "evidence": evidence}
@@ -232,14 +252,15 @@ def hop_round(configs, topic, retrieval, hop, background, summaries, round_summa
             # used one acquisition action; there is nothing for a specialist to read.
             audit.append({**record, "selected_sources": 0, "workflow_steps": ["citation_hop"]})
             continue
-        selected, ids = run_specialist(configs, topic, choice.objective, workflow, frame, summaries)
+        selected, ids, status = run_specialist(configs, topic, choice.objective, workflow, frame, summaries)
         urls = frame.iloc[ids]["url"].tolist()
         _remember(selected_urls, urls)
-        entry = {"workflow": workflow, "tool": "citation_hop", "hop_depth": seed_depth + 1,
-                 "source_urls": urls, "summary": selected.summary}
-        summaries.append(entry)
-        round_summaries.append(entry)
-        audit.append({**record, "selected_sources": len(ids),
+        if status == "ok":
+            entry = {"workflow": workflow, "tool": "citation_hop", "hop_depth": seed_depth + 1,
+                     "source_urls": urls, "summary": selected.summary}
+            summaries.append(entry)
+            round_summaries.append(entry)
+        audit.append({**record, "selected_sources": len(ids), "specialist_output": status,
                       "workflow_steps": workflow_steps("citation_hop", workflow)})
 
 
@@ -299,18 +320,21 @@ async def delegated_search(configs, topic, end_date, retrieval, ledger, audit, *
                     q = query.queries[0]
                     frame = acquire(retrieval, q)
                     queries.append(q)
-                    selected, ids = run_specialist(configs, topic, task.objective, workflow, frame, summaries)
+                    selected, ids, status = run_specialist(configs, topic, task.objective, workflow, frame, summaries)
                     # All retrieved sources go to the SAME downstream filter/ranker.
                     # Selected URLs and specialist findings build the round draft.
                     urls = frame.iloc[ids]["url"].tolist()
                     _remember(selected_urls, urls)
-                    entry = {"workflow": workflow, "source_urls": urls, "summary": selected.summary}
-                    summaries.append(entry)
-                    round_summaries.append(entry)
+                    if status == "ok":
+                        entry = {"workflow": workflow, "source_urls": urls, "summary": selected.summary}
+                        summaries.append(entry)
+                        round_summaries.append(entry)
                     record = {"round": round_index + 1, "requested_workflow": task.workflow,
                               "executed_workflow": workflow, "returned_sources": len(frame),
                               "selected_sources": len(ids),
                               "workflow_steps": workflow_steps("query", workflow)}
+                    if status != "ok":
+                        record["specialist_output"] = status
                     if hop is not None:
                         record["executed_tool"] = "arxiv_search"
                     audit.append(record)

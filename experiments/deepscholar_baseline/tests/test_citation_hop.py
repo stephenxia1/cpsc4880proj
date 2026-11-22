@@ -591,3 +591,31 @@ def test_wide_corpus_is_refused_for_deepscholar_and_unknown_corpora_fail():
     with pytest.raises(GuardError, match="Unknown evidence corpus"):
         adapter(WideProvider([], {}), corpus="crossref")
 
+
+
+def test_cut_off_specialist_reply_is_an_audited_empty_step_not_a_failed_run(tmp_path):
+    class Truncating(HopBackend):
+        """The first specialist reading cited papers runs on until the output cap cuts it."""
+        def __init__(self):
+            super().__init__()
+            self.hops_seen = 0
+        def __call__(self, request):
+            response = super().__call__(request)
+            if not request.url.path.endswith("/chat/completions"):
+                return response
+            body = json.loads(request.content)
+            fmt = json.dumps(body.get("response_format", {}))
+            if '"seed_id"' in fmt:
+                self.hops_seen += 1
+            if '"source_ids"' in fmt and self.hops_seen == 1:
+                data = response.json()
+                data["choices"][0]["message"]["content"] = '{"source_ids": [0], "summary": "loops and loops and'
+                return httpx.Response(200, json=data)
+            return response
+    outcome, output = run_hop_arm(tmp_path, "matched_mot_hop_d2.yaml", Truncating(), chain_provider())
+    assert outcome["status"] == "completed", (output / "stats.json").read_text()
+    audit = json.loads((output / "profile-metrics.json").read_text())["comparison_audit"]
+    hops = [a for a in audit if a.get("executed_tool") == "citation_hop"]
+    assert hops[0]["specialist_output"] == "unparseable" and hops[0]["selected_sources"] == 0
+    # Nothing was selected from that hop, so no deeper seed exists and hopping stops.
+    assert len(hops) == 1 and any(a.get("hop_stop") == "no_eligible_seed" for a in audit)

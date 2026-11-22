@@ -120,7 +120,16 @@ export(Path(sys.argv[1]), Path(sys.argv[2]))' "$dest" "$dest-export"
       break
     fi
     log "$arm attempt $n did not complete ($(state_of "$id"))"
-    if [ "$try" = 1 ] && grep -q '"fatal": "Provider unavailable' "$dest/resources.json" 2>/dev/null; then
+    # Why, in this log (the watcher pushes it): the run's error, else the job log's tail.
+    if [ -f "$dest/outcome.json" ]; then
+      "$PY" -c 'import json, sys; print("    error:", json.load(open(sys.argv[1])).get("error"))' "$dest/outcome.json"
+    else
+      tail -n 15 "logs/deepscholar-matched-$id.log" 2>/dev/null | sed 's/^/    | /'
+    fi
+    # One retry after a cooldown when a provider refused, or when the job ended before any
+    # generation (no outcome.json: for example the provider preflight was refused).
+    if [ "$try" = 1 ] && { [ ! -f "$dest/outcome.json" ] \
+        || grep -q '"fatal": "Provider unavailable' "$dest/resources.json" 2>/dev/null; }; then
       sleep "${HOP_SWEEP_COOLDOWN:-900}"   # provider cooldown before the single retry
     else
       break
