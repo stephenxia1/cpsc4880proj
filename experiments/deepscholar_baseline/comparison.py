@@ -2,17 +2,23 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 import json
-from typing import Literal
+from typing import Annotated, Literal
 
 import pandas as pd
-from pydantic import BaseModel, StrictInt, create_model
+from pydantic import BaseModel, Field, StrictInt, create_model
 
 from mot.policy import normalize_url
 from .budget import BudgetExhausted
 
 
+# List lengths are capped in the schema (maxItems) at what the prompts ask for, so guided
+# decoding cannot loop on a list until the output cap truncates the JSON (seen in the
+# matched-300k-hop-nlp-v1 sweep: a source_ids list ran to 25k characters).
+MAX_SELECTED = 10
+
+
 class Queries(BaseModel):
-    queries: list[str]
+    queries: Annotated[list[str], Field(max_length=4)]
 
 
 class Task(BaseModel):
@@ -21,11 +27,11 @@ class Task(BaseModel):
 
 
 class Plan(BaseModel):
-    tasks: list[Task]
+    tasks: Annotated[list[Task], Field(max_length=3)]
 
 
 class Selection(BaseModel):
-    source_ids: list[StrictInt]
+    source_ids: Annotated[list[StrictInt], Field(max_length=MAX_SELECTED)]
     summary: str
 
 
@@ -36,7 +42,7 @@ class Finding(BaseModel):
 
 
 class Mechanisms(BaseModel):
-    findings: list[Finding]
+    findings: Annotated[list[Finding], Field(max_length=MAX_SELECTED)]
 
 
 class HopChoice(BaseModel):
@@ -64,12 +70,14 @@ def selection_schema(ids):
     ids = list(ids)
     if not ids:
         return Selection
-    return create_model("Selection", __base__=Selection, source_ids=(list[_one_of(ids)], ...))
+    return create_model("Selection", __base__=Selection,
+                        source_ids=(Annotated[list[_one_of(ids)], Field(max_length=MAX_SELECTED)], ...))
 
 
 def mechanisms_schema(count):
     finding = create_model("Finding", __base__=Finding, source_id=(_one_of(range(count)), ...))
-    return create_model("Mechanisms", __base__=Mechanisms, findings=(list[finding], ...))
+    return create_model("Mechanisms", __base__=Mechanisms,
+                        findings=(Annotated[list[finding], Field(max_length=MAX_SELECTED)], ...))
 
 
 def hop_choice_schema(count):

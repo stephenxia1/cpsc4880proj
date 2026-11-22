@@ -231,6 +231,16 @@ def test_specialist_schemas_only_admit_existing_ids():
     with pytest.raises(ValueError):
         mechanisms_schema(1).model_validate_json(
             '{"findings": [{"source_id": 1, "mechanism": "m", "measured_outcome": "o"}]}')
+    from experiments.deepscholar_baseline.comparison import Plan, Queries
+    assert schema.model_json_schema()["properties"]["source_ids"]["maxItems"] == 10
+    mech = mechanisms_schema(30).model_json_schema()
+    assert mech["properties"]["findings"]["maxItems"] == 10
+    assert Selection.model_json_schema()["properties"]["source_ids"]["maxItems"] == 10
+    assert Queries.model_json_schema()["properties"]["queries"]["maxItems"] == 4
+    assert Plan.model_json_schema()["properties"]["tasks"]["maxItems"] == 3
+    with pytest.raises(ValueError):  # a looping list is rejected rather than truncated later
+        selection_schema(range(30)).model_validate_json(
+            '{"source_ids": [%s], "summary": "x"}' % ", ".join(str(i % 30) for i in range(11)))
     props = hop_choice_schema(3).model_json_schema()["properties"]
     assert props["seed_id"]["enum"] == [0, 1, 2]
     assert props["workflow"]["enum"] == ["broad", "mechanism", "contrast"]
