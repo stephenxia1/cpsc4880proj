@@ -1,0 +1,9 @@
+{
+  "request": "004-hop-nlp-v1",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "a1c889528f6b60a917e9d666c26dfa3a26d1039a",
+  "finished": "2026-11-22T03:22:31.695815+00:00"
+}

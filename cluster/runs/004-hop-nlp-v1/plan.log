@@ -1,0 +1,97 @@
+11-21 20:55 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 847.45it/s]
+11-21 20:55 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-21 20:55 bundles verified at a1c8895
+11-21 20:55 submitted 34169428: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:01 job 34169428: COMPLETED
+11-21 21:01 submitted 34169697: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:07 job 34169697: COMPLETED
+11-21 21:07 submitted 34169934: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:23 job 34169934: COMPLETED
+11-21 21:23 submitted 34170943: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:27 job 34170943: COMPLETED
+11-21 21:27 submitted 34171317: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:38 job 34171317: COMPLETED
+11-21 21:38 submitted 34171849: scripts/slurm/deepscholar_comparison.sbatch
+11-21 21:44 job 34171849: FAILED
+11-21 21:44 mot_hop_d2 attempt 1 did not complete (FAILED)
+11-21 21:44 submitted 34172114: scripts/slurm/deepscholar_comparison.sbatch
+11-21 22:06 job 34172114: COMPLETED
+{
+  "scorer_sha256": {
+    "compute_coverage.py": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a"
+  },
+  "original_id": "237353268-s8",
+  "rubric_sha256": "b9a9addebc179900ca7a985d3f6052cf889bb37570ccc5391e637ee156927bbd",
+  "rubric_matches_recorded_runs": null,
+  "arm_order": [
+    "deepscholar",
+    "simple",
+    "mot",
+    "mot_no_specialization",
+    "mot_hop_d1",
+    "mot_hop_d3"
+  ],
+  "arms": {
+    "deepscholar": {
+      "answer_sha256": "e8e823bbbb249a747e2f571392e12c892b3a63b662c089a755d3f871f87cfa10"
+    },
+    "simple": {
+      "answer_sha256": "dab797fefe4775a9d517072146c8b7a09516ae700793ca04b8087f20a1dd26ae"
+    },
+    "mot": {
+      "answer_sha256": "a5d8c030ee40b0ef173365b6f4d4f64a01cda24b13e419de512de94112a09fd9"
+    },
+    "mot_no_specialization": {
+      "answer_sha256": "e8f880cb174339da68fd660181b7da059beb451e9abc0f2d6c462292ea850c5a"
+    },
+    "mot_hop_d1": {
+      "answer_sha256": "b5023e7c5cc741360e94f5a2c63823dda5da5f0addede00faca91dd6a89f1cfe"
+    },
+    "mot_hop_d3": {
+      "answer_sha256": "8f1ea37b38246de2bb3686b3fd2f0c55da21c635d918966f4a076b50778b0f5c"
+    }
+  }
+}
+Using CPython 3.12.15 interpreter at: .venv/bin/python
+Resolved 3 packages in 275ms
+Installed 3 packages in 296ms
+ + decorator==5.3.2
+ + py==1.11.0
+ + retry==0.9.2
+11-21 22:06 judge root built: "rubric_matches_recorded_runs": null
+11-21 22:06 submitted 34173567: scripts/slurm/deepscholar_quality.sbatch
+11-21 22:08 job 34173567: COMPLETED
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 894.45it/s]
+{"prepared": true, "model": "microsoft/phi-4", "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--microsoft--phi-4/snapshots/2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "inference_calls": 0}
+11-21 22:08 submitted 34173841: scripts/slurm/deepscholar_quality.sbatch
+11-21 22:12 job 34173841: COMPLETED
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 368.43it/s]
+{"prepared": true, "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B", "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B/snapshots/427792f1c3e2073cb7da216924fd884b1ba496e0", "inference_calls": 0}
+11-21 22:12 submitted 34174112: scripts/slurm/deepscholar_quality.sbatch
+11-21 22:16 job 34174112: COMPLETED
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files: 100%|██████████| 19/19 [00:00<00:00, 914.65it/s]
+{"prepared": true, "model": "mistralai/Mistral-Small-24B-Instruct-2501", "revision": "9527884be6e5616bdd54de542f9ae13384489724", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724", "inference_calls": 0}
+11-21 22:16 submitted 34174554: scripts/slurm/deepscholar_quality.sbatch
+11-21 22:22 job 34174554: COMPLETED
+## Generation and rubric coverage
+
+| Arm | Status | Tokens | Calls | Pool → final | Words | Cites (unique) | qwen3-8b (%) | phi4 (%) | selene-llama31-8b (%) | mistral-small-24b (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deepscholar | completed | 135,785 | 142 | 124 → 7 | 548 | 6 (3) | 67.86 | 39.29 | 50.00 | 46.43 |
+| simple | completed | 9,112 | 2 | 105 → 30 | 366 | 7 (2) | 46.43 | 25.00 | 39.29 | 35.71 |
+| mot | completed | 157,372 | 165 | 147 → 4 | 469 | 4 (4) | 67.86 | 32.14 | 75.00 | 46.43 |
+| mot_no_specialization | completed | 134,179 | 126 | 103 → 5 | 519 | 6 (5) | 60.71 | 28.57 | 64.29 | 50.00 |
+| mot_hop_d1 | completed | 166,770 | 215 | 134 → 20 | 602 | 6 (5) | 67.86 | 39.29 | 32.14 | 46.43 |
+| mot_hop_d2 | failed | — | — | — → — | — | — (—) | — | — | — | — |
+| mot_hop_d3 | completed | 163,553 | 214 | 130 → 21 | 757 | 7 (6) | 71.43 | 32.14 | 71.43 | 60.71 |
+
+## Citation-hop depth
+
+| Arm | Max depth | Hops run | Deepest reached | Pool per depth | Final sources per depth | Stopped early |
+|---|---|---|---|---|---|---|
+| mot_hop_d1 | 1 | 3 | 1 | d0: 49, d1: 85 | d0: 4, d1: 16 | no |
+| mot_hop_d3 | 3 | 3 | 1 | d0: 49, d1: 81 | d0: 3, d1: 18 | no |
+
+11-21 22:22 plan done
