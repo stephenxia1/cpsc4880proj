@@ -204,3 +204,22 @@ def test_hop_falls_back_to_the_other_id_filter_spelling():
     assert frame["link"].tolist() == ["https://doi.org/10.1016/j.y.2018.3"]
     assert retrieval.audit[-1]["id_filter"] == "ids.openalex" and ledger.fatal is None
 
+
+def test_600k_ceiling_is_accepted_only_for_the_openalex_corpus(tmp_path):
+    request = tmp_path / "request.json"
+    request.write_text(json.dumps(dict(example_id="fixture", benchmark="researchqa",
+                                      prompt="OPAQUE_OFFLINE", original_id="fixture")))
+    scope = tmp_path / "scope.json"
+    scope.write_text(json.dumps(dict(
+        scope="approved_nonbiological_development", request_sha256=sha(request),
+        existing_dataset_provenance="OFFLINE_FIXTURE_ONLY", approval_reference="OFFLINE_FIXTURE_ONLY")))
+    contract = freeze(request, scope, CONFIGS / "matched_openalex_mot.yaml",
+                      CONFIGS / "matched_600k.yaml", tmp_path / "openalex")["comparison_contract"]
+    assert contract["shared_total_model_tokens"] == 600000
+    assert contract["soft_planning_targets"] == {"search": 240000, "filter_rank": 335000,
+                                                 "synthesis_and_contingency": 25000}
+    for config in ("matched_mot.yaml", "matched_wide_mot.yaml"):
+        with pytest.raises(GuardError, match="only for the OpenAlex corpus"):
+            freeze(request, scope, CONFIGS / config, CONFIGS / "matched_600k.yaml", tmp_path / config)
+        assert not (tmp_path / config).exists()
+

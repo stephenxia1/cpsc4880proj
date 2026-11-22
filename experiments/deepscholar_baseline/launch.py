@@ -65,8 +65,15 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
         expected_report_limit = 4096 if isinstance(limits, MatchedLimits) else None
         if settings.generate_category_summary or settings.max_report_tokens != expected_report_limit:
             raise GuardError("Comparison/profile uses only native paper synthesis output")
-        if isinstance(limits, MatchedLimits) and limits != MatchedLimits():
-            raise GuardError("Frozen comparison requires the agreed 300k token configuration")
+        # The agreed ceiling is 300k. OpenAlex's long abstracts make filter/rank too costly for
+        # it (three arms ran out in matched-300k-openalex-v1), so that corpus alone may declare
+        # 600k (configs/deepscholar_baseline/matched_600k.yaml), still shared by every arm.
+        allowed = [MatchedLimits()]
+        if settings.corpus == "openalex":
+            allowed.append(MatchedLimits(total_model_tokens=600000))
+        if isinstance(limits, MatchedLimits) and limits not in allowed:
+            raise GuardError("Frozen comparison requires the agreed 300k token configuration "
+                             "(600k is accepted only for the OpenAlex corpus)")
         if isinstance(limits, ObservationLimits) and settings.architecture != "deepscholar":
             raise GuardError("Uncapped profiling is only approved for DeepScholar")
     from .runtime import validate_request
@@ -104,8 +111,10 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "architecture": settings.architecture,
             "shared_total_model_tokens": limits.total_model_tokens,
             "synthesis_reserve_tokens": limits.synthesis_reserve_tokens,
-            "soft_planning_targets": {"search": 120000, "filter_rank": 155000,
-                                      "synthesis_and_contingency": 25000},
+            "soft_planning_targets": {"search": int(0.4 * limits.total_model_tokens),
+                                      "filter_rank": limits.total_model_tokens - int(0.4 * limits.total_model_tokens)
+                                      - limits.synthesis_reserve_tokens,
+                                      "synthesis_and_contingency": limits.synthesis_reserve_tokens},
             "acquisition_queries_max": 4,
             "results_per_query_max": 50,
             "final_sources_max": 30,

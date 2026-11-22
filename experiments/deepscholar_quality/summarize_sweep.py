@@ -120,6 +120,9 @@ def summarize(sweep, output, report=None, jobs=None):
                 row[f"coverage_{short.replace('-', '_')}_percent"] = summary["arms"][row["arm"]]["coverage_percent"]
     requests = [json.loads((sweep / r["result_directory"] / "request.json").read_text())
                 for r in runs if r.get("result_directory")]
+    # The sweep's shared ceiling, as the runs' ledgers recorded it (300k, or 600k for OpenAlex).
+    limits = next((json.loads((sweep / r["result_directory"] / "resources.json").read_text())["limits"]
+                   for r in runs if r.get("result_directory")), {})
     example = requests[0]["example_id"] if requests else None
     reference = {
         "reference_id": f"{sweep.name}-single-development-case",
@@ -127,7 +130,9 @@ def summarize(sweep, output, report=None, jobs=None):
                   "all seven arms regenerated at one commit on the same allocation type. "
                   "Not a benchmark average or quality evaluation."),
         "example_id": example, "original_id": requests[0].get("original_id") if requests else None,
-        "model": "Qwen/Qwen3-8B", "total_model_token_ceiling": 300000, "synthesis_reserve_tokens": 25000,
+        "model": "Qwen/Qwen3-8B",
+        "total_model_token_ceiling": limits.get("total_model_tokens"),
+        "synthesis_reserve_tokens": limits.get("synthesis_reserve_tokens"),
         "acquisition_actions_per_arm": 4, "runs": runs,
         "judges": {m: {"revision": s["protocol"]["revision"], "rubric_sha256": s["protocol"]["rubric_sha256"]}
                    for m, s in judges.items()},

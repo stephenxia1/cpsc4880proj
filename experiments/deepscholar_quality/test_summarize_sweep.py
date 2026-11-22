@@ -47,6 +47,7 @@ def test_summary_picks_completed_attempts_and_reports_depths(tmp_path):
         "status": "completed", "protocol": {"revision": "r", "rubric_sha256": "x"},
         "arms": {"mot": {"coverage_percent": 62.5}, "mot_hop_d1": {"coverage_percent": 68.75}}}))
     reference, table = summarize(sweep, tmp_path / "retained", tmp_path / "report.md")
+    assert reference["total_model_token_ceiling"] == 300000 and reference["synthesis_reserve_tokens"] == 25000
     rows = {r["arm"]: r for r in reference["runs"]}
     assert rows["mot"]["status"] == "completed" and "citation_hop" not in rows["mot"]
     assert rows["deepscholar"]["status"] == "missing"
