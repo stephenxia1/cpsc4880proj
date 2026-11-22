@@ -1,0 +1,9 @@
+{
+  "request": "008-openalex-v1",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34146710",
+  "ran_at_commit": "dfc0253d6808d382dd4f473f69bf6225f7e01da7",
+  "finished": "2026-11-22T07:18:07.531622+00:00"
+}
