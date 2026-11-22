@@ -255,3 +255,97 @@ since titles alone collide.
 - **Watcher:** these v2 results were summarized and pushed by the Bouchet watcher (request
   `002-hop-v2`; see `cluster/runs/`).
 
+
+## 9. Follow-up: an arXiv-heavy question and wider corpora (2026-11-22)
+
+All runs below were requested through the Bouchet watcher (`cluster/requests/`) and summarized
+automatically. Per-sweep tables are in [`reports/sweeps/`](./sweeps/).
+
+### 9.1 What changed
+
+- **Verified title fallback.** A cited paper without a Semantic Scholar arXiv link is looked up
+  on arXiv by title. It is admitted only if the titles match closely, the first author's
+  surname appears among the arXiv paper's authors, and the years are within two.
+- **Wide corpora.** With `corpus: semantic_scholar` or `corpus: openalex`, every arm's search
+  and every hop draws on that index's papers with abstracts, arXiv or not, so no arm sees
+  evidence the others cannot.
+- **An arXiv-heavy question.** "How do causation-based methods like ablation determine and
+  assess the significance of neurons in deep NLP models?" (ResearchQA validation row
+  `237353268-s8`, outside the 50-question development sample).
+  - It was chosen from question text and field only; the rubric was not read.
+  - 61% of the references of its top arXiv results are on arXiv, against 3% for the battery
+    question.
+  - The survey it was written from (arXiv 2108.13138) is blocked by URL and title in every arm.
+- **Robustness fixes found along the way:**
+  - List lengths are capped in the response schemas.
+  - A specialist reply cut off at the output cap becomes an audited empty step instead of a
+    failed run (it recurred deterministically for one arm).
+  - Arms that fail before generating are retried once, and failed attempts' logs reach the
+    repo.
+
+### 9.2 The neuron-ablation question (arXiv corpus)
+
+v3 (`matched-300k-hop-nlp-v3`) is the first sweep with all seven arms on the final code:
+
+| Arm | Tokens | Pool → final | Final sources from hops | Qwen3-8B | Phi-4 | Selene | Mistral | 4-judge mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| deepscholar | 131,090 | 117 → 7 | – | 82.14 | 35.71 | 67.86 | 50.00 | 58.93 |
+| simple | 9,033 | 106 → 30 | – | 50.00 | 28.57 | 64.29 | 39.29 | 45.54 |
+| mot | 156,636 | 147 → 4 | – | 67.86 | 28.57 | 75.00 | 50.00 | 55.36 |
+| mot_no_specialization | 131,547 | 103 → 5 | – | 82.14 | 42.86 | 64.29 | 64.29 | 63.39 |
+| mot_hop_d1 | 168,226 | 134 → 21 | 17 of 21 | 71.43 | 32.14 | 67.86 | 50.00 | 55.36 |
+| mot_hop_d2 | 172,237 | 130 → 21 | 17 of 21 | 64.29 | 39.29 | 42.86 | 53.57 | 50.00 |
+| mot_hop_d3 | 157,193 | 130 → 19 | 16 of 19 | 75.00 | 50.00 | 75.00 | 60.71 | 65.18 |
+
+v1 and v2 of the same sweep ran the same arms on nearly the same code, which shows how much a
+four-judge mean moves between runs:
+
+| Arm | v1 | v2 | v3 | Mean | Spread |
+|---|---:|---:|---:|---:|---:|
+| deepscholar | 50.89 | — | 58.93 | 54.91 | 8.04 |
+| simple | 36.61 | — | 45.54 | 41.07 | 8.93 |
+| mot | 55.36 | — | 55.36 | 55.36 | 0.00 |
+| mot_no_specialization | 50.89 | 56.25 | 63.39 | 56.85 | 12.50 |
+| mot_hop_d1 | 46.43 | 59.82 | 55.36 | 53.87 | 13.39 |
+| mot_hop_d2 | — | — | 50.00 | 50.00 | — |
+| mot_hop_d3 | 58.93 | 56.25 | 65.18 | 60.12 | 8.93 |
+
+(— marks a run that failed for reasons since fixed.)
+
+**Findings**
+
+1. **On arXiv-heavy literature, citation hops reshape the evidence.** Each hop admitted 22–50
+   cited papers. The hop arms ended with 19–21 final sources, 80–85% of them found by hopping,
+   against 4–7 for the other multi-step arms. On the battery question, hops contributed none.
+2. **The depth limit never bound.** In all nine hop runs across v1–v3, the router followed only
+   search results (depth 0 → 1), even when depth 2 or 3 was allowed. Depth 1, 2 and 3 therefore
+   took the same kind of path. The depth question cannot be answered with a router that does
+   not choose deeper seeds.
+3. **No arm is reliably better on judged coverage, except that `simple` is worse.** The same arm
+   moves by up to 13 points between runs, and every arm but `simple` (about 41) averages 50–60.
+   More, hop-found evidence did not translate into higher rubric coverage on this question.
+4. **Hops cost more here.** With dozens of cited papers to filter and rank, the hop arms used
+   157–172k tokens, against 131k for DeepScholar and 157k for MoT.
+
+### 9.3 Wider corpora on the battery question
+
+- **Semantic Scholar (`matched-300k-wide-v1`) did not produce a comparison.** Six of seven arms
+  stopped on Semantic Scholar 429s (rate limits) despite about four minutes of backoff per
+  request. Probes from Bouchet got 429s on a third to two thirds of requests, keyed or not.
+- **OpenAlex at 300k (`matched-300k-openalex-v1`) completed four arms.** OpenAlex returned 50
+  relevant journal papers with abstracts per search where arXiv had few. But deepscholar, mot
+  and mot_no_specialization ran out of the shared 300k ceiling in filter/rank, because OpenAlex
+  abstracts are long. About a quarter of cited works carry abstracts in OpenAlex (probe:
+  0/12, 18/53, 6/30), so hops add papers here, unlike on arXiv.
+
+| Arm (300k, partial) | Tokens | Pool → final | Final sources by depth | Qwen3-8B | Phi-4 | Selene | Mistral |
+|---|---:|---:|---|---:|---:|---:|---:|
+| simple | 10,773 | 171 → 30 | – | 87.50 | 65.62 | 84.38 | 68.75 |
+| mot_hop_d1 | 242,235 | 72 → 30 | d0: 28, d1: 2 | 96.88 | 81.25 | 90.62 | 78.12 |
+| mot_hop_d2 | 222,999 | 80 → 30 | d0: 25, d1: 2, d2: 3 | 96.88 | 81.25 | 93.75 | 81.25 |
+| mot_hop_d3 | 231,523 | 80 → 30 | d0: 25, d1: 2, d2: 3 | 96.88 | 84.38 | 90.62 | 81.25 |
+
+- **OpenAlex is the first corpus where a deeper hop happened.** With depth 2 allowed, the third
+  hop followed a depth-1 paper and three depth-2 papers reached the final sources.
+- **A matched rerun is pending.** It uses a declared 600k ceiling shared by every arm, accepted
+  only for this corpus (`matched-600k-openalex-v1`, request `010`).
