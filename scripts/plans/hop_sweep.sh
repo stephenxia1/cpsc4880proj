@@ -151,15 +151,32 @@ export(Path(sys.argv[1]), Path(sys.argv[2]))' "$dest" "$dest-export"
 done
 
 # 2. Judge root: the pinned scorer, the one approved rubric row and every completed answer.
+# A rerun that completes more runs supersedes the old root, and judges whose newest score does
+# not cover exactly the current runs score again (the summary reads each judge's newest score).
+EXPORTS=() JUDGED=""
+for run in $RUNS; do
+  for e in "$OUT/$run"-a*-export; do [ -f "$e/outputs.jsonl" ] && { EXPORTS+=(--export "$run=$e"); JUDGED+="$run "; }; done
+done
+covers() {  # covers <score prefix>: a completed summary scores exactly the current runs
+  local p
+  for p in "$1"-a*/summary.json; do
+    [ -f "$p" ] && "$PY" -c 'import json, sys
+s = json.load(open(sys.argv[1]))
+sys.exit(s.get("status") != "completed" or sorted(s.get("arms", {})) != sorted(sys.argv[2].split()))' "$p" "$JUDGED" && return 0
+  done
+  return 1
+}
+if [ -f "$QROOT/quality-status.json" ] && ! "$PY" -c 'import json, sys
+sys.exit(json.load(open(sys.argv[1]))["arm_order"] != sys.argv[2].split())' "$QROOT/quality-status.json" "$JUDGED"; then
+  n=1; while [ -e "$QROOT-superseded-$n" ]; do n=$((n + 1)); done
+  mv "$QROOT" "$QROOT-superseded-$n"
+  log "completed runs changed; judge root moved to $QROOT-superseded-$n and rebuilt"
+fi
 if [ ! -f "$QROOT/quality-status.json" ]; then
   # DR Tulu's loader (scripts/setup/download_models.sh) saves the pinned split here.
   RUBRIC=third_party/dr-tulu/agent/evaluation/research_qa_eval/data/valid.json
   [ -f "$RUBRIC" ] || RUBRIC=$("$PY" -c 'import sys; from huggingface_hub import hf_hub_download as d
 print(d("realliyifei/ResearchQA", "valid.json", repo_type="dataset", revision=sys.argv[1]))' "$RESEARCHQA_REVISION")
-  EXPORTS=()
-  for run in $RUNS; do
-    for e in "$OUT/$run"-a*-export; do [ -f "$e/outputs.jsonl" ] && EXPORTS+=(--export "$run=$e"); done
-  done
   [ ${#EXPORTS[@]} -gt 0 ] || { log "no completed answers to judge"; exit 1; }
   ORIGINAL_ID=$("$PY" -c 'import json, sys; print(json.load(open(sys.argv[1]))["original_id"])' \
     "releases/$SWEEP-$(echo $ARMS | cut -d" " -f1)/request.json")
@@ -175,7 +192,7 @@ fi
 # 3. Judges, one GPU job each. Weights are fetched here (the judge job runs offline).
 for model in $JUDGES; do
   slug="${model//\//__}"
-  done_already "$OUT/score-$slug" summary.json && { log "$model already scored"; continue; }
+  covers "$OUT/score-$slug" && { log "$model already scored"; continue; }
   extra=()
   if [ "$model" = "Qwen/Qwen3-8B" ]; then
     extra=(DS_JUDGE_SNAPSHOT="$DS_MODEL_SNAPSHOT")   # same pinned snapshot as generation
@@ -194,7 +211,7 @@ done
 # 3b. Citation grounding, one GPU job per judge, on the same judge root.
 for model in $GROUNDING; do
   slug="${model//\//__}"
-  done_already "$OUT/grounding-$slug" summary.json && { log "$model grounding already scored"; continue; }
+  covers "$OUT/grounding-$slug" && { log "$model grounding already scored"; continue; }
   extra=()
   if [ "$model" = "Qwen/Qwen3-8B" ]; then
     extra=(DS_JUDGE_SNAPSHOT="$DS_MODEL_SNAPSHOT")
