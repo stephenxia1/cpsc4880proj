@@ -56,3 +56,20 @@ def test_arms_are_paired_by_question_and_primary_tests_holm_corrected():
     assert tests[("mot_hop_chain_d2 − mot_hop_d1", "claim_mistral")]["mean_difference"] == pytest.approx(-6.5)
     text = markdown(result)
     assert "## Paired comparisons across questions" in text and "| q0 |" in text
+
+
+def test_failed_runs_are_excluded_but_listed_and_scored_zero_only_in_the_exploratory_cut():
+    refs = [reference(f"q{i}", i) for i in range(3)]
+    for row in refs[0]["runs"]:
+        if row["replicate_of"] == "mot" and row["status"] == "completed":
+            row["status"], row["error"] = "failed", "RuntimeError: No sources passed relevance filtering"
+    pre = analyze(refs)
+    assert "mot" not in pre["questions"]["q0"]
+    assert [r["run"] for r in pre["failures"]["q0"]] == ["mot_r1", "mot_r2", "mot_r3"]
+    c1 = next(t for t in pre["tests"] if t["comparison"] == "mot_hop_d1 − mot" and t["metric"] == "coverage4")
+    assert c1["questions"] == 2
+    zero = analyze(refs, failed_as_zero=True)
+    assert zero["questions"]["q0"]["mot"]["coverage4"] == 0.0 and zero["questions"]["q0"]["mot"]["replicates"] == 3
+    assert not any("p_holm" in t for t in zero["tests"])
+    text = markdown(pre) + markdown(zero)
+    assert "## Failed runs (excluded, as pre-registered)" in text and "# Exploratory: failed runs scored as zero" in text
