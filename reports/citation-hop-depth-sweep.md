@@ -594,3 +594,43 @@ candidate pool. The four-search rows are single runs from earlier sweeps of the 
    evidence volume. Decide whether it stays, and which aggregate is primary, before seeing
    results.
 4. **Drop depth 3.** It never contributed a final source on OpenAlex and at most 2 on NLP.
+
+### 10.6 Citation grounding (added 2026-11-23)
+
+Rubric coverage does not check citations (finding 6), so both sweeps were also scored for
+citation support.
+- **Metrics.** DeepScholar-bench's Cite-P and claim coverage, with its own judge prompt
+  ([`grounding.py`](../experiments/deepscholar_quality/grounding.py)). Claim coverage is the
+  share of sentences of at least 50 characters that their citations support.
+- **Judges.** Mistral-Small-24B and phi-4. Every reply parsed, and no citation link failed
+  to match a final source.
+- **Requests.** `cluster/requests/013` and `014` reran the sweeps; only the grounding step ran.
+
+Means over three replicates:
+
+| Arm | NLP: sentences cited | NLP: claim coverage, Mistral / phi-4 | OpenAlex: sentences cited | OpenAlex: claim coverage, Mistral / phi-4 |
+|---|---:|---:|---:|---:|
+| mot_hop_d1 | 28.6 | 14.75 / 17.53 | 25.0 | 11.45 / 14.95 |
+| mot_hop_d2 | 21.5 | 13.51 / 16.18 | 45.7 | 18.80 / 23.73 |
+| mot_hop_d3 | 26.9 | 11.00 / 15.00 | 23.3 | 12.67 / 10.92 |
+| mot_hop_chain_d2 | 32.9 | 15.52 / 18.41 | 24.7 | 6.20 / 9.24 |
+| mot_hop_chain_d3 | 16.7 | 13.91 / 15.30 | 21.2 | 18.02 / 18.02 |
+| mot_search1 | 23.3 | 19.17 / 19.17 | 25.9 | 22.44 / 22.44 |
+
+Findings:
+
+1. **Most sentences cite nothing, so claim coverage is low everywhere.** 17–46% of sentences
+   carry a citation, and 6–22% are supported. Cite-P equals claim coverage because each cited
+   sentence carries exactly one citation.
+2. **The one-search control has the highest claim coverage on both questions, with both
+   judges.**
+   - Control: 19.2 on NLP and 22.4 on OpenAlex.
+   - Hop arms: 11.0–15.5 on NLP and 6.2–18.8 on OpenAlex.
+   - The control also has the narrowest range across runs.
+   - With three runs per arm on two questions, this is exploratory. The pre-registered
+     8-question study tests it as comparison C2 on a primary metric.
+3. **Unsupported citations mostly come from citing one source for several claims.**
+   - In runs that cite each source once, 65 of 68 citations are supported (96%).
+   - In runs that cite some source more than once, 61 of 148 are (41%).
+4. **The two judges agree.** Over the 32 runs with any citation, claim coverage correlates
+   r = 0.92 between Mistral-Small-24B and phi-4, with a mean absolute difference of 2.5 points.
