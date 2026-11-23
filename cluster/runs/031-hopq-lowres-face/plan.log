@@ -1,0 +1,40 @@
+11-23 09:52 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1358.44it/s]
+11-23 09:53 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 429
+11-23 09:53 bundles verified at 5f31273
+11-23 09:53 submitted 34371243: scripts/slurm/deepscholar_comparison.sbatch
+11-23 09:59 job 34371243: FAILED
+11-23 09:59 mot_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 09:59 submitted 34372034: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:05 job 34372034: FAILED
+11-23 10:05 mot_hop_d1_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:05 arXiv refuses searches (HTTP 429); waiting, checking every 120s (14400s of budget left)
+11-23 10:07 arXiv answers searches again after 120s
+11-23 10:07 submitted 34373018: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:13 job 34373018: FAILED
+11-23 10:13 mot_hop_chain_d2_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:13 submitted 34373473: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:15 job 34373473: FAILED
+11-23 10:15 mot_search1_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:15 submitted 34373737: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:19 job 34373737: FAILED
+11-23 10:19 mot_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:19 submitted 34374288: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:25 job 34374288: FAILED
+11-23 10:25 mot_hop_d1_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:25 submitted 34374702: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:55 job 34374702: FAILED
+11-23 10:55 mot_hop_chain_d2_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:55 submitted 34377478: scripts/slurm/deepscholar_comparison.sbatch
+11-23 10:59 job 34377478: FAILED
+11-23 10:59 mot_search1_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 10:59 no completed answers to judge

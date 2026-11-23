@@ -1,0 +1,9 @@
+{
+  "request": "031-hopq-lowres-face",
+  "state": "failed",
+  "exit_code": 1,
+  "reason": null,
+  "watcher_job": "34339410",
+  "ran_at_commit": "5f3127350e3f202774f8ca67ca3aa438711db688",
+  "finished": "2026-11-23T15:59:57.820198+00:00"
+}
