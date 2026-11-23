@@ -1,0 +1,24 @@
+11-23 01:14 plan scripts/plans/arxiv_probe2.sh
+01:15:04 search  200  12.0s cache-nyc-kteb1890049-NYC 
+01:15:34 id_list 200   0.1s cache-nyc-kteb1890046-NYC 
+01:16:04 search  200   0.1s cache-nyc-kteb1890096-NYC 
+01:16:34 id_list 200   0.1s cache-nyc-kteb1890099-NYC 
+01:17:04 search  200   0.1s cache-nyc-kteb1890092-NYC 
+01:17:34 id_list 200   0.1s cache-nyc-kteb1890072-NYC 
+01:18:04 search  200   0.1s cache-nyc-kteb1890068-NYC 
+01:18:34 id_list 200   0.1s cache-nyc-kteb1890081-NYC 
+01:19:04 search  200   0.1s cache-nyc-kteb1890050-NYC 
+01:19:34 id_list 200   0.1s cache-nyc-kteb1890045-NYC 
+01:20:05 search  200   0.1s cache-nyc-kteb1890034-NYC 
+01:20:35 id_list 200   0.1s cache-nyc-kteb1890059-NYC 
+01:21:05 search  200   0.2s cache-nyc-kteb1890083-NYC 
+01:21:35 id_list 200   0.1s cache-nyc-kteb1890095-NYC 
+01:22:05 search  200   0.1s cache-nyc-kteb1890081-NYC 
+01:22:35 id_list 200   0.1s cache-nyc-kteb1890032-NYC 
+01:23:05 search  200   0.1s cache-nyc-kteb1890084-NYC 
+01:23:35 id_list 200   0.1s cache-nyc-kteb1890069-NYC 
+01:24:05 search  200   0.1s cache-nyc-kteb1890032-NYC 
+01:24:35 id_list 200   0.1s cache-nyc-kteb1890076-NYC 
+summary: {'id_list/200': 10, 'search/200': 10}
+11-23 01:25 arxiv probe 2 done
+11-23 01:25 plan done
