@@ -85,7 +85,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 35.714285714285715,
       "coverage_selene_llama31_8b_percent": 53.57142857142857,
-      "coverage_mistral_small_24b_percent": 50.0
+      "coverage_mistral_small_24b_percent": 50.0,
+      "grounding_phi4_claim_coverage_percent": 4.166666666666666,
+      "grounding_phi4_cite_p_percent": 4.166666666666666,
+      "grounding_phi4_precision_among_cited_percent": 20.0,
+      "cited_sentence_percent": 20.833333333333332,
+      "citation_pairs": 5,
+      "grounding_mistral_small_24b_claim_coverage_percent": 4.166666666666666,
+      "grounding_mistral_small_24b_cite_p_percent": 4.166666666666666,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 20.0
     },
     {
       "arm": "mot_hop_d2_r1",
@@ -164,7 +172,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 39.285714285714285,
       "coverage_selene_llama31_8b_percent": 32.142857142857146,
-      "coverage_mistral_small_24b_percent": 57.14285714285714
+      "coverage_mistral_small_24b_percent": 57.14285714285714,
+      "grounding_phi4_claim_coverage_percent": 8.0,
+      "grounding_phi4_cite_p_percent": 8.0,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 16.0,
+      "citation_pairs": 4,
+      "grounding_mistral_small_24b_claim_coverage_percent": 4.0,
+      "grounding_mistral_small_24b_cite_p_percent": 4.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 25.0
     },
     {
       "arm": "mot_hop_d3_r1",
@@ -243,7 +259,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 39.285714285714285,
       "coverage_selene_llama31_8b_percent": 53.57142857142857,
-      "coverage_mistral_small_24b_percent": 57.14285714285714
+      "coverage_mistral_small_24b_percent": 57.14285714285714,
+      "grounding_phi4_claim_coverage_percent": 12.0,
+      "grounding_phi4_cite_p_percent": 12.0,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 24.0,
+      "citation_pairs": 6,
+      "grounding_mistral_small_24b_claim_coverage_percent": 4.0,
+      "grounding_mistral_small_24b_cite_p_percent": 4.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 16.666666666666664
     },
     {
       "arm": "mot_hop_chain_d2_r1",
@@ -324,7 +348,15 @@
       "coverage_qwen3_8b_percent": 78.57142857142857,
       "coverage_phi4_percent": 50.0,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 50.0
+      "coverage_mistral_small_24b_percent": 50.0,
+      "grounding_phi4_claim_coverage_percent": 21.73913043478261,
+      "grounding_phi4_cite_p_percent": 21.73913043478261,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 43.47826086956522,
+      "citation_pairs": 10,
+      "grounding_mistral_small_24b_claim_coverage_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_cite_p_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 40.0
     },
     {
       "arm": "mot_hop_chain_d3_r1",
@@ -406,7 +438,15 @@
       "coverage_qwen3_8b_percent": 71.42857142857143,
       "coverage_phi4_percent": 28.57142857142857,
       "coverage_selene_llama31_8b_percent": 71.42857142857143,
-      "coverage_mistral_small_24b_percent": 60.71428571428571
+      "coverage_mistral_small_24b_percent": 60.71428571428571,
+      "grounding_phi4_claim_coverage_percent": 4.166666666666666,
+      "grounding_phi4_cite_p_percent": 4.166666666666666,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 8.333333333333334,
+      "citation_pairs": 2,
+      "grounding_mistral_small_24b_claim_coverage_percent": 0.0,
+      "grounding_mistral_small_24b_cite_p_percent": 0.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 0.0
     },
     {
       "arm": "mot_search1_r1",
@@ -456,7 +496,15 @@
       "coverage_qwen3_8b_percent": 53.57142857142857,
       "coverage_phi4_percent": 32.142857142857146,
       "coverage_selene_llama31_8b_percent": 67.85714285714286,
-      "coverage_mistral_small_24b_percent": 46.42857142857143
+      "coverage_mistral_small_24b_percent": 46.42857142857143,
+      "grounding_phi4_claim_coverage_percent": 20.0,
+      "grounding_phi4_cite_p_percent": 20.0,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 20.0,
+      "citation_pairs": 3,
+      "grounding_mistral_small_24b_claim_coverage_percent": 20.0,
+      "grounding_mistral_small_24b_cite_p_percent": 20.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_hop_d1_r2",
@@ -535,7 +583,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 39.285714285714285,
       "coverage_selene_llama31_8b_percent": 53.57142857142857,
-      "coverage_mistral_small_24b_percent": 53.57142857142857
+      "coverage_mistral_small_24b_percent": 53.57142857142857,
+      "grounding_phi4_claim_coverage_percent": 20.833333333333336,
+      "grounding_phi4_cite_p_percent": 20.833333333333336,
+      "grounding_phi4_precision_among_cited_percent": 55.55555555555556,
+      "cited_sentence_percent": 37.5,
+      "citation_pairs": 9,
+      "grounding_mistral_small_24b_claim_coverage_percent": 12.5,
+      "grounding_mistral_small_24b_cite_p_percent": 12.5,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 33.33333333333333
     },
     {
       "arm": "mot_hop_d2_r2",
@@ -614,7 +670,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 35.714285714285715,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 57.14285714285714
+      "coverage_mistral_small_24b_percent": 57.14285714285714,
+      "grounding_phi4_claim_coverage_percent": 4.0,
+      "grounding_phi4_cite_p_percent": 4.0,
+      "grounding_phi4_precision_among_cited_percent": 33.33333333333333,
+      "cited_sentence_percent": 12.0,
+      "citation_pairs": 3,
+      "grounding_mistral_small_24b_claim_coverage_percent": 0.0,
+      "grounding_mistral_small_24b_cite_p_percent": 0.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 0.0
     },
     {
       "arm": "mot_hop_d3_r2",
@@ -693,7 +757,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 42.857142857142854,
       "coverage_selene_llama31_8b_percent": 53.57142857142857,
-      "coverage_mistral_small_24b_percent": 57.14285714285714
+      "coverage_mistral_small_24b_percent": 57.14285714285714,
+      "grounding_phi4_claim_coverage_percent": 8.0,
+      "grounding_phi4_cite_p_percent": 8.0,
+      "grounding_phi4_precision_among_cited_percent": 28.57142857142857,
+      "cited_sentence_percent": 28.0,
+      "citation_pairs": 7,
+      "grounding_mistral_small_24b_claim_coverage_percent": 4.0,
+      "grounding_mistral_small_24b_cite_p_percent": 4.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 14.285714285714285
     },
     {
       "arm": "mot_hop_chain_d2_r2",
@@ -774,7 +846,15 @@
       "coverage_qwen3_8b_percent": 71.42857142857143,
       "coverage_phi4_percent": 50.0,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 50.0
+      "coverage_mistral_small_24b_percent": 50.0,
+      "grounding_phi4_claim_coverage_percent": 21.73913043478261,
+      "grounding_phi4_cite_p_percent": 21.73913043478261,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 43.47826086956522,
+      "citation_pairs": 10,
+      "grounding_mistral_small_24b_claim_coverage_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_cite_p_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 40.0
     },
     {
       "arm": "mot_hop_chain_d3_r2",
@@ -855,7 +935,15 @@
       "coverage_qwen3_8b_percent": 71.42857142857143,
       "coverage_phi4_percent": 50.0,
       "coverage_selene_llama31_8b_percent": 71.42857142857143,
-      "coverage_mistral_small_24b_percent": 42.857142857142854
+      "coverage_mistral_small_24b_percent": 42.857142857142854,
+      "grounding_phi4_claim_coverage_percent": 21.73913043478261,
+      "grounding_phi4_cite_p_percent": 21.73913043478261,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 21.73913043478261,
+      "citation_pairs": 5,
+      "grounding_mistral_small_24b_claim_coverage_percent": 21.73913043478261,
+      "grounding_mistral_small_24b_cite_p_percent": 21.73913043478261,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_search1_r2",
@@ -905,7 +993,15 @@
       "coverage_qwen3_8b_percent": 60.71428571428571,
       "coverage_phi4_percent": 21.428571428571427,
       "coverage_selene_llama31_8b_percent": 75.0,
-      "coverage_mistral_small_24b_percent": 46.42857142857143
+      "coverage_mistral_small_24b_percent": 46.42857142857143,
+      "grounding_phi4_claim_coverage_percent": 18.75,
+      "grounding_phi4_cite_p_percent": 18.75,
+      "grounding_phi4_precision_among_cited_percent": 75.0,
+      "cited_sentence_percent": 25.0,
+      "citation_pairs": 4,
+      "grounding_mistral_small_24b_claim_coverage_percent": 18.75,
+      "grounding_mistral_small_24b_cite_p_percent": 18.75,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 75.0
     },
     {
       "arm": "mot_hop_d1_r3",
@@ -984,7 +1080,15 @@
       "coverage_qwen3_8b_percent": 75.0,
       "coverage_phi4_percent": 35.714285714285715,
       "coverage_selene_llama31_8b_percent": 39.285714285714285,
-      "coverage_mistral_small_24b_percent": 46.42857142857143
+      "coverage_mistral_small_24b_percent": 46.42857142857143,
+      "grounding_phi4_claim_coverage_percent": 27.586206896551722,
+      "grounding_phi4_cite_p_percent": 27.586206896551722,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 27.586206896551722,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 27.586206896551722,
+      "grounding_mistral_small_24b_cite_p_percent": 27.586206896551722,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_hop_d2_r3",
@@ -1063,7 +1167,15 @@
       "coverage_qwen3_8b_percent": 50.0,
       "coverage_phi4_percent": 32.142857142857146,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 50.0
+      "coverage_mistral_small_24b_percent": 50.0,
+      "grounding_phi4_claim_coverage_percent": 36.53846153846153,
+      "grounding_phi4_cite_p_percent": 36.53846153846153,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 36.53846153846154,
+      "citation_pairs": 19,
+      "grounding_mistral_small_24b_claim_coverage_percent": 36.53846153846153,
+      "grounding_mistral_small_24b_cite_p_percent": 36.53846153846153,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_hop_d3_r3",
@@ -1142,7 +1254,15 @@
       "coverage_qwen3_8b_percent": 39.285714285714285,
       "coverage_phi4_percent": 50.0,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 50.0
+      "coverage_mistral_small_24b_percent": 50.0,
+      "grounding_phi4_claim_coverage_percent": 25.0,
+      "grounding_phi4_cite_p_percent": 25.0,
+      "grounding_phi4_precision_among_cited_percent": 87.5,
+      "cited_sentence_percent": 28.571428571428573,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 25.0,
+      "grounding_mistral_small_24b_cite_p_percent": 25.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 87.5
     },
     {
       "arm": "mot_hop_chain_d2_r3",
@@ -1222,7 +1342,15 @@
       "coverage_qwen3_8b_percent": 67.85714285714286,
       "coverage_phi4_percent": 50.0,
       "coverage_selene_llama31_8b_percent": 42.857142857142854,
-      "coverage_mistral_small_24b_percent": 42.857142857142854
+      "coverage_mistral_small_24b_percent": 42.857142857142854,
+      "grounding_phi4_claim_coverage_percent": 11.76470588235294,
+      "grounding_phi4_cite_p_percent": 11.76470588235294,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 11.764705882352942,
+      "citation_pairs": 4,
+      "grounding_mistral_small_24b_claim_coverage_percent": 11.76470588235294,
+      "grounding_mistral_small_24b_cite_p_percent": 11.76470588235294,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_hop_chain_d3_r3",
@@ -1303,7 +1431,15 @@
       "coverage_qwen3_8b_percent": 39.285714285714285,
       "coverage_phi4_percent": 35.714285714285715,
       "coverage_selene_llama31_8b_percent": 64.28571428571429,
-      "coverage_mistral_small_24b_percent": 32.142857142857146
+      "coverage_mistral_small_24b_percent": 32.142857142857146,
+      "grounding_phi4_claim_coverage_percent": 20.0,
+      "grounding_phi4_cite_p_percent": 20.0,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 20.0,
+      "citation_pairs": 6,
+      "grounding_mistral_small_24b_claim_coverage_percent": 20.0,
+      "grounding_mistral_small_24b_cite_p_percent": 20.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
     },
     {
       "arm": "mot_search1_r3",
@@ -1353,7 +1489,15 @@
       "coverage_qwen3_8b_percent": 60.71428571428571,
       "coverage_phi4_percent": 32.142857142857146,
       "coverage_selene_llama31_8b_percent": 71.42857142857143,
-      "coverage_mistral_small_24b_percent": 46.42857142857143
+      "coverage_mistral_small_24b_percent": 46.42857142857143,
+      "grounding_phi4_claim_coverage_percent": 18.75,
+      "grounding_phi4_cite_p_percent": 18.75,
+      "grounding_phi4_precision_among_cited_percent": 75.0,
+      "cited_sentence_percent": 25.0,
+      "citation_pairs": 4,
+      "grounding_mistral_small_24b_claim_coverage_percent": 18.75,
+      "grounding_mistral_small_24b_cite_p_percent": 18.75,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 75.0
     }
   ],
   "judges": {
@@ -1374,19 +1518,40 @@
       "rubric_sha256": "b9a9addebc179900ca7a985d3f6052cf889bb37570ccc5391e637ee156927bbd"
     }
   },
+  "grounding_judges": {
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 67,
+      "unparsed_replies": 0
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 67,
+      "unparsed_replies": 0
+    }
+  },
   "metric_definitions": {
     "explicit_url_citations": "source links (any URL) in intro.md",
     "unique_cited_arxiv_ids": "distinct cited sources among those links (normalized URLs; name kept for v1-v3 compatibility)",
     "uncited_outside_final": "cited sources not among the final sources",
     "acquired_source_count": "papers admitted to the shared pool before filtering",
     "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
-    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank"
+    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
+    "grounding_<judge>_claim_coverage_percent": "DeepScholar-bench claim coverage: sentences (>= 50 chars) supported by their citations together",
+    "grounding_<judge>_cite_p_percent": "DeepScholar-bench Cite-P: per-sentence share of supporting citations (uncited sentence = 0), averaged",
+    "grounding_<judge>_precision_among_cited_percent": "Cite-P over cited sentences only (diagnostic)",
+    "cited_sentence_percent": "sentences (>= 50 chars) with at least one Markdown citation (diagnostic)"
   },
   "caveats": [
     "Single question; replicates share the bundle and temperature 0, so they differ only through serving and provider nondeterminism; one rubric step moves coverage by 100/(4*items) points.",
     "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
     "Local open-weight judges; not comparable to published GPT-judge scores.",
-    "Structural citation counts do not establish factual citation support."
+    "Structural citation counts do not establish factual citation support.",
+    "Grounding judges check citations against each source's title and abstract only."
   ],
   "jobs": [
     {
@@ -1608,6 +1773,26 @@
       "state": "COMPLETED",
       "elapsed": "00:01:09",
       "node": "a1112u05n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34297008",
+      "output": "results/matched-300k-hop-chain-nlp-v1/grounding-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:16",
+      "node": "a1112u13n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34300666",
+      "output": "results/matched-300k-hop-chain-nlp-v1/grounding-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:53",
+      "node": "a1112u29n01"
     }
   ]
 }
