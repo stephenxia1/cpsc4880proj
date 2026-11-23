@@ -227,7 +227,7 @@ def test_provider_failure_never_becomes_a_budget_fallback(tmp_path, architecture
         settings, MatchedLimits(), ROOT / "third_party/deepscholar-bench",
         ROOT / ".cache/deepscholar-overlays", output, tokenizer=tokenizer(),
         model_key="local", model_client=httpx.Client(transport=httpx.MockTransport(backend)),
-        retrieval_client=httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(429))),
+        retrieval_client=httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(503))),
     ))
     assert outcome["status"] == "failed"
     resources = json.loads((output / "resources.json").read_text())

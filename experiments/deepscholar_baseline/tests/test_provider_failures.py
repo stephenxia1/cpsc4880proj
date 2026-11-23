@@ -24,17 +24,20 @@ ROOT = Path(__file__).resolve().parents[3]
 @pytest.mark.parametrize("status", [401, 403, 429, 503])
 def test_provider_failure_latches_before_another_call(status):
     ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
+    waits = []
     retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
         client=httpx.Client(transport=httpx.MockTransport(
             lambda r: httpx.Response(status, headers={"Retry-After": "60"})
-        )))
+        )), sleep=waits.append)
     with pytest.raises(ProviderUnavailable):
         retrieval.search("ARXIV", "OPAQUE")
     with pytest.raises(GuardError):
         retrieval.search("ARXIV", "OPAQUE")
     with pytest.raises(GuardError):
         ledger.infer(10, lambda n: pytest.fail("must not dispatch"))
-    assert ledger.retrieval_calls == 1
+    # A 429 is retried after a bounded backoff (Retry-After capped at a minute); others stop at once.
+    assert ledger.retrieval_calls == (6 if status == 429 else 1)
+    assert waits == ([60.0] * 5 if status == 429 else [])
     assert ledger.model_calls == 0
     assert retrieval.audit[0]["status"] == status
     assert retrieval.audit[0]["retry_after_seconds"] == 60
@@ -124,7 +127,7 @@ def test_empty_pool_query_error_does_not_raise_len_none(monkeypatch):
 
 
 @pytest.mark.parametrize("mode", ["agentic", "recursive"])
-def test_real_pipeline_429_stops_before_second_model_call(tmp_path, mode):
+def test_real_pipeline_provider_failure_stops_before_second_model_call(tmp_path, mode):
     load_runtime(ROOT / "third_party/deepscholar-bench", ROOT / ".cache/deepscholar-overlays")
     settings = replace(Settings(**yaml.safe_load(
         (ROOT / "configs/deepscholar_baseline/qwen3_8b_agentic.yaml").read_text()
@@ -148,7 +151,7 @@ def test_real_pipeline_429_stops_before_second_model_call(tmp_path, mode):
         tokenizer=tokenizer(), model_key="local",
         model_client=httpx.Client(transport=httpx.MockTransport(batched_backend)),
         retrieval_client=httpx.Client(transport=httpx.MockTransport(
-            lambda r: httpx.Response(429, headers={"Retry-After": "60"})
+            lambda r: httpx.Response(503, headers={"Retry-After": "60"})
         )),
     ))
     assert result["status"] == "failed"
@@ -164,7 +167,7 @@ def test_preflight_records_failure_and_rejects_execution(tmp_path):
     limits = Limits(262144, 64, 12, 40960, 4096)
     state = probe(Request("fixture", "researchqa", "OPAQUE"), limits, "OPAQUE",
         tmp_path / "probe.json", bundle_digest="release",
-        client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429))))
+        client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503))))
     assert state["status"] == "failed"
     assert state["resources"]["retrieval_calls"] == 1
     assert state["resources"]["model_calls"] == 0

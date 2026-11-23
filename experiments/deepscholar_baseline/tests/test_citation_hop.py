@@ -210,9 +210,28 @@ def test_persistent_citation_graph_429_becomes_terminal():
     assert [e["kind"] for e in ledger.events].count("citation_graph") == 8
 
 
-def test_arxiv_429_stays_terminal_without_waiting():
+def test_persistent_arxiv_429_backs_off_then_becomes_terminal():
     waits = []
     retrieval, ledger = adapter(lambda request: httpx.Response(429), sleep=waits.append)
+    with pytest.raises(ProviderUnavailable):
+        retrieval.search("ARXIV", "opaque", 50)
+    assert waits == [15.0, 30.0, 60.0, 60.0, 60.0] and ledger.retrieval_calls == 6
+    assert ledger.fatal.startswith("Provider unavailable: arxiv (429)")
+
+
+def test_transient_arxiv_429_is_retried_and_counts_as_one_search():
+    waits, answers = [], [httpx.Response(429, headers={"retry-after": "20"})]
+    def transport(request):
+        return answers.pop(0) if answers else Provider({})(request)
+    retrieval, ledger = adapter(transport, sleep=waits.append)
+    retrieval.search("ARXIV", "opaque", 50)
+    assert waits == [20.0] and ledger.fatal is None and ledger.acquisition_queries == 1
+    assert [e["kind"] for e in ledger.events].count("provider_rate_limit_retry") == 1
+
+
+def test_arxiv_server_errors_stay_terminal_without_waiting():
+    waits = []
+    retrieval, ledger = adapter(lambda request: httpx.Response(503), sleep=waits.append)
     with pytest.raises(ProviderUnavailable):
         retrieval.search("ARXIV", "opaque", 50)
     assert waits == [] and ledger.retrieval_calls == 1

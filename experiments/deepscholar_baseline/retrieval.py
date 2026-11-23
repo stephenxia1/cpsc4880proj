@@ -49,6 +49,9 @@ HOP_RESULTS_MAX = 50  # same per-action ceiling as an arXiv search
 # stays terminal), wait and retry; every attempt is a charged, audited physical attempt, and
 # the total wait is bounded (about four minutes) before the 429 becomes terminal.
 S2_RATE_LIMIT_BACKOFF = (5, 10, 20, 40, 60, 60, 60)
+# arXiv asks for one request every three seconds; a shared cluster address can still draw a
+# 429. Wait out a short throttle (about four minutes in all), then stop as before.
+ARXIV_RATE_LIMIT_BACKOFF = (15, 30, 60, 60, 60)
 
 
 class _RateLimited(Exception):
@@ -163,7 +166,9 @@ class Retrieval:
         host = urlsplit(url).hostname
         retryable = method == "GET" and host in {"export.arxiv.org", S2_HOST, OA_HOST}
         timeout_retried = False
-        backoff = list(S2_RATE_LIMIT_BACKOFF) if method == "GET" and host in {S2_HOST, OA_HOST} else []
+        backoff = (list(S2_RATE_LIMIT_BACKOFF) if method == "GET" and host in {S2_HOST, OA_HOST}
+                   else list(ARXIV_RATE_LIMIT_BACKOFF) if method == "GET" and host == "export.arxiv.org"
+                   else [])
         attempt = 0
         while True:
             attempt += 1

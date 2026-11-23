@@ -112,3 +112,18 @@ Shared settings, as in sections 9 and 10:
   - All exclusions are reported.
 - **Unchanged after results:** questions, arms, judges, metrics, aggregation and tests. Any
   other cut, such as by probe share, field or the NLP question from section 10, is exploratory.
+
+## Amendment 1 (2026-11-23, before any study run completed)
+
+- **What happened.** The first sweep (request 015) failed three runs on `Provider unavailable:
+  arxiv (429)`. arXiv was rate-limiting Bouchet. The harness backed off on Semantic Scholar and
+  OpenAlex 429s, but an arXiv 429 stopped the run at once.
+- **The fix.**
+  - An arXiv 429 now gets the same kind of bounded backoff: 15, 30, 60, 60 and 60 seconds,
+    honouring `Retry-After` up to a minute. After that the run stops, as before.
+  - Other provider errors still stop the run immediately.
+- **Bundles.** The 32 bundles were re-frozen at that commit, so they pass `launch check`.
+- **What did not change.** Questions, arms, judges, metrics and tests. No run of this study had
+  produced an answer, so nothing was seen before the change.
+- **Older sweeps.** Their bundles were frozen before this commit, so they no longer pass
+  `launch check` at later commits. Those sweeps are complete and are not rerun.
