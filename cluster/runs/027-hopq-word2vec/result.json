@@ -1,0 +1,9 @@
+{
+  "request": "027-hopq-word2vec",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34339410",
+  "ran_at_commit": "af5850ddd5d513b83a4549f358d07ba7a66e02cf",
+  "finished": "2026-11-23T09:40:27.327891+00:00"
+}

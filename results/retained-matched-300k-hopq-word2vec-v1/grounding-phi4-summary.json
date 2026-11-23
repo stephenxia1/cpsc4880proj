@@ -1,0 +1,62 @@
+{
+  "status": "completed",
+  "protocol": {
+    "task": "citation grounding (DeepScholar-bench Cite-P and claim coverage)",
+    "model": "microsoft/phi-4",
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 8,
+    "upstream": "third_party/deepscholar-bench@c95413b eval/evaluator/{cite_p,claim_coverage}.py, eval/prompts/support.py",
+    "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+    "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+    "min_sentence_chars": 50,
+    "claim_window": 0,
+    "deviations": [
+      "citations are Markdown links to any URL, matched to final sources by normalized URL",
+      "regex sentence split (NLTK Punkt not installed)",
+      "the empty escaped brackets around upstream-rendered citations are removed from claims",
+      "diagnostics added: precision among cited sentences, cited-sentence share"
+    ],
+    "original_id": "258832362-s3",
+    "arms": [
+      "mot_search1_r1",
+      "mot_search1_r2"
+    ],
+    "answer_sha256": {
+      "mot_search1_r1": "be2ad5fe0dc81ff75014ae86975e421fa2315bd6760aa627259a8d0a66b10719",
+      "mot_search1_r2": "ab28a25499231e1426a8b04203cd780586d3519f1751bd5b4368e45e02104be6"
+    },
+    "metric": "citation support judged against title and abstract; not factual accuracy"
+  },
+  "arms": {
+    "mot_search1_r1": {
+      "cite_p_percent": 27.77777777777778,
+      "claim_coverage_percent": 27.77777777777778,
+      "precision_among_cited_percent": 62.5,
+      "cited_sentence_percent": 44.44444444444444,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 8,
+      "supported_pairs": 5,
+      "cited_sources": 6,
+      "unmatched_links": 0
+    },
+    "mot_search1_r2": {
+      "cite_p_percent": 27.77777777777778,
+      "claim_coverage_percent": 27.77777777777778,
+      "precision_among_cited_percent": 62.5,
+      "cited_sentence_percent": 44.44444444444444,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 8,
+      "supported_pairs": 5,
+      "cited_sources": 6,
+      "unmatched_links": 0
+    }
+  },
+  "model_calls": 11,
+  "prompt_tokens": 3030,
+  "completion_tokens": 22,
+  "unparsed_replies": 0
+}

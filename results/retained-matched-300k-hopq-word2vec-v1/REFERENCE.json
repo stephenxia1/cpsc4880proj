@@ -1,0 +1,365 @@
+{
+  "reference_id": "matched-300k-hopq-word2vec-v1-single-development-case",
+  "scope": "One approved ResearchQA development case (example 1157a9f44928783c466a96c8b1edf530); all 8 runs regenerated at one commit on the same allocation type. Not a benchmark average or quality evaluation.",
+  "example_id": "1157a9f44928783c466a96c8b1edf530",
+  "original_id": "258832362-s3",
+  "model": "Qwen/Qwen3-8B",
+  "total_model_token_ceiling": 300000,
+  "synthesis_reserve_tokens": 25000,
+  "acquisition_actions_per_arm": 4,
+  "runs": [
+    {
+      "arm": "mot_r1",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_d1_r1",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop_d1",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_chain_d2_r1",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop_chain_d2",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_search1_r1",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r1-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 39639,
+      "completion_tokens": 8865,
+      "total_tokens": 48504,
+      "model_calls": 71,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 30.981941723264754,
+      "stage_tokens": {
+        "search": 15794,
+        "filter_rank": 29446,
+        "synthesis": 3264,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 8,
+      "word_count": 448,
+      "explicit_url_citations": 8,
+      "unique_cited_arxiv_ids": 6,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34341345",
+      "gpu_allocation": "00:01:36",
+      "coverage_qwen3_8b_percent": 83.33333333333334,
+      "coverage_phi4_percent": 66.66666666666666,
+      "coverage_selene_llama31_8b_percent": 83.33333333333334,
+      "coverage_mistral_small_24b_percent": 75.0,
+      "grounding_phi4_claim_coverage_percent": 27.77777777777778,
+      "grounding_phi4_cite_p_percent": 27.77777777777778,
+      "grounding_phi4_precision_among_cited_percent": 62.5,
+      "cited_sentence_percent": 44.44444444444444,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 27.77777777777778,
+      "grounding_mistral_small_24b_cite_p_percent": 27.77777777777778,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 62.5
+    },
+    {
+      "arm": "mot_r2",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_d1_r2",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop_d1",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_chain_d2_r2",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop_chain_d2",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_search1_r2",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 42831,
+      "completion_tokens": 8751,
+      "total_tokens": 51582,
+      "model_calls": 75,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 30.79250909667462,
+      "stage_tokens": {
+        "search": 15794,
+        "filter_rank": 32334,
+        "synthesis": 3454,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 9,
+      "word_count": 448,
+      "explicit_url_citations": 8,
+      "unique_cited_arxiv_ids": 6,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34343524",
+      "gpu_allocation": "00:01:47",
+      "coverage_qwen3_8b_percent": 83.33333333333334,
+      "coverage_phi4_percent": 70.83333333333334,
+      "coverage_selene_llama31_8b_percent": 87.5,
+      "coverage_mistral_small_24b_percent": 75.0,
+      "grounding_phi4_claim_coverage_percent": 27.77777777777778,
+      "grounding_phi4_cite_p_percent": 27.77777777777778,
+      "grounding_phi4_precision_among_cited_percent": 62.5,
+      "cited_sentence_percent": 44.44444444444444,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 27.77777777777778,
+      "grounding_mistral_small_24b_cite_p_percent": 27.77777777777778,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 62.5
+    }
+  ],
+  "judges": {
+    "Qwen/Qwen3-8B": {
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "rubric_sha256": "e9a4da739e9b606ce0f55d8d33658c6512991894e2835f8a0d7d2482b7cff99c"
+    },
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "rubric_sha256": "e9a4da739e9b606ce0f55d8d33658c6512991894e2835f8a0d7d2482b7cff99c"
+    },
+    "AtlaAI/Selene-1-Mini-Llama-3.1-8B": {
+      "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+      "rubric_sha256": "e9a4da739e9b606ce0f55d8d33658c6512991894e2835f8a0d7d2482b7cff99c"
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "rubric_sha256": "e9a4da739e9b606ce0f55d8d33658c6512991894e2835f8a0d7d2482b7cff99c"
+    }
+  },
+  "grounding_judges": {
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 11,
+      "unparsed_replies": 0
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 11,
+      "unparsed_replies": 0
+    }
+  },
+  "metric_definitions": {
+    "explicit_url_citations": "source links (any URL) in intro.md",
+    "unique_cited_arxiv_ids": "distinct cited sources among those links (normalized URLs; name kept for v1-v3 compatibility)",
+    "uncited_outside_final": "cited sources not among the final sources",
+    "acquired_source_count": "papers admitted to the shared pool before filtering",
+    "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
+    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
+    "grounding_<judge>_claim_coverage_percent": "DeepScholar-bench claim coverage: sentences (>= 50 chars) supported by their citations together",
+    "grounding_<judge>_cite_p_percent": "DeepScholar-bench Cite-P: per-sentence share of supporting citations (uncited sentence = 0), averaged",
+    "grounding_<judge>_precision_among_cited_percent": "Cite-P over cited sentences only (diagnostic)",
+    "cited_sentence_percent": "sentences (>= 50 chars) with at least one Markdown citation (diagnostic)"
+  },
+  "caveats": [
+    "Single question; replicates share the bundle and temperature 0, so they differ only through serving and provider nondeterminism; one rubric step moves coverage by 100/(4*items) points.",
+    "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
+    "Local open-weight judges; not comparable to published GPT-judge scores.",
+    "Structural citation counts do not establish factual citation support.",
+    "Grounding judges check citations against each source's title and abstract only."
+  ],
+  "jobs": [
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 1,
+      "job_id": "34339414",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:04:08",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r1",
+      "attempt": 1,
+      "job_id": "34340586",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_hop_d1_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:02:25",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r1",
+      "attempt": 1,
+      "job_id": "34340836",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_hop_chain_d2_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:02:04",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r1",
+      "attempt": 1,
+      "job_id": "34341345",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_search1_r1-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:36",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r2",
+      "attempt": 1,
+      "job_id": "34342558",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_r2-a1",
+      "state": "FAILED",
+      "elapsed": "00:01:57",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r2",
+      "attempt": 1,
+      "job_id": "34342822",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_hop_d1_r2-a1",
+      "state": "FAILED",
+      "elapsed": "00:01:52",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r2",
+      "attempt": 1,
+      "job_id": "34343085",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_hop_chain_d2_r2-a1",
+      "state": "FAILED",
+      "elapsed": "00:01:55",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r2",
+      "attempt": 1,
+      "job_id": "34343524",
+      "output": "results/matched-300k-hopq-word2vec-v1/mot_search1_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:47",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "judge",
+      "name": "Qwen/Qwen3-8B",
+      "attempt": 1,
+      "job_id": "34344163",
+      "output": "results/matched-300k-hopq-word2vec-v1/score-Qwen__Qwen3-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:48",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "judge",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34344414",
+      "output": "results/matched-300k-hopq-word2vec-v1/score-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:54",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "judge",
+      "name": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "attempt": 1,
+      "job_id": "34344689",
+      "output": "results/matched-300k-hopq-word2vec-v1/score-AtlaAI__Selene-1-Mini-Llama-3.1-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:13",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "judge",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34344973",
+      "output": "results/matched-300k-hopq-word2vec-v1/score-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:05:22",
+      "node": "a1112u29n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34345778",
+      "output": "results/matched-300k-hopq-word2vec-v1/grounding-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:03:34",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34346464",
+      "output": "results/matched-300k-hopq-word2vec-v1/grounding-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:05",
+      "node": "a1112u09n01"
+    }
+  ]
+}
