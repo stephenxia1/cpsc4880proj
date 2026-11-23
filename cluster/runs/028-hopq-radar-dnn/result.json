@@ -1,0 +1,9 @@
+{
+  "request": "028-hopq-radar-dnn",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34339410",
+  "ran_at_commit": "b59961cd95193a8125835c0b885bf39ab4bde425",
+  "finished": "2026-11-23T11:39:26.815926+00:00"
+}
