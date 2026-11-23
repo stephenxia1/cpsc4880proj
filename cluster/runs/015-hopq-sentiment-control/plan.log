@@ -1,0 +1,24 @@
+11-22 20:16 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1830.91it/s]
+11-22 20:16 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-22 20:16 bundles verified at 30dd52f
+11-22 20:16 submitted 34302321: scripts/slurm/deepscholar_comparison.sbatch
+11-22 20:20 job 34302321: FAILED
+11-22 20:20 mot_r1 attempt 1 did not complete (FAILED)
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+    | Release code, inputs, upstream overlay and dependency lock match.
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+    | utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+    | {"provider_preflight": "failed", "charged_retrievals": 2}
+11-22 20:35 submitted 34304322: scripts/slurm/deepscholar_comparison.sbatch
+11-22 20:37 job 34304322: FAILED
+11-22 20:37 mot_r1 attempt 2 did not complete (FAILED)
+    error: GuardError: Provider unavailable: arxiv (429)
+11-22 20:37 submitted 34304569: scripts/slurm/deepscholar_comparison.sbatch
+11-22 20:41 job 34304569: FAILED
+11-22 20:41 mot_hop_d1_r1 attempt 1 did not complete (FAILED)
+    error: GuardError: Provider unavailable: arxiv (429)
