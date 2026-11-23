@@ -1,0 +1,811 @@
+{
+  "reference_id": "matched-300k-hopq-sentiment-control-v1-single-development-case",
+  "scope": "One approved ResearchQA development case (example ef204c55d682c3e058c6378245a37610); all 8 runs regenerated at one commit on the same allocation type. Not a benchmark average or quality evaluation.",
+  "example_id": "ef204c55d682c3e058c6378245a37610",
+  "original_id": "260063224-s10",
+  "model": "Qwen/Qwen3-8B",
+  "total_model_token_ceiling": 300000,
+  "synthesis_reserve_tokens": 25000,
+  "acquisition_actions_per_arm": 4,
+  "runs": [
+    {
+      "arm": "mot_r1",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "result_directory": "mot_r1-a4",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 99814,
+      "completion_tokens": 16622,
+      "total_tokens": 116436,
+      "model_calls": 121,
+      "retrieval_calls": 5,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 57.99431189708412,
+      "stage_tokens": {
+        "search": 65229,
+        "filter_rank": 48525,
+        "synthesis": 2682,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 105,
+      "final_source_count": 3,
+      "word_count": 472,
+      "explicit_url_citations": 2,
+      "unique_cited_arxiv_ids": 2,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "job_id": "34309189",
+      "gpu_allocation": "00:02:09",
+      "coverage_qwen3_8b_percent": 34.375,
+      "coverage_phi4_percent": 21.875,
+      "coverage_selene_llama31_8b_percent": 34.375,
+      "coverage_mistral_small_24b_percent": 43.75,
+      "grounding_phi4_claim_coverage_percent": 9.090909090909092,
+      "grounding_phi4_cite_p_percent": 9.090909090909092,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 9.090909090909092,
+      "citation_pairs": 2,
+      "grounding_mistral_small_24b_claim_coverage_percent": 9.090909090909092,
+      "grounding_mistral_small_24b_cite_p_percent": 9.090909090909092,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
+    },
+    {
+      "arm": "mot_hop_d1_r1",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_d1_r1-a3",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 76294,
+      "completion_tokens": 13829,
+      "total_tokens": 90123,
+      "model_calls": 117,
+      "retrieval_calls": 12,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 66.45605034846812,
+      "stage_tokens": {
+        "search": 39307,
+        "filter_rank": 46602,
+        "synthesis": 4214,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 86,
+      "final_source_count": 8,
+      "word_count": 673,
+      "explicit_url_citations": 8,
+      "unique_cited_arxiv_ids": 7,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 1,
+        "seed_policy": "router",
+        "hops_executed": 3,
+        "max_depth_reached": 1,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 36
+        },
+        "final_source_depth_counts": {
+          "0": 2,
+          "1": 6
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 23,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "contrast",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 11,
+            "selected_sources": 0
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 3,
+            "selected_sources": 3
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34311867",
+      "gpu_allocation": "00:01:55",
+      "coverage_qwen3_8b_percent": 40.625,
+      "coverage_phi4_percent": 31.25,
+      "coverage_selene_llama31_8b_percent": 31.25,
+      "coverage_mistral_small_24b_percent": 40.625,
+      "grounding_phi4_claim_coverage_percent": 30.76923076923077,
+      "grounding_phi4_cite_p_percent": 30.76923076923077,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 30.76923076923077,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 26.923076923076923,
+      "grounding_mistral_small_24b_cite_p_percent": 26.923076923076923,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 87.5
+    },
+    {
+      "arm": "mot_hop_chain_d2_r1",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_chain_d2_r1-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 105248,
+      "completion_tokens": 17916,
+      "total_tokens": 123164,
+      "model_calls": 165,
+      "retrieval_calls": 16,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 96.3511199709028,
+      "stage_tokens": {
+        "search": 49911,
+        "filter_rank": 68034,
+        "synthesis": 5219,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 117,
+      "final_source_count": 13,
+      "word_count": 538,
+      "explicit_url_citations": 6,
+      "unique_cited_arxiv_ids": 6,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 2,
+        "seed_policy": "deepest",
+        "hops_executed": 3,
+        "max_depth_reached": 2,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 23,
+          "2": 44
+        },
+        "final_source_depth_counts": {
+          "0": 2,
+          "1": 5,
+          "2": 6
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 23,
+            "selected_sources": 9
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "broad",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 30,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 27,
+            "selected_sources": 10
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34312433",
+      "gpu_allocation": "00:02:31",
+      "coverage_qwen3_8b_percent": 40.625,
+      "coverage_phi4_percent": 18.75,
+      "coverage_selene_llama31_8b_percent": 31.25,
+      "coverage_mistral_small_24b_percent": 40.625,
+      "grounding_phi4_claim_coverage_percent": 17.391304347826086,
+      "grounding_phi4_cite_p_percent": 17.391304347826086,
+      "grounding_phi4_precision_among_cited_percent": 66.66666666666666,
+      "cited_sentence_percent": 26.08695652173913,
+      "citation_pairs": 6,
+      "grounding_mistral_small_24b_claim_coverage_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_cite_p_percent": 17.391304347826086,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 66.66666666666666
+    },
+    {
+      "arm": "mot_search1_r1",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r1-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 32408,
+      "completion_tokens": 7648,
+      "total_tokens": 40056,
+      "model_calls": 56,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 22.822801118716598,
+      "stage_tokens": {
+        "search": 15376,
+        "filter_rank": 22600,
+        "synthesis": 2080,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 2,
+      "word_count": 333,
+      "explicit_url_citations": 2,
+      "unique_cited_arxiv_ids": 2,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34312847",
+      "gpu_allocation": "00:01:14",
+      "coverage_qwen3_8b_percent": 31.25,
+      "coverage_phi4_percent": 43.75,
+      "coverage_selene_llama31_8b_percent": 31.25,
+      "coverage_mistral_small_24b_percent": 31.25,
+      "grounding_phi4_claim_coverage_percent": 12.5,
+      "grounding_phi4_cite_p_percent": 12.5,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 12.5,
+      "citation_pairs": 2,
+      "grounding_mistral_small_24b_claim_coverage_percent": 12.5,
+      "grounding_mistral_small_24b_cite_p_percent": 12.5,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
+    },
+    {
+      "arm": "mot_r2",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "result_directory": "mot_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 119252,
+      "completion_tokens": 20246,
+      "total_tokens": 139498,
+      "model_calls": 153,
+      "retrieval_calls": 5,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 63.688522508367896,
+      "stage_tokens": {
+        "search": 70725,
+        "filter_rank": 65727,
+        "synthesis": 3046,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 133,
+      "final_source_count": 5,
+      "word_count": 446,
+      "explicit_url_citations": 4,
+      "unique_cited_arxiv_ids": 4,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "job_id": "34313186",
+      "gpu_allocation": "00:02:00",
+      "coverage_qwen3_8b_percent": 31.25,
+      "coverage_phi4_percent": 34.375,
+      "coverage_selene_llama31_8b_percent": 28.125,
+      "coverage_mistral_small_24b_percent": 31.25,
+      "grounding_phi4_claim_coverage_percent": 10.526315789473683,
+      "grounding_phi4_cite_p_percent": 10.526315789473683,
+      "grounding_phi4_precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 21.05263157894737,
+      "citation_pairs": 4,
+      "grounding_mistral_small_24b_claim_coverage_percent": 10.526315789473683,
+      "grounding_mistral_small_24b_cite_p_percent": 10.526315789473683,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 50.0
+    },
+    {
+      "arm": "mot_hop_d1_r2",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_d1_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 75244,
+      "completion_tokens": 13815,
+      "total_tokens": 89059,
+      "model_calls": 115,
+      "retrieval_calls": 15,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 98.18380771856755,
+      "stage_tokens": {
+        "search": 39307,
+        "filter_rank": 45886,
+        "synthesis": 3866,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 86,
+      "final_source_count": 7,
+      "word_count": 538,
+      "explicit_url_citations": 13,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 1,
+        "seed_policy": "router",
+        "hops_executed": 3,
+        "max_depth_reached": 1,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 36
+        },
+        "final_source_depth_counts": {
+          "0": 2,
+          "1": 5
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 23,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "contrast",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 11,
+            "selected_sources": 0
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 3,
+            "selected_sources": 3
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34313513",
+      "gpu_allocation": "00:02:29",
+      "coverage_qwen3_8b_percent": 40.625,
+      "coverage_phi4_percent": 21.875,
+      "coverage_selene_llama31_8b_percent": 28.125,
+      "coverage_mistral_small_24b_percent": 40.625,
+      "grounding_phi4_claim_coverage_percent": 34.78260869565217,
+      "grounding_phi4_cite_p_percent": 34.78260869565217,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 34.78260869565217,
+      "citation_pairs": 13,
+      "grounding_mistral_small_24b_claim_coverage_percent": 30.434782608695656,
+      "grounding_mistral_small_24b_cite_p_percent": 28.695652173913043,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 82.5
+    },
+    {
+      "arm": "mot_hop_chain_d2_r2",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_chain_d2_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 103554,
+      "completion_tokens": 17902,
+      "total_tokens": 121456,
+      "model_calls": 161,
+      "retrieval_calls": 16,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 83.80120919737965,
+      "stage_tokens": {
+        "search": 49911,
+        "filter_rank": 66299,
+        "synthesis": 5246,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 117,
+      "final_source_count": 13,
+      "word_count": 565,
+      "explicit_url_citations": 7,
+      "unique_cited_arxiv_ids": 6,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 2,
+        "seed_policy": "deepest",
+        "hops_executed": 3,
+        "max_depth_reached": 2,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 23,
+          "2": 44
+        },
+        "final_source_depth_counts": {
+          "0": 2,
+          "1": 5,
+          "2": 6
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "broad",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 23,
+            "selected_sources": 9
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "broad",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 30,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 27,
+            "selected_sources": 10
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34313838",
+      "gpu_allocation": "00:02:14",
+      "coverage_qwen3_8b_percent": 40.625,
+      "coverage_phi4_percent": 31.25,
+      "coverage_selene_llama31_8b_percent": 31.25,
+      "coverage_mistral_small_24b_percent": 28.125,
+      "grounding_phi4_claim_coverage_percent": 16.666666666666664,
+      "grounding_phi4_cite_p_percent": 16.666666666666664,
+      "grounding_phi4_precision_among_cited_percent": 57.14285714285714,
+      "cited_sentence_percent": 29.166666666666668,
+      "citation_pairs": 7,
+      "grounding_mistral_small_24b_claim_coverage_percent": 8.333333333333332,
+      "grounding_mistral_small_24b_cite_p_percent": 8.333333333333332,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 28.57142857142857
+    },
+    {
+      "arm": "mot_search1_r2",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 32408,
+      "completion_tokens": 7564,
+      "total_tokens": 39972,
+      "model_calls": 56,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 23.005332042463124,
+      "stage_tokens": {
+        "search": 15376,
+        "filter_rank": 22518,
+        "synthesis": 2078,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 2,
+      "word_count": 330,
+      "explicit_url_citations": 3,
+      "unique_cited_arxiv_ids": 2,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34314527",
+      "gpu_allocation": "00:01:18",
+      "coverage_qwen3_8b_percent": 31.25,
+      "coverage_phi4_percent": 43.75,
+      "coverage_selene_llama31_8b_percent": 37.5,
+      "coverage_mistral_small_24b_percent": 28.125,
+      "grounding_phi4_claim_coverage_percent": 6.25,
+      "grounding_phi4_cite_p_percent": 6.25,
+      "grounding_phi4_precision_among_cited_percent": 33.33333333333333,
+      "cited_sentence_percent": 18.75,
+      "citation_pairs": 3,
+      "grounding_mistral_small_24b_claim_coverage_percent": 6.25,
+      "grounding_mistral_small_24b_cite_p_percent": 6.25,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 33.33333333333333
+    }
+  ],
+  "judges": {
+    "Qwen/Qwen3-8B": {
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "rubric_sha256": "13b9cb89d6b20a0d1953e9ffef137d9fb732fdf5aacd55368577fdae13732859"
+    },
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "rubric_sha256": "13b9cb89d6b20a0d1953e9ffef137d9fb732fdf5aacd55368577fdae13732859"
+    },
+    "AtlaAI/Selene-1-Mini-Llama-3.1-8B": {
+      "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+      "rubric_sha256": "13b9cb89d6b20a0d1953e9ffef137d9fb732fdf5aacd55368577fdae13732859"
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "rubric_sha256": "13b9cb89d6b20a0d1953e9ffef137d9fb732fdf5aacd55368577fdae13732859"
+    }
+  },
+  "grounding_judges": {
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 45,
+      "unparsed_replies": 0
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 45,
+      "unparsed_replies": 0
+    }
+  },
+  "metric_definitions": {
+    "explicit_url_citations": "source links (any URL) in intro.md",
+    "unique_cited_arxiv_ids": "distinct cited sources among those links (normalized URLs; name kept for v1-v3 compatibility)",
+    "uncited_outside_final": "cited sources not among the final sources",
+    "acquired_source_count": "papers admitted to the shared pool before filtering",
+    "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
+    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
+    "grounding_<judge>_claim_coverage_percent": "DeepScholar-bench claim coverage: sentences (>= 50 chars) supported by their citations together",
+    "grounding_<judge>_cite_p_percent": "DeepScholar-bench Cite-P: per-sentence share of supporting citations (uncited sentence = 0), averaged",
+    "grounding_<judge>_precision_among_cited_percent": "Cite-P over cited sentences only (diagnostic)",
+    "cited_sentence_percent": "sentences (>= 50 chars) with at least one Markdown citation (diagnostic)"
+  },
+  "caveats": [
+    "Single question; replicates share the bundle and temperature 0, so they differ only through serving and provider nondeterminism; one rubric step moves coverage by 100/(4*items) points.",
+    "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
+    "Local open-weight judges; not comparable to published GPT-judge scores.",
+    "Structural citation counts do not establish factual citation support.",
+    "Grounding judges check citations against each source's title and abstract only."
+  ],
+  "jobs": [
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 1,
+      "job_id": "34302321",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:01:05",
+      "node": "a1112u17n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 2,
+      "job_id": "34304322",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_r1-a2",
+      "state": "FAILED",
+      "elapsed": "00:01:09",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r1",
+      "attempt": 1,
+      "job_id": "34304569",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_d1_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:02:12",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 3,
+      "job_id": "34307560",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_r1-a3",
+      "state": "FAILED",
+      "elapsed": "00:03:20",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 4,
+      "job_id": "34309189",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_r1-a4",
+      "state": "COMPLETED",
+      "elapsed": "00:02:09",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r1",
+      "attempt": 2,
+      "job_id": "34309460",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_d1_r1-a2",
+      "state": "FAILED",
+      "elapsed": "00:06:11",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r1",
+      "attempt": 3,
+      "job_id": "34311867",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_d1_r1-a3",
+      "state": "COMPLETED",
+      "elapsed": "00:01:55",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r1",
+      "attempt": 1,
+      "job_id": "34312433",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_chain_d2_r1-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:31",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r1",
+      "attempt": 1,
+      "job_id": "34312847",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_search1_r1-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:14",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r2",
+      "attempt": 1,
+      "job_id": "34313186",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:00",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r2",
+      "attempt": 1,
+      "job_id": "34313513",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_d1_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:29",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r2",
+      "attempt": 1,
+      "job_id": "34313838",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_hop_chain_d2_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:14",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r2",
+      "attempt": 1,
+      "job_id": "34314527",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/mot_search1_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:18",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "Qwen/Qwen3-8B",
+      "attempt": 1,
+      "job_id": "34314864",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/score-Qwen__Qwen3-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:45",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34315176",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/score-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:49",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "attempt": 1,
+      "job_id": "34315411",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/score-AtlaAI__Selene-1-Mini-Llama-3.1-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:22",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "judge",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34315731",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/score-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:06:19",
+      "node": "a1112u05n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34316494",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/grounding-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:53",
+      "node": "a1112u13n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34316813",
+      "output": "results/matched-300k-hopq-sentiment-control-v1/grounding-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:03:46",
+      "node": "a1112u05n01"
+    }
+  ]
+}

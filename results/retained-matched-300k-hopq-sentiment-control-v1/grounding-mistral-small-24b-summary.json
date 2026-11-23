@@ -1,0 +1,146 @@
+{
+  "status": "completed",
+  "protocol": {
+    "task": "citation grounding (DeepScholar-bench Cite-P and claim coverage)",
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 8,
+    "upstream": "third_party/deepscholar-bench@c95413b eval/evaluator/{cite_p,claim_coverage}.py, eval/prompts/support.py",
+    "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+    "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+    "min_sentence_chars": 50,
+    "claim_window": 0,
+    "deviations": [
+      "citations are Markdown links to any URL, matched to final sources by normalized URL",
+      "regex sentence split (NLTK Punkt not installed)",
+      "the empty escaped brackets around upstream-rendered citations are removed from claims",
+      "diagnostics added: precision among cited sentences, cited-sentence share"
+    ],
+    "original_id": "260063224-s10",
+    "arms": [
+      "mot_r1",
+      "mot_hop_d1_r1",
+      "mot_hop_chain_d2_r1",
+      "mot_search1_r1",
+      "mot_r2",
+      "mot_hop_d1_r2",
+      "mot_hop_chain_d2_r2",
+      "mot_search1_r2"
+    ],
+    "answer_sha256": {
+      "mot_r1": "853ae30d69bb1866f375e86d727f4738c5c251384bb31fe05ba65639f2db0ff2",
+      "mot_hop_d1_r1": "7cad45274edfabbdbca711e7a38c1c5d72c859ef47a7c3e6299d11668fdbfe6b",
+      "mot_hop_chain_d2_r1": "720a4bb4f7c130a7565e8dee18099a0045ac50c0f1131550dfedf35c7c57cb6c",
+      "mot_search1_r1": "97f45f618c4281eccd98acfa48864775e24af5c928907b77e1cd8c7bbb26fd7f",
+      "mot_r2": "7bc946249c51e63fcc265c54df4b43728b37118f27325d45caa13ede99edc04c",
+      "mot_hop_d1_r2": "c5148878e5110e79011e527e4741a845c0509a6431c20dacb6d14fe590227dd0",
+      "mot_hop_chain_d2_r2": "29996f024b418fc6714404bbfbe09976fe7df07c81125d89cb8a95871f7237cc",
+      "mot_search1_r2": "8c96b644d6f324cb64530379969b87007ad86be51fc6df53942bb0f42a64610f"
+    },
+    "metric": "citation support judged against title and abstract; not factual accuracy"
+  },
+  "arms": {
+    "mot_r1": {
+      "cite_p_percent": 9.090909090909092,
+      "claim_coverage_percent": 9.090909090909092,
+      "precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 9.090909090909092,
+      "sentences_scored": 22,
+      "claims_scored": 22,
+      "citation_pairs": 2,
+      "supported_pairs": 2,
+      "cited_sources": 2,
+      "unmatched_links": 0
+    },
+    "mot_hop_d1_r1": {
+      "cite_p_percent": 26.923076923076923,
+      "claim_coverage_percent": 26.923076923076923,
+      "precision_among_cited_percent": 87.5,
+      "cited_sentence_percent": 30.76923076923077,
+      "sentences_scored": 26,
+      "claims_scored": 26,
+      "citation_pairs": 8,
+      "supported_pairs": 7,
+      "cited_sources": 7,
+      "unmatched_links": 0
+    },
+    "mot_hop_chain_d2_r1": {
+      "cite_p_percent": 17.391304347826086,
+      "claim_coverage_percent": 17.391304347826086,
+      "precision_among_cited_percent": 66.66666666666666,
+      "cited_sentence_percent": 26.08695652173913,
+      "sentences_scored": 23,
+      "claims_scored": 23,
+      "citation_pairs": 6,
+      "supported_pairs": 4,
+      "cited_sources": 6,
+      "unmatched_links": 0
+    },
+    "mot_search1_r1": {
+      "cite_p_percent": 12.5,
+      "claim_coverage_percent": 12.5,
+      "precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 12.5,
+      "sentences_scored": 16,
+      "claims_scored": 16,
+      "citation_pairs": 2,
+      "supported_pairs": 2,
+      "cited_sources": 2,
+      "unmatched_links": 0
+    },
+    "mot_r2": {
+      "cite_p_percent": 10.526315789473683,
+      "claim_coverage_percent": 10.526315789473683,
+      "precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 21.05263157894737,
+      "sentences_scored": 19,
+      "claims_scored": 19,
+      "citation_pairs": 4,
+      "supported_pairs": 2,
+      "cited_sources": 4,
+      "unmatched_links": 0
+    },
+    "mot_hop_d1_r2": {
+      "cite_p_percent": 28.695652173913043,
+      "claim_coverage_percent": 30.434782608695656,
+      "precision_among_cited_percent": 82.5,
+      "cited_sentence_percent": 34.78260869565217,
+      "sentences_scored": 23,
+      "claims_scored": 23,
+      "citation_pairs": 13,
+      "supported_pairs": 10,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    },
+    "mot_hop_chain_d2_r2": {
+      "cite_p_percent": 8.333333333333332,
+      "claim_coverage_percent": 8.333333333333332,
+      "precision_among_cited_percent": 28.57142857142857,
+      "cited_sentence_percent": 29.166666666666668,
+      "sentences_scored": 24,
+      "claims_scored": 24,
+      "citation_pairs": 7,
+      "supported_pairs": 2,
+      "cited_sources": 6,
+      "unmatched_links": 0
+    },
+    "mot_search1_r2": {
+      "cite_p_percent": 6.25,
+      "claim_coverage_percent": 6.25,
+      "precision_among_cited_percent": 33.33333333333333,
+      "cited_sentence_percent": 18.75,
+      "sentences_scored": 16,
+      "claims_scored": 16,
+      "citation_pairs": 3,
+      "supported_pairs": 1,
+      "cited_sources": 2,
+      "unmatched_links": 0
+    }
+  },
+  "model_calls": 45,
+  "prompt_tokens": 16206,
+  "completion_tokens": 90,
+  "unparsed_replies": 0
+}

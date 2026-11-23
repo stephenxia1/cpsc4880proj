@@ -1,0 +1,9 @@
+{
+  "request": "024b-hopq-sentiment-control-rerun",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34237851",
+  "ran_at_commit": "390539efa4adb656fef42d3715d5261dd54277aa",
+  "finished": "2026-11-23T03:56:37.705655+00:00"
+}
