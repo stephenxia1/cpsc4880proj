@@ -127,3 +127,19 @@ Shared settings, as in sections 9 and 10:
   produced an answer, so nothing was seen before the change.
 - **Older sweeps.** Their bundles were frozen before this commit, so they no longer pass
   `launch check` at later commits. Those sweeps are complete and are not rerun.
+
+## Amendment 2 (2026-11-23, after request 024's first failed run)
+
+- **What happened.** With the 429 backoff in place, request 024's first run failed on
+  `Provider unavailable: arxiv (ReadTimeout)`. The 30-second timeout had been retried only
+  once.
+- **The fix.** arXiv timeouts after that first paced retry now draw on the same bounded
+  backoff as arXiv 429s, so the two together still wait about four minutes at most. Semantic
+  Scholar timeouts are still retried once.
+- **Bundles.** The 32 bundles were re-frozen again.
+- **Mixed code in request 024.** It started on the amendment-1 code and finishes on it. Any of
+  its runs that fail are rerun on this code by a later request.
+  - The two versions differ only in how long a run waits for a provider before stopping. Nothing
+    a completed run produces depends on that.
+  - Which version each run used is recorded in its bundle digest.
+- **What did not change.** Questions, arms, judges, metrics and tests.

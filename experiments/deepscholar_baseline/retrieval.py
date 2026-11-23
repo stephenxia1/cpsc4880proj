@@ -1,4 +1,4 @@
-"""Audited adapters; one explicit, paced retry for arXiv and citation-graph GET timeouts."""
+"""Audited adapters; paced, bounded retries for arXiv and citation-graph GET timeouts and 429s."""
 
 from datetime import datetime, timezone
 import difflib
@@ -172,17 +172,21 @@ class Retrieval:
         attempt = 0
         while True:
             attempt += 1
+            # One paced retry for a timeout; on arXiv, further timeouts draw on the same bounded
+            # backoff as its 429s (a slow, throttled arXiv answers both ways).
+            retry_timeout = retryable and (not timeout_retried or (host == "export.arxiv.org" and bool(backoff)))
             try:
                 return self._request_once(
                     method, url, allow_redirect_response=allow_redirect_response,
                     allow_missing=allow_missing, rate_limit_retry=bool(backoff),
-                    retry_timeout=retryable and not timeout_retried, attempt=attempt, **kwargs)
+                    retry_timeout=retry_timeout, attempt=attempt, **kwargs)
             except (httpx.ReadTimeout, httpx.ConnectTimeout):
-                # _request_once only propagates the first retryable timeout.
+                # _request_once only propagates a timeout it was told to retry.
                 # Hold the shared lock while waiting, preserving provider pacing.
+                wait = float(backoff.pop(0)) if timeout_retried else max(3.0, self.arxiv_interval)
                 timeout_retried = True
                 with self.request_lock:
-                    self.sleep(max(3.0, self.arxiv_interval))
+                    self.sleep(wait)
             except _RateLimited as limited:
                 wait = min(60.0, max(float(backoff.pop(0)), limited.retry_after or 0.0))
                 with self.request_lock:

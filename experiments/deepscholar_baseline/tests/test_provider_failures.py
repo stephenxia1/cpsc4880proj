@@ -43,20 +43,49 @@ def test_provider_failure_latches_before_another_call(status):
     assert retrieval.audit[0]["retry_after_seconds"] == 60
 
 
-def test_timeout_retries_once_then_is_terminal():
+def test_arxiv_timeouts_retry_with_bounded_backoff_then_are_terminal():
     def fail(request):
         raise httpx.ReadTimeout("fixture", request=request)
-    ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
+    ledger, waits = Ledger(Limits(262144, 64, 12, 40960, 4096)), []
     retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
                           client=httpx.Client(transport=httpx.MockTransport(fail)),
-                          sleep=lambda _: None)
+                          sleep=waits.append)
     with pytest.raises(ProviderUnavailable):
         retrieval.search("ARXIV", "OPAQUE")
     assert retrieval.audit[0]["error_type"] == "ReadTimeout"
-    assert retrieval.audit[0]["will_retry"] is True
-    assert retrieval.audit[1]["will_retry"] is False
-    assert ledger.retrieval_calls == 2
+    assert [a["will_retry"] for a in retrieval.audit] == [True] * 6 + [False]
+    assert waits == [3.0, 15.0, 30.0, 60.0, 60.0, 60.0]
+    assert ledger.retrieval_calls == 7
     assert ledger.fatal
+
+
+def test_arxiv_timeouts_and_429s_share_one_backoff():
+    answers = iter(["timeout", 429, "timeout", 429, 429, 429, 429])
+    waits = []
+    def respond(request):
+        answer = next(answers)
+        if answer == "timeout":
+            raise httpx.ReadTimeout("fixture", request=request)
+        return httpx.Response(answer)
+    ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
+    retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
+                          client=httpx.Client(transport=httpx.MockTransport(respond)), sleep=waits.append)
+    with pytest.raises(ProviderUnavailable):
+        retrieval.search("ARXIV", "OPAQUE")
+    assert waits == [3.0, 15.0, 30.0, 60.0, 60.0, 60.0] and ledger.retrieval_calls == 7
+
+
+def test_citation_graph_timeout_still_retries_once():
+    def respond(request):
+        if request.url.host == "api.semanticscholar.org":
+            raise httpx.ReadTimeout("fixture", request=request)
+        return httpx.Response(200, content=atom([]))
+    ledger, waits = Ledger(Limits(262144, 64, 12, 40960, 4096)), []
+    retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
+                          client=httpx.Client(transport=httpx.MockTransport(respond)), sleep=waits.append)
+    with pytest.raises(ProviderUnavailable):
+        retrieval._get("https://api.semanticscholar.org/graph/v1/paper/arXiv:2001.00001/references")
+    assert waits == [3.0] and ledger.retrieval_calls == 2
 
 
 @pytest.mark.parametrize("error", [httpx.ReadTimeout, httpx.ConnectTimeout])
