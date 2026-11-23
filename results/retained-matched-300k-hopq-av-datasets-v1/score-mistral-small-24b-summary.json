@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "protocol": {
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "dtype": "bfloat16",
+    "context_tokens": 16384,
+    "max_output_tokens": 512,
+    "temperature": 0,
+    "seed": 0,
+    "max_format_attempts": 3,
+    "rubric_batch_size": 10,
+    "rubric_items": 8,
+    "rubric_sha256": "0c06e6119c1ee35c89737a0fbc2eded0c659be480fe8d1001176f6cc5e07de18",
+    "original_id": "174539435308835552-s2",
+    "scorer_sha256": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a",
+    "parser_sha256": "52581b5cb6812423e45e18b2c698244bf22044a46d1b0152946543ab7bbcf6fc",
+    "arms": [
+      "mot_hop_d1_r1",
+      "mot_hop_chain_d2_r1",
+      "mot_hop_d1_r2",
+      "mot_hop_chain_d2_r2"
+    ],
+    "answer_sha256": {
+      "mot_hop_d1_r1": "98fb4c3f54f19ba4097f807e294dcecd7f56a384266179200c7e48274f8d15a4",
+      "mot_hop_chain_d2_r1": "be43b6a85e72a06deaa16cb0ae2466dbe7ed39a8fcac45ae966013af84849323",
+      "mot_hop_d1_r2": "c74599d625a0966ceeff83ceb313516ebb93676d7a9f6ddb8c157e96329dd0ba",
+      "mot_hop_chain_d2_r2": "4de863161ad763eb8e3d37da5b7d483b025296dd6236eddfe76e3f6937fa7d26"
+    },
+    "scope": "one approved ResearchQA validation case; development only",
+    "metric": "rubric coverage, not factual/citation-support accuracy",
+    "comparable_to_published_gpt_judge_scores": false
+  },
+  "arms": {
+    "mot_hop_d1_r1": {
+      "coverage_percent": 62.5,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 2,
+        "Moderately": 0,
+        "Mostly": 2,
+        "Completely": 3
+      }
+    },
+    "mot_hop_chain_d2_r1": {
+      "coverage_percent": 53.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_hop_d1_r2": {
+      "coverage_percent": 53.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    },
+    "mot_hop_chain_d2_r2": {
+      "coverage_percent": 53.125,
+      "rubric_items": 8,
+      "label_counts": {
+        "Not at all": 1,
+        "Barely": 2,
+        "Moderately": 2,
+        "Mostly": 1,
+        "Completely": 2
+      }
+    }
+  },
+  "model_calls": 4,
+  "prompt_tokens": 5108,
+  "completion_tokens": 114
+}
