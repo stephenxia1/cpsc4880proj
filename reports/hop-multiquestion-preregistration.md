@@ -143,3 +143,20 @@ Shared settings, as in sections 9 and 10:
     a completed run produces depends on that.
   - Which version each run used is recorded in its bundle digest.
 - **What did not change.** Questions, arms, judges, metrics and tests.
+
+## Amendment 3 (2026-11-23, operational)
+
+- **What happened.** From about 01:15 to 06:12 UTC, arXiv's API answered searches with 429
+  "Rate exceeded." This came from arXiv's backend, behind its Fastly cache: a capacity limit
+  that arXiv staff describe as system-level, not tied to a client's pace. It reached Bouchet and
+  outside networks alike.
+  - Request 026's first run failed its preflight twice, each time after the full backoff, and
+    request 026 was cancelled.
+- **The fix.** The sweep plan now runs an arXiv health gate before each generation job. One
+  uncached search on the CPU node checks arXiv. While arXiv refuses, the plan waits, checking
+  every two minutes, with a budget of 240 minutes per request.
+  - Refusals therefore no longer use up a run's attempts.
+  - Runs that fail for other reasons are handled as before.
+- **What did not change.** Bundles, questions, arms, judges, metrics and tests. The gate decides
+  only when a run starts.
+- **Requests.** Request 026's question continues as request 026b.
