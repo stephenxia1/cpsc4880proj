@@ -1,0 +1,6 @@
+{
+  "example_id": "21421ef95fa8911da4ba225a1ec5d40a",
+  "benchmark": "researchqa",
+  "prompt": "How do the KITTI, NuScenes, and Waymo datasets compare in terms of sensor configurations, data diversity, and annotation details for 3D object detection?",
+  "original_id": "174539435308835552-s2"
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "approved_nonbiological_development",
+  "request_sha256": "3a047cd57f9f63efce6d9d9b6bbc265bea5e7c30e2c7e11b4e9a2527d547572b",
+  "existing_dataset_provenance": "ResearchQA validation split (realliyifei/ResearchQA @87cdd81df0c5ea96de293859233e8e64dac3d168, valid.json), row 260063224-s10; development data, not the test set; outside the fixed 50-question researchqa_dev sample",
+  "approval_reference": "Project owner's go-ahead (2026-11-23, Claude Code session_016WiKqmfYuxdq2vQujGmAW4) to run the pre-registered multi-question hop study (reports/hop-multiquestion-preregistration.md)",
+  "selection_rationale": "Chosen from question text and field metadata only (rubric not read): field Natural Language Processing; OpenAlex probe share 0.751 of the references of the five most relevant works have an arXiv version (anchors: neuron-ablation question 0.346, battery question 0.040); one of the top eight AI/NLP/vision/speech/signal questions by that share",
+  "original_id": "260063224-s10",
+  "source_paper_blocked": "WASSA 2023 survey, DOI 10.18653/v1/2023.wassa-1.30 (Semantic Scholar corpus 260063224)",
+  "non_biological_scope_confirmed": true
+}

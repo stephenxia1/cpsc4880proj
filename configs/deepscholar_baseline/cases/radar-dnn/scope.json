@@ -1,0 +1,10 @@
+{
+  "scope": "approved_nonbiological_development",
+  "request_sha256": "07b3ba2e931b9596edec93182e11d3418e92620559fe8027903fa642a78b0355",
+  "existing_dataset_provenance": "ResearchQA validation split (realliyifei/ResearchQA @87cdd81df0c5ea96de293859233e8e64dac3d168, valid.json), row 174539435410621408-s12; development data, not the test set; outside the fixed 50-question researchqa_dev sample",
+  "approval_reference": "Project owner's go-ahead (2026-11-23, Claude Code session_016WiKqmfYuxdq2vQujGmAW4) to run the pre-registered multi-question hop study (reports/hop-multiquestion-preregistration.md)",
+  "selection_rationale": "Chosen from question text and field metadata only (rubric not read): field Electrical Engineering; OpenAlex probe share 0.319 of the references of the five most relevant works have an arXiv version (anchors: neuron-ablation question 0.346, battery question 0.040); one of the top eight AI/NLP/vision/speech/signal questions by that share",
+  "original_id": "174539435410621408-s12",
+  "source_paper_blocked": "source paper not identifiable from the row id; none blocked (as for the battery question)",
+  "non_biological_scope_confirmed": true
+}

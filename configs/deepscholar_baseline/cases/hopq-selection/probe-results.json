@@ -1,0 +1,163 @@
+{
+ "probe": "configs/deepscholar_baseline/cases/hopq-selection/probe_openalex.py (OpenAlex, 2026-11-23)",
+ "anchors": {
+  "237353268-s8": {
+   "refs": 1634,
+   "arxiv_refs": 565,
+   "share": 0.346
+  },
+  "174539435612738909-s4": {
+   "refs": 399,
+   "arxiv_refs": 16,
+   "share": 0.04
+  }
+ },
+ "candidates": {
+  "174539435206892805-s18": {
+   "refs": 427,
+   "arxiv_refs": 178,
+   "share": 0.417,
+   "query": "How does Grad-CAM improve the interpretability of deep learning models in medical image analysis?",
+   "field": "Artificial Intelligence"
+  },
+  "174539435206893860-s18": {
+   "refs": 312,
+   "arxiv_refs": 56,
+   "share": 0.179,
+   "query": "Which publicly available datasets are commonly used to evaluate multi-task learning models for cybersecurity intrusion detection?",
+   "field": "Artificial Intelligence"
+  },
+  "246017121-s16": {
+   "refs": 176,
+   "arxiv_refs": 51,
+   "share": 0.29,
+   "query": "How is data pre-processed and tokenized in Cantonese automatic speech recognition datasets?",
+   "field": "Natural Language Processing"
+  },
+  "264305746-s6": {
+   "refs": 474,
+   "arxiv_refs": 4,
+   "share": 0.008,
+   "query": "How do the definitions of opinion, emotion, and subjectivity differ from sentiment, and why are they not synonymous?",
+   "field": "Natural Language Processing"
+  },
+  "258832362-s3": {
+   "refs": 977,
+   "arxiv_refs": 321,
+   "share": 0.329,
+   "query": "How did Word2Vec overcome the limitations of traditional word representation methods in natural language processing?",
+   "field": "Natural Language Processing"
+  },
+  "260063224-s10": {
+   "refs": 177,
+   "arxiv_refs": 133,
+   "share": 0.751,
+   "query": "How are recent methods modifying token distribution to control sentiment in text generation?",
+   "field": "Natural Language Processing"
+  },
+  "174539435308834490-s8": {
+   "refs": 582,
+   "arxiv_refs": 101,
+   "share": 0.174,
+   "query": "How do direct methods and feature point methods differ in their ability to map environments and manage scenes with varying texture qualities?",
+   "field": "Computer Vision & Pattern Recognition"
+  },
+  "174539435308835552-s2": {
+   "refs": 632,
+   "arxiv_refs": 413,
+   "share": 0.653,
+   "query": "How do the KITTI, NuScenes, and Waymo datasets compare in terms of sensor configurations, data diversity, and annotation details for 3D object detection?",
+   "field": "Computer Vision & Pattern Recognition"
+  },
+  "174539435613601007-s4": {
+   "refs": 293,
+   "arxiv_refs": 78,
+   "share": 0.266,
+   "query": "How does spatial pyramid pooling (SPP) enhance a CNN's ability to handle input images of varying sizes and scales?",
+   "field": "Signal Processing"
+  },
+  "174539435613603248-s12": {
+   "refs": 1437,
+   "arxiv_refs": 564,
+   "share": 0.392,
+   "query": "What are the main components involved in deep learning-based speech coding, and what roles do they play in the process?",
+   "field": "Signal Processing"
+  },
+  "174539435410621408-s12": {
+   "refs": 897,
+   "arxiv_refs": 286,
+   "share": 0.319,
+   "query": "In what ways have deep neural networks enhanced the accuracy of radar-based object identification in vehicles?",
+   "field": "Electrical Engineering"
+  },
+  "174539435410621408-s15": {
+   "refs": 335,
+   "arxiv_refs": 59,
+   "share": 0.176,
+   "query": "What are the proposed mechanisms to prevent radar spoofing attacks, and how do they work?",
+   "field": "Electrical Engineering"
+  },
+  "174539435206891313-s13": {
+   "refs": 908,
+   "arxiv_refs": 96,
+   "share": 0.106,
+   "query": "How do variations in head posture during data acquisition impact face alignment in micro-expression recognition, and what techniques are commonly used to address these challenges?",
+   "field": "Artificial Intelligence"
+  },
+  "174539435308831603-s18": {
+   "refs": 713,
+   "arxiv_refs": 165,
+   "share": 0.231,
+   "query": "How do color-based global features enhance low-resolution face recognition, and what challenges limit their effectiveness?",
+   "field": "Computer Vision & Pattern Recognition"
+  },
+  "174539435309823145-s19": {
+   "refs": 405,
+   "arxiv_refs": 13,
+   "share": 0.032,
+   "query": "How do researchers evaluate code smell prediction models, including the datasets they use and the performance metrics they rely on?",
+   "field": "Computing Systems"
+  },
+  "174539435613602074-s6": {
+   "refs": 528,
+   "arxiv_refs": 65,
+   "share": 0.123,
+   "query": "What are the differences between mutual information and normalized mutual information in the evaluation of multimodal image registration, and what are their respective benefits and limitations?",
+   "field": "Signal Processing"
+  },
+  "174539435206894212-s7": {
+   "refs": 1064,
+   "arxiv_refs": 17,
+   "share": 0.016,
+   "query": "How do Evolutionary Computation algorithms generate new populations using inheritance and mutation mechanisms?",
+   "field": "Artificial Intelligence"
+  },
+  "174539435613601371-s15": {
+   "refs": 401,
+   "arxiv_refs": 3,
+   "share": 0.007,
+   "query": "What are the key differences between MAP and MLLR adaptation techniques in acoustic model adaptation?",
+   "field": "Signal Processing"
+  },
+  "14642384-s3": {
+   "refs": 188,
+   "arxiv_refs": 3,
+   "share": 0.016,
+   "query": "How are decision trees used to classify definite descriptions as either discourse-new or anaphoric?",
+   "field": "Natural Language Processing"
+  }
+ },
+ "selected": [
+  "260063224-s10",
+  "174539435308835552-s2",
+  "174539435613603248-s12",
+  "258832362-s3",
+  "174539435410621408-s12",
+  "246017121-s16",
+  "174539435613601007-s4",
+  "174539435308831603-s18"
+ ],
+ "excluded_above_threshold": {
+  "174539435206892805-s18": "medical image analysis; outside the non-biological scope"
+ }
+}

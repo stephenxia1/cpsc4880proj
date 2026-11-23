@@ -1,0 +1,13 @@
+{
+  "example_id": "1157a9f44928783c466a96c8b1edf530",
+  "benchmark": "researchqa",
+  "prompt": "How did Word2Vec overcome the limitations of traditional word representation methods in natural language processing?",
+  "original_id": "258832362-s3",
+  "blocked_urls": [
+    "https://arxiv.org/abs/2305.12641",
+    "https://aclanthology.org/2024.eacl-long.104"
+  ],
+  "blocked_titles": [
+    "A Comprehensive Survey of Sentence Representations: From the BERT Epoch to the CHATGPT Era and Beyond"
+  ]
+}

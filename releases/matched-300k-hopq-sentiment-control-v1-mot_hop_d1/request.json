@@ -1,0 +1,13 @@
+{
+  "example_id": "ef204c55d682c3e058c6378245a37610",
+  "benchmark": "researchqa",
+  "prompt": "How are recent methods modifying token distribution to control sentiment in text generation?",
+  "original_id": "260063224-s10",
+  "blocked_urls": [
+    "https://doi.org/10.18653/v1/2023.wassa-1.30",
+    "https://aclanthology.org/2023.wassa-1.30"
+  ],
+  "blocked_titles": [
+    "How to Control Sentiment in Text Generation: A Survey of the State-of-the-Art in Sentiment-Control Techniques"
+  ]
+}
