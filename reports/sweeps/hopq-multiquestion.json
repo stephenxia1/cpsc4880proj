@@ -1,0 +1,1436 @@
+{
+  "preregistered": {
+    "questions": {
+      "260063224-s10": {
+        "mot": {
+          "coverage4": 32.421875,
+          "claim_mistral": 9.808612440191387,
+          "coverage3": 32.8125,
+          "citep_mistral": 9.808612440191387,
+          "claim_phi4": 9.808612440191387,
+          "cited_sentences": 15.071770334928232,
+          "final_from_hops": 0.0,
+          "tokens": 127967.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 34.375,
+          "claim_mistral": 28.678929765886288,
+          "coverage3": 35.9375,
+          "citep_mistral": 27.809364548494983,
+          "claim_phi4": 32.77591973244147,
+          "cited_sentences": 32.77591973244147,
+          "final_from_hops": 5.5,
+          "tokens": 89591.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 32.8125,
+          "claim_mistral": 12.862318840579709,
+          "coverage3": 33.333333333333336,
+          "citep_mistral": 12.862318840579709,
+          "claim_phi4": 17.028985507246375,
+          "cited_sentences": 27.6268115942029,
+          "final_from_hops": 11.0,
+          "tokens": 122310.0,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 34.765625,
+          "claim_mistral": 9.375,
+          "coverage3": 34.89583333333333,
+          "citep_mistral": 9.375,
+          "claim_phi4": 9.375,
+          "cited_sentences": 15.625,
+          "final_from_hops": 0.0,
+          "tokens": 40014.0,
+          "replicates": 2
+        }
+      },
+      "174539435308835552-s2": {
+        "mot_hop_d1": {
+          "coverage4": 60.15625,
+          "claim_mistral": 0.0,
+          "coverage3": 52.604166666666664,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 2.0,
+          "tokens": 156748.5,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 59.765625,
+          "claim_mistral": 17.30769230769231,
+          "coverage3": 52.60416666666667,
+          "citep_mistral": 17.30769230769231,
+          "claim_phi4": 25.0,
+          "cited_sentences": 38.46153846153846,
+          "final_from_hops": 3.0,
+          "tokens": 201274.5,
+          "replicates": 2
+        }
+      },
+      "174539435613603248-s12": {
+        "mot": {
+          "coverage4": 58.984375,
+          "claim_mistral": 11.616161616161616,
+          "coverage3": 56.25,
+          "citep_mistral": 11.616161616161616,
+          "claim_phi4": 11.616161616161616,
+          "cited_sentences": 19.52861952861953,
+          "final_from_hops": 0.0,
+          "tokens": 151244.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 50.78125,
+          "claim_mistral": 16.0,
+          "coverage3": 51.041666666666664,
+          "citep_mistral": 16.0,
+          "claim_phi4": 16.0,
+          "cited_sentences": 24.0,
+          "final_from_hops": 3.5,
+          "tokens": 93801.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 53.125,
+          "claim_mistral": 17.375,
+          "coverage3": 51.5625,
+          "citep_mistral": 17.375,
+          "claim_phi4": 17.375,
+          "cited_sentences": 24.5,
+          "final_from_hops": 2.0,
+          "tokens": 89913.5,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 58.984375,
+          "claim_mistral": 34.61538461538461,
+          "coverage3": 59.89583333333333,
+          "citep_mistral": 34.61538461538461,
+          "claim_phi4": 34.61538461538461,
+          "cited_sentences": 36.53846153846153,
+          "final_from_hops": 0.0,
+          "tokens": 60642.5,
+          "replicates": 2
+        }
+      },
+      "258832362-s3": {
+        "mot_search1": {
+          "coverage4": 78.125,
+          "claim_mistral": 27.77777777777778,
+          "coverage3": 75.69444444444446,
+          "citep_mistral": 27.77777777777778,
+          "claim_phi4": 27.77777777777778,
+          "cited_sentences": 44.44444444444444,
+          "final_from_hops": 0.0,
+          "tokens": 50043.0,
+          "replicates": 2
+        }
+      },
+      "174539435410621408-s12": {
+        "mot": {
+          "coverage4": 60.9375,
+          "claim_mistral": 10.0,
+          "coverage3": 61.458333333333336,
+          "citep_mistral": 10.0,
+          "claim_phi4": 10.0,
+          "cited_sentences": 30.0,
+          "final_from_hops": 0.0,
+          "tokens": 207648.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 58.203125,
+          "claim_mistral": 14.219015280135823,
+          "coverage3": 56.25,
+          "citep_mistral": 14.219015280135823,
+          "claim_phi4": 15.534804753820033,
+          "cited_sentences": 38.79456706281834,
+          "final_from_hops": 13.0,
+          "tokens": 170210.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 58.59375,
+          "claim_mistral": 14.432367149758454,
+          "coverage3": 57.291666666666664,
+          "citep_mistral": 14.432367149758454,
+          "claim_phi4": 14.432367149758454,
+          "cited_sentences": 35.44685990338164,
+          "final_from_hops": 14.5,
+          "tokens": 197257.5,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 58.59375,
+          "claim_mistral": 15.217391304347828,
+          "coverage3": 58.85416666666667,
+          "citep_mistral": 15.217391304347828,
+          "claim_phi4": 20.986622073578598,
+          "cited_sentences": 36.62207357859532,
+          "final_from_hops": 0.0,
+          "tokens": 71410.0,
+          "replicates": 2
+        }
+      },
+      "174539435613601007-s4": {
+        "mot": {
+          "coverage4": 77.34375,
+          "claim_mistral": 22.712418300653596,
+          "coverage3": 76.5625,
+          "citep_mistral": 21.786492374727672,
+          "claim_phi4": 34.150326797385624,
+          "cited_sentences": 37.091503267973856,
+          "final_from_hops": 0.0,
+          "tokens": 153820.5,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 71.484375,
+          "claim_mistral": 28.333333333333332,
+          "coverage3": 69.27083333333333,
+          "citep_mistral": 28.333333333333332,
+          "claim_phi4": 33.888888888888886,
+          "cited_sentences": 46.111111111111114,
+          "final_from_hops": 0.0,
+          "tokens": 113069.0,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 69.140625,
+          "claim_mistral": 27.77777777777778,
+          "coverage3": 70.3125,
+          "citep_mistral": 27.77777777777778,
+          "claim_phi4": 30.555555555555557,
+          "cited_sentences": 38.888888888888886,
+          "final_from_hops": 0.0,
+          "tokens": 76445.0,
+          "replicates": 2
+        }
+      }
+    },
+    "tests": [
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 3,
+        "mean_difference": -2.9947916666666665,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -8.203125,
+          1.953125
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 3,
+        "mean_difference": 9.157723663223036,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          4.219015280135823,
+          18.8703173256949
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -2.430555555555557,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -5.208333333333336,
+          3.125
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 8.867868590759267,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          4.219015280135823,
+          18.000752108303594
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 10.961983476636169,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          4.383838383838384,
+          22.967307292250084
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 10.323365643904017,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          4.471380471380471,
+          17.70414939751324
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 7.333333333333333,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          3.5,
+          13.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -44419.0,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          -57443.0,
+          -37438.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 3,
+        "mean_difference": -2.9947916666666665,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          -8.203125,
+          -0.390625
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 3,
+        "mean_difference": -0.10327695790344353,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 1.0,
+        "ci95": [
+          -18.615384615384613,
+          19.303929765886288
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -3.4722222222222214,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -8.854166666666664,
+          1.0416666666666714
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -0.3931320303672117,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 0.75,
+        "ci95": [
+          -18.615384615384613,
+          18.434364548494983
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -0.22209406756723502,
+        "wins": 1,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 1.0,
+        "ci95": [
+          -18.615384615384613,
+          23.40091973244147
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 2.261650559400986,
+        "wins": 2,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.75,
+        "ci95": [
+          -12.538461538461533,
+          17.150919732441473
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 7.333333333333333,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          3.5,
+          13.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 60511.833333333336,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          33158.5,
+          98800.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 4,
+        "mean_difference": 0.1953125,
+        "wins": 2,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 1.0,
+        "ci95": [
+          -1.07421875,
+          1.66015625
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 4,
+        "mean_difference": 0.7698583130020906,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.625,
+        "ci95": [
+          -11.518708193979935,
+          13.03410719817489
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": -0.2604166666666643,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -1.8229166666666643,
+          0.78125
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 0.9872496173499168,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.625,
+        "ci95": [
+          -10.866534280936456,
+          13.03410719817489
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 2.3814070426858307,
+        "wins": 2,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -11.466450668896323,
+          18.474390598984606
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 7.616180790965798,
+        "wins": 2,
+        "losses": 2,
+        "ties": 0,
+        "p_wilcoxon": 1.0,
+        "ci95": [
+          -4.2484076488376346,
+          28.00922705629467
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 1.625,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -0.75,
+          4.375
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 25101.25,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          5264.125,
+          40156.375
+        ]
+      }
+    ],
+    "failures": {
+      "174539435308835552-s2": [
+        {
+          "run": "mot_r1",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_search1_r1",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_r2",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_search1_r2",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        }
+      ],
+      "258832362-s3": [
+        {
+          "run": "mot_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_chain_d2_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_chain_d2_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        }
+      ],
+      "174539435613601007-s4": [
+        {
+          "run": "mot_hop_d1_r1",
+          "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r2",
+          "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        }
+      ]
+    },
+    "failed_as_zero": false
+  },
+  "exploratory_failed_as_zero": {
+    "questions": {
+      "260063224-s10": {
+        "mot": {
+          "coverage4": 32.421875,
+          "claim_mistral": 9.808612440191387,
+          "coverage3": 32.8125,
+          "citep_mistral": 9.808612440191387,
+          "claim_phi4": 9.808612440191387,
+          "cited_sentences": 15.071770334928232,
+          "final_from_hops": 0.0,
+          "tokens": 127967.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 34.375,
+          "claim_mistral": 28.678929765886288,
+          "coverage3": 35.9375,
+          "citep_mistral": 27.809364548494983,
+          "claim_phi4": 32.77591973244147,
+          "cited_sentences": 32.77591973244147,
+          "final_from_hops": 5.5,
+          "tokens": 89591.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 32.8125,
+          "claim_mistral": 12.862318840579709,
+          "coverage3": 33.333333333333336,
+          "citep_mistral": 12.862318840579709,
+          "claim_phi4": 17.028985507246375,
+          "cited_sentences": 27.6268115942029,
+          "final_from_hops": 11.0,
+          "tokens": 122310.0,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 34.765625,
+          "claim_mistral": 9.375,
+          "coverage3": 34.89583333333333,
+          "citep_mistral": 9.375,
+          "claim_phi4": 9.375,
+          "cited_sentences": 15.625,
+          "final_from_hops": 0.0,
+          "tokens": 40014.0,
+          "replicates": 2
+        }
+      },
+      "174539435308835552-s2": {
+        "mot": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 60.15625,
+          "claim_mistral": 0.0,
+          "coverage3": 52.604166666666664,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 2.0,
+          "tokens": 156748.5,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 59.765625,
+          "claim_mistral": 17.30769230769231,
+          "coverage3": 52.60416666666667,
+          "citep_mistral": 17.30769230769231,
+          "claim_phi4": 25.0,
+          "cited_sentences": 38.46153846153846,
+          "final_from_hops": 3.0,
+          "tokens": 201274.5,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        }
+      },
+      "174539435613603248-s12": {
+        "mot": {
+          "coverage4": 58.984375,
+          "claim_mistral": 11.616161616161616,
+          "coverage3": 56.25,
+          "citep_mistral": 11.616161616161616,
+          "claim_phi4": 11.616161616161616,
+          "cited_sentences": 19.52861952861953,
+          "final_from_hops": 0.0,
+          "tokens": 151244.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 50.78125,
+          "claim_mistral": 16.0,
+          "coverage3": 51.041666666666664,
+          "citep_mistral": 16.0,
+          "claim_phi4": 16.0,
+          "cited_sentences": 24.0,
+          "final_from_hops": 3.5,
+          "tokens": 93801.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 53.125,
+          "claim_mistral": 17.375,
+          "coverage3": 51.5625,
+          "citep_mistral": 17.375,
+          "claim_phi4": 17.375,
+          "cited_sentences": 24.5,
+          "final_from_hops": 2.0,
+          "tokens": 89913.5,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 58.984375,
+          "claim_mistral": 34.61538461538461,
+          "coverage3": 59.89583333333333,
+          "citep_mistral": 34.61538461538461,
+          "claim_phi4": 34.61538461538461,
+          "cited_sentences": 36.53846153846153,
+          "final_from_hops": 0.0,
+          "tokens": 60642.5,
+          "replicates": 2
+        }
+      },
+      "258832362-s3": {
+        "mot": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 78.125,
+          "claim_mistral": 27.77777777777778,
+          "coverage3": 75.69444444444446,
+          "citep_mistral": 27.77777777777778,
+          "claim_phi4": 27.77777777777778,
+          "cited_sentences": 44.44444444444444,
+          "final_from_hops": 0.0,
+          "tokens": 50043.0,
+          "replicates": 2
+        }
+      },
+      "174539435410621408-s12": {
+        "mot": {
+          "coverage4": 60.9375,
+          "claim_mistral": 10.0,
+          "coverage3": 61.458333333333336,
+          "citep_mistral": 10.0,
+          "claim_phi4": 10.0,
+          "cited_sentences": 30.0,
+          "final_from_hops": 0.0,
+          "tokens": 207648.0,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 58.203125,
+          "claim_mistral": 14.219015280135823,
+          "coverage3": 56.25,
+          "citep_mistral": 14.219015280135823,
+          "claim_phi4": 15.534804753820033,
+          "cited_sentences": 38.79456706281834,
+          "final_from_hops": 13.0,
+          "tokens": 170210.0,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 58.59375,
+          "claim_mistral": 14.432367149758454,
+          "coverage3": 57.291666666666664,
+          "citep_mistral": 14.432367149758454,
+          "claim_phi4": 14.432367149758454,
+          "cited_sentences": 35.44685990338164,
+          "final_from_hops": 14.5,
+          "tokens": 197257.5,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 58.59375,
+          "claim_mistral": 15.217391304347828,
+          "coverage3": 58.85416666666667,
+          "citep_mistral": 15.217391304347828,
+          "claim_phi4": 20.986622073578598,
+          "cited_sentences": 36.62207357859532,
+          "final_from_hops": 0.0,
+          "tokens": 71410.0,
+          "replicates": 2
+        }
+      },
+      "174539435613601007-s4": {
+        "mot": {
+          "coverage4": 77.34375,
+          "claim_mistral": 22.712418300653596,
+          "coverage3": 76.5625,
+          "citep_mistral": 21.786492374727672,
+          "claim_phi4": 34.150326797385624,
+          "cited_sentences": 37.091503267973856,
+          "final_from_hops": 0.0,
+          "tokens": 153820.5,
+          "replicates": 2
+        },
+        "mot_hop_d1": {
+          "coverage4": 0.0,
+          "claim_mistral": 0.0,
+          "coverage3": 0.0,
+          "citep_mistral": 0.0,
+          "claim_phi4": 0.0,
+          "cited_sentences": 0.0,
+          "final_from_hops": 0.0,
+          "tokens": null,
+          "replicates": 2
+        },
+        "mot_hop_chain_d2": {
+          "coverage4": 71.484375,
+          "claim_mistral": 28.333333333333332,
+          "coverage3": 69.27083333333333,
+          "citep_mistral": 28.333333333333332,
+          "claim_phi4": 33.888888888888886,
+          "cited_sentences": 46.111111111111114,
+          "final_from_hops": 0.0,
+          "tokens": 113069.0,
+          "replicates": 2
+        },
+        "mot_search1": {
+          "coverage4": 69.140625,
+          "claim_mistral": 27.77777777777778,
+          "coverage3": 70.3125,
+          "citep_mistral": 27.77777777777778,
+          "claim_phi4": 30.555555555555557,
+          "cited_sentences": 38.888888888888886,
+          "final_from_hops": 0.0,
+          "tokens": 76445.0,
+          "replicates": 2
+        }
+      }
+    },
+    "tests": [
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": -4.361979166666667,
+        "wins": 2,
+        "losses": 3,
+        "ties": 1,
+        "p_wilcoxon": 0.625,
+        "ci95": [
+          -39.127604166666664,
+          28.255208333333332
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": 0.793458781502585,
+        "wins": 3,
+        "losses": 1,
+        "ties": 2,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -9.922400206331096,
+          10.16579839348718
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -5.208333333333335,
+        "wins": 2,
+        "losses": 3,
+        "ties": 1,
+        "p_wilcoxon": 0.625,
+        "ci95": [
+          -38.62847222222222,
+          24.565972222222218
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 0.8028522329250215,
+        "wins": 3,
+        "losses": 1,
+        "ties": 2,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -9.459437243368134,
+          9.731015784791529
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -0.21072939457952047,
+        "wins": 3,
+        "losses": 1,
+        "ties": 2,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -15.422056209083076,
+          12.406121105095048
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -1.0202343893769676,
+        "wins": 3,
+        "losses": 1,
+        "ties": 2,
+        "p_wilcoxon": 0.875,
+        "ci95": [
+          -17.055291476860106,
+          10.323365643904017
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 4.0,
+        "wins": 4,
+        "losses": 0,
+        "ties": 2,
+        "p_wilcoxon": 0.125,
+        "ci95": [
+          0.9166666666666666,
+          8.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot",
+        "meaning": "hops instead of more searches",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": -44419.0,
+        "wins": 0,
+        "losses": 3,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          -57443.0,
+          -37438.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": -16.015625,
+        "wins": 1,
+        "losses": 5,
+        "ties": 0,
+        "p_wilcoxon": 0.1875,
+        "ci95": [
+          -51.822916666666664,
+          18.489583333333332
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": -9.310897738210981,
+        "wins": 1,
+        "losses": 4,
+        "ties": 1,
+        "p_wilcoxon": 0.3125,
+        "ci95": [
+          -21.787478625117956,
+          4.85593924927818
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -17.303240740740744,
+        "wins": 2,
+        "losses": 4,
+        "ties": 0,
+        "p_wilcoxon": 0.3125,
+        "ci95": [
+          -50.868055555555564,
+          15.972222222222223
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -9.455825274442866,
+        "wins": 1,
+        "losses": 4,
+        "ties": 1,
+        "p_wilcoxon": 0.1875,
+        "ci95": [
+          -21.787478625117956,
+          4.421156640582527
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -9.83326925600584,
+        "wins": 1,
+        "losses": 4,
+        "ties": 1,
+        "p_wilcoxon": 0.3125,
+        "ci95": [
+          -23.659544159544158,
+          5.98303413756097
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": -12.758063609188396,
+        "wins": 2,
+        "losses": 3,
+        "ties": 1,
+        "p_wilcoxon": 0.4375,
+        "ci95": [
+          -30.79344729344729,
+          4.3959726867335585
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 4.0,
+        "wins": 4,
+        "losses": 0,
+        "ties": 2,
+        "p_wilcoxon": 0.125,
+        "ci95": [
+          0.9166666666666666,
+          8.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_d1 \u2212 mot_search1",
+        "meaning": "hops against a single search",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 3,
+        "mean_difference": 60511.833333333336,
+        "wins": 3,
+        "losses": 0,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          33158.5,
+          98800.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "coverage4",
+        "label": "Rubric coverage, 4-judge mean",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": 12.044270833333334,
+        "wins": 3,
+        "losses": 2,
+        "ties": 1,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -0.5859375,
+          36.002604166666664
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "claim_mistral",
+        "label": "Claim coverage (Mistral-Small-24B)",
+        "primary": true,
+        "questions": 6,
+        "mean_difference": 5.235461097556949,
+        "wins": 4,
+        "losses": 1,
+        "ties": 1,
+        "p_wilcoxon": 0.3125,
+        "ci95": [
+          -5.165527706957544,
+          17.086840696219156
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "coverage3",
+        "label": "Rubric coverage, 3 judges without Selene",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 11.371527777777779,
+        "wins": 4,
+        "losses": 1,
+        "ties": 1,
+        "p_wilcoxon": 0.4375,
+        "ci95": [
+          -1.0416666666666643,
+          34.80902777777778
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "citep_mistral",
+        "label": "Cite-P (Mistral-Small-24B)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 5.380388633788833,
+        "wins": 4,
+        "losses": 1,
+        "ties": 1,
+        "p_wilcoxon": 0.3125,
+        "ci95": [
+          -4.8756726344937755,
+          17.086840696219156
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "claim_phi4",
+        "label": "Claim coverage (phi-4)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 7.235752843272035,
+        "wins": 3,
+        "losses": 2,
+        "ties": 1,
+        "p_wilcoxon": 0.4375,
+        "ci95": [
+          -5.432717675741962,
+          21.156538177100845
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "cited_sentences",
+        "label": "Sentences with a citation (%)",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 12.762639045829053,
+        "wins": 3,
+        "losses": 2,
+        "ties": 1,
+        "p_wilcoxon": 0.625,
+        "ci95": [
+          -2.5320382694247763,
+          29.549145299145298
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "final_from_hops",
+        "label": "Final sources found by hopping",
+        "primary": false,
+        "questions": 6,
+        "mean_difference": 1.0833333333333333,
+        "wins": 3,
+        "losses": 1,
+        "ties": 2,
+        "p_wilcoxon": 0.5,
+        "ci95": [
+          -0.4166666666666667,
+          3.0
+        ]
+      },
+      {
+        "comparison": "mot_hop_chain_d2 \u2212 mot_hop_d1",
+        "meaning": "forced depth-2 chain against router hops",
+        "metric": "tokens",
+        "label": "Total tokens",
+        "primary": false,
+        "questions": 4,
+        "mean_difference": 25101.25,
+        "wins": 3,
+        "losses": 1,
+        "ties": 0,
+        "p_wilcoxon": 0.25,
+        "ci95": [
+          5264.125,
+          40156.375
+        ]
+      }
+    ],
+    "failures": {
+      "174539435308835552-s2": [
+        {
+          "run": "mot_r1",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_search1_r1",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_r2",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        },
+        {
+          "run": "mot_search1_r2",
+          "error": "RuntimeError: No sources passed relevance filtering"
+        }
+      ],
+      "258832362-s3": [
+        {
+          "run": "mot_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_chain_d2_r1",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 23466 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...curate and reflects the', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_chain_d2_r2",
+          "error": "ValidationError: 1 validation error for Plan\n  Invalid JSON: EOF while parsing a string at line 5 column 21280 [type=json_invalid, input_value='{\\n  \"tasks\": [\\n    {\\n...n NLP. The final output', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        }
+      ],
+      "174539435613601007-s4": [
+        {
+          "run": "mot_hop_d1_r1",
+          "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        },
+        {
+          "run": "mot_hop_d1_r2",
+          "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+        }
+      ]
+    },
+    "failed_as_zero": true
+  }
+}

@@ -4,7 +4,9 @@
 four local judges scored them; results and findings are in section 8. Section 9 adds an
 arXiv-heavy question and wider corpora. Section 10 makes depth a real variable with a forced
 chain, adds a one-search control and three replicates per arm, and gives the answer to the
-depth question: beyond one link, depth adds little evidence and no measurable coverage. In the v1 attempt the
+depth question: beyond one link, depth adds little evidence and no measurable coverage. Section 11
+is a pre-registered follow-up on eight more questions: no difference was detectable, because
+pipeline failures (28 of 64 runs) left only three or four questions per comparison. In the v1 attempt the
 baselines completed but every hop run stopped on Semantic Scholar rate limits (section 7).
 The raw tables are generated into
 [`citation-hop-depth-sweep-results.md`](./citation-hop-depth-sweep-results.md) by
@@ -583,6 +585,8 @@ candidate pool. The four-search rows are single runs from earlier sweeps of the 
 
 ### 10.5 Next steps
 
+Section 11 runs steps 1–4.
+
 1. **Measure grounding, not only rubric coverage.** Check whether each cited claim is supported
    by the cited source's abstract. Rubric coverage gave full marks to reports with no
    citations, and grounding is where hop-found evidence should show up if it helps at all.
@@ -634,3 +638,154 @@ Findings:
    - In runs that cite some source more than once, 61 of 148 are (41%).
 4. **The two judges agree.** Over the 32 runs with any citation, claim coverage correlates
    r = 0.92 between Mistral-Small-24B and phi-4, with a mean absolute difference of 2.5 points.
+
+## 11. Eight more questions: the pre-registered study (2026-11-23)
+
+This section runs next steps 1–3 of section 10.5:
+- grounding is measured;
+- there are more questions instead of more replicates;
+- the judge panel and the tests were fixed before any run.
+
+Depth 3 is dropped (step 4). The design, questions, metrics and tests are in
+[`hop-multiquestion-preregistration.md`](./hop-multiquestion-preregistration.md), committed
+before the first run. Three amendments changed only how runs wait for arXiv; none changed what
+a completed run produces. Generated tables:
+[`sweeps/hopq-multiquestion.md`](./sweeps/hopq-multiquestion.md) for the analysis, and one
+`sweeps/matched-300k-hopq-<question>-v1.md` per question with at least one completed run (six
+of eight).
+
+### 11.1 What ran
+
+Eight questions × four arms × two replicates is 64 runs. Requests `024b`, `025`, `026b` and
+`027`–`031` ran them. Completed runs per arm, and the cause where a cell failed:
+
+| Question | `mot` | `mot_hop_d1` | `mot_hop_chain_d2` | `mot_search1` |
+|---|---|---|---|---|
+| sentiment-control | 2/2 | 2/2 | 2/2 | 2/2 |
+| av-datasets | 0/2, relevance filter | 2/2 | 2/2 | 0/2, relevance filter |
+| speech-coding | 2/2 | 2/2 | 2/2 | 2/2 |
+| word2vec | 0/2, planner output truncated | 0/2, planner output truncated | 0/2, planner output truncated | 2/2 |
+| radar-dnn | 2/2 | 2/2 | 2/2 | 2/2 |
+| cantonese-asr | 0/2, invalid planner task | 0/2, relevance filter | 0/2, relevance filter | 0/2, invalid planner task |
+| spp-cnn | 2/2 | 0/2, hop router output truncated | 2/2 | 2/2 |
+| lowres-face | 0/2, relevance filter | 0/2, relevance filter | 0/2, relevance filter | 0/2, relevance filter |
+
+[`experiments/deepscholar_quality/hopq_run_grid.py`](../experiments/deepscholar_quality/hopq_run_grid.py)
+builds this grid from the results folders and, for the two questions with no completed run,
+from the plan logs in `cluster/runs/029-*` and `031-*`.
+
+- **28 of 64 runs failed, all inside the pipeline.** Each failure is one of three kinds:
+  - **Runaway output.** Qwen3-8B keeps writing one free-text field (a task's `objective`) until
+    it hits the 4,096-token output cap, so the JSON never closes. This happened in the round-1
+    planner (word2vec) and in the hop router (spp-cnn).
+  - **Invalid planner task.** The planner names a workflow that is not one of `broad`,
+    `mechanism` and `contrast`, or leaves the objective empty. The response schema leaves
+    `workflow` as a free string, so guided decoding does not prevent this (cantonese-asr).
+  - **Nothing relevant found.** The round-1 searches return no paper that passes the relevance
+    filter, and the run stops (av-datasets, cantonese-asr, lowres-face).
+- **Every failure repeated in the second replicate.** Both replicates of a failed cell failed
+  the same way, and the truncated outputs broke off at the same character. At temperature 0,
+  round 1 is effectively deterministic, so a second replicate is not a second chance.
+- **Provider failures were absorbed.** One preflight failure on an arXiv timeout (spp-cnn,
+  four searches, first replicate) was retried by the plan and completed. The arXiv health gate
+  waited out four short refusals (2–6 minutes each) without using any run's attempt.
+- **Retry wording.** The pre-registration says a run that "fails twice (the plan's single
+  retry)" is excluded. The plan retries only provider refusals and runs that ended before
+  generating. Pipeline errors are not retried, and given the previous point a retry would have
+  repeated them. Every failed run above is excluded, as pre-registered.
+
+Questions in each comparison, after exclusions:
+- C1, hops instead of more searches (`mot_hop_d1 − mot`): sentiment-control, speech-coding,
+  radar-dnn (3).
+- C2, hops against a single search (`mot_hop_d1 − mot_search1`): the same 3.
+- C3, forced chain against router hops (`mot_hop_chain_d2 − mot_hop_d1`): those 3 and
+  av-datasets (4).
+
+Router hops (`mot_hop_d1`) are in every comparison and failed on four of the eight questions,
+which is why so few remain.
+
+### 11.2 Pre-registered results
+
+Per question, each arm's score is its mean over completed replicates. Mean paired difference
+across questions; the interval is the pre-registered bootstrap; wins / losses count questions.
+
+| Comparison | Questions | Rubric coverage, 4 judges | W / L | Claim coverage, Mistral | W / L |
+|---|---:|---:|---:|---:|---:|
+| C1 `mot_hop_d1 − mot` | 3 | −3.0 (−8.2 to 2.0) | 1 / 2 | +9.2 (4.2 to 18.9) | 3 / 0 |
+| C2 `mot_hop_d1 − mot_search1` | 3 | −3.0 (−8.2 to −0.4) | 0 / 3 | −0.1 (−18.6 to 19.3) | 1 / 2 |
+| C3 `mot_hop_chain_d2 − mot_hop_d1` | 4 | +0.2 (−1.1 to 1.7) | 2 / 2 | +0.8 (−11.5 to 13.0) | 3 / 1 |
+
+- **No difference is detectable at this sample size.** All six Holm-adjusted p-values are
+  1.00. With three questions the smallest possible exact p is 0.25, and with four 0.125, so no
+  result could have passed the correction.
+- **The intervals are not real 95% intervals.** Resampling three questions can only produce
+  means between the smallest and largest difference, so each interval is close to the range of
+  the observed differences. An interval that excludes zero here means only that every question
+  went the same way.
+
+Per-question means for the two primary metrics:
+
+Rubric coverage (4-judge mean) / claim coverage (Mistral-Small-24B), means over completed
+replicates; — means the arm has no completed run on that question.
+
+| Question | `mot` | `mot_hop_d1` | `mot_hop_chain_d2` | `mot_search1` |
+|---|---:|---:|---:|---:|
+| sentiment-control | 32.4 / 9.8 | 34.4 / 28.7 | 32.8 / 12.9 | 34.8 / 9.4 |
+| av-datasets | — | 60.2 / 0.0 | 59.8 / 17.3 | — |
+| speech-coding | 59.0 / 11.6 | 50.8 / 16.0 | 53.1 / 17.4 | 59.0 / 34.6 |
+| word2vec | — | — | — | 78.1 / 27.8 |
+| radar-dnn | 60.9 / 10.0 | 58.2 / 14.2 | 58.6 / 14.4 | 58.6 / 15.2 |
+| cantonese-asr | — | — | — | — |
+| spp-cnn | 77.3 / 22.7 | — | 71.5 / 28.3 | 69.1 / 27.8 |
+| lowres-face | — | — | — | — |
+
+On av-datasets, neither router-hop report cited a source, so its claim coverage is 0 while its
+rubric coverage is the higher of the two arms that completed (section 10.3, finding 6, again).
+
+### 11.3 Findings
+
+1. **The pre-registered study cannot answer its questions.** Pipeline failures left 3–4 paired
+   questions per comparison, where the design assumed eight. The answer is "no detectable
+   difference", and the data would have supported no other answer.
+2. **Hops instead of more searches: higher claim coverage, slightly lower rubric coverage.**
+   Router hops beat four searches on claim coverage on all three paired questions (+4.2 to
+   +18.9 points), and lost on rubric coverage on two of three. Four searches had the lowest
+   claim coverage of any completed arm on three of the four questions where it completed.
+   Most of the gap is in how many sentences carry a citation at all: router-hop reports cited
+   10.3 points more of their sentences (3 / 0, a secondary metric). Uncorrected, and three
+   questions.
+3. **Hops did not beat a single search on rubric coverage.** The one-search control matched or beat router hops
+   on rubric coverage on all three paired questions (by 0.4–8.2 points). On claim coverage it
+   was level on average, but question by question the gap swung between −19 and +19 points.
+   It used 33k–99k fewer tokens per run. With section 10's two questions, router hops have not
+   beaten one search by more than 1.5 points of rubric coverage on any of five questions.
+4. **A forced depth-2 chain scores the same as router hops.** Rubric coverage was within 2.4
+   points on all four paired questions, and the mean difference was +0.2. The chain cost 25k
+   more tokens on average.
+5. **The harness, not the hop policy, is now the main source of lost evidence.** 28 of 64
+   runs failed, on five of eight questions, and failures repeat exactly across replicates.
+   Every arm lost at least one question: router hops 4, four searches 4, forced chain
+   3, one search 3. Which arm survives a question depends on small differences
+   in the round-1 prompt: on av-datasets the hop arms completed and the others did not; on
+   spp-cnn only router hops failed.
+
+Exploratory, not pre-registered. Scoring failed runs as zero
+([`sweeps/hopq-multiquestion.md`](./sweeps/hopq-multiquestion.md), second half) puts six
+questions into every comparison. Router hops then trail one search by 16.0 points of rubric
+coverage (1 win, 5 losses) and 9.3 points of claim coverage (1 / 4), mostly because router hops
+failed where one search did not. Cantonese-asr and lowres-face, where every run failed, would
+add a tie at zero to every comparison; they are left out because they have no results folder.
+
+### 11.4 Next steps
+
+The hop question is not worth more GPU time until the harness stops failing. In order:
+1. **Make the response schemas strict.** Constrain `workflow` to the three names in both the
+   planner (`Task`) and the hop router (`HopChoice`), and cap `objective` with a `maxLength`
+   so guided decoding cannot run away. Both are small changes in `comparison.py`.
+2. **Do not stop on an empty first round.** When no source passes the relevance filter, try
+   one broader search before giving up.
+3. **Retry a schema failure with a different sample.** At temperature 0 a retry repeats the
+   failure. A retry at a small positive temperature, or with a different seed, would not.
+4. **Then rerun the same eight questions as a new pre-registered study.** The fixes change
+   every arm, so these runs cannot be mixed with the ones above. Same arms, metrics and
+   tests; about 16 hours on Bouchet.
