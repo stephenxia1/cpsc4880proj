@@ -1,0 +1,42 @@
+11-23 06:39 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 1794.03it/s]
+11-23 06:39 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-23 06:39 bundles verified at d6040ba
+11-23 06:39 submitted 34356386: scripts/slurm/deepscholar_comparison.sbatch
+11-23 06:43 job 34356386: FAILED
+11-23 06:43 mot_r1 attempt 1 did not complete (FAILED)
+    error: ValueError: Invalid specialist task
+11-23 06:43 submitted 34356708: scripts/slurm/deepscholar_comparison.sbatch
+11-23 06:47 job 34356708: FAILED
+11-23 06:47 mot_hop_d1_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 06:47 submitted 34357177: scripts/slurm/deepscholar_comparison.sbatch
+11-23 06:53 job 34357177: FAILED
+11-23 06:53 mot_hop_chain_d2_r1 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 06:53 submitted 34357427: scripts/slurm/deepscholar_comparison.sbatch
+11-23 06:55 job 34357427: FAILED
+11-23 06:55 mot_search1_r1 attempt 1 did not complete (FAILED)
+    error: ValueError: Invalid specialist task
+11-23 06:55 submitted 34357636: scripts/slurm/deepscholar_comparison.sbatch
+11-23 06:59 job 34357636: FAILED
+11-23 06:59 mot_r2 attempt 1 did not complete (FAILED)
+    error: ValueError: Invalid specialist task
+11-23 06:59 submitted 34357859: scripts/slurm/deepscholar_comparison.sbatch
+11-23 07:03 job 34357859: FAILED
+11-23 07:03 mot_hop_d1_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 07:03 arXiv refuses searches (HTTP 429); waiting, checking every 120s (14400s of budget left)
+11-23 07:06 arXiv answers searches again after 120s
+11-23 07:06 submitted 34358250: scripts/slurm/deepscholar_comparison.sbatch
+11-23 07:14 job 34358250: FAILED
+11-23 07:14 mot_hop_chain_d2_r2 attempt 1 did not complete (FAILED)
+    error: RuntimeError: No sources passed relevance filtering
+11-23 07:14 arXiv refuses searches (HTTP 429); waiting, checking every 120s (14280s of budget left)
+11-23 07:17 arXiv answers searches again after 120s
+11-23 07:17 submitted 34359029: scripts/slurm/deepscholar_comparison.sbatch
+11-23 07:21 job 34359029: FAILED
+11-23 07:21 mot_search1_r2 attempt 1 did not complete (FAILED)
+    error: ValueError: Invalid specialist task
+11-23 07:21 no completed answers to judge

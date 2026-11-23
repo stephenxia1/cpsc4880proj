@@ -1,0 +1,9 @@
+{
+  "request": "029-hopq-cantonese-asr",
+  "state": "failed",
+  "exit_code": 1,
+  "reason": null,
+  "watcher_job": "34339410",
+  "ran_at_commit": "d6040ba606cc1426703c5ab7f3031f5452e853a7",
+  "finished": "2026-11-23T12:21:12.608920+00:00"
+}
