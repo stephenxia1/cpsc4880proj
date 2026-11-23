@@ -20,6 +20,7 @@
 # HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_REPLICATES=N to run every arm N
 # times from its one bundle (runs <arm>_r1..<arm>_rN, interleaved r1 of every arm first),
 # HOP_SWEEP_GROUNDING_JUDGES for the citation-grounding judges (empty: none),
+# HOP_SWEEP_ARXIV_WAIT_MINUTES for the arXiv health gate's budget per request (default 240),
 # HOP_SWEEP_PUSH=1 to commit and push the summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
 # lookups without it (outcome.json records citation_graph_keyed either way).
 
@@ -115,11 +116,52 @@ next_attempt() {  # next_attempt <prefix>: 1 + the highest existing -a<N>
 completed() { "$PY" -c 'import json, sys; sys.exit(json.load(open(sys.argv[1]))["status"] != "completed")' "$1" 2>/dev/null; }
 done_already() { local p; for p in "$1"-a*/"$2"; do completed "$p" && return 0; done; return 1; }
 
+# arXiv health gate. arXiv's API sometimes refuses all searches for a while ("Rate exceeded.",
+# a server-capacity limit, not our pace). Before each generation job on the arXiv corpus, this
+# CPU node checks with one search and, while arXiv refuses, waits and checks again, so a refusal
+# spends neither a run's attempts nor GPU time. The budget is shared by the whole request; when
+# it runs out the plan stops (exit 3) and re-queuing the request continues where it stopped.
+ARXIV_WAIT_LEFT=$(( ${HOP_SWEEP_ARXIV_WAIT_MINUTES:-240} * 60 ))
+ARXIV_CHECK_EVERY=${HOP_SWEEP_ARXIV_CHECK_SECONDS:-120}
+arxiv_ok() {  # one uncached search; prints the status
+  "$PY" -c 'import os, sys, time, httpx
+url = os.environ.get("HOP_SWEEP_ARXIV_HEALTH_URL", "https://export.arxiv.org/api/query")
+try:
+    r = httpx.get(url, timeout=45, params={"search_query": "all:neural", "start": int(time.time()) % 97,
+                                           "max_results": 1})
+    print(f"HTTP {r.status_code}")
+    sys.exit(0 if r.status_code == 200 else 1)
+except httpx.HTTPError as exc:
+    print(type(exc).__name__)
+    sys.exit(1)'
+}
+corpus_of() {
+  "$PY" -c 'import sys, yaml; print(yaml.safe_load(open(sys.argv[1])).get("corpus", "arxiv"))' "releases/$SWEEP-$1/config.yaml"
+}
+wait_for_arxiv() {
+  local waited=0 status
+  while ! status=$(arxiv_ok); do
+    if [ "$ARXIV_WAIT_LEFT" -le 0 ]; then
+      log "arXiv still refusing searches ($status) and the arXiv wait budget is used up; stopping. Re-queue to continue."
+      exit 3
+    fi
+    if [ "$waited" -eq 0 ]; then
+      log "arXiv refuses searches ($status); waiting, checking every ${ARXIV_CHECK_EVERY}s (${ARXIV_WAIT_LEFT}s of budget left)"
+    fi
+    sleep "$ARXIV_CHECK_EVERY"
+    waited=$((waited + ARXIV_CHECK_EVERY))
+    ARXIV_WAIT_LEFT=$((ARXIV_WAIT_LEFT - ARXIV_CHECK_EVERY))
+  done
+  if [ "$waited" -gt 0 ]; then log "arXiv answers searches again after ${waited}s"; fi
+  return 0
+}
+
 # 1. Generation: one job per run; one retry after a cooldown if a provider refused.
 for run in $RUNS; do
   arm=$(arm_of "$run")
   done_already "$OUT/$run" outcome.json && { log "$run already completed"; continue; }
   for try in 1 2; do
+    if [ "$(corpus_of "$arm")" = arxiv ]; then wait_for_arxiv; fi
     n=$(next_attempt "$OUT/$run")
     dest="$OUT/$run-a$n"
     id=$(submit DS_BUNDLE="releases/$SWEEP-$arm" DS_OUTPUT="$dest" \
