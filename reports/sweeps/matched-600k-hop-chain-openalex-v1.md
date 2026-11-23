@@ -46,6 +46,29 @@
 | mot_hop_chain_d3_r3 | 3 | deepest | 3 | 3 | d0: 50, d1: 18, d2: 8, d3: 2 | d0: 26, d1: 2, d2: 2 | no |
 | mot_search1_r3 | 0 | router | 0 | 0 | d0: 50 | — | yes |
 
+## Citation grounding
+
+| Arm | Cited sentences (%) | Citation pairs | phi4 claim coverage (%) | phi4 Cite-P (%) | mistral-small-24b claim coverage (%) | mistral-small-24b Cite-P (%) |
+|---|---|---|---|---|---|---|
+| mot_hop_d1_r1 | 38.1 | 8 | 23.81 | 23.81 | 23.81 | 23.81 |
+| mot_hop_d2_r1 | 47.4 | 9 | 21.05 | 21.05 | 21.05 | 21.05 |
+| mot_hop_d3_r1 | 0.0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| mot_hop_chain_d2_r1 | 0.0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| mot_hop_chain_d3_r1 | 0.0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| mot_search1_r1 | 21.1 | 4 | 21.05 | 21.05 | 21.05 | 21.05 |
+| mot_hop_d1_r2 | 0.0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| mot_hop_d2_r2 | 47.6 | 10 | 23.81 | 23.81 | 14.29 | 14.29 |
+| mot_hop_d3_r2 | 27.8 | 5 | 22.22 | 22.22 | 22.22 | 22.22 |
+| mot_hop_chain_d2_r2 | 33.3 | 7 | 9.52 | 9.52 | 9.52 | 9.52 |
+| mot_hop_chain_d3_r2 | 35.0 | 7 | 35.00 | 35.00 | 35.00 | 35.00 |
+| mot_search1_r2 | 27.3 | 6 | 22.73 | 22.73 | 22.73 | 22.73 |
+| mot_hop_d1_r3 | 36.8 | 7 | 21.05 | 21.05 | 10.53 | 10.53 |
+| mot_hop_d2_r3 | 42.1 | 8 | 26.32 | 26.32 | 21.05 | 21.05 |
+| mot_hop_d3_r3 | 42.1 | 8 | 10.53 | 10.53 | 15.79 | 15.79 |
+| mot_hop_chain_d2_r3 | 40.9 | 9 | 18.18 | 18.18 | 9.09 | 9.09 |
+| mot_hop_chain_d3_r3 | 28.6 | 6 | 19.05 | 19.05 | 19.05 | 19.05 |
+| mot_search1_r3 | 29.4 | 5 | 23.53 | 23.53 | 23.53 | 23.53 |
+
 ## Replicate means
 
 | Arm | Completed | Tokens (mean) | Pool → final (mean) | Final from hops (mean) | Deepest reached | qwen3-8b (mean %) | phi4 (mean %) | selene-llama31-8b (mean %) | mistral-small-24b (mean %) | Judge mean (%) | Range across runs |
@@ -56,3 +79,14 @@
 | mot_hop_chain_d2 | 3/3 | 241,039 | 89 → 30 | 3.0 | 2, 2, 2 | 91.67 | 67.71 | 89.58 | 77.08 | 81.51 | 78.12–83.59 |
 | mot_hop_chain_d3 | 3/3 | 228,609 | 82 → 30 | 3.3 | 3, 3, 3 | 94.79 | 62.50 | 93.75 | 79.17 | 82.55 | 82.03–83.59 |
 | mot_search1 | 3/3 | 168,482 | 50 → 30 | — | 0, 0, 0 | 93.75 | 64.58 | 93.75 | 76.04 | 82.03 | 79.69–84.38 |
+
+## Grounding replicate means
+
+| Arm | Cited sentences (mean %) | phi4 claim coverage (mean %) | phi4 Cite-P (mean %) | mistral-small-24b claim coverage (mean %) | mistral-small-24b Cite-P (mean %) | phi4 claim coverage range |
+|---|---|---|---|---|---|---|
+| mot_hop_d1 | 25.0 | 14.95 | 14.95 | 11.45 | 11.45 | 0.00–23.81 |
+| mot_hop_d2 | 45.7 | 23.73 | 23.73 | 18.80 | 18.80 | 21.05–26.32 |
+| mot_hop_d3 | 23.3 | 10.92 | 10.92 | 12.67 | 12.67 | 0.00–22.22 |
+| mot_hop_chain_d2 | 24.7 | 9.24 | 9.24 | 6.20 | 6.20 | 0.00–18.18 |
+| mot_hop_chain_d3 | 21.2 | 18.02 | 18.02 | 18.02 | 18.02 | 0.00–35.00 |
+| mot_search1 | 25.9 | 22.44 | 22.44 | 22.44 | 22.44 | 21.05–23.53 |

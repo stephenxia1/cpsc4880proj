@@ -1,0 +1,9 @@
+{
+  "request": "014-grounding-chain-openalex",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34237851",
+  "ran_at_commit": "f3647d8f49c5086c1596843572af374c7cf2a608",
+  "finished": "2026-11-23T01:15:59.348477+00:00"
+}
