@@ -1,0 +1,150 @@
+11-23 01:30 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2123.52it/s]
+11-23 01:30 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-23 01:30 bundles verified at e90c7c8
+11-23 01:30 submitted 34331773: scripts/slurm/deepscholar_comparison.sbatch
+11-23 01:38 job 34331773: COMPLETED
+11-23 01:38 submitted 34332282: scripts/slurm/deepscholar_comparison.sbatch
+11-23 01:44 job 34332282: COMPLETED
+11-23 01:44 submitted 34332756: scripts/slurm/deepscholar_comparison.sbatch
+11-23 01:48 job 34332756: COMPLETED
+11-23 01:48 submitted 34333167: scripts/slurm/deepscholar_comparison.sbatch
+11-23 01:54 job 34333167: COMPLETED
+11-23 01:54 submitted 34333535: scripts/slurm/deepscholar_comparison.sbatch
+11-23 01:58 job 34333535: COMPLETED
+11-23 01:58 submitted 34334067: scripts/slurm/deepscholar_comparison.sbatch
+11-23 02:14 job 34334067: COMPLETED
+11-23 02:14 submitted 34335228: scripts/slurm/deepscholar_comparison.sbatch
+11-23 02:18 job 34335228: COMPLETED
+11-23 02:18 submitted 34335774: scripts/slurm/deepscholar_comparison.sbatch
+11-23 02:44 job 34335774: COMPLETED
+{
+  "scorer_sha256": {
+    "compute_coverage.py": "b918aaeff1063ec148f60a57e1c32185f47d1c5e02e4cc5e5c014db50fd82e3a"
+  },
+  "original_id": "174539435613603248-s12",
+  "rubric_sha256": "d7d447c021c609525902f8cf69ba01b79b170dc4c22863729878b61432168766",
+  "rubric_matches_recorded_runs": null,
+  "arm_order": [
+    "mot_r1",
+    "mot_hop_d1_r1",
+    "mot_hop_chain_d2_r1",
+    "mot_search1_r1",
+    "mot_r2",
+    "mot_hop_d1_r2",
+    "mot_hop_chain_d2_r2",
+    "mot_search1_r2"
+  ],
+  "arms": {
+    "mot_r1": {
+      "answer_sha256": "c6c5b67f810f53d95cbabc4386e1ce002728881ebdda2b3decc9b075d94e7167"
+    },
+    "mot_hop_d1_r1": {
+      "answer_sha256": "a957663c37c52acc1fb06a56b5ae6b447035f8d8b5848a4cdcc0e9ce90d54ad2"
+    },
+    "mot_hop_chain_d2_r1": {
+      "answer_sha256": "e86f631db95ecb0cc947dcf71d0d9708b8d41074e8e2830fd4011de2c83d82c4"
+    },
+    "mot_search1_r1": {
+      "answer_sha256": "ed2066dc6f133f24ad6afcd94a54a345e326eeb8c5e9da7e74dc6be58ce9afbd"
+    },
+    "mot_r2": {
+      "answer_sha256": "8e293e9aecf7836a3785b7ec255b7988a6e639cf7052abbf6ce1bcf06c0d840f"
+    },
+    "mot_hop_d1_r2": {
+      "answer_sha256": "39f183e1679f9cd4502b01f3a93391c4dd2ca7db91e9a7740a5b787e8ed1a41c"
+    },
+    "mot_hop_chain_d2_r2": {
+      "answer_sha256": "ca2e626f98a43b858d1f4fd84c08f0ade97cbe08031541e651b14351cec25669"
+    },
+    "mot_search1_r2": {
+      "answer_sha256": "2313a2451ccca1d06d02c5eaa93ecf4b2d58243ce18f76c610b9e694e8a9be88"
+    }
+  }
+}
+Using CPython 3.12.15 interpreter at: .venv/bin/python
+Resolved 3 packages in 120ms
+Installed 3 packages in 329ms
+ + decorator==5.3.2
+ + py==1.11.0
+ + retry==0.9.2
+11-23 02:44 judge root built: "rubric_matches_recorded_runs": null
+11-23 02:44 submitted 34337493: scripts/slurm/deepscholar_quality.sbatch
+11-23 02:48 job 34337493: COMPLETED
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 2027.21it/s]
+{"prepared": true, "model": "microsoft/phi-4", "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--microsoft--phi-4/snapshots/2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "inference_calls": 0}
+11-23 02:48 submitted 34338147: scripts/slurm/deepscholar_quality.sbatch
+11-23 02:52 job 34338147: COMPLETED
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1969.49it/s]
+{"prepared": true, "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B", "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B/snapshots/427792f1c3e2073cb7da216924fd884b1ba496e0", "inference_calls": 0}
+11-23 02:52 submitted 34338324: scripts/slurm/deepscholar_quality.sbatch
+11-23 02:54 job 34338324: COMPLETED
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files: 100%|██████████| 19/19 [00:00<00:00, 2425.26it/s]
+{"prepared": true, "model": "mistralai/Mistral-Small-24B-Instruct-2501", "revision": "9527884be6e5616bdd54de542f9ae13384489724", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724", "inference_calls": 0}
+11-23 02:54 submitted 34338556: scripts/slurm/deepscholar_quality.sbatch
+11-23 02:58 job 34338556: COMPLETED
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files: 100%|██████████| 19/19 [00:00<00:00, 2901.68it/s]
+{"prepared": true, "model": "mistralai/Mistral-Small-24B-Instruct-2501", "revision": "9527884be6e5616bdd54de542f9ae13384489724", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724", "inference_calls": 0}
+11-23 02:58 submitted 34338803: scripts/slurm/deepscholar_quality.sbatch
+11-23 03:02 job 34338803: COMPLETED
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 2128.73it/s]
+{"prepared": true, "model": "microsoft/phi-4", "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "snapshot": "/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf-judges/models--microsoft--phi-4/snapshots/2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "inference_calls": 0}
+11-23 03:02 submitted 34339082: scripts/slurm/deepscholar_quality.sbatch
+11-23 03:06 job 34339082: COMPLETED
+## Generation and rubric coverage
+
+| Arm | Status | Tokens | Calls | Pool → final | Words | Cites (unique) | qwen3-8b (%) | phi4 (%) | selene-llama31-8b (%) | mistral-small-24b (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mot_r1 | completed | 155,464 | 147 | 90 → 15 | 717 | 8 (7) | 75.00 | 46.88 | 65.62 | 56.25 |
+| mot_hop_d1_r1 | completed | 96,953 | 109 | 67 → 11 | 548 | 6 (3) | 46.88 | 50.00 | 50.00 | 56.25 |
+| mot_hop_chain_d2_r1 | completed | 88,946 | 98 | 66 → 10 | 566 | 6 (4) | 43.75 | 46.88 | 50.00 | 56.25 |
+| mot_search1_r1 | completed | 61,016 | 74 | 50 → 9 | 693 | 10 (8) | 62.50 | 50.00 | 56.25 | 65.62 |
+| mot_r2 | completed | 147,024 | 135 | 90 → 13 | 592 | 4 (3) | 59.38 | 50.00 | 68.75 | 50.00 |
+| mot_hop_d1_r2 | completed | 90,649 | 100 | 67 → 10 | 548 | 6 (4) | 46.88 | 50.00 | 50.00 | 56.25 |
+| mot_hop_chain_d2_r2 | completed | 90,881 | 101 | 66 → 11 | 757 | 8 (7) | 59.38 | 46.88 | 65.62 | 56.25 |
+| mot_search1_r2 | completed | 60,269 | 73 | 50 → 9 | 687 | 9 (7) | 65.62 | 53.12 | 56.25 | 62.50 |
+
+## Citation-hop depth
+
+| Arm | Max depth | Policy | Hops run | Deepest reached | Pool per depth | Final sources per depth | Stopped early |
+|---|---|---|---|---|---|---|---|
+| mot_hop_d1_r1 | 1 | router | 3 | 1 | d0: 50, d1: 17 | d0: 8, d1: 3 | no |
+| mot_hop_chain_d2_r1 | 2 | deepest | 3 | 2 | d0: 50, d1: 10, d2: 6 | d0: 8, d1: 1, d2: 1 | no |
+| mot_search1_r1 | 0 | router | 0 | 0 | d0: 50 | — | yes |
+| mot_hop_d1_r2 | 1 | router | 3 | 1 | d0: 50, d1: 17 | d0: 6, d1: 4 | no |
+| mot_hop_chain_d2_r2 | 2 | deepest | 3 | 2 | d0: 50, d1: 10, d2: 6 | d0: 9, d1: 1, d2: 1 | no |
+| mot_search1_r2 | 0 | router | 0 | 0 | d0: 50 | — | yes |
+
+## Citation grounding
+
+| Arm | Cited sentences (%) | Citation pairs | phi4 claim coverage (%) | phi4 Cite-P (%) | mistral-small-24b claim coverage (%) | mistral-small-24b Cite-P (%) |
+|---|---|---|---|---|---|---|
+| mot_r1 | 24.2 | 8 | 12.12 | 12.12 | 12.12 | 12.12 |
+| mot_hop_d1_r1 | 24.0 | 6 | 16.00 | 16.00 | 16.00 | 16.00 |
+| mot_hop_chain_d2_r1 | 24.0 | 6 | 16.00 | 16.00 | 16.00 | 16.00 |
+| mot_search1_r1 | 38.5 | 10 | 34.62 | 34.62 | 34.62 | 34.62 |
+| mot_r2 | 14.8 | 4 | 11.11 | 11.11 | 11.11 | 11.11 |
+| mot_hop_d1_r2 | 24.0 | 6 | 16.00 | 16.00 | 16.00 | 16.00 |
+| mot_hop_chain_d2_r2 | 25.0 | 8 | 18.75 | 18.75 | 18.75 | 18.75 |
+| mot_search1_r2 | 34.6 | 9 | 34.62 | 34.62 | 34.62 | 34.62 |
+
+## Replicate means
+
+| Arm | Completed | Tokens (mean) | Pool → final (mean) | Final from hops (mean) | Deepest reached | qwen3-8b (mean %) | phi4 (mean %) | selene-llama31-8b (mean %) | mistral-small-24b (mean %) | Judge mean (%) | Range across runs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mot | 2/2 | 151,244 | 90 → 14 | — | — | 67.19 | 48.44 | 67.19 | 53.12 | 58.98 | 57.03–60.94 |
+| mot_hop_d1 | 2/2 | 93,801 | 67 → 10 | 3.5 | 1, 1 | 46.88 | 50.00 | 50.00 | 56.25 | 50.78 | 50.78–50.78 |
+| mot_hop_chain_d2 | 2/2 | 89,914 | 66 → 10 | 2.0 | 2, 2 | 51.56 | 46.88 | 57.81 | 56.25 | 53.12 | 49.22–57.03 |
+| mot_search1 | 2/2 | 60,642 | 50 → 9 | — | 0, 0 | 64.06 | 51.56 | 56.25 | 64.06 | 58.98 | 58.59–59.38 |
+
+## Grounding replicate means
+
+| Arm | Cited sentences (mean %) | phi4 claim coverage (mean %) | phi4 Cite-P (mean %) | mistral-small-24b claim coverage (mean %) | mistral-small-24b Cite-P (mean %) | phi4 claim coverage range |
+|---|---|---|---|---|---|---|
+| mot | 19.5 | 11.62 | 11.62 | 11.62 | 11.62 | 11.11–12.12 |
+| mot_hop_d1 | 24.0 | 16.00 | 16.00 | 16.00 | 16.00 | 16.00–16.00 |
+| mot_hop_chain_d2 | 24.5 | 17.38 | 17.38 | 17.38 | 17.38 | 16.00–18.75 |
+| mot_search1 | 36.5 | 34.62 | 34.62 | 34.62 | 34.62 | 34.62–34.62 |
+
+11-23 03:06 plan done

@@ -1,0 +1,9 @@
+{
+  "request": "026b-hopq-speech-coding-rerun",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34237851",
+  "ran_at_commit": "e90c7c83223f23517dcea748a243bc63e029cf2c",
+  "finished": "2026-11-23T08:07:07.419128+00:00"
+}
