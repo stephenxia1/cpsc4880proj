@@ -1,0 +1,23 @@
+11-22 20:56 plan scripts/plans/arxiv_probe.sh
+20:56:23 fast 1: HTTP 429 retry-after=None | Rate exceeded.
+20:56:38 fast 2: HTTP 200 retry-after=None
+20:56:58 fast 3: HTTP 200 retry-after=None
+20:57:14 fast 4: HTTP 200 retry-after=None
+20:57:19 fast 5: HTTP 200 retry-after=None
+20:57:24 fast 6: HTTP 200 retry-after=None
+20:57:29 fast 7: HTTP 200 retry-after=None
+20:57:34 fast 8: HTTP 200 retry-after=None
+20:57:39 fast 9: HTTP 200 retry-after=None
+20:57:44 fast 10: HTTP 200 retry-after=None
+20:57:49 fast 11: HTTP 200 retry-after=None
+20:57:54 fast 12: HTTP 200 retry-after=None
+waiting 120 s
+21:00:00 slow 1: HTTP 200 retry-after=None
+21:00:20 slow 2: HTTP 200 retry-after=None
+21:00:40 slow 3: HTTP 200 retry-after=None
+21:01:00 slow 4: HTTP 200 retry-after=None
+21:01:20 slow 5: HTTP 200 retry-after=None
+21:01:40 slow 6: HTTP 200 retry-after=None
+summary: {200: 17, 429: 1}
+11-22 21:02 arxiv probe done
+11-22 21:02 plan done

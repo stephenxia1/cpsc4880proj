@@ -1,0 +1,9 @@
+{
+  "request": "023-arxiv-probe",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34237851",
+  "ran_at_commit": "3de91ab8e9330da08bd2ff3caf09d87e968cd400",
+  "finished": "2026-11-23T02:02:07.845443+00:00"
+}
