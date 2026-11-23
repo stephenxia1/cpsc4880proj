@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "protocol": {
+    "task": "citation grounding (DeepScholar-bench Cite-P and claim coverage)",
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "temperature": 0,
+    "seed": 0,
+    "max_output_tokens": 8,
+    "upstream": "third_party/deepscholar-bench@c95413b eval/evaluator/{cite_p,claim_coverage}.py, eval/prompts/support.py",
+    "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+    "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+    "min_sentence_chars": 50,
+    "claim_window": 0,
+    "deviations": [
+      "citations are Markdown links to any URL, matched to final sources by normalized URL",
+      "regex sentence split (NLTK Punkt not installed)",
+      "the empty escaped brackets around upstream-rendered citations are removed from claims",
+      "diagnostics added: precision among cited sentences, cited-sentence share"
+    ],
+    "original_id": "174539435613601007-s4",
+    "arms": [
+      "mot_r1",
+      "mot_hop_chain_d2_r1",
+      "mot_search1_r1",
+      "mot_r2",
+      "mot_hop_chain_d2_r2",
+      "mot_search1_r2"
+    ],
+    "answer_sha256": {
+      "mot_r1": "7b76f1f4a848f00bd8057368c9fea7360e8f1940e81eca05832d5d4660be7880",
+      "mot_hop_chain_d2_r1": "9a0757a85373a242e930c965837d6838048d4718513afd0f09a18b3f9f5c9afa",
+      "mot_search1_r1": "b8bba3536bd96dd954309b18ca73064953c3e19eb6ed8a3efc7c9ea8074a8216",
+      "mot_r2": "b024de9b972a7daede7eabc6d33bd7cd6ff95d0c7e5ba98edf9675fdd31aa89d",
+      "mot_hop_chain_d2_r2": "1b7b66efc120b7232ebfe519911b09f3822aa62898aff759a545e667a138f0c4",
+      "mot_search1_r2": "01c15b1e938042f75506f83b6d06f0a29dad941a6ab83f7f06972f07366d3e9b"
+    },
+    "metric": "citation support judged against title and abstract; not factual accuracy"
+  },
+  "arms": {
+    "mot_r1": {
+      "cite_p_percent": 17.647058823529413,
+      "claim_coverage_percent": 17.647058823529413,
+      "precision_among_cited_percent": 50.0,
+      "cited_sentence_percent": 35.294117647058826,
+      "sentences_scored": 17,
+      "claims_scored": 17,
+      "citation_pairs": 6,
+      "supported_pairs": 3,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    },
+    "mot_hop_chain_d2_r1": {
+      "cite_p_percent": 40.0,
+      "claim_coverage_percent": 40.0,
+      "precision_among_cited_percent": 75.0,
+      "cited_sentence_percent": 53.333333333333336,
+      "sentences_scored": 15,
+      "claims_scored": 15,
+      "citation_pairs": 8,
+      "supported_pairs": 6,
+      "cited_sources": 3,
+      "unmatched_links": 0
+    },
+    "mot_search1_r1": {
+      "cite_p_percent": 16.666666666666664,
+      "claim_coverage_percent": 16.666666666666664,
+      "precision_among_cited_percent": 42.857142857142854,
+      "cited_sentence_percent": 38.888888888888886,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 7,
+      "supported_pairs": 3,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    },
+    "mot_r2": {
+      "cite_p_percent": 25.92592592592593,
+      "claim_coverage_percent": 27.77777777777778,
+      "precision_among_cited_percent": 66.66666666666667,
+      "cited_sentence_percent": 38.888888888888886,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 9,
+      "supported_pairs": 6,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    },
+    "mot_hop_chain_d2_r2": {
+      "cite_p_percent": 16.666666666666664,
+      "claim_coverage_percent": 16.666666666666664,
+      "precision_among_cited_percent": 42.857142857142854,
+      "cited_sentence_percent": 38.888888888888886,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 8,
+      "supported_pairs": 3,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    },
+    "mot_search1_r2": {
+      "cite_p_percent": 38.88888888888889,
+      "claim_coverage_percent": 38.88888888888889,
+      "precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 38.888888888888886,
+      "sentences_scored": 18,
+      "claims_scored": 18,
+      "citation_pairs": 7,
+      "supported_pairs": 7,
+      "cited_sources": 5,
+      "unmatched_links": 0
+    }
+  },
+  "model_calls": 42,
+  "prompt_tokens": 20619,
+  "completion_tokens": 84,
+  "unparsed_replies": 0
+}

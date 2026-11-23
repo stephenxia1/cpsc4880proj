@@ -1,0 +1,607 @@
+{
+  "reference_id": "matched-300k-hopq-spp-cnn-v1-single-development-case",
+  "scope": "One approved ResearchQA development case (example 0271563ff90824b85d4b7207daa4c2b9); all 8 runs regenerated at one commit on the same allocation type. Not a benchmark average or quality evaluation.",
+  "example_id": "0271563ff90824b85d4b7207daa4c2b9",
+  "original_id": "174539435613601007-s4",
+  "model": "Qwen/Qwen3-8B",
+  "total_model_token_ceiling": 300000,
+  "synthesis_reserve_tokens": 25000,
+  "acquisition_actions_per_arm": 4,
+  "runs": [
+    {
+      "arm": "mot_r1",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "result_directory": "mot_r1-a2",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 136116,
+      "completion_tokens": 15655,
+      "total_tokens": 151771,
+      "model_calls": 120,
+      "retrieval_calls": 5,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 97.67443996481597,
+      "stage_tokens": {
+        "search": 85691,
+        "filter_rank": 59957,
+        "synthesis": 6123,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 74,
+      "final_source_count": 12,
+      "word_count": 463,
+      "explicit_url_citations": 6,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "job_id": "34361539",
+      "gpu_allocation": "00:02:36",
+      "coverage_qwen3_8b_percent": 84.375,
+      "coverage_phi4_percent": 81.25,
+      "coverage_selene_llama31_8b_percent": 87.5,
+      "coverage_mistral_small_24b_percent": 71.875,
+      "grounding_phi4_claim_coverage_percent": 29.411764705882355,
+      "grounding_phi4_cite_p_percent": 29.411764705882355,
+      "grounding_phi4_precision_among_cited_percent": 83.33333333333334,
+      "cited_sentence_percent": 35.294117647058826,
+      "citation_pairs": 6,
+      "grounding_mistral_small_24b_claim_coverage_percent": 17.647058823529413,
+      "grounding_mistral_small_24b_cite_p_percent": 17.647058823529413,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 50.0
+    },
+    {
+      "arm": "mot_hop_d1_r1",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop_d1",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_chain_d2_r1",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_chain_d2_r1-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 95428,
+      "completion_tokens": 15773,
+      "total_tokens": 111201,
+      "model_calls": 112,
+      "retrieval_calls": 24,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 185.57175015099347,
+      "stage_tokens": {
+        "search": 48621,
+        "filter_rank": 55556,
+        "synthesis": 7024,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 76,
+      "final_source_count": 11,
+      "word_count": 406,
+      "explicit_url_citations": 8,
+      "unique_cited_arxiv_ids": 3,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 2,
+        "seed_policy": "deepest",
+        "hops_executed": 3,
+        "max_depth_reached": 2,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 16,
+          "2": 10
+        },
+        "final_source_depth_counts": {
+          "0": 11
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "mechanism",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 16,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 12,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 5,
+            "selected_sources": 5
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34363825",
+      "gpu_allocation": "00:04:16",
+      "coverage_qwen3_8b_percent": 68.75,
+      "coverage_phi4_percent": 62.5,
+      "coverage_selene_llama31_8b_percent": 75.0,
+      "coverage_mistral_small_24b_percent": 62.5,
+      "grounding_phi4_claim_coverage_percent": 40.0,
+      "grounding_phi4_cite_p_percent": 40.0,
+      "grounding_phi4_precision_among_cited_percent": 75.0,
+      "cited_sentence_percent": 53.333333333333336,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 40.0,
+      "grounding_mistral_small_24b_cite_p_percent": 40.0,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 75.0
+    },
+    {
+      "arm": "mot_search1_r1",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r1-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 63446,
+      "completion_tokens": 9420,
+      "total_tokens": 72866,
+      "model_calls": 82,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 41.484787167049944,
+      "stage_tokens": {
+        "search": 21027,
+        "filter_rank": 45883,
+        "synthesis": 5956,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 12,
+      "word_count": 453,
+      "explicit_url_citations": 7,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34364451",
+      "gpu_allocation": "00:04:03",
+      "coverage_qwen3_8b_percent": 71.875,
+      "coverage_phi4_percent": 62.5,
+      "coverage_selene_llama31_8b_percent": 65.625,
+      "coverage_mistral_small_24b_percent": 71.875,
+      "grounding_phi4_claim_coverage_percent": 22.22222222222222,
+      "grounding_phi4_cite_p_percent": 22.22222222222222,
+      "grounding_phi4_precision_among_cited_percent": 57.14285714285714,
+      "cited_sentence_percent": 38.888888888888886,
+      "citation_pairs": 7,
+      "grounding_mistral_small_24b_claim_coverage_percent": 16.666666666666664,
+      "grounding_mistral_small_24b_cite_p_percent": 16.666666666666664,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 42.857142857142854
+    },
+    {
+      "arm": "mot_r2",
+      "replicate_of": "mot",
+      "architecture": "mot",
+      "result_directory": "mot_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 140158,
+      "completion_tokens": 15712,
+      "total_tokens": 155870,
+      "model_calls": 125,
+      "retrieval_calls": 5,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 78.68994729127735,
+      "stage_tokens": {
+        "search": 85691,
+        "filter_rank": 63612,
+        "synthesis": 6567,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 74,
+      "final_source_count": 13,
+      "word_count": 492,
+      "explicit_url_citations": 9,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "job_id": "34364898",
+      "gpu_allocation": "00:02:16",
+      "coverage_qwen3_8b_percent": 75.0,
+      "coverage_phi4_percent": 75.0,
+      "coverage_selene_llama31_8b_percent": 71.875,
+      "coverage_mistral_small_24b_percent": 71.875,
+      "grounding_phi4_claim_coverage_percent": 38.88888888888889,
+      "grounding_phi4_cite_p_percent": 37.03703703703704,
+      "grounding_phi4_precision_among_cited_percent": 95.23809523809524,
+      "cited_sentence_percent": 38.888888888888886,
+      "citation_pairs": 9,
+      "grounding_mistral_small_24b_claim_coverage_percent": 27.77777777777778,
+      "grounding_mistral_small_24b_cite_p_percent": 25.92592592592593,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 66.66666666666667
+    },
+    {
+      "arm": "mot_hop_d1_r2",
+      "replicate_of": "mot_hop_d1",
+      "architecture": "mot_hop_d1",
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for HopChoice\n  Invalid JSON: EOF while parsing a string at line 1 column 23145 [type=json_invalid, input_value='{\"seed_id\": 5, \"workflow...ions of traditional CNN', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    },
+    {
+      "arm": "mot_hop_chain_d2_r2",
+      "replicate_of": "mot_hop_chain_d2",
+      "architecture": "mot_hop",
+      "result_directory": "mot_hop_chain_d2_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 100614,
+      "completion_tokens": 14323,
+      "total_tokens": 114937,
+      "model_calls": 124,
+      "retrieval_calls": 24,
+      "acquisition_queries": 4,
+      "pipeline_seconds": 107.97874303441495,
+      "stage_tokens": {
+        "search": 46881,
+        "filter_rank": 62138,
+        "synthesis": 5918,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 76,
+      "final_source_count": 13,
+      "word_count": 484,
+      "explicit_url_citations": 8,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 3,
+        "max_hop_depth": 2,
+        "seed_policy": "deepest",
+        "hops_executed": 3,
+        "max_depth_reached": 2,
+        "pool_depth_counts": {
+          "0": 50,
+          "1": 16,
+          "2": 10
+        },
+        "final_source_depth_counts": {
+          "0": 13
+        },
+        "steps": [
+          {
+            "hop_step": 1,
+            "executed_workflow": "mechanism",
+            "seed_depth": 0,
+            "result_depth": 1,
+            "returned_sources": 16,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 2,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 12,
+            "selected_sources": 10
+          },
+          {
+            "hop_step": 3,
+            "executed_workflow": "mechanism",
+            "seed_depth": 1,
+            "result_depth": 2,
+            "returned_sources": 5,
+            "selected_sources": 5
+          }
+        ],
+        "stopped_early": false,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34366358",
+      "gpu_allocation": "00:02:51",
+      "coverage_qwen3_8b_percent": 84.375,
+      "coverage_phi4_percent": 62.5,
+      "coverage_selene_llama31_8b_percent": 81.25,
+      "coverage_mistral_small_24b_percent": 75.0,
+      "grounding_phi4_claim_coverage_percent": 27.77777777777778,
+      "grounding_phi4_cite_p_percent": 25.0,
+      "grounding_phi4_precision_among_cited_percent": 64.28571428571429,
+      "cited_sentence_percent": 38.888888888888886,
+      "citation_pairs": 8,
+      "grounding_mistral_small_24b_claim_coverage_percent": 16.666666666666664,
+      "grounding_mistral_small_24b_cite_p_percent": 16.666666666666664,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 42.857142857142854
+    },
+    {
+      "arm": "mot_search1_r2",
+      "replicate_of": "mot_search1",
+      "architecture": "mot_hop",
+      "result_directory": "mot_search1_r2-a1",
+      "status": "completed",
+      "error": null,
+      "prompt_tokens": 70823,
+      "completion_tokens": 9201,
+      "total_tokens": 80024,
+      "model_calls": 92,
+      "retrieval_calls": 2,
+      "acquisition_queries": 1,
+      "pipeline_seconds": 33.2160232225433,
+      "stage_tokens": {
+        "search": 20662,
+        "filter_rank": 53114,
+        "synthesis": 6248,
+        "report_assembly": 0
+      },
+      "acquired_source_count": 50,
+      "final_source_count": 14,
+      "word_count": 473,
+      "explicit_url_citations": 7,
+      "unique_cited_arxiv_ids": 5,
+      "uncited_outside_final": 0,
+      "filter_budget_fallback": false,
+      "budget_handoff": false,
+      "citation_hop": {
+        "seed_searches": 1,
+        "hop_actions_budget": 0,
+        "max_hop_depth": 0,
+        "seed_policy": "router",
+        "hops_executed": 0,
+        "max_depth_reached": 0,
+        "pool_depth_counts": {
+          "0": 50
+        },
+        "final_source_depth_counts": null,
+        "steps": [],
+        "stopped_early": true,
+        "citation_graph_keyed": false
+      },
+      "job_id": "34367360",
+      "gpu_allocation": "00:01:33",
+      "coverage_qwen3_8b_percent": 81.25,
+      "coverage_phi4_percent": 59.375,
+      "coverage_selene_llama31_8b_percent": 65.625,
+      "coverage_mistral_small_24b_percent": 75.0,
+      "grounding_phi4_claim_coverage_percent": 38.88888888888889,
+      "grounding_phi4_cite_p_percent": 38.88888888888889,
+      "grounding_phi4_precision_among_cited_percent": 100.0,
+      "cited_sentence_percent": 38.888888888888886,
+      "citation_pairs": 7,
+      "grounding_mistral_small_24b_claim_coverage_percent": 38.88888888888889,
+      "grounding_mistral_small_24b_cite_p_percent": 38.88888888888889,
+      "grounding_mistral_small_24b_precision_among_cited_percent": 100.0
+    }
+  ],
+  "judges": {
+    "Qwen/Qwen3-8B": {
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "rubric_sha256": "4609749656cbefa1d22401e5bd7275ea879cc61916bd6f37f49ba5822df877dd"
+    },
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "rubric_sha256": "4609749656cbefa1d22401e5bd7275ea879cc61916bd6f37f49ba5822df877dd"
+    },
+    "AtlaAI/Selene-1-Mini-Llama-3.1-8B": {
+      "revision": "427792f1c3e2073cb7da216924fd884b1ba496e0",
+      "rubric_sha256": "4609749656cbefa1d22401e5bd7275ea879cc61916bd6f37f49ba5822df877dd"
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "rubric_sha256": "4609749656cbefa1d22401e5bd7275ea879cc61916bd6f37f49ba5822df877dd"
+    }
+  },
+  "grounding_judges": {
+    "microsoft/phi-4": {
+      "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 42,
+      "unparsed_replies": 0
+    },
+    "mistralai/Mistral-Small-24B-Instruct-2501": {
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "prompt_sha256": "55cb0329f1f6377bebeb08841a1c48c142428ba0ceb5c419592083132e616530",
+      "parser_sha256": "c0a4ad4c1c0bc9ef936c8b53a096f23aabec77ab585b4a2c704331c1cfff03fa",
+      "model_calls": 42,
+      "unparsed_replies": 0
+    }
+  },
+  "metric_definitions": {
+    "explicit_url_citations": "source links (any URL) in intro.md",
+    "unique_cited_arxiv_ids": "distinct cited sources among those links (normalized URLs; name kept for v1-v3 compatibility)",
+    "uncited_outside_final": "cited sources not among the final sources",
+    "acquired_source_count": "papers admitted to the shared pool before filtering",
+    "citation_hop.pool_depth_counts": "pool papers per hop depth (0 = search result)",
+    "citation_hop.final_source_depth_counts": "final sources per hop depth after native filter/rank",
+    "grounding_<judge>_claim_coverage_percent": "DeepScholar-bench claim coverage: sentences (>= 50 chars) supported by their citations together",
+    "grounding_<judge>_cite_p_percent": "DeepScholar-bench Cite-P: per-sentence share of supporting citations (uncited sentence = 0), averaged",
+    "grounding_<judge>_precision_among_cited_percent": "Cite-P over cited sentences only (diagnostic)",
+    "cited_sentence_percent": "sentences (>= 50 chars) with at least one Markdown citation (diagnostic)"
+  },
+  "caveats": [
+    "Single question; replicates share the bundle and temperature 0, so they differ only through serving and provider nondeterminism; one rubric step moves coverage by 100/(4*items) points.",
+    "Equal resource ceilings do not imply equal consumption; compare total_tokens.",
+    "Local open-weight judges; not comparable to published GPT-judge scores.",
+    "Structural citation counts do not establish factual citation support.",
+    "Grounding judges check citations against each source's title and abstract only."
+  ],
+  "jobs": [
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 1,
+      "job_id": "34359920",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:05:51",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r1",
+      "attempt": 2,
+      "job_id": "34361539",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_r1-a2",
+      "state": "COMPLETED",
+      "elapsed": "00:02:36",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r1",
+      "attempt": 1,
+      "job_id": "34361982",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_hop_d1_r1-a1",
+      "state": "FAILED",
+      "elapsed": "00:17:40",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r1",
+      "attempt": 1,
+      "job_id": "34363825",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_hop_chain_d2_r1-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:04:16",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r1",
+      "attempt": 1,
+      "job_id": "34364451",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_search1_r1-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:04:03",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_r2",
+      "attempt": 1,
+      "job_id": "34364898",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:16",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_d1_r2",
+      "attempt": 1,
+      "job_id": "34365403",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_hop_d1_r2-a1",
+      "state": "FAILED",
+      "elapsed": "00:05:36",
+      "node": "a1112u17n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_hop_chain_d2_r2",
+      "attempt": 1,
+      "job_id": "34366358",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_hop_chain_d2_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:02:51",
+      "node": "a1112u21n01"
+    },
+    {
+      "kind": "generate",
+      "name": "mot_search1_r2",
+      "attempt": 1,
+      "job_id": "34367360",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/mot_search1_r2-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:33",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "judge",
+      "name": "Qwen/Qwen3-8B",
+      "attempt": 1,
+      "job_id": "34369319",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/score-Qwen__Qwen3-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:58",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "judge",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34369490",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/score-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:28",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "judge",
+      "name": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "attempt": 1,
+      "job_id": "34369811",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/score-AtlaAI__Selene-1-Mini-Llama-3.1-8B-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:01:00",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "judge",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34370038",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/score-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:58",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "attempt": 1,
+      "job_id": "34370296",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/grounding-mistralai__Mistral-Small-24B-Instruct-2501-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:58",
+      "node": "a1112u09n01"
+    },
+    {
+      "kind": "grounding",
+      "name": "microsoft/phi-4",
+      "attempt": 1,
+      "job_id": "34370517",
+      "output": "results/matched-300k-hopq-spp-cnn-v1/grounding-microsoft__phi-4-a1",
+      "state": "COMPLETED",
+      "elapsed": "00:00:51",
+      "node": "a1112u09n01"
+    }
+  ]
+}

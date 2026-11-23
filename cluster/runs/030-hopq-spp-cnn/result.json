@@ -1,0 +1,9 @@
+{
+  "request": "030-hopq-spp-cnn",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "34339410",
+  "ran_at_commit": "0910c50224e3dc112d87d19f7aa0a2c3d00dd3f9",
+  "finished": "2026-11-23T14:52:50.541318+00:00"
+}
