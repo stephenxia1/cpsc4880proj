@@ -1,0 +1,9 @@
+{
+  "request": "024-hopq-sentiment-control",
+  "state": "cancelled",
+  "exit_code": 143,
+  "reason": null,
+  "watcher_job": "34237851",
+  "ran_at_commit": "5af24ae3e1c37e5759654bc9960f1ba905d06cc4",
+  "finished": "2026-11-23T02:57:29.366622+00:00"
+}
