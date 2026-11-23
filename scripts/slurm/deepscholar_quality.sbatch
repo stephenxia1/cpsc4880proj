@@ -43,5 +43,12 @@ for _ in $(seq 1 120); do
   sleep 5
 done
 [[ "$ready" == yes ]]
-"$PY" -m experiments.deepscholar_quality.phi4 judge --root "$DS_QUALITY_ROOT" \
+# DS_JUDGE_TASK: coverage (default; ResearchQA rubric coverage) or grounding (citation
+# support, experiments/deepscholar_quality/grounding.py). Neither reads the other's output.
+case "${DS_JUDGE_TASK:-coverage}" in
+  coverage) MODULE=experiments.deepscholar_quality.phi4 ;;
+  grounding) MODULE=experiments.deepscholar_quality.grounding ;;
+  *) echo "unknown DS_JUDGE_TASK=$DS_JUDGE_TASK" >&2; exit 2 ;;
+esac
+"$PY" -m "$MODULE" judge --root "$DS_QUALITY_ROOT" \
   --base "http://127.0.0.1:$PORT/v1" --output "$DS_QUALITY_OUTPUT" --model-name "$SERVED_MODEL"

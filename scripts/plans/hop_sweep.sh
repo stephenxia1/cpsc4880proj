@@ -19,6 +19,7 @@
 # DS_TOKENIZER. Optional: DS_JUDGE_CACHE (judge weights; default $MOT_DATA/hf-judges),
 # HOP_SWEEP_ARMS / HOP_SWEEP_JUDGES for a subset, HOP_SWEEP_REPLICATES=N to run every arm N
 # times from its one bundle (runs <arm>_r1..<arm>_rN, interleaved r1 of every arm first),
+# HOP_SWEEP_GROUNDING_JUDGES for the citation-grounding judges (empty: none),
 # HOP_SWEEP_PUSH=1 to commit and push the summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
 # lookups without it (outcome.json records citation_graph_keyed either way).
 
@@ -32,6 +33,8 @@ for k in $(seq 1 "$REPLICATES"); do
 done
 arm_of() { [ "$REPLICATES" = 1 ] && echo "$1" || echo "${1%_r*}"; }
 JUDGES="${HOP_SWEEP_JUDGES:-Qwen/Qwen3-8B microsoft/phi-4 AtlaAI/Selene-1-Mini-Llama-3.1-8B mistralai/Mistral-Small-24B-Instruct-2501}"
+# Citation-grounding judges (experiments/deepscholar_quality/grounding.py); set empty to skip.
+GROUNDING="${HOP_SWEEP_GROUNDING_JUDGES-mistralai/Mistral-Small-24B-Instruct-2501 microsoft/phi-4}"
 RESEARCHQA_REVISION=87cdd81df0c5ea96de293859233e8e64dac3d168
 QWEN_REVISION=b968826d9c46dd6066d109eabc6255188de91218
 
@@ -186,6 +189,25 @@ for model in $JUDGES; do
     sbatch --parsable scripts/slurm/deepscholar_quality.sbatch)
   wait_done "$id"
   record judge "$model" "$n" "$id" "$dest"
+done
+
+# 3b. Citation grounding, one GPU job per judge, on the same judge root.
+for model in $GROUNDING; do
+  slug="${model//\//__}"
+  done_already "$OUT/grounding-$slug" summary.json && { log "$model grounding already scored"; continue; }
+  extra=()
+  if [ "$model" = "Qwen/Qwen3-8B" ]; then
+    extra=(DS_JUDGE_SNAPSHOT="$DS_MODEL_SNAPSHOT")
+  else
+    PYTHONPATH="$QROOT/dependencies:$DS_ROOT" "$PY" -m experiments.deepscholar_quality.phi4 prepare \
+      --root "$QROOT" --cache "$JUDGE_CACHE" --model-name "$model"
+  fi
+  n=$(next_attempt "$OUT/grounding-$slug")
+  dest="$OUT/grounding-$slug-a$n"
+  id=$(submit DS_QUALITY_ROOT="$QROOT" DS_JUDGE_MODEL="$model" DS_JUDGE_TASK=grounding \
+    DS_QUALITY_OUTPUT="$dest" "${extra[@]}" sbatch --parsable scripts/slurm/deepscholar_quality.sbatch)
+  wait_done "$id"
+  record grounding "$model" "$n" "$id" "$dest"
 done
 
 # 4. Aggregate numbers only (no answers or traces) into the committed results folder.

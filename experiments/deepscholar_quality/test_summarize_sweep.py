@@ -95,3 +95,34 @@ def test_replicates_are_named_runs_with_a_per_arm_mean_table(tmp_path):
     assert "| mot_hop_chain_d2 | 2/2 |" in table and "| 62.50 | 62.50 | 50.00–75.00 |" in table
     assert "| mot_search1 | 1/2 |" in table and "| 25.00 | 25.00 | 25.00–25.00 |" in table
     assert "4 runs" in reference["scope"] and "replicates" in reference["caveats"][0]
+    assert "Citation grounding" not in table and reference["grounding_judges"] == {}
+
+
+def test_grounding_summaries_add_per_run_and_per_arm_tables(tmp_path):
+    sweep = tmp_path / "matched-300k-hopq-v1"
+    sweep.mkdir()
+    for k in (1, 2):
+        out = sweep / f"mot_search1_r{k}-a1"
+        assert run(out, "matched_mot_search1.yaml", HopBackend(), chain_provider())["status"] == "completed"
+
+    def grounding(model, values):
+        folder = sweep / f"grounding-{model.replace('/', '__')}-a1"
+        folder.mkdir()
+        (folder / "summary.json").write_text(json.dumps({
+            "status": "completed", "model_calls": 7, "unparsed_replies": 0,
+            "protocol": {"revision": "r", "prompt_sha256": "p", "parser_sha256": "s"},
+            "arms": {f"mot_search1_r{k}": {"claim_coverage_percent": c, "cite_p_percent": c / 2,
+                                           "precision_among_cited_percent": c, "cited_sentence_percent": 80.0,
+                                           "citation_pairs": 5} for k, c in values.items()}}))
+
+    grounding("mistralai/Mistral-Small-24B-Instruct-2501", {1: 40.0, 2: 60.0})
+    grounding("microsoft/phi-4", {1: 20.0, 2: 30.0})
+    reference, table = summarize(sweep, tmp_path / "retained", names=["mot_search1_r1", "mot_search1_r2"])
+    rows = {r["arm"]: r for r in reference["runs"]}
+    assert rows["mot_search1_r2"]["grounding_mistral_small_24b_claim_coverage_percent"] == 60.0
+    assert rows["mot_search1_r1"]["grounding_phi4_cite_p_percent"] == 10.0
+    assert set(reference["grounding_judges"]) == {"mistralai/Mistral-Small-24B-Instruct-2501", "microsoft/phi-4"}
+    assert (tmp_path / "retained/grounding-mistral-small-24b-summary.json").exists()
+    assert "## Citation grounding" in table and "| mot_search1_r1 | 80.0 | 5 |" in table
+    # Judge order follows JUDGE_SHORT: phi-4 before Mistral.
+    assert "| mot_search1 | 80.0 | 25.00 | 12.50 | 50.00 | 25.00 | 20.00–30.00 |" in table
