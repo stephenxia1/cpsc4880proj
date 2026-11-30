@@ -1,0 +1,9 @@
+{
+  "request": "036-fix1-cantonese-asr",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35076085",
+  "ran_at_commit": "533fe7c5b80ecff3d2ed7edf40a95497a1f40fed",
+  "finished": "2026-11-30T07:59:58.256337+00:00"
+}
