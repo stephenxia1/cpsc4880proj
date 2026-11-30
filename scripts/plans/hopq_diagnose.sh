@@ -76,10 +76,10 @@ def diagnose(run):
 schemas = set()
 for slug in SLUGS:
     root = Path(f"results/matched-300k-hopq-{slug}-v1")
-    runs = sorted(p for p in root.glob("*-a*") if p.is_dir() and not p.name.endswith("-export"))
+    runs = sorted(p for p in root.glob("mot*-a*") if (p / "outcome.json").exists())
     print(f"\n== {slug}: {len(runs)} run directories")
-    failed = [r for r in runs if '"failed"' in (r / "outcome.json").read_text()] if runs else []
-    done = [r for r in runs if (r / "outcome.json").exists() and '"completed"' in (r / "outcome.json").read_text()]
+    failed = [r for r in runs if '"failed"' in (r / "outcome.json").read_text()]
+    done = [r for r in runs if '"completed"' in (r / "outcome.json").read_text()]
     for run in failed + done[:1]:
         schemas |= diagnose(run)
 print("\n== planner/router response_format as sent to vLLM (first 600 chars each)")
