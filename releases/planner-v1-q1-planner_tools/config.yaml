@@ -1,0 +1,17 @@
+architecture: planner_tools
+model: openai/Qwen/Qwen3-8B
+api_base: http://127.0.0.1:30002/v1
+search_mode: recursive
+max_tokens_per_call: 4096
+max_context_tokens: 40960
+enable_web_search: false
+search_steps: 2
+queries_per_step: 2
+results_per_query: 50
+final_sources: 30
+search_attempts: 1
+temperature: 0.0
+categorize_references: false
+generate_category_summary: false
+generate_insights: false
+max_report_tokens: 4096

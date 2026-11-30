@@ -43,7 +43,7 @@ def parse_ratings(text, count):
     return scores
 
 
-def inputs(root):
+def inputs(root, arms=ARMS):
     status = json.loads((root / "quality-status.json").read_text())
     vendor = root / "vendor/dr-tulu/agent/evaluation/research_qa_eval"
     for name, digest in status["scorer_sha256"].items():
@@ -56,12 +56,13 @@ def inputs(root):
     # Upstream malformed-output warnings can echo raw rubric text.
     scorer.logger.disabled = True
     rows = scorer.load_researchqa_data(str(vendor / "data/valid.json"))
-    if len(rows) != 1 or rows[0].id != ORIGINAL_ID:
-        raise ValueError("Expected exactly the approved development rubric")
+    original_id = status.get("original_id", ORIGINAL_ID)
+    if len(rows) != 1 or rows[0].id != original_id:
+        raise ValueError("Expected exactly the manifest-selected development rubric")
     answers = {}
-    for arm in ARMS:
+    for arm in arms:
         rows_out = [json.loads(line) for line in (root / arm / "outputs.jsonl").read_text().splitlines()]
-        if len(rows_out) != 1 or rows_out[0]["original_data"]["orig_id"] != ORIGINAL_ID:
+        if len(rows_out) != 1 or rows_out[0]["original_data"]["orig_id"] != original_id:
             raise ValueError("Unexpected scoring scope")
         answer = rows_out[0]["final_response"]
         if hashlib.sha256(answer.encode()).hexdigest() != status["arms"][arm]["answer_sha256"]:
@@ -70,8 +71,8 @@ def inputs(root):
     return scorer, rows[0], answers, vendor
 
 
-def protocol(root):
-    scorer, item, answers, vendor = inputs(root)
+def protocol(root, arms=ARMS):
+    scorer, item, answers, vendor = inputs(root, arms)
     return {
         "model": MODEL, "revision": REVISION, "dtype": "bfloat16",
         "context_tokens": 16384, "max_output_tokens": 512,
@@ -80,10 +81,11 @@ def protocol(root):
         "rubric_sha256": sha(vendor / "data/valid.json"),
         "scorer_sha256": sha(vendor / "compute_coverage.py"),
         "parser_sha256": sha(Path(__file__)),
-        "arms": list(ARMS),
+        "arms": list(arms),
         "answer_sha256": {arm: hashlib.sha256(answer.encode()).hexdigest()
                           for arm, answer in answers.items()},
-        "scope": "one approved ResearchQA validation case; development only",
+        "scope": "one manifest-selected ResearchQA validation case; development only",
+        "original_id": item.id,
         "metric": "rubric coverage, not factual/citation-support accuracy",
         "comparable_to_published_gpt_judge_scores": False,
     }
@@ -113,9 +115,9 @@ def prepare(root, cache, *, model_name=MODEL):
                       "snapshot": str(snapshot), "inference_calls": 0}))
 
 
-def judge(root, base, output, *, model_name=MODEL):
+def judge(root, base, output, *, model_name=MODEL, arms=ARMS):
     import openai
-    scorer, item, answers, vendor = inputs(root)
+    scorer, item, answers, vendor = inputs(root, arms)
     parsed = urlsplit(base)
     if parsed.scheme != "http" or parsed.hostname != "127.0.0.1" or parsed.path != "/v1":
         raise ValueError("Judge must use an explicit loopback endpoint")
@@ -125,7 +127,7 @@ def judge(root, base, output, *, model_name=MODEL):
         raise ValueError("Unexpected served judge model")
     output.mkdir(parents=True, exist_ok=False)
     expected = {
-        **protocol(root),
+        **protocol(root, arms),
         "model": model_name,
         "revision": REVISIONS.get(model_name, REVISION),
     }
@@ -165,20 +167,20 @@ def judge(root, base, output, *, model_name=MODEL):
     try:
         # Official compute_coverage loop body with swapped call_gpt.
         rubrics = [r.rubric_item for r in item.rubric]
-        for arm in ARMS:
+        for arm in arms:
             current_purpose = arm
             scores = []
             for i in range(0, len(rubrics), 10):
                 batch = rubrics[i:i + 10]
                 prompt = scorer.build_prompt(answers[arm], batch)
                 try:
-                    scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, ORIGINAL_ID))
+                    scores.extend(scorer.process_batch_with_retry(prompt, batch, model_name, item.id))
                 except scorer.BatchProcessingError:
                     # If an 8B judge miscounts unnumbered lines across all batch
                     # retries, score each rubric item individually with the same prompt.
                     for single in batch:
                         sprompt = scorer.build_prompt(answers[arm], [single])
-                        scores.extend(scorer.process_batch_with_retry(sprompt, [single], model_name, ORIGINAL_ID))
+                        scores.extend(scorer.process_batch_with_retry(sprompt, [single], model_name, item.id))
             coverage = scorer.compute_coverage_score([{"score": s} for s in scores])
             state["arms"][arm] = {"coverage_percent": 100 * coverage,
                                   "rubric_items": len(scores),
@@ -206,6 +208,7 @@ def main():
     parser.add_argument("--base")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--model-name", default=MODEL)
+    parser.add_argument("--arms", nargs="+", default=list(ARMS))
     args = parser.parse_args()
     logging.getLogger("httpx").setLevel(logging.WARNING)
     if args.mode == "prepare":
@@ -215,7 +218,7 @@ def main():
     else:
         if not args.base or args.output is None:
             parser.error("--base and --output required")
-        judge(args.root, args.base, args.output, model_name=args.model_name)
+        judge(args.root, args.base, args.output, model_name=args.model_name, arms=tuple(args.arms))
 
 
 if __name__ == "__main__":

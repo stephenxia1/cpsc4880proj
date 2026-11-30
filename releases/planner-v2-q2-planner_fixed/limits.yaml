@@ -1,0 +1,6 @@
+total_model_tokens: 300000
+context_tokens: 40960
+output_tokens: 4096
+synthesis_reserve_tokens: 25000
+model_calls: null
+retrieval_calls: null

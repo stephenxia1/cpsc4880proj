@@ -15,6 +15,8 @@ import json
 import os
 import sqlite3
 import threading
+import time
+from urllib.parse import urlencode
 
 try:
     import requests
@@ -27,6 +29,7 @@ if requests is not None and os.environ.get("MOT_OA_SCORER_CACHE"):
     _lock = threading.Lock()
     _db = sqlite3.connect(os.environ["MOT_OA_SCORER_CACHE"], check_same_thread=False, timeout=60)
     _db.execute("CREATE TABLE IF NOT EXISTS responses (url TEXT PRIMARY KEY, body TEXT)")
+    _db.execute("CREATE TABLE IF NOT EXISTS cooldown (id INTEGER PRIMARY KEY, until_epoch REAL)")
     _db.commit()
 
     class _Cached:
@@ -50,17 +53,26 @@ if requests is not None and os.environ.get("MOT_OA_SCORER_CACHE"):
     def get(url, *args, **kwargs):
         if not isinstance(url, str) or not url.startswith(_HOST):
             return _get(url, *args, **kwargs)
+        prefix = _HOST + "works?search="
+        if url.startswith(prefix) and "&mailto=" in url:
+            title, mail = url[len(prefix):].rsplit("&mailto=", 1)
+            if any(c in title for c in "&\n#+%"):
+                url = _HOST + "works?" + urlencode({"search": title, "mailto": mail})
         with _lock:
             row = _db.execute("SELECT body FROM responses WHERE url = ?", (url,)).fetchone()
+            cooldown = _db.execute("SELECT until_epoch FROM cooldown WHERE id = 1").fetchone()
         if row is not None:
             return _Cached(row[0])
+        if cooldown and cooldown[0] > time.time():
+            _record_failure(url, "HTTP 429 (shared OpenAlex quota cooldown)")
+            return _cooldown_response(url)
         params = dict(kwargs.pop("params", None) or {})
         if os.environ.get("OPENALEX_API_KEY"):
             params["api_key"] = os.environ["OPENALEX_API_KEY"]
         try:
             response = _get(url, *args, params=params, **kwargs)
         except Exception as e:
-            _record_failure(url, repr(e))
+            _record_failure(url, type(e).__name__)
             raise
         if response.status_code == 200:
             with _lock:
@@ -68,6 +80,22 @@ if requests is not None and os.environ.get("MOT_OA_SCORER_CACHE"):
                 _db.commit()
         else:
             _record_failure(url, f"HTTP {response.status_code}")
+            if response.status_code == 429:
+                try:
+                    delay = max(3.0, float(response.headers.get("Retry-After", 60)))
+                except (TypeError, ValueError):
+                    delay = 60.0
+                with _lock:
+                    _db.execute("INSERT INTO cooldown VALUES (1, ?) ON CONFLICT(id) DO UPDATE "
+                                "SET until_epoch = max(until_epoch, excluded.until_epoch)",
+                                (time.time() + delay,))
+                    _db.commit()
+        return response
+
+    def _cooldown_response(url):
+        response = requests.Response()
+        response.status_code = 429
+        response.url = url
         return response
 
     requests.get = get

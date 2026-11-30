@@ -67,6 +67,8 @@ async def run_guarded(
     request, settings, limits, upstream, cache, output, *,
     tokenizer, model_key, tavily_key=None, model_client=None, retrieval_client=None,
     provider_preflight=None,
+    acquisition_replay=None,
+    acquisition_only=False,
     profile=False,
 ):
     """One task per process; caller must explicitly authorize any live transports.
@@ -92,7 +94,23 @@ async def run_guarded(
     matched = isinstance(limits, MatchedLimits)
     if settings.architecture != "deepscholar" and not matched:
         raise GuardError("Alternative architectures require matched-budget mode")
-    ledger = MatchedLedger(limits) if matched else Ledger(limits)
+    pilot = (acquisition_replay or {}).get("pilot_policy")
+    if acquisition_only != bool(pilot) or (pilot and not matched):
+        raise GuardError("Acquisition-only mode requires a matched pilot replay")
+    postfilter_hop = settings.architecture == "postfilter_hop"
+    facet_mot = settings.architecture == "facet_mot"
+    facet_mot_outline = settings.architecture == "facet_mot_outline"
+    facet_mot_v2 = settings.architecture == "facet_mot_v2"
+    facet_mot_v3 = settings.architecture == "facet_mot_v3"
+    facet_mot_v4 = settings.architecture == "facet_mot_v4"
+    acquisition_limit = (
+        7 if facet_mot_v2 else (
+            6 if (facet_mot or facet_mot_outline) else (
+                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 else 4
+            )
+        )
+    )
+    ledger = MatchedLedger(limits, acquisition_limit=acquisition_limit) if matched else Ledger(limits)
     if provider_preflight is not None:
         # CLI validates release hash/freshness first. Include the discarded
         # availability query in this run's SAME resource ceiling.
@@ -103,6 +121,7 @@ async def run_guarded(
         ledger.events = list(prior["events"])
     retrieval = Retrieval(request, ledger, enable_web=settings.enable_web_search,
                           tavily_key=tavily_key, client=retrieval_client)
+    retrieval.acquisition_replay = acquisition_replay
     if provider_preflight is not None:
         retrieval.audit = [{"operation": "preflight", "charged_attempts": ledger.retrieval_calls}]
     frontend_key = secret_tokens.token_urlsafe(24)
@@ -112,7 +131,7 @@ async def run_guarded(
     # A local placeholder is not a secret: replacing "local" in source prose
     # would silently corrupt the native answer.
     secrets = (model_key if model_key not in {"local", "gateway-local"} else "",
-               tavily_key or "", frontend_key)
+               tavily_key or "", os.environ.get("OPENALEX_API_KEY", ""), frontend_key)
     owned = False
     artifact_lock = threading.Lock()
     def append(name, value):
@@ -132,8 +151,9 @@ async def run_guarded(
         ledger.journal = lambda value: append("resource-journal.jsonl", value)
         gateway.trace = lambda value: append("model-trace.RESTRICTED.jsonl", value)
     previous_lm, previous_cache = lotus.settings.lm, lotus.settings.enable_cache
-    from .profiling import instrument_stages, bound_paper_queries
+    from .profiling import instrument_stages, bound_paper_queries, measure_stage
     stage_metrics = []
+    filter_substages = []
     comparison_audit = []
     from .comparison import install_search, run_pipeline
     pipeline_seconds = None
@@ -155,7 +175,11 @@ async def run_guarded(
                 try:
                     if matched:
                         report, docs, stats = await run_pipeline(
-                            module, ledger, retrieval, comparison_audit, **kwargs)
+                            module, ledger, retrieval, comparison_audit, acquisition_only=acquisition_only,
+                            postfilter_hop=postfilter_hop, facet_mot=facet_mot,
+                            facet_mot_outline=facet_mot_outline, facet_mot_v2=facet_mot_v2,
+                            facet_mot_v3=facet_mot_v3, facet_mot_v4=facet_mot_v4,
+                            measure=lambda stage: measure_stage(ledger, filter_substages, stage), **kwargs)
                     else:
                         report, docs, stats = await module.deepscholar_base(**kwargs)
                 finally:
@@ -168,13 +192,15 @@ async def run_guarded(
                 if settings.max_report_tokens is not None and len(tokenizer.encode(narrative).ids) > settings.max_report_tokens:
                     raise GuardError("Native narrative exceeds the declared output-length limit")
                 return report, docs, stats
-            outcome = await run_one(request, configs, pipeline, output, secrets=secrets, on_created=created)
+            outcome = await run_one(request, configs, pipeline, output, secrets=secrets, on_created=created,
+                                    acquisition_only=acquisition_only)
     finally:
         lotus.settings.configure(lm=previous_lm, enable_cache=previous_cache)
         # run_one creates the exclusive directory. Preserve preflight failures
         # before that in caller diagnostics rather than creating/resuming runs.
         if owned:
             if matched:
+                _write_json(output / "source-findings.json", retrieval.findings, secrets)
                 _write_json(output / "comparison-source-pool.RESTRICTED.json",
                             list(retrieval.sources.values()), secrets)
             _write_json(output / "resources.json", ledger.snapshot(), secrets)
@@ -184,6 +210,7 @@ async def run_guarded(
             _write_json(output / "environment.json", environment, secrets)
             _write_json(output / "profile-metrics.json", {
                 "pipeline_elapsed_seconds": pipeline_seconds, "stages": stage_metrics,
+                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4) else {}),
                 "mode": "matched" if matched else ("observation" if profile else "guarded"),
                 "architecture": settings.architecture,
                 "comparison_audit": comparison_audit,

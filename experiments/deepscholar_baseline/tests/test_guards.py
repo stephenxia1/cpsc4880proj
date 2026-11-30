@@ -118,7 +118,13 @@ def test_arxiv_cutoff_blocked_sources_and_read_admission():
         dict(id="http://arxiv.org/abs/2501.00001", title="Too new", summary="fixture", published="2025-01-02T00:00:00Z"),
         dict(id="http://arxiv.org/abs/2001.00002", title="Blocked", summary="fixture", published="2020-01-01T00:00:00Z"),
     ]
-    client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, content=atom(rows))))
+    def backend(request):
+        if "search_query" in request.url.params:
+            assert request.url.params["search_query"] == (
+                "(opaque) AND submittedDate:[199101010000 TO 202501020000]"
+            )
+        return httpx.Response(200, content=atom(rows))
+    client = httpx.Client(transport=httpx.MockTransport(backend))
     request = Request("x", "deepscholar", "opaque", "2025-01-02", 0,
                       blocked_urls=("https://arxiv.org/abs/2001.00002",))
     ledger = Ledger(limits())

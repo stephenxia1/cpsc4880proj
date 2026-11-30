@@ -1,0 +1,43 @@
+{
+  "selection": "Same preselected small-v1 development set, including its recorded aurora failure; no new question selection or rubric inspection",
+  "router": "planner-v2: neutral evidence-acquisition prompt replaces query-generation framing in round two; otherwise unchanged planner-v1",
+  "arms": [
+    "deepscholar",
+    "planner_tools",
+    "planner_keyword",
+    "planner_fixed",
+    "simple"
+  ],
+  "questions": [
+    {
+      "case": "q1",
+      "original_id": "174539438545085800-s15",
+      "field": "Physics",
+      "question": "In what ways have satellite-based scanning cameras enhanced our understanding of auroral distribution compared to traditional all-sky cameras?"
+    },
+    {
+      "case": "q2",
+      "original_id": "174539435613601007-s4",
+      "field": "Signal Processing",
+      "question": "How does spatial pyramid pooling (SPP) enhance a CNN's ability to handle input images of varying sizes and scales?"
+    },
+    {
+      "case": "q3",
+      "original_id": "174539435309375376-s24",
+      "field": "Computing Systems",
+      "question": "How do the limitations of transaction throughput and latency in blockchain technology impact its suitability for IoT applications such as VisaNet?"
+    }
+  ],
+  "generation_failure_policy": "stop entire generation set on first failure; no retries; score all successful reports",
+  "evaluation": "both Selene-Llama-3.1-8B and Mistral-Small-24B; report per-question and paired aggregate coverage, cost, actions and failures",
+  "approval_reference": "User: can you implement and test this on bouchet, and analyze the results when complete",
+  "previous_failure": "small-v1 q1 tools_gap failed relevance filtering; no successful reports",
+  "orchestration_sha256": {
+    "scripts/run_small_v1.py": "cdc2fb44c74d4df13fa46b2c08a821217f73f25905654b1f9bb00094247dee13",
+    "scripts/slurm/deepscholar_quality.sbatch": "e3759f3b21ed3658f56bdd26d30a330e52d462a69d3368b76ce56c3cd6fecb87",
+    "experiments/deepscholar_quality/phi4.py": "35ab8034d4f1a30fbfb05c3288da0809bd48e379919d956c59112409e5d7c578"
+  },
+  "evaluation_dataset_sha256": "390ad9196793d20ec88efcb2424fb60019b8a6c312295e23ebd20f9b1ff4d294",
+  "comparison_to": "planner-v1-retry1",
+  "change_scope": "Round-two system prompt only, plus regression test; no schema, catalog, executor, budget, or downstream changes"
+}

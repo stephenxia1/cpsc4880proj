@@ -213,6 +213,8 @@ pyjwt==2.15.1
     # via
     #   mcp
     #   openai-agents
+pypdf==7.1.1
+    # via -r experiments/deepscholar_baseline/requirements.in
 pytest==8.4.1
     # via -r experiments/deepscholar_baseline/requirements.in
 python-dateutil==2.9.0.post0

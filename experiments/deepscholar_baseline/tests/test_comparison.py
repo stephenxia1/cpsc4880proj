@@ -19,9 +19,21 @@ from experiments.deepscholar_baseline.retrieval import Retrieval
 from experiments.deepscholar_baseline.comparison import run_pipeline, source_frame
 from experiments.deepscholar_baseline.exports import export
 from experiments.deepscholar_baseline.gateway import ModelGateway
-from .test_end_to_end import ScriptedBackend, fixture_retrieval, tokenizer
+from .test_end_to_end import ScriptedBackend, fixture_retrieval as arxiv_fixture, tokenizer
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def fixture_retrieval(request):
+    if request.url.host == "api.openalex.org":
+        if "/https://doi.org/" in request.url.path:
+            return httpx.Response(200, json={
+                "id": "https://openalex.org/W1", "referenced_works": ["https://openalex.org/W2"],
+            })
+        return httpx.Response(200, json={"results": [
+            {"doi": "https://doi.org/10.48550/arXiv.2001.00001", "title": "Opaque source 1"},
+        ]})
+    return arxiv_fixture(request)
 
 
 class MatchedBackend(ScriptedBackend):
@@ -50,7 +62,8 @@ class MatchedBackend(ScriptedBackend):
             content = {"source_ids": [0], "summary": "OPAQUE_HANDOFF"}
         elif '"findings"' in fmt:
             content = {"findings": [{"source_id": 0, "mechanism": "OPAQUE_MECHANISM",
-                                      "measured_outcome": "OPAQUE_OUTCOME"}]}
+                                      "measured_outcome": "OPAQUE_OUTCOME",
+                                      "supporting_quote": "Opaque fixture evidence."}]}
         if content is not None:
             data = response.json()
             data["choices"][0]["message"]["content"] = json.dumps(content)
@@ -78,7 +91,7 @@ def test_all_arms_native_outputs_and_shared_budget(tmp_path, architecture):
     assert resources["reported_tokens"] == resources["charged_tokens"] == len(backend.calls) * 120
     assert resources["charged_tokens"] <= limits.total_model_tokens
     assert resources["acquisition_queries"] <= 4
-    assert resources["retrieval_calls"] <= 4
+    assert resources["retrieval_calls"] <= (8 if architecture == "mot" else 4)
     assert backend.tokenize_calls >= len(backend.calls)
     assert outcome["global_budget_enforced"] is True
     assert (output / "intro.md").exists() and (output / "paper.csv").exists()
@@ -230,7 +243,8 @@ def test_provider_failure_never_becomes_a_budget_fallback(tmp_path, architecture
         settings, MatchedLimits(), ROOT / "third_party/deepscholar-bench",
         ROOT / ".cache/deepscholar-overlays", output, tokenizer=tokenizer(),
         model_key="local", model_client=httpx.Client(transport=httpx.MockTransport(backend)),
-        retrieval_client=httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(429))),
+         retrieval_client=httpx.Client(transport=httpx.MockTransport(
+             lambda _: httpx.Response(429, headers={"Retry-After": "120"}))),
     ))
     assert outcome["status"] == "failed"
     resources = json.loads((output / "resources.json").read_text())
@@ -281,14 +295,23 @@ def test_heterogeneous_tools_html_enrichment_and_pinning():
                           client=httpx.Client(transport=httpx.MockTransport(transport)))
     retrieval.search("ARXIV", "opaque_A", 50)
     retrieval.search("ARXIV", "opaque_B", 50)
-    hop = retrieval.citation_hop("http://arxiv.org/abs/2001.00001", "opaque_B", 50)
+    hop = retrieval.citation_hop("http://arxiv.org/abs/2001.00002")
     assert len(hop) == 1
     full = retrieval.read_fulltext("http://arxiv.org/abs/2001.00001", ["http://arxiv.org/abs/2001.00002"])
     assert len(full) == 2
-    retrieval.enrich_source("http://arxiv.org/abs/2001.00002", "Pinned mechanism finding")
+    original = {k: dict(v) for k, v in retrieval.sources.items()}
+    assert not retrieval.record_finding("http://arxiv.org/abs/2001.00002", "Unsupported", "Made-up passage")
+    assert not retrieval.record_finding("http://arxiv.org/abs/2001.00002", "Unsupported", "")
+    assert retrieval.record_finding("http://arxiv.org/abs/2001.00002",
+                                    "Pinned mechanism finding", "Opaque fixture evidence.")
     frame = source_frame(retrieval)
-    assert "[Full-Text Evidence]" in frame.loc[frame["url"].str.endswith("00001"), "snippet"].iloc[0]
-    assert "[Verified Note]" in frame.loc[frame["url"].str.endswith("00002"), "snippet"].iloc[0]
+    assert "[Full-Text Evidence]" in frame.loc[frame["url"].str.endswith("00001"), "context"].iloc[0]
+    assert not frame["snippet"].str.contains("Verified Note|Full-Text Evidence").any()
+    assert retrieval.sources == original
+    assert retrieval.findings == [{
+        "source_url": "http://arxiv.org/abs/2001.00002",
+        "claim": "Pinned mechanism finding", "quote": "Opaque fixture evidence.",
+    }]
     retrieval.pinned_urls = ["http://arxiv.org/abs/2001.00002"]
     async def search(*args):
         return [], frame, "background"

@@ -5,13 +5,13 @@ import hashlib
 import json
 
 from .budget import GuardError, Ledger
-from .retrieval import Retrieval
+from .retrieval import ARXIV_MAX_ATTEMPTS, Retrieval
 
 
-def probe(request, limits, query, output, *, bundle_digest, client=None):
+def probe(request, limits, query, output, *, bundle_digest, client=None, shared_state_dir=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     ledger = Ledger(limits)
-    retrieval = Retrieval(request, ledger, client=client)
+    retrieval = Retrieval(request, ledger, client=client, shared_state_dir=shared_state_dir)
     state = {
         "bundle_sha256": bundle_digest,
         "query_sha256": hashlib.sha256(query.encode()).hexdigest(),
@@ -24,7 +24,9 @@ def probe(request, limits, query, output, *, bundle_digest, client=None):
             frame = retrieval.search("ARXIV", query, 50)
             # Empty, well-formed results still establish API availability;
             # report quality/source sufficiency remain the pipeline's job.
-            state.update(status="completed", admitted_count=len(frame))
+            state.update(status="completed", admitted_count=len(frame),
+                         access_mode="network" if ledger.retrieval_calls else "cache",
+                         live_availability_verified=ledger.retrieval_calls > 0)
         except Exception as exc:
             state["error_type"] = type(exc).__name__
         finally:
@@ -45,7 +47,11 @@ def validate(state, limits, bundle_digest):
         raise GuardError("Provider preflight is stale")
     resources = state["resources"]
     if (resources["limits"] != asdict(limits) or resources["model_calls"] != 0
-            or resources["retrieval_calls"] not in {1, 2} or resources["charged_tokens"] != 0
+            or resources["retrieval_calls"] not in range(0, ARXIV_MAX_ATTEMPTS + 1)
+            or resources["charged_tokens"] != 0
             or resources["fatal"] is not None):
         raise GuardError("Invalid provider preflight accounting")
+    if resources["retrieval_calls"] == 0 and not any(
+            event.get("kind") == "retrieval_cache_hit" for event in resources["events"]):
+        raise GuardError("Cache-only preflight requires an audited cache hit")
     return state

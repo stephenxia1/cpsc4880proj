@@ -43,5 +43,10 @@ for _ in $(seq 1 120); do
   sleep 5
 done
 [[ "$ready" == yes ]]
+ARM_ARGS=()
+if [[ -n "${DS_QUALITY_ARMS:-}" ]]; then
+  read -r -a ARMS <<< "$DS_QUALITY_ARMS"
+  ARM_ARGS=(--arms "${ARMS[@]}")
+fi
 "$PY" -m experiments.deepscholar_quality.phi4 judge --root "$DS_QUALITY_ROOT" \
-  --base "http://127.0.0.1:$PORT/v1" --output "$DS_QUALITY_OUTPUT" --model-name "$SERVED_MODEL"
+  --base "http://127.0.0.1:$PORT/v1" --output "$DS_QUALITY_OUTPUT" --model-name "$SERVED_MODEL" "${ARM_ARGS[@]}"

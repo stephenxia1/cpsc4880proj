@@ -78,7 +78,12 @@ class Settings:
     architecture: str = "deepscholar"
 
     def __post_init__(self):
-        if self.architecture not in {"deepscholar", "simple", "mot", "mot_no_specialization"}:
+        if self.architecture not in {
+                "deepscholar", "simple", "mot", "mot_no_specialization",
+                "tools_adaptive", "tools_keyword", "tools_fixed", "tools_gap",
+                  "planner_tools", "planner_keyword", "planner_fixed", "planner_search_hop", "planner_search_read",
+                  "planner_augmented_hop", "postfilter_hop", "facet_mot", "facet_mot_outline",
+                  "facet_mot_v2", "facet_mot_v3", "facet_mot_v4"}:
             raise ValueError("Unknown comparison architecture")
         if not self.model or not self.api_base.startswith(("http://", "https://")):
             raise ValueError("An explicit model and API endpoint are required")
@@ -195,7 +200,8 @@ def _write_json(path: Path, value, secrets=()):
     )
 
 
-async def run_one(request: Request, configs, pipeline, output: Path, *, secrets=(), on_created=None):
+async def run_one(request: Request, configs, pipeline, output: Path, *, secrets=(), on_created=None,
+                  acquisition_only=False):
     """Run a supplied upstream callable and preserve failures and native artifacts.
 
     This lower-level function does NOT enforce retrieval policy or a total budget;
@@ -216,23 +222,27 @@ async def run_one(request: Request, configs, pipeline, output: Path, *, secrets=
         )
         if stats.get("error"):
             raise RuntimeError(str(stats["error"]))
-        if not report or docs is None or docs.empty:
+        if not acquisition_only and (not report or docs is None or docs.empty):
             raise RuntimeError("Upstream returned an empty report or source set")
+        if acquisition_only and (docs is None or not stats.get("acquisition_only")):
+            raise RuntimeError("Missing acquisition-only result")
         missing = {"title", "url", "snippet"} - set(docs.columns)
         if missing:
             raise RuntimeError(f"Missing source columns: {sorted(missing)}")
         # This is the native cited narrative, not the appended source tables.
-        if not isinstance(stats.get("intro_section"), str) or not stats["intro_section"].strip():
+        if not acquisition_only and (not isinstance(stats.get("intro_section"), str)
+                                     or not stats["intro_section"].strip()):
             raise RuntimeError("Upstream did not return its native intro_section")
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
     finally:
         _write_json(output / "stats.json", stats, secrets)
-        (output / "report.md").write_text(_redact(report or "", secrets), encoding="utf-8")
+        if not acquisition_only:
+            (output / "report.md").write_text(_redact(report or "", secrets), encoding="utf-8")
         if docs is not None:
             # Preserve all native source columns, not just evaluator fields.
             _write_json(output / "sources.json", docs.to_dict(orient="records"), secrets)
-        if error is None:
+        if error is None and not acquisition_only:
             (output / "intro.md").write_text(
                 _redact(stats["intro_section"], secrets), encoding="utf-8"
             )
@@ -245,7 +255,7 @@ async def run_one(request: Request, configs, pipeline, output: Path, *, secrets=
             "status": "failed" if error else "completed",
             "error": error,
             "source_count": 0 if docs is None else len(docs),
-            "narrative_artifact": None if error else "intro.md",
+            "narrative_artifact": None if error or acquisition_only else "intro.md",
             "retrieval_policy_enforced": False,
             "global_budget_enforced": False,
         }

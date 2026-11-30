@@ -111,9 +111,37 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "final_sources_max": 30,
             "final_narrative_tokens_max": settings.max_report_tokens,
             "preflight_and_transport_retries": "separately audited physical attempts",
-            "evidence_access": "arXiv titles and abstracts; no full-paper access",
-            "delegation_bound": "two rounds, at most two tasks per round, one query per task; no recursion",
-            "ablation": "same router, tasks and backbone; all specialist workflows replaced with broad mapping",
+            "retrieval_transport": {
+                "arxiv_shared_interval_seconds": 5,
+                "success_cache_ttl_seconds": 86400,
+                "cache_hits": "consume acquisition actions; no physical HTTP charge; admission policy reapplied",
+                "cooldown": "shared Retry-After; fail before dispatch if wait exceeds 60 seconds",
+                "arxiv_http_retries": "429/500/502/503/504: up to two retries; 15s then 30s minimum, honor Retry-After, stop if over 60s",
+            },
+            "evidence_access": (
+                "arXiv abstracts and bounded HTML/PDF excerpts; OpenAlex graph edges only, "
+                "at most 30 neighbors hydrated and policy-checked through arXiv"
+                if settings.architecture in {"mot", "tools_adaptive", "tools_fixed", "tools_gap",
+                                             "planner_tools", "planner_fixed"} else
+                "arXiv titles and abstracts; no full-paper access"
+            ),
+            "delegation_bound": (
+                "none; one native planner per round, two rounds of two acquisition slots"
+                if settings.architecture.startswith("planner_") else
+                "two rounds, at most two tasks per round, one acquisition action per task; no recursion"
+            ),
+            "ablation": (
+                "native two-round loop and first-round query planner; round-two planner emits "
+                "two actions; planner_tools chooses search/hop/read, planner_keyword restricts "
+                "actions to search, planner_fixed requires hop/read when seeds exist; "
+                "no gap ledger, specialists, pinning, or new early-stop policy"
+                if settings.architecture.startswith("planner_") else
+                "one coordinator, no specialists or pinning; tools_keyword permits only keyword search; "
+                "tools_fixed enforces search/search/hop/read; tools_adaptive chooses each action; "
+                "tools_gap adds evidence needs, direct-seed checks, outcome feedback and stopping"
+                if settings.architecture.startswith("tools_") else
+                "same router, tasks and backbone; all specialist workflows replaced with broad mapping"
+            ),
             "fallback": "none; interrupted filter_rank or synthesis fails rather than substituting unranked sources",
             "quality_evaluation_performed": False,
         } if isinstance(limits, MatchedLimits) else None),
@@ -167,7 +195,10 @@ def main():
         limits = load_limits(args.bundle / "limits.yaml")
         query = json.loads((args.bundle / "probe-query.json").read_text())["query"]
         state = probe(request, limits, query, args.output, bundle_digest=sha(args.bundle / "freeze.json"))
-        print(json.dumps({"provider_preflight": state["status"], "charged_retrievals": state["resources"]["retrieval_calls"]}))
+        print(json.dumps({"provider_preflight": state["status"],
+                          "access_mode": state.get("access_mode"),
+                          "live_availability_verified": state.get("live_availability_verified", False),
+                          "charged_retrievals": state["resources"]["retrieval_calls"]}))
         return 0 if state["status"] == "completed" else 1
     else:
         if not os.environ.get("SLURM_JOB_ID"):

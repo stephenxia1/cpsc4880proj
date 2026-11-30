@@ -5,6 +5,20 @@ import time
 
 
 @contextmanager
+def measure_stage(ledger, metrics, stage):
+    before, started = ledger.snapshot(), time.monotonic()
+    try:
+        yield
+    finally:
+        after = ledger.snapshot()
+        metrics.append({
+            "stage": stage, "elapsed_seconds": round(time.monotonic() - started, 6),
+            **{k: after[k] - before[k] for k in (
+                "model_calls", "retrieval_calls", "reported_tokens", "charged_tokens")},
+        })
+
+
+@contextmanager
 def instrument_stages(module, ledger, metrics):
     names = {
         "search": "search",

@@ -215,13 +215,15 @@ class MatchedLedger(Ledger):
     A denied reservation consumes nothing and does not poison synthesis. Failed
     dispatches retain their reservation and latch the inherited fatal guard.
     """
-    def __init__(self, limits, journal=None):
+    def __init__(self, limits, journal=None, *, acquisition_limit=4):
         super().__init__(limits, journal)
         self.condition = threading.Condition(self.lock)
         self.in_flight = 0
+        self.denial_reason = None
         self.stage = "search"
         self.exhausted = False
         self.acquisition_queries = 0
+        self.acquisition_limit = acquisition_limit
 
     def set_stage(self, stage):
         with self.condition:
@@ -230,12 +232,13 @@ class MatchedLedger(Ledger):
             self._check()
             self.stage = stage
             self.exhausted = False
+            self.denial_reason = None
 
     def acquire_query(self):
         with self.lock:
             self._check()
-            if self.acquisition_queries >= 4:
-                raise BudgetExhausted("Four acquisition queries already used")
+            if self.acquisition_queries >= self.acquisition_limit:
+                raise BudgetExhausted("Acquisition query limit reached")
             self.acquisition_queries += 1
             self._record("acquisition_query")
 
@@ -255,6 +258,9 @@ class MatchedLedger(Ledger):
                     self.condition.wait()
                     continue
                 self.exhausted = True
+                self.denial_reason = ("report_budget" if 0 < allowance and
+                                      prompt_tokens + allowance <= self.limits.context_tokens
+                                      else "per_call_limit")
                 self._record("budget_handoff")
                 raise BudgetExhausted("Insufficient tokens; hand off to synthesis")
             reserved = prompt_tokens + allowance
@@ -294,6 +300,7 @@ class MatchedLedger(Ledger):
     def snapshot(self):
         with self.lock:
             return {**super().snapshot(),
+                    "denial_reason": self.denial_reason,
                     "reservation_policy": "backend_tokenize_exact_prompt_plus_output",
                     "stage": self.stage, "acquisition_queries": self.acquisition_queries,
                     "budget_handoff": self.exhausted}

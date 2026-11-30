@@ -26,7 +26,7 @@ def test_provider_failure_latches_before_another_call(status):
     ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
     retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
         client=httpx.Client(transport=httpx.MockTransport(
-            lambda r: httpx.Response(status, headers={"Retry-After": "60"})
+            lambda r: httpx.Response(status, headers={"Retry-After": "120"})
         )))
     with pytest.raises(ProviderUnavailable):
         retrieval.search("ARXIV", "OPAQUE")
@@ -37,10 +37,41 @@ def test_provider_failure_latches_before_another_call(status):
     assert ledger.retrieval_calls == 1
     assert ledger.model_calls == 0
     assert retrieval.audit[0]["status"] == status
-    assert retrieval.audit[0]["retry_after_seconds"] == 60
+    assert retrieval.audit[0]["retry_after_seconds"] == 120
 
 
-def test_timeout_retries_once_then_is_terminal():
+@pytest.mark.parametrize("recover", [True, False])
+@pytest.mark.parametrize("status", [429, 500, 502, 503, 504])
+def test_arxiv_transient_backoff_and_shared_cooldown(tmp_path, recover, status):
+    from experiments.deepscholar_baseline.shared_arxiv import SharedArxiv
+    now, starts, waits = [0.0], [], []
+    def sleep(delay):
+        waits.append(delay)
+        now[0] += delay
+    def respond(request):
+        starts.append(now[0])
+        if len(starts) == 3 and recover:
+            return httpx.Response(200, content=atom([]))
+        return httpx.Response(status, headers={"Retry-After": "20"} if len(starts) == 1 else {})
+    ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
+    retrieval = Retrieval(Request("x", "researchqa", "OPAQUE"), ledger,
+        client=httpx.Client(transport=httpx.MockTransport(respond)),
+        clock=lambda: now[0], sleep=sleep, shared_state_dir=tmp_path)
+    retrieval.shared_arxiv = SharedArxiv(tmp_path, clock=lambda: now[0], sleep=sleep)
+    if recover:
+        retrieval.search("ARXIV", "OPAQUE")
+    else:
+        with pytest.raises(ProviderUnavailable):
+            retrieval.search("ARXIV", "OPAQUE")
+        assert json.loads((tmp_path / "state.json").read_text())["not_before"] == 110
+    assert starts == [0, 20, 50]
+    assert waits == [20, 30]
+    assert ledger.retrieval_calls == 3
+    assert (ledger.fatal is None) == recover
+    assert all(bool(row.get("recovered")) == recover for row in retrieval.audit[:2])
+
+
+def test_timeout_retries_are_bounded_then_terminal():
     def fail(request):
         raise httpx.ReadTimeout("fixture", request=request)
     ledger = Ledger(Limits(262144, 64, 12, 40960, 4096))
@@ -49,10 +80,10 @@ def test_timeout_retries_once_then_is_terminal():
                           sleep=lambda _: None)
     with pytest.raises(ProviderUnavailable):
         retrieval.search("ARXIV", "OPAQUE")
-    assert retrieval.audit[0]["error_type"] == "ReadTimeout"
-    assert retrieval.audit[0]["will_retry"] is True
-    assert retrieval.audit[1]["will_retry"] is False
-    assert ledger.retrieval_calls == 2
+    attempts = [event for event in retrieval.audit if event.get("operation") == "http"]
+    assert [event["error_type"] for event in attempts] == ["ReadTimeout"] * 3
+    assert [event["will_retry"] for event in attempts] == [True, True, False]
+    assert ledger.retrieval_calls == 3
     assert ledger.fatal
 
 
@@ -61,6 +92,8 @@ def test_timeout_retry_recovers_and_is_paced(error):
     calls, waits = [], []
     def response(request):
         calls.append(request)
+        assert request.extensions["timeout"]["read"] == 60
+        assert request.extensions["timeout"]["connect"] == 10
         if len(calls) == 1:
             raise error("fixture", request=request)
         return httpx.Response(200, content=atom([]))
@@ -79,7 +112,7 @@ def test_preflight_retry_accounting_and_real_search_size(tmp_path):
     def response(request):
         assert request.url.params["max_results"] == "50"
         calls.append(request)
-        if len(calls) == 1:
+        if len(calls) < 3:
             raise httpx.ReadTimeout("fixture", request=request)
         return httpx.Response(200, content=atom([]))
     limits = Limits(262144, 64, 12, 40960, 4096)
@@ -87,7 +120,7 @@ def test_preflight_retry_accounting_and_real_search_size(tmp_path):
         tmp_path / "probe.json", bundle_digest="release",
         client=httpx.Client(transport=httpx.MockTransport(response)))
     validate(state, limits, "release")
-    assert state["resources"]["retrieval_calls"] == 2
+    assert state["resources"]["retrieval_calls"] == 3
 
 
 def test_batch_requests_are_paced_without_wall_clock_sleep():
@@ -148,7 +181,7 @@ def test_real_pipeline_429_stops_before_second_model_call(tmp_path, mode):
         tokenizer=tokenizer(), model_key="local",
         model_client=httpx.Client(transport=httpx.MockTransport(batched_backend)),
         retrieval_client=httpx.Client(transport=httpx.MockTransport(
-            lambda r: httpx.Response(429, headers={"Retry-After": "60"})
+             lambda r: httpx.Response(429, headers={"Retry-After": "120"})
         )),
     ))
     assert result["status"] == "failed"
@@ -164,7 +197,8 @@ def test_preflight_records_failure_and_rejects_execution(tmp_path):
     limits = Limits(262144, 64, 12, 40960, 4096)
     state = probe(Request("fixture", "researchqa", "OPAQUE"), limits, "OPAQUE",
         tmp_path / "probe.json", bundle_digest="release",
-        client=httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429))))
+         client=httpx.Client(transport=httpx.MockTransport(
+             lambda r: httpx.Response(429, headers={"Retry-After": "120"}))))
     assert state["status"] == "failed"
     assert state["resources"]["retrieval_calls"] == 1
     assert state["resources"]["model_calls"] == 0
