@@ -1,0 +1,9 @@
+{
+  "request": "035-fix1-spp-cnn",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35076085",
+  "ran_at_commit": "cc2cc2e09725bc678d5aa90da9e44c91d0d0a410",
+  "finished": "2026-11-30T07:43:35.664163+00:00"
+}
