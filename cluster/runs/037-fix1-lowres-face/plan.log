@@ -1,0 +1,11 @@
+11-30 03:00 plan scripts/plans/hop_sweep.sh
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 2187.86it/s]
+11-30 03:00 vLLM /home/cpsc4880_sx279/.conda/envs/mot-vllm/bin; model /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; harness /home/cpsc4880_sx279/cpsc4880proj-hop/.venv/bin/python
+Semantic Scholar check (unkeyed): HTTP 200
+11-30 03:00 bundles verified at 0aad94d
+11-30 03:00 submitted 35162143: scripts/slurm/deepscholar_comparison.sbatch
+11-30 03:06 job 35162143: COMPLETED
+  mot_search1-a1: completed | error None | sources 10 | tokens 47949 | acquisitions 1
+    {"relevance_filter": "rejected_all", "pool": 50, "kept_instead": "specialist_selected", "kept": 10}
+    filter fallback: {'pool': 50, 'kept': 10}
+11-30 03:06 generation only: no judges
