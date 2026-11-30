@@ -6,7 +6,8 @@ arXiv-heavy question and wider corpora. Section 10 makes depth a real variable w
 chain, adds a one-search control and three replicates per arm, and gives the answer to the
 depth question: beyond one link, depth adds little evidence and no measurable coverage. Section 11
 is a pre-registered follow-up on eight more questions: no difference was detectable, because
-pipeline failures (28 of 64 runs) left only three or four questions per comparison. In the v1 attempt the
+pipeline failures (28 of 64 runs) left only three or four questions per comparison. Section 12
+diagnoses and fixes those failures; all six failed cells it retried now complete. In the v1 attempt the
 baselines completed but every hop run stopped on Semantic Scholar rate limits (section 7).
 The raw tables are generated into
 [`citation-hop-depth-sweep-results.md`](./citation-hop-depth-sweep-results.md) by
@@ -791,3 +792,106 @@ The hop question is not worth more GPU time until the harness stops failing. In 
 4. **Then rerun the same eight questions as a new pre-registered study.** The fixes change
    every arm, so these runs cannot be mixed with the ones above. Same arms, metrics and
    tests; about 16 hours on Bouchet.
+
+## 12. Harness fixes (2026-11-30)
+
+Section 11 lost 28 of 64 runs to the pipeline. This section diagnoses those failures from the
+runs' own traces, fixes them, and checks the fixes on the cells that failed.
+
+### 12.1 Diagnosis
+
+Request `033b` ran [`scripts/plans/hopq_diagnose.sh`](../scripts/plans/hopq_diagnose.sh) on
+Bouchet, with no GPU. For every failed run, and one completed run per question for contrast, it
+read the model trace, the queries and the source pool. Output:
+[`cluster/runs/033b-hopq-diagnose/plan.log`](../cluster/runs/033b-hopq-diagnose/plan.log).
+
+- **Runaway objectives (word2vec, spp-cnn).**
+  - The round-1 planner wrote one task objective of 21,332 characters (hop arms) or 23,518
+    (four searches) and stopped at the 4,096-token output cap (`finish_reason: length`). The
+    JSON never closed.
+  - On spp-cnn the hop router did the same in its first hop.
+  - Objectives in completed runs were mostly 100–250 characters. The longest was 1,203.
+- **Invalid workflows (cantonese-asr).**
+  - The planner named the workflows `data_preprocessing` and `tokenization_mechanism`.
+  - The planner's schema, as sent to vLLM, left `workflow` a free string. The hop router's
+    schema already restricted it to the three names, and the router never failed this way.
+- **The relevance filter rejected whole pools (av-datasets, cantonese-asr, lowres-face).**
+  - The pools held 50–137 papers. DeepScholar's filter asks Qwen3-8B, reasoning first, whether
+    each abstract is "relevant to the specific interests in the user's query". It answered no
+    for every paper.
+  - It was not a parsing failure: LOTUS counts an unparseable answer as relevant.
+  - The papers were related but not specific. On av-datasets, which asks about the datasets
+    themselves (KITTI, nuScenes, Waymo), the search returned 3D-detection method papers. The
+    forced chain ran the identical search and completed: its hops reached papers those methods
+    cite, presumably including the dataset papers. On cantonese-asr the pool was general speech
+    recognition. On lowres-face, four searches tried four different queries and every pool was
+    rejected.
+  - So the fix proposed in section 11.4, one broader search, would not have helped: broader
+    queries fetch more general papers. And three of the four arms have no acquisition left by
+    then; only one search does.
+
+### 12.2 Fixes
+
+All in [`comparison.py`](../experiments/deepscholar_baseline/comparison.py), with tests in
+`tests/test_coordinator_retry.py` and `tests/test_filter_fallback.py`.
+
+| Failure | Fix | Cost |
+|---|---|---|
+| Invalid workflow | `workflow` is an enum of `broad`, `mechanism`, `contrast` in the planner and hop-router schemas, so guided decoding cannot produce anything else | none |
+| Runaway objective | Objectives have `maxLength` 1,500 (and `minLength` 1) in both schemas. An objective that fills the cap is treated as a runaway | none |
+| Any malformed coordinator reply | Planner, query-writer and hop-router replies that are invalid JSON, break the schema, have an empty objective or fill the cap are retried with up to two sampled replies (temperature 0.7, top_p 0.8, seeds 1 and 2). A temperature-0 retry would repeat the reply. Seeds are fixed, so runs stay reproducible | one or two extra calls, only when a reply is malformed |
+| Filter rejects the whole pool | Keep the papers the specialists selected, in the order selected, at most `final_sources` (30). Native DeepScholar has no specialists and still fails | none: no model call, no acquisition |
+
+- **Recorded per run.** Every retry (step, attempts, reasons) and every filter fallback (kept of
+  pool) is in the comparison audit. The sweep summary lists them in a "Harness events" table.
+- **Why the specialists' selection.** It is the agent's own relevance judgment, made per search
+  or hop with up to ten papers each, and it already shapes the background summary. Ranking the
+  whole pool with DeepScholar's pairwise ranker instead would cost several hundred
+  chain-of-thought comparisons, about the whole 300k budget.
+- **What the fallback means for scores.** A fallback report is built on papers the filter judged
+  not specific to the question, so it should score lower. An arm that cannot find specific
+  evidence then shows up as a low score instead of a missing run.
+- **Unchanged.** Prompts, budgets, acquisitions, the filter and the ranker.
+- **But replies can change even without a retry.** The stricter schemas change what guided
+  decoding allows, and that can change temperature-0 replies that were valid before. The smoke
+  test shows it: spp-cnn's router run, which ran away in both replicates of section 11,
+  completed with no retry at all. So runs at the fixed code cannot be pooled with section 11's
+  runs. They need a new study.
+
+### 12.3 Smoke test on the failed cells
+
+Six cells that failed in both replicates of section 11 were frozen at the fixed code
+(`releases/matched-300k-hopq-*-fix1-*`) and run once each, generation only (requests `034`–`038`,
+`HOP_SWEEP_GENERATE_ONLY=1`). No judge ran, and only completion status, source and token
+counts and harness events were looked at, not answers or scores.
+
+| Question | Arm | Failure in section 11 | Now | Harness event | Final sources | Tokens |
+|---|---|---|---|---|---:|---:|
+| word2vec | `mot` | planner runaway | completed | planner objective filled the 1,500-character cap; first sampled retry valid | 15 | 179,671 |
+| spp-cnn | `mot_hop_d1` | hop-router runaway | completed | none | 18 | 181,279 |
+| cantonese-asr | `mot` | invalid workflow | completed | none | 1 | 135,497 |
+| cantonese-asr | `mot_hop_d1` | filter rejected the pool | completed | filter fallback, kept 30 of 84 | 30 | 93,098 |
+| lowres-face | `mot_search1` | filter rejected the pool | completed | filter fallback, kept 10 of 50 | 10 | 47,949 |
+| av-datasets | `mot_search1` | filter rejected the pool | completed | filter fallback, kept 2 of 50 | 2 | 50,610 |
+
+- **All six complete.** Each used its usual acquisitions (four, or one for one search).
+- **vLLM enforces `maxLength`.** The word2vec planner ran away again, but decoding stopped its
+  objective at exactly 1,500 characters, so the JSON stayed valid. The length-cap rule caught it,
+  and one sampled retry gave a valid plan.
+- **The filter fallback did most of the work.** Three of the six cells needed it. Some fallback
+  reports rest on very few papers (2 on av-datasets), and cantonese-asr's four-search report
+  rests on the single paper its filter passed. These runs will be scored, not lost, and should
+  score low where the evidence is thin.
+
+### 12.4 Next step: rerun the study at the fixed code
+
+The fixes change replies across the board (12.2), so section 11's runs cannot be patched. The
+next step is a new pre-registered study at the fixed code: the same eight questions, four arms,
+two replicates, judges, metrics and tests. Additions to fix in advance:
+- runs that used the filter fallback count as completed, and the primary analysis includes them;
+- a sensitivity analysis excludes them;
+- retry and fallback counts are reported per arm.
+
+That is 64 runs plus judging, about 16–20 hours on Bouchet. The smoke test above exposed six
+of its cells' completion status and source counts, but no answer or score; the new
+pre-registration should say so.
