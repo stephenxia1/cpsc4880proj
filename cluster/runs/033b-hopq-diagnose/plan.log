@@ -1,0 +1,301 @@
+11-30 01:39 plan scripts/plans/hopq_diagnose.sh
+
+== av-datasets: 8 run directories
+  mot_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 137 | queries ['KITTI sensor configuration', 'KITTI NuScenes Waymo sensor configuration data diversity annotation details', 'KITTI NuScenes Waymo 3D object detection sensor comparison', 'KITTI NuScenes Waymo 3D object detection sensor setup data diversity annotation comparison']
+    planner (workflow, objective chars): [[('contrast', 103), ('mechanism', 117)], [('contrast', 229), ('mechanism', 249)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 95, "other:'Reasoning:\\nThe provided context discusse'": 21, 'other:"Reasoning:\\nThe article\'s abstract discus"': 7, "other:'Reasoning:\\nThe context provided is about'": 4, "other:'Reasoning:\\nThe context provided describe'": 3, "other:'Reasoning:\\nThe provided Snippet discusse'": 2}
+    finish reasons: {'stop': 151}
+      - OPC UA for IO-Link Wireless in a Cyber Physical Finite Element Sensor Network for Shape Me
+      - Recent progress of the ATLAS Planar Pixel Sensor R&D Project
+      - Sensor Configuration and Activation for Field Detection in Large Sensor Arrays
+      - Optimal Radius for Connectivity in Duty-Cycled Wireless Sensor Networks
+      - Semantic-based Detection of Segment Outliers and Unusual Events for Wireless Sensor Networ
+      - Reference-free Calibration in Sensor Networks
+  mot_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 137 | queries ['KITTI sensor configuration', 'KITTI NuScenes Waymo sensor configuration data diversity annotation details', 'KITTI NuScenes Waymo 3D object detection sensor comparison', 'KITTI NuScenes Waymo 3D object detection sensor setup data diversity annotation comparison']
+    planner (workflow, objective chars): [[('contrast', 103), ('mechanism', 117)], [('contrast', 229), ('mechanism', 249)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 96, "other:'Reasoning:\\nThe provided context discusse'": 19, 'other:"Reasoning:\\nThe article\'s abstract discus"': 8, "other:'Reasoning:\\nThe context provided is about'": 4, "other:'Reasoning:\\nThe context provided describe'": 3, "other:'Reasoning:\\nThe provided snippet discusse'": 2}
+    finish reasons: {'stop': 151}
+      - OPC UA for IO-Link Wireless in a Cyber Physical Finite Element Sensor Network for Shape Me
+      - Recent progress of the ATLAS Planar Pixel Sensor R&D Project
+      - Sensor Configuration and Activation for Field Detection in Large Sensor Arrays
+      - Optimal Radius for Connectivity in Duty-Cycled Wireless Sensor Networks
+      - Semantic-based Detection of Segment Outliers and Unusual Events for Wireless Sensor Networ
+      - Reference-free Calibration in Sensor Networks
+  mot_search1_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 50 | queries ['KITTI NuScenes Waymo sensor configurations data diversity annotation details 3D object detection']
+    planner (workflow, objective chars): [[('contrast', 152)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 26, "other:'Reasoning:\\nThe provided context discusse'": 14, 'other:"Reasoning:\\nThe article\'s abstract discus"': 4, "other:'Reasoning:\\nThe provided Snippet discusse'": 2, "other:'Reasoning:\\nThe provided snippet discusse'": 1, "other:'Reasoning:\\nThe context provided is about'": 1}
+    finish reasons: {'stop': 55}
+      - Exploring Diversity-based Active Learning for 3D Object Detection in Autonomous Driving
+      - PVAFN: Point-Voxel Attention Fusion Network with Multi-Pooling Enhancing for 3D Object Det
+      - Semantic-based Detection of Segment Outliers and Unusual Events for Wireless Sensor Networ
+      - Super Sparse 3D Object Detection
+      - Center-based 3D Object Detection and Tracking
+      - AeroGen: Enhancing Remote Sensing Object Detection with Diffusion-Driven Data Generation
+  mot_search1_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 50 | queries ['KITTI NuScenes Waymo sensor configurations data diversity annotation details 3D object detection']
+    planner (workflow, objective chars): [[('contrast', 152)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 26, "other:'Reasoning:\\nThe provided context discusse'": 13, 'other:"Reasoning:\\nThe article\'s abstract discus"': 5, "other:'Reasoning:\\nThe provided Snippet discusse'": 2, "other:'Reasoning:\\nThe article discusses domain '": 1, "other:'Reasoning:\\nThe context provided is about'": 1}
+    finish reasons: {'stop': 55}
+      - Exploring Diversity-based Active Learning for 3D Object Detection in Autonomous Driving
+      - PVAFN: Point-Voxel Attention Fusion Network with Multi-Pooling Enhancing for 3D Object Det
+      - Semantic-based Detection of Segment Outliers and Unusual Events for Wireless Sensor Networ
+      - Super Sparse 3D Object Detection
+      - Center-based 3D Object Detection and Tracking
+      - AeroGen: Enhancing Remote Sensing Object Detection with Diffusion-Driven Data Generation
+  mot_hop_chain_d2_r1-a1: completed | None
+    pool 190 | queries ['KITTI NuScenes Waymo sensor configurations data diversity annotation details 3D object detection']
+    planner (workflow, objective chars): [[('contrast', 152)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 86, "other:'Reasoning:\\nThe provided context discusse'": 51, 'other:"Reasoning:\\nThe article\'s abstract discus"': 23, "other:'Reasoning:\\nThe provided Snippet discusse'": 7, "other:'Reasoning:\\nThe provided snippet discusse'": 5, "other:'Reasoning:\\nThe context provided is an ab'": 3}
+    finish reasons: {'stop': 209}
+      - Exploring Diversity-based Active Learning for 3D Object Detection in Autonomous Driving
+      - PVAFN: Point-Voxel Attention Fusion Network with Multi-Pooling Enhancing for 3D Object Det
+      - Semantic-based Detection of Segment Outliers and Unusual Events for Wireless Sensor Networ
+      - Super Sparse 3D Object Detection
+      - Center-based 3D Object Detection and Tracking
+      - AeroGen: Enhancing Remote Sensing Object Detection with Diffusion-Driven Data Generation
+
+== word2vec: 8 run directories
+  mot_hop_chain_d2_r1-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 21332 chars>']
+    finish reasons: {'length': 1}
+  mot_hop_chain_d2_r2-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 21332 chars>']
+    finish reasons: {'length': 1}
+  mot_hop_d1_r1-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 21332 chars>']
+    finish reasons: {'length': 1}
+  mot_hop_d1_r2-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 21332 chars>']
+    finish reasons: {'length': 1}
+  mot_r1-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 23518 chars>']
+    finish reasons: {'length': 1}
+  mot_r2-a1: failed | ValidationError: 1 validation error for Plan
+  Invalid JSON: EOF while
+    pool 0 | queries []
+    planner (workflow, objective chars): ['<unparsed 23518 chars>']
+    finish reasons: {'length': 1}
+  mot_search1_r1-a1: completed | None
+    pool 50 | queries ['word2vec skip gram cbow distributional semantics']
+    planner (workflow, objective chars): [[('mechanism', 1203)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 29, "other:'Document 2'": 7, "other:'Document 1'": 6, "other:'Reasoning:\\nThe context provided is about'": 5, "other:'Reasoning:\\nThe given context discusses t'": 3, "other:'Reasoning:\\nThe article discusses the lim'": 3}
+    finish reasons: {'stop': 71}
+      - Corrected CBOW Performs as well as Skip-gram
+      - Aligning Packed Dependency Trees: a theory of composition for distributional semantics
+      - word2vec Skip-Gram with Negative Sampling is a Weighted Logistic PCA
+      - Distributional Semantics and Linguistic Theory
+      - CBOW Is Not All You Need: Combining CBOW with the Compositional Matrix Space Model
+      - Groups of outer type E6 with trivial Tits algebras
+
+== cantonese-asr: 8 run directories
+  mot_hop_chain_d2_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 108 | queries ['cantonese speech recognition preprocessing']
+    planner (workflow, objective chars): [[('broad', 184)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 53, "other:'Reasoning:\\nThe context provided discusse'": 24, "other:'Reasoning:  \\nThe provided context discus'": 21, "other:'Reasoning:\\nThe context provided describe'": 3, "other:'Reasoning:  \\nThe context provided discus'": 2, "other:'Reasoning:\\nThe context provided is about'": 2}
+    finish reasons: {'stop': 119}
+      - Comparison of Self-Supervised Speech Pre-Training Methods on Flemish Dutch
+      - Reinforcement Learning Based Speech Enhancement for Robust Speech Recognition
+      - The Effect of Silence Feature in Dimensional Speech Emotion Recognition
+      - Data Augmentation For Children's Speech Recognition -- The "Ethiopian" System For The SLT 
+      - Curriculum Learning for Speech Emotion Recognition from Crowdsourced Labels
+      - Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands
+  mot_hop_chain_d2_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 108 | queries ['cantonese speech recognition preprocessing']
+    planner (workflow, objective chars): [[('broad', 184)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 49, "other:'Reasoning:\\nThe context provided discusse'": 28, "other:'Reasoning:  \\nThe provided context discus'": 18, "other:'Reasoning: The provided context discusse'": 4, "other:'Reasoning:  \\nThe context provided discus'": 2, "other:'Reasoning:\\nThe context provided describe'": 2}
+    finish reasons: {'stop': 119}
+      - Comparison of Self-Supervised Speech Pre-Training Methods on Flemish Dutch
+      - Reinforcement Learning Based Speech Enhancement for Robust Speech Recognition
+      - The Effect of Silence Feature in Dimensional Speech Emotion Recognition
+      - Data Augmentation For Children's Speech Recognition -- The "Ethiopian" System For The SLT 
+      - Curriculum Learning for Speech Emotion Recognition from Crowdsourced Labels
+      - Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands
+  mot_hop_d1_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 84 | queries ['cantonese speech recognition preprocessing']
+    planner (workflow, objective chars): [[('broad', 184)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 40, "other:'Reasoning:  \\nThe provided context discus'": 17, "other:'Reasoning:\\nThe context provided discusse'": 17, "other:'Reasoning: The provided context discusse'": 4, "other:'Reasoning:\\nThe context provided describe'": 2, "other:'Reasoning:  \\nThe context provided discus'": 1}
+    finish reasons: {'stop': 96}
+      - Comparison of Self-Supervised Speech Pre-Training Methods on Flemish Dutch
+      - Reinforcement Learning Based Speech Enhancement for Robust Speech Recognition
+      - The Effect of Silence Feature in Dimensional Speech Emotion Recognition
+      - Data Augmentation For Children's Speech Recognition -- The "Ethiopian" System For The SLT 
+      - Curriculum Learning for Speech Emotion Recognition from Crowdsourced Labels
+      - Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands
+  mot_hop_d1_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 84 | queries ['cantonese speech recognition preprocessing']
+    planner (workflow, objective chars): [[('broad', 184)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 43, "other:'Reasoning:  \\nThe provided context discus'": 16, "other:'Reasoning:\\nThe context provided discusse'": 16, "other:'Reasoning: The provided context discusse'": 3, "other:'Reasoning:  \\nThe context provided discus'": 2, "other:'Reasoning:\\nThe context provided describe'": 2}
+    finish reasons: {'stop': 96}
+      - Comparison of Self-Supervised Speech Pre-Training Methods on Flemish Dutch
+      - Reinforcement Learning Based Speech Enhancement for Robust Speech Recognition
+      - The Effect of Silence Feature in Dimensional Speech Emotion Recognition
+      - Data Augmentation For Children's Speech Recognition -- The "Ethiopian" System For The SLT 
+      - Curriculum Learning for Speech Emotion Recognition from Crowdsourced Labels
+      - Kaggle Competition: Cantonese Audio-Visual Speech Recognition for In-car Commands
+  mot_r1-a1: failed | ValueError: Invalid specialist task
+    pool 0 | queries []
+    planner (workflow, objective chars): [[('data_preprocessing', 182), ('tokenization_mechanism', 222)]]
+    finish reasons: {'stop': 1}
+  mot_r2-a1: failed | ValueError: Invalid specialist task
+    pool 0 | queries []
+    planner (workflow, objective chars): [[('data_preprocessing', 182), ('tokenization_mechanism', 222)]]
+    finish reasons: {'stop': 1}
+  mot_search1_r1-a1: failed | ValueError: Invalid specialist task
+    pool 0 | queries []
+    planner (workflow, objective chars): [[('data_preprocessing', 222)]]
+    finish reasons: {'stop': 1}
+  mot_search1_r2-a1: failed | ValueError: Invalid specialist task
+    pool 0 | queries []
+    planner (workflow, objective chars): [[('data_preprocessing', 222)]]
+    finish reasons: {'stop': 1}
+
+== spp-cnn: 8 run directories
+  mot_hop_d1_r1-a1: failed | ValidationError: 1 validation error for HopChoice
+  Invalid JSON: EOF 
+    pool 66 | queries ['spatial pyramid pooling variable input size']
+    planner (workflow, objective chars): [[('broad', 120)]]
+    finish reasons: {'stop': 6, 'length': 1}
+      - Ordinal Pooling
+      - Bypassing the static input size of neural networks in flare forecasting by using spatial p
+      - Flexible Variable Star Extractor: new software for detection of variable stars
+      - Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+      - GraphFPN: Graph Feature Pyramid Network for Object Detection
+      - Data Pyramid for Embodied Manipulation: A Survey
+  mot_hop_d1_r2-a1: failed | ValidationError: 1 validation error for HopChoice
+  Invalid JSON: EOF 
+    pool 66 | queries ['spatial pyramid pooling variable input size']
+    planner (workflow, objective chars): [[('broad', 120)]]
+    finish reasons: {'stop': 6, 'length': 1}
+      - Ordinal Pooling
+      - Bypassing the static input size of neural networks in flare forecasting by using spatial p
+      - Flexible Variable Star Extractor: new software for detection of variable stars
+      - Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+      - GraphFPN: Graph Feature Pyramid Network for Object Detection
+      - Data Pyramid for Embodied Manipulation: A Survey
+  mot_hop_chain_d2_r1-a1: completed | None
+    pool 76 | queries ['spatial pyramid pooling variable input size']
+    planner (workflow, objective chars): [[('broad', 120)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 38, "other:'Reasoning:\\nThe provided context discusse'": 17, "other:'Document 1'": 9, "other:'2'": 8, "other:'Document 2'": 7, "other:'Reasoning:\\nThe context discusses the use'": 6}
+    finish reasons: {'stop': 112}
+      - Ordinal Pooling
+      - Bypassing the static input size of neural networks in flare forecasting by using spatial p
+      - Flexible Variable Star Extractor: new software for detection of variable stars
+      - Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+      - GraphFPN: Graph Feature Pyramid Network for Object Detection
+      - Data Pyramid for Embodied Manipulation: A Survey
+
+== lowres-face: 8 run directories
+  mot_hop_chain_d2_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 109 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 165)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 37, "other:'Reasoning:\\nThe context provided discusse'": 27, "other:'Reasoning:\\nThe given context discusses a'": 12, "other:'Reasoning:\\nThe given context discusses t'": 8, "other:'Reasoning:  \\nThe provided context discus'": 6, "other:'Reasoning: The provided context discusse'": 4}
+    finish reasons: {'stop': 121}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_hop_chain_d2_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 109 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 165)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 37, "other:'Reasoning:\\nThe context provided discusse'": 26, "other:'Reasoning:\\nThe given context discusses a'": 14, "other:'Reasoning:\\nThe given context discusses t'": 11, "other:'Reasoning:  \\nThe provided context discus'": 6, "other:'Reasoning: The provided context discusse'": 3}
+    finish reasons: {'stop': 121}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_hop_d1_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 109 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 165)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 34, "other:'Reasoning:\\nThe context provided discusse'": 32, "other:'Reasoning:\\nThe given context discusses a'": 11, "other:'Reasoning:\\nThe given context discusses t'": 8, "other:'Reasoning:  \\nThe provided context discus'": 5, "other:'Reasoning: The provided context discusse'": 3}
+    finish reasons: {'stop': 122}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_hop_d1_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 109 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 165)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 37, "other:'Reasoning:\\nThe context provided discusse'": 33, "other:'Reasoning:\\nThe given context discusses a'": 11, "other:'Reasoning:\\nThe given context discusses t'": 6, "other:'Reasoning: The provided context discusse'": 4, "other:'Reasoning:  \\nThe provided context discus'": 4}
+    finish reasons: {'stop': 122}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 70 | queries ['color-based global features low-resolution face recognition', 'color-based features vs texture features low-resolution face recognition', 'color-based global features DCT DWT low-resolution face recognition', 'color-based global features limitations low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 184), ('contrast', 244)], [('broad', 223), ('contrast', 226)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 23, "other:'Reasoning:\\nThe provided context discusse'": 17, "other:'Reasoning:\\nThe given context discusses a'": 8, "other:'Reasoning:\\nThe given context discusses t'": 4, "other:'Reasoning:  \\nThe provided context discus'": 4, "other:'Reasoning:\\nThe article discusses the use'": 2}
+    finish reasons: {'stop': 84}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 70 | queries ['color-based global features low-resolution face recognition', 'color-based features vs texture features low-resolution face recognition', 'color-based global features DCT DWT low-resolution face recognition', 'color-based global features limitations low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 184), ('contrast', 244)], [('broad', 223), ('contrast', 226)]]
+    filter answers: {"other:'Reasoning:\\nThe context provided discusse'": 23, "other:'Reasoning:\\nThe provided context discusse'": 20, "other:'Reasoning:\\nThe given context discusses a'": 7, "other:'Reasoning:\\nThe given context discusses t'": 4, "other:'Reasoning:\\nThe article discusses the use'": 2, "other:'Reasoning:  \\nThe provided context discus'": 2}
+    finish reasons: {'stop': 84}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_search1_r1-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 50 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 157)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 17, "other:'Reasoning:\\nThe context provided discusse'": 12, "other:'Reasoning:\\nThe given context discusses a'": 6, "other:'Reasoning:\\nThe given context discusses t'": 4, "other:'Reasoning:  \\nThe provided context discus'": 3, "other:'Reasoning: The provided context discusse'": 2}
+    finish reasons: {'stop': 54}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+  mot_search1_r2-a1: failed | RuntimeError: No sources passed relevance filtering
+    pool 50 | queries ['color-based global features low-resolution face recognition']
+    planner (workflow, objective chars): [[('broad', 157)]]
+    filter answers: {"other:'Reasoning:\\nThe provided context discusse'": 15, "other:'Reasoning:\\nThe context provided discusse'": 12, "other:'Reasoning:\\nThe given context discusses a'": 6, "other:'Reasoning:  \\nThe provided context discus'": 5, "other:'Reasoning:\\nThe given context discusses t'": 4, "other:'Reasoning:\\nThe article discusses the use'": 2}
+    finish reasons: {'stop': 54}
+      - Face Recognition Using Discrete Cosine Transform for Global and Local Features
+      - A robust, low-cost approach to Face Detection and Face Recognition
+      - ID-Booth: Identity-consistent Face Generation with Diffusion Models
+      - Face-NMS: A Core-set Selection Approach for Efficient Face Recognition
+      - Age-Defying Face Recognition with Transformer-Enhanced Loss
+      - SDFR: Synthetic Data for Face Recognition Competition
+
+== planner/router response_format as sent to vLLM (first 600 chars each)
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4, 5, 6, 7, 8], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4, 5, 6, 7], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4, 5, 6], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3, 4], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1, 2, 3], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "HopChoice", "schema": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "seed_id": {"enum": [0, 1], "title": "Seed Id", "type": "integer"}, "workflow": {"enum": ["broad", "mechanism", "contrast"], "title": "Workflow", "type": "string"}}, "required": ["seed_id", "workflow", "objective"], "title": "HopChoice", "type": "object"}, "strict": true}, "type": "json_schema"}
+   {"json_schema": {"name": "Plan", "schema": {"$defs": {"Task": {"additionalProperties": false, "properties": {"objective": {"title": "Objective", "type": "string"}, "workflow": {"title": "Workflow", "type": "string"}}, "required": ["workflow", "objective"], "title": "Task", "type": "object"}}, "additionalProperties": false, "properties": {"tasks": {"items": {"$ref": "#/$defs/Task"}, "maxItems": 3, "title": "Tasks", "type": "array"}}, "required": ["tasks"], "title": "Plan", "type": "object"}, "strict": true}, "type": "json_schema"}
+11-30 01:39 hopq diagnosis done
+11-30 01:39 plan done
