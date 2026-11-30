@@ -681,8 +681,10 @@ from the plan logs in `cluster/runs/029-*` and `031-*`.
   - **Invalid planner task.** The planner names a workflow that is not one of `broad`,
     `mechanism` and `contrast`, or leaves the objective empty. The response schema leaves
     `workflow` as a free string, so guided decoding does not prevent this (cantonese-asr).
-  - **Nothing relevant found.** The round-1 searches return no paper that passes the relevance
-    filter, and the run stops (av-datasets, cantonese-asr, lowres-face).
+  - **Nothing relevant found.** After all search rounds, DeepScholar's native relevance filter
+    rejects every pooled paper, and the run stops (av-datasets, cantonese-asr, lowres-face).
+    (Corrected after the diagnosis in section 12: an earlier version said this happened after
+    round 1.)
 - **Every failure repeated in the second replicate.** Both replicates of a failed cell failed
   the same way, and the truncated outputs broke off at the same character. At temperature 0,
   round 1 is effectively deterministic, so a second replicate is not a second chance.
@@ -782,8 +784,8 @@ The hop question is not worth more GPU time until the harness stops failing. In 
 1. **Make the response schemas strict.** Constrain `workflow` to the three names in both the
    planner (`Task`) and the hop router (`HopChoice`), and cap `objective` with a `maxLength`
    so guided decoding cannot run away. Both are small changes in `comparison.py`.
-2. **Do not stop on an empty first round.** When no source passes the relevance filter, try
-   one broader search before giving up.
+2. **Do not stop when the relevance filter rejects everything.** Section 12 explains why a
+   broader search would not have helped, and what was done instead.
 3. **Retry a schema failure with a different sample.** At temperature 0 a retry repeats the
    failure. A retry at a small positive temperature, or with a different seed, would not.
 4. **Then rerun the same eight questions as a new pre-registered study.** The fixes change
