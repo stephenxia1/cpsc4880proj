@@ -1,0 +1,15 @@
+11-30 01:33 plan scripts/plans/hopq_diagnose.sh
+
+== av-datasets: 14 run directories
+Traceback (most recent call last):
+  File "<stdin>", line 74, in <module>
+  File "/home/cpsc4880_sx279/.conda/envs/mot-vllm/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cpsc4880_sx279/.conda/envs/mot-vllm/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/matched-300k-hopq-av-datasets-v1/grounding-microsoft__phi-4-a1/outcome.json'
+11-30 01:33 diagnosis failed
+11-30 01:33 hopq diagnosis done
+11-30 01:33 plan done

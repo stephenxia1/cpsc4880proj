@@ -1,0 +1,9 @@
+{
+  "request": "033-hopq-diagnose",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35076085",
+  "ran_at_commit": "16e8feeb7cd287633b7f5c8f07f683a4b3a7ade1",
+  "finished": "2026-11-30T06:34:02.174498+00:00"
+}
