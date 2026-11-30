@@ -126,3 +126,24 @@ def test_grounding_summaries_add_per_run_and_per_arm_tables(tmp_path):
     assert "## Citation grounding" in table and "| mot_search1_r1 | 80.0 | 5 |" in table
     # Judge order follows JUDGE_SHORT: phi-4 before Mistral.
     assert "| mot_search1 | 80.0 | 25.00 | 12.50 | 50.00 | 25.00 | 20.00–30.00 |" in table
+
+
+def test_retries_and_filter_fallbacks_are_reported(tmp_path):
+    from experiments.deepscholar_baseline.tests.test_coordinator_retry import PlannerBackend, TRUNCATED
+    from experiments.deepscholar_baseline.tests.test_filter_fallback import rejecting
+    sweep = tmp_path / "matched-300k-hop-v1"
+    sweep.mkdir()
+    assert run(sweep / "mot-a1", "matched_mot.yaml", PlannerBackend([TRUNCATED]), chain_provider())["status"] == "completed"
+    assert run(sweep / "mot_hop_d1-a1", "matched_mot_hop_d1.yaml", rejecting(HopBackend),
+               chain_provider())["status"] == "completed"
+    reference, table = summarize(sweep, tmp_path / "retained", tmp_path / "report.md")
+    rows = {r["arm"]: r for r in reference["runs"]}
+    assert rows["mot"]["coordinator_retries"] == [
+        {"retry": "planner", "round": 1, "hop_step": None, "attempts": 2, "reasons": ["json_invalid"]}]
+    assert rows["mot"]["relevance_filter_fallback"] is None
+    fallback = rows["mot_hop_d1"]["relevance_filter_fallback"]
+    assert fallback["kept"] > 0 and rows["mot_hop_d1"]["coordinator_retries"] == []
+    assert rows["mot_hop_d1"]["filter_budget_fallback"] is False
+    assert "## Harness events" in table
+    assert "| mot | planner r1: 2, json_invalid | — |" in table
+    assert f"| mot_hop_d1 | — | {fallback['kept']} of {fallback['pool']} |" in table

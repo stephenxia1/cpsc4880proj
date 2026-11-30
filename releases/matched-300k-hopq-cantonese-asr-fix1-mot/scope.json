@@ -1,0 +1,10 @@
+{
+  "scope": "approved_nonbiological_development",
+  "request_sha256": "6123700eaaf6b6a299703078cf47c715f777fd2631b6095536e4b252697a921f",
+  "existing_dataset_provenance": "ResearchQA validation split (realliyifei/ResearchQA @87cdd81df0c5ea96de293859233e8e64dac3d168, valid.json), row 246017121-s16; development data, not the test set; outside the fixed 50-question researchqa_dev sample",
+  "approval_reference": "Project owner's go-ahead (2026-11-23, Claude Code session_016WiKqmfYuxdq2vQujGmAW4) to run the pre-registered multi-question hop study (reports/hop-multiquestion-preregistration.md)",
+  "selection_rationale": "Chosen from question text and field metadata only (rubric not read): field Natural Language Processing; OpenAlex probe share 0.290 of the references of the five most relevant works have an arXiv version (anchors: neuron-ablation question 0.346, battery question 0.040); one of the top eight AI/NLP/vision/speech/signal questions by that share",
+  "original_id": "246017121-s16",
+  "source_paper_blocked": "LREC 2022 survey, arXiv 2201.02419 (Semantic Scholar corpus 246017121)",
+  "non_biological_scope_confirmed": true
+}

@@ -1,0 +1,14 @@
+{
+  "example_id": "2aa7faa97e28661e3020d0460fe3dcb1",
+  "benchmark": "researchqa",
+  "prompt": "How is data pre-processed and tokenized in Cantonese automatic speech recognition datasets?",
+  "original_id": "246017121-s16",
+  "blocked_urls": [
+    "https://arxiv.org/abs/2201.02419",
+    "https://doi.org/10.48550/arXiv.2201.02419",
+    "https://aclanthology.org/2022.lrec-1.696"
+  ],
+  "blocked_titles": [
+    "Automatic Speech Recognition Datasets in Cantonese: A Survey and New Dataset"
+  ]
+}

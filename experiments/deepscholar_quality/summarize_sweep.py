@@ -74,6 +74,10 @@ def run_metrics(run):
         "uncited_outside_final": len(cited - final_ids),
         "filter_budget_fallback": any(a.get("fallback") for a in audit),
         "budget_handoff": any("handoff" in a for a in audit),
+        # Harness robustness events (added after the matched-300k-hopq-*-v1 study).
+        "relevance_filter_fallback": stats.get("relevance_filter_fallback"),
+        "coordinator_retries": [{k: a.get(k) for k in ("retry", "round", "hop_step", "attempts", "reasons")}
+                                for a in audit if "retry" in a],
     }
     hop = [a["hop_summary"] for a in audit if "hop_summary" in a]
     if hop:
@@ -223,6 +227,18 @@ def markdown(runs, judges, grounding=None):
                  f"{_fmt(row.get('explicit_url_citations'))} ({_fmt(row.get('unique_cited_arxiv_ids'))})",
                  *[_fmt(row.get(f"coverage_{s.replace('-', '_')}_percent"), 2) for s in shorts]]
         lines.append("| " + " | ".join(cells) + " |")
+    events = [r for r in runs if r.get("relevance_filter_fallback") or r.get("coordinator_retries")]
+    if events:
+        lines += ["", "## Harness events", "",
+                  "Coordinator replies retried with a sampled reply, and runs whose relevance filter "
+                  "rejected the whole pool (the specialist-selected papers were kept instead).", "",
+                  "| Arm | Retries (step: attempts, reasons) | Filter fallback (kept of pool) |", "|---|---|---|"]
+        for row in events:
+            retries = "; ".join(f"{r['retry']} r{r['round']}" + (f" h{r['hop_step']}" if r.get("hop_step") else "")
+                                + f": {r['attempts']}, {'/'.join(r['reasons'])}" for r in row.get("coordinator_retries") or [])
+            fb = row.get("relevance_filter_fallback")
+            kept = f"{fb['kept']} of {fb['pool']}" if fb else "—"
+            lines.append(f"| {row['arm']} | {retries or '—'} | {kept} |")
     hop_rows = [r for r in runs if "citation_hop" in r]
     if hop_rows:
         lines += ["", "## Citation-hop depth", "",

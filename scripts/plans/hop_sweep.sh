@@ -21,6 +21,7 @@
 # times from its one bundle (runs <arm>_r1..<arm>_rN, interleaved r1 of every arm first),
 # HOP_SWEEP_GROUNDING_JUDGES for the citation-grounding judges (empty: none),
 # HOP_SWEEP_ARXIV_WAIT_MINUTES for the arXiv health gate's budget per request (default 240),
+# HOP_SWEEP_GENERATE_ONLY=1 to stop after generation (status and harness events only, no judges),
 # HOP_SWEEP_PUSH=1 to commit and push the summary at the end. S2_API_KEY comes from .env; HOP_SWEEP_UNKEYED_S2=1 runs the citation
 # lookups without it (outcome.json records citation_graph_keyed either way).
 
@@ -191,6 +192,34 @@ export(Path(sys.argv[1]), Path(sys.argv[2]))' "$dest" "$dest-export"
     fi
   done
 done
+
+# Generation only (HOP_SWEEP_GENERATE_ONLY=1): report each run's status and harness events, no
+# judges. Used to check harness fixes without seeing any score. Prints no answer text.
+if [ "${HOP_SWEEP_GENERATE_ONLY:-}" = 1 ]; then
+  "$PY" - "$OUT" $RUNS <<'PY'
+import json, sys
+from pathlib import Path
+out, runs = Path(sys.argv[1]), sys.argv[2:]
+for run in runs:
+    for d in sorted(out.glob(f"{run}-a*")):
+        if not (d / "outcome.json").exists():
+            continue
+        o = json.loads((d / "outcome.json").read_text())
+        audit = json.loads((d / "profile-metrics.json").read_text()).get("comparison_audit", []) \
+            if (d / "profile-metrics.json").exists() else []
+        stats = json.loads((d / "stats.json").read_text()) if (d / "stats.json").exists() else {}
+        res = json.loads((d / "resources.json").read_text()) if (d / "resources.json").exists() else {}
+        print(f"  {d.name}: {o['status']} | error {o.get('error')!r:.90} | sources {o.get('source_count')}"
+              f" | tokens {res.get('reported_tokens')} | acquisitions {res.get('acquisition_queries')}")
+        for a in audit:
+            if "retry" in a or a.get("relevance_filter"):
+                print(f"    {json.dumps(a)}")
+        if stats.get("relevance_filter_fallback"):
+            print(f"    filter fallback: {stats['relevance_filter_fallback']}")
+PY
+  log "generation only: no judges"
+  exit 0
+fi
 
 # 2. Judge root: the pinned scorer, the one approved rubric row and every completed answer.
 # A rerun that completes more runs supersedes the old root, and judges whose newest score does
