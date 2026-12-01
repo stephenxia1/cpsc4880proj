@@ -49,7 +49,7 @@ Rather than changing everything at once, we built and tested a sequence of targe
 - **Specificity-ranked co-citation hopping:** Instead of hopping from just 2–3 papers, we inspect the shared citation neighborhood of up to **8 top papers** at once. Papers cited by *multiple* seeds rise to the top — but we down-weight ultra-famous generic papers (like *ResNet* or *Attention Is All You Need*) so the system rewards **field-specific core literature** relevant to the exact prompt.
 - **Dense per-paper bullet outline (tested & reverted):** We also tested giving the writer a detailed per-paper takeaway and contrast bullet for every paper in the outline. **This backfired:** the extra density caused the planner to drop too many papers (shrinking the outline to ~12 papers instead of ~25) and hurt citation precision.
 
-### Version 4 (`v4` — Best of `v2` + `v3`, *Currently Running*)
+### Version 4 (`v4` — Best of `v2` + `v3`, *Final System*)
 - Combines **`v3`'s co-citation discovery** (huge jump in finding important, relevant papers) with **`v2`'s clean theme-level outline** (huge jump in citation accuracy, claim support, and organization).
 
 ---
@@ -71,20 +71,24 @@ Rather than changing everything at once, we built and tested a sequence of targe
 | **Simple RAG** *(one-shot baseline)* | 10.2k | 0.109 | 0.251 | 0.173 / 0.251 | 0.718 / 0.273 | 0.643 / 0.726 | 0.312 / 0.748 |
 | **DeepScholar-base** *(reference)* | 331.3k | 0.192 | 0.223 | 0.187 / 0.311 | 0.655 / 0.509 | 0.413 / 0.527 | 0.234 / 0.578 |
 | **Ours — `v1`** *(search + selection only)* | **268.0k** (−19%) | 0.193 | 0.310 | 0.197 / 0.302 | 0.546 / 0.500 | 0.434 / 0.533 | 0.239 / 0.598 |
-| **Ours — `v2`** *(+ clean theme outline)* | 284.9k (−14%) | 0.212 | 0.294 | **0.207** / 0.295 | **0.773** / 0.491 | **0.735 / 0.849** | **0.389 / 0.863** |
-| **Ours — `v3`** *(+ co-citation hop, dense outline)* | 293.7k (−11%) | **0.217** | **0.571** | *(similar)* | *(dropped)* | 0.598 / 0.672 | 0.344 / 0.669 |
-| **Ours — `v4`** *(v3 retrieval + v2 outline)* | *Running now* | — | — | — | — | — | — |
+| **Ours — `v2`** *(+ clean theme outline)* | 284.9k (−14%) | 0.212 | 0.294 | 0.207 / 0.295 | 0.773 / 0.491 | **0.735 / 0.849** | **0.389 / 0.863** |
+| **Ours — `v3`** *(+ co-citation hop, dense outline)* | 293.7k (−11%) | 0.217 | **0.571** | 0.191 / 0.290 | 0.746 / 0.500 | 0.598 / 0.672 | 0.344 / 0.669 |
+| **Ours — `v4`** *(v3 retrieval + v2 outline, final)* | 295.5k (−11%) | **0.276** | 0.424 | **0.216 / 0.311** | **0.866 / 0.634** | 0.698 / 0.814 | 0.382 / 0.850 |
 
 ### Key Takeaways
 1. **Higher quality at lower cost:** Every version of our system uses **11%–19% fewer tokens** than DeepScholar-base while beating it on the core metrics.
 2. **The thematic outline (`v2`) transformed reliability:** Simply organizing papers into clean themes before writing jumped **Citation Precision** from `0.413 / 0.527` to **`0.735 / 0.849`** (beating DeepScholar-base on **55 out of 55** papers under the Mistral judge!) and **Claim Coverage** from `0.234 / 0.578` to **`0.389 / 0.863`**.
-3. **Specificity-ranked co-citation hopping (`v3`) transformed retrieval:** Expanding to 8 seeds and scoring shared neighbors by topic specificity boosted **Reference Coverage** to **`0.217`** (27 wins vs. 8 losses against DeepScholar-base) and more than **doubled Document Importance** from `0.223` to **`0.571`** (45 wins vs. 5 losses).
-4. **Clear, clean ablation story:** Comparing `v1` → `v2` → `v3` → `v4` isolates *exactly* what each piece contributes — retrieval/co-citation drives paper discovery and importance, while the clean thematic outline drives citation trustworthiness and organization.
+3. **Specificity-ranked co-citation hopping (`v3`) transformed retrieval:** Expanding to 8 seeds and scoring shared neighbors by topic specificity boosted **Reference Coverage** to `0.217` and more than **doubled Document Importance** from `0.223` to **`0.571`**.
+4. **Combining them in `v4` produced an even stronger final system:**
+   - **+46% Reference Coverage (`0.276` vs. `0.190`, `30W / 5L`):** `v4` beat *both* `v2` (`0.208`) and `v3` (`0.213`) because switching back to `v2`'s clean theme outline let the writer actually cite the newly discovered co-citation papers instead of dropping half of them.
+   - **+92% Document Importance (`0.424` vs. `0.221`, `36W / 13L`):** Nearly doubled the citation-graph impact of cited papers over DeepScholar-base.
+   - **Best Organization (`0.866 / 0.634`) & Nugget Coverage (`0.216 / 0.311`):** Achieved the highest structure scores of any system while maintaining strong **Citation Precision (`0.698 / 0.814`, `52W / 4L` on both judges)** and **Claim Coverage (`0.382 / 0.850`, `51W / 3L` on Mistral)** — using **11% fewer tokens** than DeepScholar-base.
+5. **Clear, clean ablation story:** Comparing `v1` → `v2` → `v3` → `v4` isolates *exactly* what each piece contributes — retrieval/co-citation drives paper discovery and importance, while the clean thematic outline drives citation trustworthiness and organization.
 
 ---
 
 ## 5. What's Next
 
-1. **Finish & evaluate `v4` on DeepScholar-Bench:** Currently queued on Bouchet; expected to combine `v3`'s retrieval/importance gains with `v2`'s citation precision and organization.
+1. **DeepScholar-Bench complete & frozen (`v4`):** All core baselines, ablations, and `v4` have finished across the 63-paper benchmark.
 2. **Validate on a second benchmark (ResearchQA):** Earlier ResearchQA runs failed on 76% of questions because arXiv doesn't cover Medicine, Biology, or Social Sciences. We plan to run our 4 core arms (`Simple RAG`, `DeepScholar-base`, `v1` ablation, and `v4`) on a **100-question test subset** of ResearchQA using **OpenAlex** (which covers all academic disciplines) to verify that our gains generalize beyond computer science.
 3. **Human spot-checking & final paper:** Manually inspect sample reports and judge scores across both benchmarks before finalizing the report.
