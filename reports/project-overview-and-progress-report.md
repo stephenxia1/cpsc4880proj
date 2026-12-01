@@ -36,6 +36,47 @@ When we audited DeepScholar-base's actual behavior on the 63 benchmark papers, t
 
 Rather than changing everything at once, we built and tested a sequence of targeted upgrades — keeping each version cleanly comparable to the last:
 
+### Architecture Diagram: DeepScholar-base vs. Our System (v4)
+
+```mermaid
+flowchart TD
+    subgraph Base["DeepScholar-base (Baseline)"]
+        B0["Input: Research Question / Paper Abstract"]
+        B1["Stage 1a: Round 1 Keyword Search"]
+        B2["Stage 1b: Round 2 Keyword Search + Rough Summary"]
+        B3["Stage 2a: Relevance Filter"]
+        B4["Stage 2b: Pairwise Tournament Ranking (Top 30)"]
+        B5["Stage 3: Unstructured Synthesis (All 30 Abstracts -> Final Report)"]
+        B0 --> B1 --> B2 --> B3 --> B4 --> B5
+    end
+
+    subgraph Ours["Our System (Facet-MoT v4)"]
+        O0["Input: Research Question / Paper Abstract"]
+        O1["Stage 1a: Round 1 Keyword Search (Unchanged)"]
+        O2["MODIFIED (v1): Stage 1b Facet-Gap Search (Targets Missing Themes)"]
+        O3["Stage 2a: Relevance Filter (Unchanged)"]
+        O4["ADDED (v1 -> v3): Post-Filter Co-Citation Hop (8 Seeds, Specificity-Ranked via OpenAlex)"]
+        O5["MODIFIED (v1): Zero-Cost Keep (<=30) or Single Listwise Selection"]
+        O6["ADDED (v2 / v4): Pre-Writing Thematic Outline (3-5 Theme Buckets)"]
+        O7["Stage 3: Theme-Guided Final Synthesis -> Final Report"]
+        O0 --> O1 --> O2 --> O3 --> O4 --> O5 --> O6 --> O7
+    end
+
+    classDef mod fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef base fill:#fff3e0,stroke:#e65100,stroke-width:1px,color:#bf360c
+    class O2,O4,O5,O6 mod;
+    class B2,B4,B5 base;
+```
+
+#### What Changed at Each Stage
+
+| Pipeline Stage | DeepScholar-base | Our Modification (Version) | Problem Solved |
+|---|---|---|---|
+| **Search (Round 2)** | Blind repeat keyword search | **Facet-gap search (`v1`)** | Covers missing themes/angles instead of duplicating Round 1. |
+| **Post-Filter Discovery** | None (keyword pool only) | **Specificity-ranked co-citation hop (`v1`→`v3`)** | Recovers field-specific seminal/related papers missed by keywords (+46% Ref Coverage, +92% Doc Importance). |
+| **Ranking / Selection** | Expensive pairwise tournament (~115k tok/paper) | **Skip if `≤ 30`, else 1-shot listwise pick (`v1`)** | Eliminates wasted ranking compute (−11% to −19% total tokens). |
+| **Pre-Writing & Synthesis** | Dump up to 30 loosely sorted abstracts into writer | **Clean 3–5 theme outline (`v2`/`v4`)** | Grounds every claim in its thematic cluster (+28–29 pp Citation Precision, all-time high Organization). |
+
 ### Version 1 (`v1` — Better Search & Smarter Selection, *Ablation*)
 - **Facet-gap second search:** Instead of blindly re-searching the same topic in Round 2, the agent identifies *missing themes or perspectives* from Round 1 and targets those gaps.
 - **Post-filter citation hopping:** After filtering out irrelevant papers, the agent follows the citation graph (references and citations via OpenAlex) of its best surviving papers to find foundational work that keyword search missed.
