@@ -1,0 +1,36 @@
+12-01 11:28 plan scripts/plans/group_usage.sh
+12-01 11:28 running as cpsc4880_sx279; groups: cpsc4880_sx279 cpsc4880
+This script shows information about your quotas on bouchet.
+If you plan to poll this sort of information extensively,
+please contact us for help at ycrc@yale.edu
+
+Usage Details for cpsc4880 group (oldest data as of Dec 01 2026 00:00)
+Fileset           User             Usage (GiB)      File Count
+──────────────────────────────────────────────────────────────
+roberts:project   cpsc4880_sx279           182         267,456
+                                                              
+roberts:scratch   cpsc4880_sx279           301         746,433
+For a full group member breakdown, run getquota -g cpsc4880
+
+Quota Summary for cpsc4880 group (oldest data as of Dec 01 2026 00:00)
+Fileset           Type   Usage (GiB)   Quota (GiB)     File Count     File Limit   Backup   Purged  
+────────────────────────────────────────────────────────────────────────────────────────────────────
+roberts:project   GRP           2962          4096      4,982,326      5,000,000   Yes      No      
+roberts:scratch   GRP           6476         10240      4,850,834     15,000,000   No       30 days 
+
+!!! Warnings !!!
+Warning: roberts:project file count is at 100% of its file count limit.
+
+Personal Quota (oldest data as of Dec 01 2026 00:00)
+Fileset        Type   Usage (GiB)   Quota (GiB)     File Count     File Limit   Backup   Purged  
+─────────────────────────────────────────────────────────────────────────────────────────────────
+roberts:home   USR             18           125         79,100        500,000   Yes      No      
+
+12-01 11:28 getquota options:
+Usage: main.py [OPTIONS]
+Try 'main.py --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ No such option: -h                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+12-01 11:28 group usage done
+12-01 11:28 plan done

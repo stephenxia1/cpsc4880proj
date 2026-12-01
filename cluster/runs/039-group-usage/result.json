@@ -1,0 +1,9 @@
+{
+  "request": "039-group-usage",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35330527",
+  "ran_at_commit": "b40ae7297637fd03be8204d2293731cf1ef8b3e1",
+  "finished": "2026-12-01T16:29:08.511800+00:00"
+}
