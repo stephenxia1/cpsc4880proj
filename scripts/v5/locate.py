@@ -170,6 +170,11 @@ for p in (Path(os.path.expanduser(f"~{TEAMMATE}")), HOME):
     say(f"home {p}: {mode(p)} readable={readable_dir(p)}")
 if HOME not in readable_roots:
     readable_roots.append(HOME)
+# A second pass (scripts/plans/v5_probe_paths.sh) walks only the roots probe_paths.py found.
+if os.environ.get("V5_LOCATE_ROOTS_FILE"):
+    listed = Path(os.environ["V5_LOCATE_ROOTS_FILE"]).read_text().split()
+    readable_roots = [Path(p) for p in listed if readable_dir(p)]
+    say(f"walking only the probed roots: {[str(p) for p in readable_roots]}")
 
 for root in readable_roots:
     if TEAMMATE not in str(root):
@@ -267,7 +272,7 @@ section("3. run directories (runs/<arm>/), by arm")
 facet_runs = []
 for runs in sorted(set(found["runs"])):
     try:
-        arms = sorted(e for e in os.scandir(runs) if e.is_dir())
+        arms = sorted((e for e in os.scandir(runs) if e.is_dir()), key=lambda e: e.name)
     except OSError:
         continue
     for arm in arms:
