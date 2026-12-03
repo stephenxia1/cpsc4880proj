@@ -48,7 +48,7 @@ Recent deep research systems improve mainly by training the model. OpenScholar \
 
 \paragraph{Baseline.} DeepScholar-base (Figure~\ref{fig:pipeline}, top) is built on semantic operators \citep{patel2024lotus}. It runs two rounds of two keyword queries against arXiv, with up to 50 results each, and summarizes what it has found after each round. A relevance filter then judges each abstract, pairwise reranking keeps at most 30 papers, and the report is written from these papers and the summary.
 
-\paragraph{Our method.} Our method changes four stages (Figure~\ref{fig:pipeline}, bottom). (1) Prior work on a topic usually spans several subtopics, and queries aimed at those not yet covered should find papers that the first round missed. Before the second round, the model therefore lists three to five subtopics, marks those not yet covered, and writes its last two queries for them. (2) Papers cited by several relevant papers are likely to be relevant themselves, and citations can reach papers that keyword queries miss. The eight filtered papers most similar to the query (by BM25) become seeds, and every paper they cite is ranked by $c(p)/(n(p)+10)^{0.3}$, where $c(p)$ is the number of seeds that cite $p$ and $n(p)$ is its total citation count in OpenAlex \citep{priem2022openalex}. This score favors references that several seeds share over papers cited widely across all fields. The 24 top-ranked arXiv papers are retrieved and go through the same relevance filter. (3) Since fewer than 30 papers usually pass the filter, pairwise reranking mostly spends tokens without removing any paper. We keep all papers if 30 or fewer pass; otherwise, one listwise reranking call picks up to 30 that cover different approaches. (4) The running summary is written before the final papers are chosen, whereas an outline built from the chosen papers ties each part of the report to evidence the writer actually has. The model sorts the selected papers into two to five themes, each with a short summary, and the writer gets this outline instead of the running summary.
+\paragraph{Our method.} Our method changes four stages (Figure~\ref{fig:pipeline}, bottom). (1) Prior work usually spans several subtopics, and queries aimed at those not yet covered should find papers that the first round missed. Before the second round, the model therefore lists three to five subtopics, marks those not yet covered, and writes its last two queries for them. (2) Papers cited by several relevant papers are likely to be relevant themselves, and citations can reach papers that keyword queries miss. The eight filtered papers most similar to the query (by BM25) become seeds, and every paper they cite is ranked by $c(p)/(n(p)+10)^{0.3}$, where $c(p)$ is the number of seeds that cite $p$ and $n(p)$ is its total citation count in OpenAlex \citep{priem2022openalex}. This score favors references that several seeds share over papers cited widely across all fields. The 24 top-ranked arXiv papers are retrieved and go through the same relevance filter. (3) Since fewer than 30 papers usually pass the filter, pairwise reranking mostly spends tokens without removing any paper. We keep all papers if 30 or fewer pass; otherwise, one listwise reranking call picks up to 30 that cover different approaches. (4) The running summary is written before the final papers are chosen, whereas an outline built from the chosen papers ties each part of the report to evidence the writer actually has. The model sorts the selected papers into two to five themes, each with a short summary, and the writer gets this outline in place of the summary.
 
 \paragraph{Ablations.} One ablation swaps common-reference search for per-seed citation search, which retrieves the references and citing papers of three seeds; a second also removes the outline. Two more use a detailed outline with a note per paper or keep the running summary.
 
@@ -59,13 +59,12 @@ Recent deep research systems improve mainly by training the model. OpenScholar \
 \label{fig:pipeline}
 \end{figure}
 
-\paragraph{Citation searching in place of keyword search (Study 2).} Study 2 fixes the number of retrieval calls at four and compares four configurations (Figure~\ref{fig:configs}, Appendix~\ref{app:study2}): four keyword searches (4S); one keyword search and then three citation searches, each retrieving the arXiv papers cited by a paper the model picks (1S+3C); the same, but with each citation search starting from a paper found by the previous one, reaching papers two links away (1S+3C-chain); and one keyword search (1S).
 
 \section{Experimental Setup}
 
-\paragraph{Study 1.} All systems use Qwen3.5-122B-A10B at temperature zero, served with vLLM \citep{kwon2023vllm}. Each report may use up to one million model tokens, and retrieval is limited to papers published before the target paper. We report the DeepScholar-Bench metrics \citep{patel2025deepscholar} on its 63 papers. The judges are Selene-1-Mini, an evaluator built on Llama-3.1-8B \citep{alexandru2025selene}, and Mistral-Small-24B-Instruct-2501. For ResearchQA, we use 100 stratified test questions from seven disciplines. Because arXiv covers few fields outside computing, we retrieve from OpenAlex; the same judges score rubric coverage. Our method adds one citation-search call to the baseline's four keyword searches; the per-seed ablations add two or three (Appendix~\ref{app:study1}). Comparisons are paired over the items both systems completed and use uncorrected exact sign tests.
+\paragraph{Study 1.} All systems use Qwen3.5-122B-A10B at temperature zero, served with vLLM \citep{kwon2023vllm}. Each report may use up to one million model tokens, and retrieval is limited to papers published before the target paper. We report the DeepScholar-Bench metrics \citep{patel2025deepscholar} on its 63 papers. The judges are Selene-1-Mini, a Llama-3.1-8B evaluator \citep{alexandru2025selene}, and Mistral-Small-24B-Instruct-2501. For ResearchQA, we use 100 stratified test questions from seven disciplines. Because arXiv covers few fields outside computing, we retrieve from OpenAlex, which raised the share of completed questions from 24\% to 89--100\%; the same judges score rubric coverage. DeepScholar-base makes four retrieval calls, the per-seed ablations six or seven, and our method and its other ablations five, since one citation-search call covers all eight seeds. Comparisons are paired over the items both systems completed and use uncorrected exact sign tests.
 
-\paragraph{Study 2.} Study 2 uses Qwen3-8B \citep{yang2025qwen3} at temperature zero, an arXiv corpus, and 300{,}000 tokens per run. Before running anything, we chose eight ResearchQA validation questions whose literature is mostly on arXiv (Appendix~\ref{app:study2}); each configuration ran twice per question. The pre-registered primary metrics are rubric coverage averaged over four judges (Qwen3-8B, phi-4 \citep{abdin2024phi4}, Selene-1-Mini, Mistral-Small-24B) and claim coverage judged by Mistral-Small-24B. Comparisons use exact Wilcoxon signed-rank tests with Holm correction over the six tests.
+\paragraph{Study 2.} Study 2 fixes retrieval at four calls and compares four configurations: four keyword searches (4S); one keyword search and three citation searches, each retrieving the arXiv papers cited by a model-chosen paper (1S+3C); the same, but each citation search starts from a paper found by the previous one (1S+3C-chain); and one keyword search (1S). Runs use Qwen3-8B \citep{yang2025qwen3} at temperature zero, an arXiv corpus, and 300{,}000 tokens. In advance, without looking at rubrics, we chose the eight ResearchQA validation questions in computing, engineering, and physical sciences whose most relevant papers had the largest share of references on arXiv. Each configuration ran twice per question. The pre-registered primary metrics are rubric coverage averaged over four judges (Qwen3-8B, phi-4 \citep{abdin2024phi4}, Selene-1-Mini, Mistral-Small-24B) and claim coverage under Mistral-Small-24B, compared by exact Wilcoxon signed-rank tests with Holm correction.
 
 \section{Results}
 
@@ -91,7 +90,7 @@ Ours & 295.5k & \textbf{0.276} & 0.424 & \textbf{0.216 / 0.311} & \textbf{0.866 
 \end{tabular}
 \end{table}
 
-\paragraph{DeepScholar-Bench.} Our method matches or beats DeepScholar-base on every metric and uses 11\% fewer tokens (Figure~\ref{fig:tradeoff}a, Table~\ref{tab:dsbench}). Reference coverage rises from 0.192 to 0.276 (30 wins, 5 losses; $p<10^{-4}$), and document importance nearly doubles, from 0.223 to 0.424 (36 and 13; $p=0.001$). Citation precision climbs from 0.413 to 0.698 and from 0.527 to 0.814 (52 and 4 under each judge; $p<10^{-10}$). Under Mistral-Small-24B, claim coverage goes from 0.578 to 0.850 (51 and 3; $p<10^{-11}$), and organization improves under both judges. The ablations show where these gains come from. With per-seed citation search, reference coverage falls to 0.212 and document importance to 0.294, though precision rises slightly. Removing the outline as well drops citation precision to 0.434 and 0.533, close to DeepScholar-base. A detailed per-paper outline kept only about 12 of roughly 25 papers, lowering precision and reference coverage. Keeping the summary hurt organization and precision.
+\paragraph{DeepScholar-Bench.} Our method matches or beats DeepScholar-base on every metric and uses 11\% fewer tokens (Figure~\ref{fig:tradeoff}a, Table~\ref{tab:dsbench}). Reference coverage rises from 0.192 to 0.276 (30 wins, 5 losses; $p<10^{-4}$), and document importance nearly doubles, from 0.223 to 0.424 (36 and 13; $p=0.001$). Citation precision climbs from 0.413 to 0.698 and from 0.527 to 0.814 (52 and 4 under each judge; $p<10^{-10}$). Under Mistral-Small-24B, claim coverage goes from 0.578 to 0.850 (51 and 3; $p<10^{-11}$), and organization improves under both judges. The ablations explain these gains. Per-seed citation search lowers reference coverage to 0.212 and document importance to 0.294, though precision rises slightly. Also removing the outline drops citation precision to 0.434 and 0.533, near DeepScholar-base. A detailed per-paper outline kept only about 12 of roughly 25 papers, lowering precision and reference coverage. Keeping the summary hurt organization and precision.
 
 \begin{table}[t]
 \caption{ResearchQA rubric coverage (\%) on the 84 questions all systems completed (Study 1). W / L: wins / losses against DeepScholar-base; $p$: sign test; each for Selene-1-Mini, then Mistral-Small-24B.}
@@ -121,15 +120,15 @@ Ours & 89 & 257.1k & 708 & 65.2 & 55.2 & 27 / 49, 20 / 61 & 0.015, $<$0.001 \\
 
 \paragraph{ResearchQA.} No system beats DeepScholar-base (Table~\ref{tab:rqa}). Our method is significantly worse under both judges. The per-seed ablation without the outline, by contrast, matches DeepScholar-base with 32\% fewer tokens, which suggests that pairwise reranking adds little to rubric coverage. On 45 questions, removing only the outline made answers longer (1{,}059 words) and raised coverage from 66.4\% to 71.3\% and from 57.1\% to 60.7\%. The drop is therefore due to the outline (Figure~\ref{fig:tradeoff}b).
 
-\paragraph{Citation searching in place of keyword search.} On two development questions with three runs each, no configuration differed by more than the variation between runs (Appendix~\ref{app:study2}). In the pre-registered study, 28 of 64 runs failed, leaving three or four questions per comparison, for which the smallest possible exact $p$-values are 0.25 and 0.125; every Holm-adjusted $p$-value was 1.0. Configuration 1S+3C scored below 4S on rubric coverage for two of three questions but above it on claim coverage for all three. A single keyword search (1S) matched or beat 1S+3C on rubric coverage for all three with 33{,}000--99{,}000 fewer tokens (Figure~\ref{fig:study2}). Chaining did not help.
+\paragraph{Citation searching in place of keyword search.} In exploratory runs on two development questions, no configuration differed by more than the variation between runs. In the pre-registered study, 28 of 64 runs failed, leaving three or four questions per comparison. With so few questions, the smallest possible exact $p$-values are 0.25 and 0.125, and every Holm-adjusted $p$-value was 1.0. Configuration 1S+3C scored below 4S on rubric coverage for two of three questions but above it on claim coverage for all three. A single keyword search matched or beat 1S+3C on rubric coverage for all three questions while using 33{,}000--99{,}000 fewer tokens, and chaining did not help.
 
 \section{Discussion and Conclusion}
 
 \paragraph{Precision and length.} Because the outline is built from the selected papers, the report should make fewer unsupported claims, which would explain the rise in citation precision. It also shortens answers from 1{,}039 to 708 words; the summary-retaining ablation falls in between in length and coverage. Rubric coverage counts checklist facts, and longer answers hold more of them. Judges also favor longer responses \citep{zheng2023judge}. A length-matched comparison \citep{dubois2024lengthcontrolled} would show whether the outline cuts content or only words.
 
-\paragraph{Why citation searching does not replace keyword search.} With a fixed number of retrieval calls, each citation search replaces a keyword search, and what it finds depends on one paper's reference list. These lists were short or partly off topic, and the model rarely followed citations beyond one link. A pilot on ten DeepScholar-Bench papers with Qwen3.5-122B-A10B agrees: a citation search in place of the final keyword search added fewer papers that passed the filter in eight of ten cases (17 against 39). In our method, the seeds have already passed the filter, and a paper ranks high only if several cite it. As the studies also differ in backbone and corpus, the contrast is only suggestive.
+\paragraph{Why citation searching does not replace keyword search.} Both studies point the same way: searching around individual papers finds less than combining the references of several seeds. In Study 1, per-seed citation search lowered reference coverage from 0.276 to 0.212 despite using more retrieval calls. In Study 2, each citation search replaces a keyword search, and what it finds depends on one paper's reference list. These lists were short or partly off topic, and the model rarely followed citations beyond one link. A pilot on ten DeepScholar-Bench papers with Qwen3.5-122B-A10B agrees: a citation search in place of the final keyword search added fewer papers that passed the filter in eight of ten cases (17 against 39). Our method instead ranks references by how many filtered seeds cite them. Because the studies differ in backbone and corpus, this comparison is only suggestive.
 
-\paragraph{Reliability.} With Qwen3-8B, 12 runs failed on invalid structured outputs and 16 on a filter that rejected every candidate. Each failure recurred in both runs at temperature zero, and which configuration failed depended on small prompt differences, which biases the comparisons. Constrained decoding \citep{dong2024xgrammar}, seeded resampling, and an empty-filter fallback let six failed runs finish (Appendix~\ref{app:study2}).
+\paragraph{Reliability.} With Qwen3-8B, 12 runs failed on invalid structured outputs, cut off at the token limit or with a task type outside the allowed set, and 16 because the relevance filter rejected every candidate. Those candidates were related to the question but not specific to it. Each failure recurred in both runs at temperature zero, and which configuration failed depended on small prompt differences, which biases the comparisons. With constrained decoding \citep{dong2024xgrammar}, seeded resampling, and a fallback for an empty filter, six previously failed runs finished. These fixes change the model's outputs even when they are not triggered, so the study must be repeated with the fixed code.
 
 \paragraph{Limitations.} We developed our method on the same DeepScholar-Bench papers we evaluate it on. Each system ran once per item, and Study 2 is too small to detect moderate effects.
 
@@ -137,82 +136,5 @@ Ours & 89 & 257.1k & 708 & 65.2 & 55.2 & 27 / 49, 20 / 61 & 0.015, $<$0.001 \\
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
-
-\appendix
-
-\section{Study 1 Details}
-\label{app:study1}
-
-\paragraph{Retrieval calls.} DeepScholar-base issues four keyword searches. Our method adds one citation-search call that covers eight seeds, for five calls in total, and so do the detailed-outline and summary-retaining ablations. The per-seed ablation adds one call for each of three seeds and orders each seed's references and citing papers by citation count (seven calls). The per-seed ablation without the outline adds one call for each of two seeds, without this ordering (six calls), so it differs from the per-seed ablation in its seeds as well as in the outline. All systems share the one-million-token cap. On ResearchQA, retrieving from OpenAlex instead of arXiv raised the share of completed questions from 24\% to 89--100\%. Seeds are the filtered papers with the highest BM25 similarity to the query. Each call returns at most 12 papers per seed in the per-seed ablations and 24 papers otherwise, and all of them go through the relevance filter before reranking.
-
-\paragraph{Statistical tests.} The sign tests in Section~5 ignore ties and use the paired win and loss counts. On DeepScholar-Bench, our method's wins and losses against DeepScholar-base were 30 and 5 for reference coverage ($p=2.2\times10^{-5}$), 36 and 13 for document importance ($p=1.4\times10^{-3}$), 52 and 4 for citation precision under each judge ($p=1.1\times10^{-11}$), and 51 and 3 for claim coverage under Mistral-Small-24B ($p=2.9\times10^{-12}$).
-
-\section{Study 2 Details}
-\label{app:study2}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.66\textwidth]{figures/fig_configs.pdf}
-\caption{The four retrieval configurations of Study 2, each limited to four retrieval calls. A citation search retrieves the arXiv papers in the reference list of a paper found earlier. Blue arrows mark citation searches that start from a paper found by the search just before.}
-\label{fig:configs}
-\end{figure}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_hops.pdf}
-\caption{Pre-registered comparisons in Study 2 (Qwen3-8B). Each point is the difference on one question between two configurations, each averaged over two runs. Bars mark the mean over questions. Section~3 defines the configurations.}
-\label{fig:study2}
-\end{figure}
-
-\paragraph{Questions.} Table~\ref{tab:questions} lists the eight questions. We drew candidates from ResearchQA validation rows in computing, engineering, and the physical sciences, leaving out questions used during development. For each candidate, we retrieved the five most relevant OpenAlex works with at least ten references and measured what share of their references have an arXiv version. We then took the eight highest shares (all at least 0.20) without looking at any rubric, after dropping one biomedical candidate as out of scope. When we could identify the survey a question came from, we excluded it from retrieval in every configuration.
-
-\begin{table}[h]
-\caption{Study 2 questions, the share of references with an arXiv version, and completed runs out of two for 4S / 1S+3C / 1S+3C-chain / 1S. Failure causes: F, the relevance filter rejected all candidates; T, output cut off at the token limit; W, invalid task type.}
-\label{tab:questions}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{p{8.6cm}rc}
-\toprule
-Question & Share & Completed runs \\
-\midrule
-How are recent methods modifying token distribution to control sentiment in text generation? & 0.751 & 2 / 2 / 2 / 2 \\
-How do the KITTI, NuScenes, and Waymo datasets compare in terms of sensor configurations, data diversity, and annotation details for 3D object detection? & 0.653 & 0F / 2 / 2 / 0F \\
-What are the main components involved in deep learning-based speech coding, and what roles do they play in the process? & 0.392 & 2 / 2 / 2 / 2 \\
-How did Word2Vec overcome the limitations of traditional word representation methods in natural language processing? & 0.329 & 0T / 0T / 0T / 2 \\
-In what ways have deep neural networks enhanced the accuracy of radar-based object identification in vehicles? & 0.319 & 2 / 2 / 2 / 2 \\
-How is data pre-processed and tokenized in Cantonese automatic speech recognition datasets? & 0.290 & 0W / 0F / 0F / 0W \\
-How does spatial pyramid pooling (SPP) enhance a CNN's ability to handle input images of varying sizes and scales? & 0.266 & 2 / 0T / 2 / 2 \\
-How do color-based global features enhance low-resolution face recognition, and what challenges limit their effectiveness? & 0.231 & 0F / 0F / 0F / 0F \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Failure analysis.} We read the model outputs of every failed run. Truncation happened when the planning step (Word2Vec question) or the step that picks a paper for citation search (spatial pyramid pooling question) wrote a task description longer than 21{,}000 characters, so the JSON output was cut off at the token limit. Invalid task types happened when the planning step returned values such as ``data\_preprocessing'' instead of one of the three allowed types; the response schema did not enforce them. Filter rejections happened in candidate sets of 50 to 137 papers that were related to the question but not specific to it. On the KITTI question, the chained configuration still finished from the same keyword search, because its citation searches reached papers cited by the retrieved detection methods. The filter treats unparseable answers as relevant, so these rejections were real negative judgments, not parsing errors.
-
-\paragraph{Corrections and verification.} In the JSON schema used for constrained decoding, we limited the task type to a fixed list and the task description to 1{,}500 characters, and we treated a description that reaches this limit as invalid. Invalid outputs are resampled up to twice (temperature 0.7, top-$p$ 0.8, random seeds 1 and 2). When the filter rejects every candidate, a run now keeps the papers selected after each retrieval call, in the order they were selected. We then reran, once each, six question--configuration pairs that had failed in both runs, generating reports without scoring them. All six finished: one after resampling, three through the fallback, and two without either. Because the schema constraints change the model's outputs even when no resampling happens, these runs cannot be pooled with the pre-registered ones, and the study must be repeated with the corrected code.
-
-\paragraph{Development questions.} Table~\ref{tab:dev} reports the two development questions, each run three times per configuration. These runs also varied how many citation links (one to three) the model-chosen and chained citation searches could follow. On the neuron-ablation question, the two-link chain drew 22--23 of its final papers from two links away in two runs and none in the third. The three-link chain ended with only 7--8 final papers, at most two of them three links away. On the battery question, papers two or three links away supplied one or two of the 30 final papers in every chained run. When the model chose where to start, it went beyond one link in only one of the twelve runs that allowed it.
-
-\begin{table}[h]
-\caption{Development questions in Study 2: four-judge rubric coverage as the mean (minimum--maximum) over three runs, and mean tokens per run. One keyword search is followed by three citation searches. They start either from papers the model chooses (up to the stated number of links) or from papers found by the previous citation search (chained).}
-\label{tab:dev}
-\centering
-\footnotesize
-\begin{tabular}{lrrrr}
-\toprule
-& \multicolumn{2}{c}{Neuron ablation (arXiv, 300k)} & \multicolumn{2}{c}{Battery cooling (OpenAlex, 600k)} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Configuration & Coverage & Tokens & Coverage & Tokens \\
-\midrule
-Model-chosen, $\le$1 link & 52.7 (49.1--55.4) & 165{,}339 & 83.1 (76.6--89.1) & 233{,}152 \\
-Model-chosen, $\le$2 links & 49.1 (43.8--52.7) & 173{,}465 & 76.3 (72.7--82.0) & 237{,}578 \\
-Model-chosen, $\le$3 links & 53.0 (45.5--57.1) & 168{,}839 & 80.5 (76.6--85.2) & 221{,}038 \\
-Chained, 2 links & 53.3 (50.9--55.4) & 179{,}000 & 81.5 (78.1--83.6) & 241{,}039 \\
-Chained, 3 links & 53.3 (42.9--58.9) & 116{,}430 & 82.6 (82.0--83.6) & 228{,}609 \\
-One keyword search & 51.2 (50.0--52.7) & 44{,}069 & 82.0 (79.7--84.4) & 168{,}482 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \end{document}

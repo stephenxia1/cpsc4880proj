@@ -2,9 +2,8 @@
 
 Study 1 values are transcribed from reports/project-overview-and-progress-report.md on branch
 deepscholar-mot-het (commit 2816e7b); no per-paper outputs were committed for that study.
-Study 2 values are read from reports/sweeps/hopq-multiquestion.json (pre-registered analysis).
+Study 2 is reported in the text only (values in reports/sweeps/hopq-multiquestion.json).
 """
-import json
 from pathlib import Path
 
 import matplotlib
@@ -12,7 +11,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
-ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 
 for f in ("/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-regular.otf",
@@ -91,48 +89,6 @@ def study1():
     plt.close(fig)
 
 
-def study2():
-    data = json.loads((ROOT / "reports/sweeps/hopq-multiquestion.json").read_text())["preregistered"]
-    qs = data["questions"]
-    comps = [("mot_hop_d1", "mot", "1S+3C \u2212 4S"),
-             ("mot_hop_d1", "mot_search1", "1S+3C \u2212 1S"),
-             ("mot_hop_chain_d2", "mot_hop_d1", "Chain \u2212 1S+3C")]
-    fig, axes = plt.subplots(1, 2, figsize=(5.5, 1.28), sharey=True, constrained_layout=True)
-    for ax, (metric, title) in zip(axes, (("coverage4", "(a) Rubric coverage, four-judge mean"),
-                                          ("claim_mistral", "(b) Claim coverage, Mistral-Small-24B"))):
-        for row, (a, b, label) in enumerate(comps):
-            diffs = [s[a][metric] - s[b][metric] for s in qs.values()
-                     if a in s and b in s and s[a][metric] is not None and s[b][metric] is not None]
-            y = len(comps) - 1 - row
-            # Dodge points closer than 1.2 points so every question stays visible.
-            ys, last, flip = [], None, 1
-            for d in sorted(diffs):
-                if last is not None and d - last < 1.2:
-                    ys.append(y + 0.13 * flip); flip = -flip
-                else:
-                    ys.append(y); flip = 1
-                last = d
-            ax.scatter(sorted(diffs), ys, s=30, c=OURS, edgecolors="white", linewidths=1.0,
-                       zorder=3, alpha=0.9)
-            m = sum(diffs) / len(diffs)
-            ax.plot([m, m], [y - 0.28, y + 0.28], color=TEXT, lw=1.6, zorder=4)
-            ax.text(21.5, y, f"n = {len(diffs)}", va="center", ha="left", fontsize=7.5, color=MUTED,
-                    style="italic")
-        ax.axvline(0, color=MUTED, lw=0.8, zorder=2)
-        ax.set_xlim(-21, 21)
-        ax.set_xlabel("Paired difference (points)")
-        ax.set_title(title, loc="left")
-        ax.set_yticks(range(len(comps)))
-        ax.set_yticklabels([c[2] for c in reversed(comps)])
-        ax.set_ylim(-0.6, len(comps) - 0.4)
-        ax.grid(axis="y", visible=False)
-        for s in ("top", "right", "left"):
-            ax.spines[s].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-    fig.savefig(OUT / "fig_hops.pdf")
-    plt.close(fig)
-
-
 def _box(ax, x, y, w, h, text, changed, fontsize=6.6, dashed=False):
     from matplotlib.patches import FancyBboxPatch
     face = "#e3eefb" if changed else "white"
@@ -172,32 +128,7 @@ def pipeline_diagram():
     plt.close(fig)
 
 
-def study2_configs():
-    """The four retrieval configurations of Study 2, four retrieval calls each."""
-    rows = [("4S", "KKKK", False), ("1S+3C", "KCCC", False), ("1S+3C-chain", "KCCC", True), ("1S", "K", False)]
-    fig, ax = plt.subplots(figsize=(3.6, 1.25))
-    ax.set_xlim(0, 4.9); ax.set_ylim(0.2, 4.35); ax.axis("off")
-    w, h = 0.62, 0.62
-    for r, (name, calls, chained) in enumerate(rows):
-        y = 3.8 - r
-        ax.text(0.95, y, name, ha="right", va="center", fontsize=7.5, color=TEXT)
-        for k in range(4):
-            x = 1.45 + 0.95 * k
-            if k < len(calls):
-                kind = calls[k]
-                _box(ax, x, y, w, h, "Keyword" if kind == "K" else "Citation", kind == "C", fontsize=6.2)
-                if k > 0:
-                    _arrow(ax, x - 0.95 + w / 2, x - w / 2, y,
-                           color=OURS if (chained and kind == "C") else MUTED)
-            else:
-                _box(ax, x, y, w, h, "unused", False, fontsize=6.2, dashed=True)
-    fig.savefig(OUT / "fig_configs.pdf")
-    plt.close(fig)
-
-
 if __name__ == "__main__":
     study1()
-    study2()
     pipeline_diagram()
-    study2_configs()
     print("wrote", sorted(p.name for p in OUT.glob("*.pdf")))
