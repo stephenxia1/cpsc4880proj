@@ -38,16 +38,16 @@ def study1():
     systems = {
         "Simple RAG":       ((0.643, 0.726), (63.13, 55.12), 720, True),
         "DeepScholar-base": ((0.413, 0.527), (69.43, 60.20), 1039, True),
-        "v1":               ((0.434, 0.533), (68.84, 59.14), 1051, False),
-        "v5":               ((0.619, 0.727), (67.74, 56.11), 874, False),
-        "v4":               ((0.698, 0.814), (65.23, 55.19), 708, False),
+        "Per-seed, w/o outline": ((0.434, 0.533), (68.84, 59.14), 1051, False),
+        "W/ summary":       ((0.619, 0.727), (67.74, 56.11), 874, False),
+        "Ours":             ((0.698, 0.814), (65.23, 55.19), 708, False),
     }
     mean = lambda p: sum(p) / 2
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.52), constrained_layout=True)
-    offsets_a = {"Simple RAG": (4, -9), "DeepScholar-base": (-5, -8), "v1": (-5, 7), "v5": (4, -9),
-                 "v4": (5, 2)}
-    offsets_b = {"Simple RAG": (5, -3), "DeepScholar-base": (-7, 3), "v1": (-7, -6), "v5": (5, -3),
-                 "v4": (5, -3)}
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.44), constrained_layout=True)
+    offsets_a = {"Simple RAG": (4, -9), "DeepScholar-base": (-5, -8), "Per-seed, w/o outline": (-5, 7),
+                 "W/ summary": (4, -9), "Ours": (5, 2)}
+    offsets_b = {"Simple RAG": (5, -3), "DeepScholar-base": (-7, 3), "Per-seed, w/o outline": (-7, -6),
+                 "W/ summary": (5, -3), "Ours": (5, -3)}
     for name, (prec, cov, words, base) in systems.items():
         color = BASE if base else OURS
         marker = "s" if base else "o"
@@ -142,7 +142,7 @@ def pipeline_diagram():
     changed = [False, True, False, True, True, True, True]
     fig, ax = plt.subplots(figsize=(5.5, 1.2))
     ax.set_xlim(0, 7.25); ax.set_ylim(0.15, 2.05); ax.axis("off")
-    for y, row, label, flags in ((1.62, base, "DeepScholar-base", [False] * 7), (0.62, ours, "v4", changed)):
+    for y, row, label, flags in ((1.62, base, "DeepScholar-base", [False] * 7), (0.62, ours, "Ours", changed)):
         ax.text(0.5, y, label, ha="right", va="center", fontsize=7.5, color=TEXT, fontweight="bold")
         present = [i for i, t in enumerate(row) if t]
         for i in present:
