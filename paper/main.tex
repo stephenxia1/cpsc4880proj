@@ -42,7 +42,7 @@ Our starting point is DeepScholar-base, the reference pipeline released with Dee
 
 Much of the recent work on deep research systems focuses on improving model capabilities via improved training. For instance, OpenScholar \citep{asai2024openscholar} trains retrievers and an 8B model to answer questions from 45 million open-access papers, and DR Tulu \citep{shao2025drtulu} and Tongyi DeepResearch \citep{tongyi2025deepresearch} train agents with reinforcement learning for long-form and long-horizon research. Training is costly, and since it changes the model's behavior as a whole, it cannot isolate the effect of a single pipeline choice. Inference-time pipelines are cheaper to modify, but DeepScholar-base, the reference pipeline of DeepScholar-Bench \citep{patel2025deepscholar}, fails to retrieve many relevant papers and often cites papers that do not support its claims. We therefore keep the model fixed and instead focus on improving the surrounding pipeline. Because DeepScholar-Bench rewards both finding the right papers and citing them correctly, and ResearchQA \citep{li2025researchqa} instead rewards coverage of rubrics, we evaluate on both for our study.
 
-\section{Approach}
+\section{Methodology}
 
 \paragraph{Baseline.} Given a query, DeepScholar-base (Figure~\ref{fig:pipeline}, top), which is built on semantic operators \citep{patel2024lotus}, runs two rounds of two keyword searches against arXiv with up to 50 results each, and summarizes what it has found after each round. A relevance filter then judges each abstract, pairwise ranking keeps at most 30 papers, and the report is written from them and the summary.
 
