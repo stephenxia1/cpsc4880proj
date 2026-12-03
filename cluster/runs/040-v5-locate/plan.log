@@ -1,0 +1,252 @@
+12-03 18:36 plan scripts/plans/v5_locate.sh
+
+===== 1. identity and access =====
+user cpsc4880_sx279; groups cpsc4880_sx279 cpsc4880; host c1106u03n02.mghpcc.ycrc.yale.edu; utc 2026-12-03T23:36:50Z
+checkout /home/cpsc4880_sx279/cpsc4880proj-hop at 0652ad9; MOT_DATA=/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880
+/nfs/roberts/project/cpsc4880: drwxr-s--- root:cpsc4880
+  80 entries; readable by this account: 2
+    cpsc4880_sx279           drwx--s--x cpsc4880_sx279:cpsc4880
+    shared                   drwxrwsr-x root:cpsc4880
+  non-user entries: ['shared']
+  cpsc4880_hyx2: drwx--s--x cpsc4880_hyx2:cpsc4880 readable=False
+  cpsc4880_sx279: drwx--s--x cpsc4880_sx279:cpsc4880 readable=True
+/nfs/roberts/scratch/cpsc4880: drwxr-s--- root:cpsc4880
+  79 entries; readable by this account: 1
+    cpsc4880_sx279           drwx--s--x cpsc4880_sx279:cpsc4880
+  cpsc4880_hyx2: drwx--s--x cpsc4880_hyx2:cpsc4880 readable=False
+  cpsc4880_sx279: drwx--s--x cpsc4880_sx279:cpsc4880 readable=True
+home /home/cpsc4880_hyx2: drwx------ cpsc4880_hyx2:cpsc4880_hyx2 readable=False
+home /home/cpsc4880_sx279: drwx------ cpsc4880_sx279:cpsc4880_sx279 readable=True
+
+===== 2. search (release.json, runs/<arm>/, facet_mot.py, model caches) =====
+  walked /nfs/roberts/project/cpsc4880/cpsc4880_sx279: 2104 directories in 8s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279: 6751 directories in 21s
+  walked /home/cpsc4880_sx279: 7908 directories in 20s
+directories whose names suggest v5/facet/retained (first 150):
+  /home/cpsc4880_sx279/.cache/uv/archive-v0/dlcy4PHV5BxIANFn  2026-11-20 18:04
+  /home/cpsc4880_sx279/.cache/uv/interpreter-v5  2026-11-21 15:47
+  /home/cpsc4880_sx279/.npm/_cacache/index-v5  2026-11-18 19:11
+  /home/cpsc4880_sx279/.triton/cache/BYJGFGJWK7IJNYMHV5QIKPLSMPWP3JPPSVHLYXX2GDHOD6H2SHSA  2026-11-21 15:52
+  /home/cpsc4880_sx279/.triton/cache/OBFONEVCYZXK5CF7O4KVDRGV5FWCHZZIZUAKUTLOKWRLCMXOJFKA  2026-11-21 19:45
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-33546794  2026-11-20 18:03
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-150k-v1  2026-11-20 18:03
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-chain-nlp-v1  2026-11-22 20:09
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-nlp-v1  2026-11-21 22:22
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-nlp-v2  2026-11-22 01:31
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-nlp-v3  2026-11-22 03:28
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-v1  2026-11-21 14:43
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hop-v2  2026-11-21 16:01
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-av-datasets-v1  2026-11-22 23:59
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-radar-dnn-v1  2026-11-23 06:39
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-sentiment-control-v1  2026-11-22 22:56
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-speech-coding-v1  2026-11-23 03:06
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-spp-cnn-v1  2026-11-23 09:52
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-hopq-word2vec-v1  2026-11-23 04:40
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-openalex-v1  2026-11-22 02:18
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-v1  2026-11-20 18:03
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-v2  2026-11-20 18:03
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-v3  2026-11-20 18:03
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-300k-wide-v1  2026-11-22 00:34
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-600k-hop-chain-openalex-v1  2026-11-22 20:15
+  /home/cpsc4880_sx279/cpsc4880proj-hop/results/retained-matched-600k-openalex-v1  2026-11-22 11:07
+  /home/cpsc4880_sx279/cpsc4880proj-hop/scripts/v5  2026-12-03 18:36
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/spiral/evals/benchmarks/qwq-eval/eval/livecodebench_v5_utils  2026-11-21 16:17
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/0qo7lIA1cv5GMPOq  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/Zv5rHtXT2R2d-ZWr  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/pGu0qQgUE4ehWRN4/transformers/models/pp_ocrv5_mobile_det  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/pGu0qQgUE4ehWRN4/transformers/models/pp_ocrv5_mobile_rec  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/pGu0qQgUE4ehWRN4/transformers/models/pp_ocrv5_server_det  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/archive-v0/pGu0qQgUE4ehWRN4/transformers/models/pp_ocrv5_server_rec  2026-11-21 15:14
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/gtb/uv-cache/interpreter-v5  2026-11-21 15:14
+
+===== 3. run directories (runs/<arm>/), by arm =====
+Traceback (most recent call last):
+  File "/home/cpsc4880_sx279/cpsc4880proj-hop/scripts/v5/locate.py", line 270, in <module>
+    arms = sorted(e for e in os.scandir(runs) if e.is_dir())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'posix.DirEntry' and 'posix.DirEntry'
+12-03 18:37 locate script failed
+12-03 18:37 slurm partitions and limits for cpsc4880_sx279
+PartitionName=gpu_h200 AllowGroups=ALL AllowAccounts=ALL AllowQos=normal,nothrottle QoS=part_gpu_h200 MaxNodes=UNLIMITED MaxTime=UNLIMITED State=UP TotalNodes=9 TRES=cpu=432,mem=18394497M,node=9,billing=17280,gres/gpu=72,gres/gpu:h200=72 
+PartitionName=gpu_rtx6000 AllowGroups=ALL AllowAccounts=ALL AllowQos=normal,nothrottle QoS=part_gpu_rtx6000 MaxNodes=UNLIMITED MaxTime=UNLIMITED State=UP TotalNodes=7 TRES=cpu=896,mem=15757G,node=7,billing=3640,gres/gpu=56,gres/gpu:rtx_pro_6000_blackwell=56 
+PartitionName=gpu AllowGroups=ALL AllowAccounts=ALL AllowQos=normal,nothrottle QoS=part_gpu MaxNodes=UNLIMITED MaxTime=UNLIMITED State=UP TotalNodes=40 TRES=cpu=1728,mem=26363584M,node=40,billing=2400,gres/gpu=160,gres/gpu:a40=36,gres/gpu:a5000=48,gres/gpu:l40s=40,gres/gpu:rtx_5000_ada=36 
+PartitionName=gpu_devel AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL QoS=part_gpu_devel MaxNodes=UNLIMITED MaxTime=UNLIMITED State=UP TotalNodes=7 TRES=cpu=496,mem=9125369M,node=7,billing=2400,gres/gpu=40,gres/gpu:a40=4,gres/gpu:b200=8,gres/gpu:h200=8,gres/gpu:rtx_5000_ada=12,gres/gpu:rtx_pro_6000_blackwell=8 
+PartitionName=education_gpu AllowGroups=ALL AllowAccounts=admins,education AllowQos=normal,interactive QoS=part_education_gpu MaxNodes=UNLIMITED MaxTime=1-00:00:00 State=UP TotalNodes=12 TRES=cpu=448,mem=4437568M,node=12,billing=720,gres/gpu=48,gres/gpu:a40=4,gres/gpu:a5000=32,gres/gpu:rtx_5000_ada=12 
+PARTITION HOSTNAMES STATE GRES CPUS(A/I/O/T) MEMORY
+gpu_h200 a1124u19n01 mix- gpu:h200:8(S:0-1) 34/14/0/48 2043833
+gpu_h200 a1124u28n01 mix- gpu:h200:8(S:0-1) 36/12/0/48 2043833
+gpu_h200 a1126u02n01 mix- gpu:h200:8(S:0-1) 26/22/0/48 2043833
+gpu_h200 a1126u11n01 mix- gpu:h200:8(S:0-1) 36/12/0/48 2043833
+gpu_h200 a1126u19n01 mix- gpu:h200:8(S:0-1) 24/24/0/48 2043833
+gpu_h200 a1126u28n01 mix- gpu:h200:8(S:0-1) 44/4/0/48 2043833
+gpu_h200 a1122u11n01 alloc gpu:h200:8(S:0-1) 48/0/0/48 2043833
+gpu_h200 a1124u02n01 alloc gpu:h200:8(S:0-1) 48/0/0/48 2043833
+gpu_h200 a1124u11n01 alloc gpu:h200:8(S:0-1) 48/0/0/48 2043833
+gpu_rtx6000 a1112u05n01 mix- gpu:rtx_pro_6000_blackwell:8(S:0-1) 126/2/0/128 2305024
+gpu_rtx6000 a1112u09n01 mix- gpu:rtx_pro_6000_blackwell:8(S:0-1) 4/124/0/128 2305024
+gpu_rtx6000 a1112u13n01 mix- gpu:rtx_pro_6000_blackwell:8(S:0-1) 12/116/0/128 2305024
+gpu_rtx6000 a1112u17n01 mix- gpu:rtx_pro_6000_blackwell:8(S:0-1) 7/121/0/128 2305024
+gpu_rtx6000 a1112u25n01 down* gpu:rtx_pro_6000_blackwell:8(S:0-1) 0/0/128/128 2305024
+gpu_rtx6000 a1112u21n01 alloc gpu:rtx_pro_6000_blackwell:8(S:0-1) 128/0/0/128 2305024
+gpu_rtx6000 a1112u29n01 alloc gpu:rtx_pro_6000_blackwell:8(S:0-1) 128/0/0/128 2305024
+cpsc4880||interactive,normal||||
+normal|||||
+part_gpu|gres/gpu=32|12||2-00:00:00|
+part_gpu_devel|cpu=12,gres/gpu=2,mem=256G|1|1|06:00:00|
+part_gpu_h200|gres/gpu=16|6||2-00:00:00|
+part_education|cpu=16,mem=200G|4||1-00:00:00|
+part_gpu_rtx6000|gres/gpu=16|16||2-00:00:00|
+part_gpu_b200|gres/gpu=16|6||2-00:00:00|
+part_gpu_h100|gres/gpu=32|12||2-00:00:00|
+part_education_gpu|gres/gpu=1||1|1-00:00:00|
+part_priority_gpu|gres/gpu=48|||7-00:00:00|
+12-03 18:37 teammate's recent Slurm jobs (names and states only)
+34890073|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-27T19:23:56|00:38:00
+34890074|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-27T20:02:09|00:11:44
+34890075|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-27T20:15:47|00:16:54
+34890076|tools-gate-dsbench_63|day|FAILED|2026-11-27T20:32:42|00:00:03
+34911945|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-28T00:56:18|01:40:59
+34911946|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-28T01:07:45|01:34:50
+34911947|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-28T03:53:22|00:09:09
+34911948|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-28T04:04:26|00:13:58
+34911949|tools-gate-dsbench_63|day|FAILED|2026-11-28T04:18:25|00:00:05
+34953300|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-28T11:26:54|00:22:36
+34953301|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-28T11:51:33|00:06:19
+34953302|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-28T11:57:42|00:06:35
+35018100|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-29T00:56:57|01:11:01
+35018101|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-29T01:22:32|01:00:00
+35018102|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-29T02:28:02|00:09:16
+35018103|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-29T02:31:02|00:16:42
+35018104|tools-gate-dsbench_63|day|FAILED|2026-11-29T02:47:46|00:00:12
+35081389|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-29T16:34:47|00:13:19
+35081390|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-29T17:26:42|00:02:05
+35081391|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-29T17:29:59|00:03:02
+35106598|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-29T20:37:13|01:05:08
+35106599|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-29T20:39:42|01:08:41
+35106600|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-29T21:51:20|00:11:57
+35106601|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-29T21:57:51|00:19:25
+35106602|tools-gate-dsbench_63|day|FAILED|2026-11-29T22:17:17|00:00:12
+35138379|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-29T22:51:02|00:50:58
+35138380|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-29T22:58:52|01:06:21
+35138381|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-30T00:10:48|00:11:24
+35138382|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-30T00:19:44|00:19:21
+35138383|tools-gate-dsbench_63|day|COMPLETED|2026-11-30T00:39:09|00:00:08
+35178297|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-30T07:01:09|00:58:05
+35178298|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-30T07:05:36|01:12:10
+35178299|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-30T08:20:32|00:11:02
+35178300|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-30T08:20:32|00:20:31
+35178301|tools-gate-dsbench_63|day|FAILED|2026-11-30T08:41:05|00:00:02
+35187909|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-30T09:18:27|00:31:42
+35187910|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-30T09:18:27|00:32:49
+35187911|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-30T09:51:20|00:10:59
+35187912|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-30T10:09:41|00:19:05
+35187913|tools-gate-dsbench_63|day|FAILED|2026-11-30T10:28:49|00:00:05
+35197761|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-30T11:12:00|00:50:35
+35197762|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-30T11:16:01|01:01:24
+35197763|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-30T12:22:12|00:12:16
+35197764|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-30T12:22:12|00:20:30
+35197765|tools-gate-dsbench_63|day|COMPLETED|2026-11-30T12:42:45|00:00:04
+35210240|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-11-30T14:54:04|00:49:53
+35210241|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-11-30T19:02:24|00:54:14
+35210242|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-11-30T19:59:03|00:15:37
+35210243|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-11-30T19:59:03|00:24:44
+35210244|tools-gate-dsbench_63|day|COMPLETED|2026-11-30T20:23:50|00:00:05
+35270653|tools-base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T01:12:36|00:03:56
+35270654|tools-base-researchqa_test_100-s1|gpu_h200|FAILED|2026-12-01T01:17:29|00:02:16
+35270655|tools-judge-researchqa_test_100-llama|gpu_rtx6000|FAILED|2026-12-01T01:22:15|00:00:03
+35270656|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|FAILED|2026-12-01T01:22:15|00:00:03
+35270657|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T01:22:19|00:00:05
+35270660|base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T01:31:41|00:07:12
+35270661|base-researchqa_test_100-s1|gpu_h200|FAILED|2026-12-01T01:41:13|00:02:47
+35270662|judge-researchqa_test_100-llama|gpu_rtx6000|FAILED|2026-12-01T02:30:08|00:00:01
+35270663|judge-researchqa_test_100-mistral|gpu_rtx6000|FAILED|2026-12-01T02:30:08|00:00:01
+35270666|gate-researchqa_test_100|day|FAILED|2026-12-01T02:30:10|00:00:03
+35270667|tools-base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T01:46:13|00:02:08
+35270668|tools-base-researchqa_test_100-s1|gpu_h200|FAILED|2026-12-01T01:46:13|00:04:18
+35270669|tools-judge-researchqa_test_100-llama|gpu_rtx6000|FAILED|2026-12-01T02:34:48|00:00:03
+35270670|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|FAILED|2026-12-01T02:34:48|00:00:03
+35270671|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T02:34:53|00:00:04
+35270674|tools-base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T01:51:12|00:14:26
+35270675|tools-base-researchqa_test_100-s1|gpu_h200|FAILED|2026-12-01T01:51:12|00:02:39
+35270676|tools-judge-researchqa_test_100-llama|gpu_rtx6000|FAILED|2026-12-01T02:39:40|00:00:02
+35270677|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|FAILED|2026-12-01T02:39:40|00:00:02
+35270678|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T02:39:48|00:00:06
+35320309|tools-base-researchqa_smoke_2-s0|gpu_h200|COMPLETED|2026-12-01T07:49:54|00:04:50
+35320310|tools-judge-researchqa_smoke_2-llama|gpu_rtx6000|COMPLETED|2026-12-01T08:00:33|00:00:45
+35320311|tools-judge-researchqa_smoke_2-mistral|gpu_rtx6000|COMPLETED|2026-12-01T08:04:12|00:00:55
+35320312|tools-gate-researchqa_smoke_2|day|COMPLETED|2026-12-01T08:05:11|00:00:04
+35323213|tools-base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T08:44:48|00:03:13
+35323214|tools-base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-01T08:48:27|00:10:37
+35323215|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T08:59:38|00:00:59
+35323216|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T09:10:16|00:01:23
+35323217|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T09:11:40|00:00:04
+35323218|base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T08:59:38|00:08:59
+35323219|base-researchqa_test_100-s1|gpu_h200|CANCELLED by 35109|2026-12-01T09:10:16|00:22:04
+35331538|tools-base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-01T09:48:05|00:10:54
+35331539|tools-base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-01T10:01:29|00:10:27
+35331540|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T10:38:30|00:01:08
+35331541|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T10:38:30|00:02:08
+35331542|tools-gate-researchqa_test_100|day|COMPLETED|2026-12-01T10:40:41|00:00:05
+35331544|base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-01T10:15:18|01:09:40
+35331545|base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-01T10:24:38|01:06:24
+35331546|judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T11:36:38|00:01:02
+35331547|judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T11:41:38|00:02:02
+35331548|gate-researchqa_test_100|day|COMPLETED|2026-12-01T11:43:42|00:00:04
+35331549|tools-base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-01T11:31:43|01:12:46
+35331550|tools-base-researchqa_test_100-s1|gpu_h200|FAILED|2026-12-01T11:36:38|00:11:49
+35331551|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T12:46:37|00:01:35
+35331552|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T12:51:37|00:01:42
+35331553|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T12:53:27|00:00:12
+35331555|tools-base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-01T13:29:49|01:13:28
+35331556|tools-base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-01T14:43:35|01:06:20
+35331557|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T15:53:35|00:01:09
+35331558|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T15:58:35|00:01:50
+35331559|tools-gate-researchqa_test_100|day|FAILED|2026-12-01T16:00:29|00:00:06
+35369154|tools-base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-01T15:53:35|00:55:45
+35369155|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-01T16:53:35|00:01:20
+35369156|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-01T16:53:35|00:01:52
+35369157|tools-gate-researchqa_test_100|day|COMPLETED|2026-12-01T16:55:29|00:00:24
+35409379|tools-base-researchqa_test_100-s0|gpu_h200|FAILED|2026-12-01T23:07:49|00:15:32
+35409380|tools-base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-01T23:27:48|01:09:06
+35409381|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-02T00:37:48|00:01:21
+35409382|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-02T00:37:48|00:02:07
+35409383|tools-gate-researchqa_test_100|day|FAILED|2026-12-02T00:39:57|00:00:06
+35444643|tools-base-researchqa_test_100-s0|gpu_h200|COMPLETED|2026-12-02T09:23:00|01:09:38
+35444644|tools-base-researchqa_test_100-s1|gpu_h200|COMPLETED|2026-12-02T09:23:00|01:05:29
+35444645|tools-judge-researchqa_test_100-llama|gpu_rtx6000|COMPLETED|2026-12-02T10:32:39|00:01:07
+35444646|tools-judge-researchqa_test_100-mistral|gpu_rtx6000|COMPLETED|2026-12-02T10:32:39|00:01:53
+35444647|tools-gate-researchqa_test_100|day|COMPLETED|2026-12-02T10:34:35|00:00:04
+35444648|tools-base-dsbench_63-s0|gpu_h200|COMPLETED|2026-12-02T10:32:39|00:57:46
+35444649|tools-base-dsbench_63-s1|gpu_h200|COMPLETED|2026-12-02T10:32:39|00:58:15
+35444650|tools-judge-dsbench_63-llama|gpu_rtx6000|COMPLETED|2026-12-02T11:31:54|00:12:10
+35444651|tools-judge-dsbench_63-mistral|gpu_rtx6000|COMPLETED|2026-12-02T11:32:37|00:19:41
+35444652|tools-gate-dsbench_63|day|FAILED|2026-12-02T11:52:22|00:00:04
+12-03 18:37 storage
+This script shows information about your quotas on bouchet.
+If you plan to poll this sort of information extensively,
+please contact us for help at ycrc@yale.edu
+
+Usage Details for cpsc4880 group (oldest data as of Dec 03 2026 00:00)
+Fileset           User             Usage (GiB)      File Count
+──────────────────────────────────────────────────────────────
+roberts:project   cpsc4880_sx279           185         267,474
+                                                              
+roberts:scratch   cpsc4880_sx279           359         794,473
+For a full group member breakdown, run getquota -g cpsc4880
+
+Quota Summary for cpsc4880 group (oldest data as of Dec 03 2026 00:00)
+Fileset           Type   Usage (GiB)   Quota (GiB)     File Count     File Limit   Backup   Purged  
+────────────────────────────────────────────────────────────────────────────────────────────────────
+roberts:project   GRP           2970          4096      5,000,001      5,000,000   Yes      No      
+roberts:scratch   GRP           6418         10240      5,219,021     15,000,000   No       30 days 
+
+!!! Warnings !!!
+Warning: roberts:project file count is at 100% of its file count limit.
+
+Personal Quota (oldest data as of Dec 03 2026 00:00)
+Fileset        Type   Usage (GiB)   Quota (GiB)     File Count     File Limit   Backup   Purged  
+─────────────────────────────────────────────────────────────────────────────────────────────────
+roberts:home   USR             18           125         79,454        500,000   Yes      No      
+
+12-03 18:37 v5 locate done
+12-03 18:37 plan done
