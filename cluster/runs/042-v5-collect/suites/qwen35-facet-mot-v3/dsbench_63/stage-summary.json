@@ -1,0 +1,5182 @@
+{
+  "phase": "dsbench_63",
+  "architecture": "facet_mot_v3",
+  "status": "completed",
+  "total_questions": 63,
+  "n_completed": 57,
+  "total_generation_tokens": 17128428,
+  "n_expected_failures": 6,
+  "n_provider_interruptions": 0,
+  "scores": {
+    "llama": {
+      "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+      "count": 63,
+      "metrics": [
+        "reference_coverage",
+        "document_importance",
+        "organization",
+        "nugget_coverage",
+        "cite_p",
+        "claim_coverage",
+        "coverage_relevance_rate"
+      ],
+      "arms": {
+        "facet_mot_v3": {
+          "n_parsed": 57,
+          "per_metric": {
+            "reference_coverage": null,
+            "document_importance": null,
+            "organization": null,
+            "nugget_coverage": null,
+            "cite_p": null,
+            "claim_coverage": null,
+            "coverage_relevance_rate": null
+          },
+          "per_question": {
+            "0": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.11004784688995216
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.17647058823529413
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.09523809523809523
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.47058823529411764
+              }
+            },
+            "1": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.29738154613466333
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.09090909090909091
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6818181818181818
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5909090909090909
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6
+              }
+            },
+            "2": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.2751677852348993
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.55
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5769230769230769
+              }
+            },
+            "3": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.024932249322493227
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6904761904761905
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5714285714285714
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.47058823529411764
+              }
+            },
+            "4": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5294117647058824
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6875
+              }
+            },
+            "5": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.09090909090909091
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6875
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.125
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              }
+            },
+            "6": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5925925925925926
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4444444444444444
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8
+              }
+            },
+            "7": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "8": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.13793103448275862
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.13119533527696792
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.525
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6
+              }
+            },
+            "9": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.4186046511627907
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5789473684210527
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3684210526315789
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9166666666666666
+              }
+            },
+            "10": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.5555555555555556
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.08333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6956521739130435
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.43478260869565216
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.14705882352941177
+              }
+            },
+            "11": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.21428571428571427
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.28292682926829266
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.4666666666666667
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5925925925925926
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6176470588235294
+              }
+            },
+            "12": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.4090909090909091
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.36363636363636365
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9090909090909091
+              }
+            },
+            "13": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.38095238095238093
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.2012448132780083
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.10526315789473684
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6739130434782609
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.391304347826087
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "14": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.10453920220082531
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.14285714285714285
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5294117647058824
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.45454545454545453
+              }
+            },
+            "15": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.3738244514106583
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6111111111111112
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5
+              }
+            },
+            "16": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.375
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6111111111111112
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5555555555555556
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4642857142857143
+              }
+            },
+            "17": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3157894736842105
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3
+              }
+            },
+            "18": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.047619047619047616
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.7283834586466166
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3684210526315789
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2692307692307692
+              }
+            },
+            "19": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.09107468123861566
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6388888888888888
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3888888888888889
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              }
+            },
+            "20": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.16568047337278108
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.725
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.35
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "21": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.10714285714285714
+              }
+            },
+            "22": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "23": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5257352941176471
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.13333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.575
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.45
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.038461538461538464
+              }
+            },
+            "24": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.3684210526315789
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.10526315789473684
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.53125
+              }
+            },
+            "25": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1111111111111111
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.37219101123595505
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.19047619047619047
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5384615384615384
+              }
+            },
+            "26": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5294117647058824
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              }
+            },
+            "27": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.38461538461538464
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.8095238095238095
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.1111111111111111
+              }
+            },
+            "28": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "29": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.5555555555555556
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.38461538461538464
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.4523809523809524
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.1875
+              }
+            },
+            "30": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "31": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "32": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.26666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7307692307692307
+              }
+            },
+            "33": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.47058823529411764
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5652173913043478
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.30434782608695654
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7058823529411765
+              }
+            },
+            "34": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.00680786686838124
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.06666666666666667
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.23529411764705882
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.125
+              }
+            },
+            "35": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2727272727272727
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.6777251184834123
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5714285714285714
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3076923076923077
+              }
+            },
+            "36": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6904761904761905
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2647058823529412
+              }
+            },
+            "37": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.34505494505494505
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5833333333333334
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.275
+              }
+            },
+            "38": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.631578947368421
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.15789473684210525
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              }
+            },
+            "39": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0005674161288034612
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5882352941176471
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.17647058823529413
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.15
+              }
+            },
+            "40": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.07142857142857142
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.35714285714285715
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.14285714285714285
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              }
+            },
+            "41": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.08865248226950355
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.08333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5833333333333334
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4444444444444444
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7692307692307693
+              }
+            },
+            "42": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.07692307692307693
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7647058823529411
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.17647058823529413
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5
+              }
+            },
+            "43": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.06782768102658111
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.525
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.35
+              }
+            },
+            "44": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.15789473684210525
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.46153846153846156
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3076923076923077
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.21428571428571427
+              }
+            },
+            "45": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5477707006369427
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.17647058823529413
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5588235294117647
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.47058823529411764
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              }
+            },
+            "46": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0702660406885759
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.537878787878788
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.09090909090909091
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              }
+            },
+            "47": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5217391304347826
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.1111111111111111
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4375
+              }
+            },
+            "48": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.049868766404199474
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6904761904761905
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.28125
+              }
+            },
+            "49": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.39614373356704646
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.36363636363636365
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.375
+              }
+            },
+            "50": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.26666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.65625
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4375
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              }
+            },
+            "51": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.375
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5833333333333334
+              }
+            },
+            "52": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.135154899614413
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.38636363636363635
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              }
+            },
+            "53": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3684210526315789
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              }
+            },
+            "54": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.05555555555555555
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "55": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.25806451612903225
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6818181818181818
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.3181818181818182
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              }
+            },
+            "56": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.900990099009901
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.125
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.625
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2777777777777778
+              }
+            },
+            "57": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "58": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.08333333333333333
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2
+              }
+            },
+            "59": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.26666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5909090909090909
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4090909090909091
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7105263157894737
+              }
+            },
+            "60": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.55
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              }
+            },
+            "61": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.058823529411764705
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.46715328467153283
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.13333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5454545454545454
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.4090909090909091
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5
+              }
+            },
+            "62": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.38461538461538464
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.55
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.15
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4583333333333333
+              }
+            }
+          },
+          "metric_counts": {
+            "reference_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.21289433357822946,
+              "mean_all_questions": null
+            },
+            "document_importance": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.5687952928841158,
+              "mean_all_questions": null
+            },
+            "organization": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.7456140350877193,
+              "mean_all_questions": null
+            },
+            "nugget_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.190527571662491,
+              "mean_all_questions": null
+            },
+            "cite_p": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.6010396342951697,
+              "mean_all_questions": null
+            },
+            "claim_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.34085917582412467,
+              "mean_all_questions": null
+            },
+            "coverage_relevance_rate": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.45652327397887116,
+              "mean_all_questions": null
+            }
+          },
+          "per_metric_valid_mean": {
+            "reference_coverage": 0.21289433357822946,
+            "document_importance": 0.5687952928841158,
+            "organization": 0.7456140350877193,
+            "nugget_coverage": 0.190527571662491,
+            "cite_p": 0.6010396342951697,
+            "claim_coverage": 0.34085917582412467,
+            "coverage_relevance_rate": 0.45652327397887116
+          }
+        }
+      },
+      "status": "completed_with_failures",
+      "protocol": {
+        "structured_judge_max_attempts": 3,
+        "initial_temperature": 0.0,
+        "retry_temperature": 0.2,
+        "retry_scope": "invalid items only, per trial",
+        "structured_output_instruction": "compact JSON, no blank lines or prose",
+        "slurm_structured_output_config": {
+          "backend": "xgrammar",
+          "disable_any_whitespace": true
+        },
+        "trial_execution": "sequential; two trials retained for citation relevance",
+        "judge_max_tokens": 1024,
+        "missing_or_failed_scores": null,
+        "aggregation": "all-question mean is null unless every question succeeded; mean_valid is partial",
+        "coverage_relevance_trial": 1,
+        "coverage_relevance_scale": 0.5
+      },
+      "per_metric_all_zero_for_expected_failures": {
+        "reference_coverage": 0.1926186827612551,
+        "document_importance": 0.5146243126094381,
+        "organization": 0.6746031746031746,
+        "nugget_coverage": 0.1723820886470157,
+        "cite_p": 0.5437977643622964,
+        "claim_coverage": 0.30839639717420797,
+        "coverage_relevance_rate": 0.4130448669332644
+      }
+    },
+    "mistral": {
+      "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "count": 63,
+      "metrics": [
+        "reference_coverage",
+        "document_importance",
+        "organization",
+        "nugget_coverage",
+        "cite_p",
+        "claim_coverage",
+        "coverage_relevance_rate"
+      ],
+      "arms": {
+        "facet_mot_v3": {
+          "n_parsed": 57,
+          "per_metric": {
+            "reference_coverage": null,
+            "document_importance": null,
+            "organization": null,
+            "nugget_coverage": null,
+            "cite_p": null,
+            "claim_coverage": null,
+            "coverage_relevance_rate": null
+          },
+          "per_question": {
+            "0": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.11004784688995216
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35294117647058826
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7380952380952381
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5714285714285714
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5882352941176471
+              }
+            },
+            "1": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.29738154613466333
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.45454545454545453
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.8409090909090909
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.8636363636363636
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.76
+              }
+            },
+            "2": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.2751677852348993
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6153846153846154
+              }
+            },
+            "3": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.024932249322493227
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5
+              }
+            },
+            "4": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.45454545454545453
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6875
+              }
+            },
+            "5": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2727272727272727
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6875
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.0
+              }
+            },
+            "6": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7037037037037037
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6
+              }
+            },
+            "7": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "8": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.13793103448275862
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.13119533527696792
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.06666666666666667
+              }
+            },
+            "9": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.4186046511627907
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.875
+              }
+            },
+            "10": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.5555555555555556
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7391304347826086
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.782608695652174
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7352941176470589
+              }
+            },
+            "11": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.21428571428571427
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.28292682926829266
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6296296296296297
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6296296296296297
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9117647058823529
+              }
+            },
+            "12": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5454545454545454
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5454545454545454
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              }
+            },
+            "13": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.38095238095238093
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.2012448132780083
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3684210526315789
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6956521739130435
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6956521739130435
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "14": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.10453920220082531
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.14285714285714285
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8636363636363636
+              }
+            },
+            "15": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.3738244514106583
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.36363636363636365
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7619047619047619
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7619047619047619
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8421052631578947
+              }
+            },
+            "16": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.375
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6388888888888888
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9285714285714286
+              }
+            },
+            "17": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3157894736842105
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7666666666666667
+              }
+            },
+            "18": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.047619047619047616
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.7283834586466166
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.05
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3076923076923077
+              }
+            },
+            "19": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.09107468123861566
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6111111111111112
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6111111111111112
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.35714285714285715
+              }
+            },
+            "20": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.16568047337278108
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.725
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "21": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.39285714285714285
+              }
+            },
+            "22": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "23": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5257352941176471
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6153846153846154
+              }
+            },
+            "24": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5526315789473685
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.631578947368421
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.625
+              }
+            },
+            "25": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1111111111111111
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.37219101123595505
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5714285714285714
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "26": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7647058823529411
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7058823529411765
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5357142857142857
+              }
+            },
+            "27": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2857142857142857
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5384615384615384
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.8095238095238095
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.8095238095238095
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8888888888888888
+              }
+            },
+            "28": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "29": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.5555555555555556
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.38461538461538464
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6428571428571429
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6190476190476191
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9375
+              }
+            },
+            "30": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "31": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "32": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.26666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7692307692307693
+              }
+            },
+            "33": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.3125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.23529411764705882
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6521739130434783
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6521739130434783
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "34": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.1
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.00680786686838124
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.13333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6764705882352942
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              }
+            },
+            "35": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2727272727272727
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.6777251184834123
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35714285714285715
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8076923076923077
+              }
+            },
+            "36": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.125
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.07692307692307693
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7142857142857143
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8235294117647058
+              }
+            },
+            "37": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.34505494505494505
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6875
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7916666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.875
+              }
+            },
+            "38": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35294117647058826
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6842105263157895
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.631578947368421
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7083333333333334
+              }
+            },
+            "39": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0005674161288034612
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.2222222222222222
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6
+              }
+            },
+            "40": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.07142857142857142
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.42857142857142855
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              }
+            },
+            "41": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.08865248226950355
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6388888888888888
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6111111111111112
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6923076923076923
+              }
+            },
+            "42": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.15384615384615385
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7647058823529411
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7647058823529411
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.625
+              }
+            },
+            "43": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.06782768102658111
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.625
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4
+              }
+            },
+            "44": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.15789473684210525
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3157894736842105
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6153846153846154
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6153846153846154
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9285714285714286
+              }
+            },
+            "45": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5477707006369427
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35294117647058826
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6176470588235294
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6470588235294118
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5
+              }
+            },
+            "46": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.0702660406885759
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6363636363636364
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5454545454545454
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6764705882352942
+              }
+            },
+            "47": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.5217391304347826
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.08333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "48": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.049868766404199474
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.35714285714285715
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7619047619047619
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.8095238095238095
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.4375
+              }
+            },
+            "49": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.39614373356704646
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.09090909090909091
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.9375
+              }
+            },
+            "50": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.19230769230769232
+              }
+            },
+            "51": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.4
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5833333333333334
+              }
+            },
+            "52": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.135154899614413
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.4444444444444444
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5454545454545454
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5909090909090909
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.2916666666666667
+              }
+            },
+            "53": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.29411764705882354
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.5263157894736842
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.5263157894736842
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8333333333333334
+              }
+            },
+            "54": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.18181818181818182
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 1.0
+              }
+            },
+            "55": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.25806451612903225
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6818181818181818
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6363636363636364
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.7333333333333333
+              }
+            },
+            "56": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.900990099009901
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.1875
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.7083333333333334
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7083333333333334
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              }
+            },
+            "57": {
+              "reference_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "document_importance": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "organization": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "nugget_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "cite_p": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "claim_coverage": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              },
+              "coverage_relevance_rate": {
+                "status": "failed",
+                "value": null,
+                "error_type": "missing_report"
+              }
+            },
+            "58": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.08333333333333333
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.4117647058823529
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6666666666666666
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.6
+              }
+            },
+            "59": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.25
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6212121212121212
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.7272727272727273
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.5263157894736842
+              }
+            },
+            "60": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.4166666666666667
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.16666666666666666
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.75
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.65
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.8
+              }
+            },
+            "61": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.058823529411764705
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 0.46715328467153283
+              },
+              "organization": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.3333333333333333
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.6363636363636364
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.6363636363636364
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.25
+              }
+            },
+            "62": {
+              "reference_coverage": {
+                "status": "completed",
+                "value": 0.2
+              },
+              "document_importance": {
+                "status": "completed",
+                "value": 1.0
+              },
+              "organization": {
+                "status": "completed",
+                "value": 0.5
+              },
+              "nugget_coverage": {
+                "status": "completed",
+                "value": 0.38461538461538464
+              },
+              "cite_p": {
+                "status": "completed",
+                "value": 0.55
+              },
+              "claim_coverage": {
+                "status": "completed",
+                "value": 0.55
+              },
+              "coverage_relevance_rate": {
+                "status": "completed",
+                "value": 0.25
+              }
+            }
+          },
+          "metric_counts": {
+            "reference_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.21289433357822946,
+              "mean_all_questions": null
+            },
+            "document_importance": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.5687952928841158,
+              "mean_all_questions": null
+            },
+            "organization": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.5,
+              "mean_all_questions": null
+            },
+            "nugget_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.29007053401097727,
+              "mean_all_questions": null
+            },
+            "cite_p": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.6735980809352589,
+              "mean_all_questions": null
+            },
+            "claim_coverage": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.670839566070796,
+              "mean_all_questions": null
+            },
+            "coverage_relevance_rate": {
+              "completed_count": 57,
+              "failed_count": 6,
+              "pending_count": 0,
+              "mean_valid": 0.6536417967394014,
+              "mean_all_questions": null
+            }
+          },
+          "per_metric_valid_mean": {
+            "reference_coverage": 0.21289433357822946,
+            "document_importance": 0.5687952928841158,
+            "organization": 0.5,
+            "nugget_coverage": 0.29007053401097727,
+            "cite_p": 0.6735980809352589,
+            "claim_coverage": 0.670839566070796,
+            "coverage_relevance_rate": 0.6536417967394014
+          }
+        }
+      },
+      "status": "completed_with_failures",
+      "protocol": {
+        "structured_judge_max_attempts": 3,
+        "initial_temperature": 0.0,
+        "retry_temperature": 0.2,
+        "retry_scope": "invalid items only, per trial",
+        "structured_output_instruction": "compact JSON, no blank lines or prose",
+        "slurm_structured_output_config": {
+          "backend": "xgrammar",
+          "disable_any_whitespace": true
+        },
+        "trial_execution": "sequential; two trials retained for citation relevance",
+        "judge_max_tokens": 1024,
+        "missing_or_failed_scores": null,
+        "aggregation": "all-question mean is null unless every question succeeded; mean_valid is partial",
+        "coverage_relevance_trial": 1,
+        "coverage_relevance_scale": 0.5
+      },
+      "per_metric_all_zero_for_expected_failures": {
+        "reference_coverage": 0.1926186827612551,
+        "document_importance": 0.5146243126094381,
+        "organization": 0.4523809523809524,
+        "nugget_coverage": 0.26244476886707463,
+        "cite_p": 0.6094458827509485,
+        "claim_coverage": 0.606950083587863,
+        "coverage_relevance_rate": 0.5913901970499347
+      }
+    }
+  },
+  "generation": [
+    {
+      "case_id": "q00",
+      "status": "completed",
+      "example_id": "2506.02838v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 279314
+    },
+    {
+      "case_id": "q01",
+      "status": "completed",
+      "example_id": "2506.02634v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 330215
+    },
+    {
+      "case_id": "q02",
+      "status": "completed",
+      "example_id": "2506.00958v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 339599
+    },
+    {
+      "case_id": "q03",
+      "status": "completed",
+      "example_id": "2506.00832v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 230628
+    },
+    {
+      "case_id": "q04",
+      "status": "completed",
+      "example_id": "2506.00418v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 8,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 266457
+    },
+    {
+      "case_id": "q05",
+      "status": "completed",
+      "example_id": "2505.24754v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 6,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 291749
+    },
+    {
+      "case_id": "q06",
+      "status": "completed",
+      "example_id": "2505.24575v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 282324
+    },
+    {
+      "case_id": "q07",
+      "status": "failed",
+      "example_id": "2506.00085v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column COSMIC not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 80110
+    },
+    {
+      "case_id": "q08",
+      "status": "completed",
+      "example_id": "2505.23996v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 313429
+    },
+    {
+      "case_id": "q09",
+      "status": "completed",
+      "example_id": "2505.23353v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 26,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 313174
+    },
+    {
+      "case_id": "q10",
+      "status": "completed",
+      "example_id": "2505.22757v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 18,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 235661
+    },
+    {
+      "case_id": "q11",
+      "status": "completed",
+      "example_id": "2506.02853v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 312874
+    },
+    {
+      "case_id": "q12",
+      "status": "completed",
+      "example_id": "2506.02547v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 11,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 289488
+    },
+    {
+      "case_id": "q13",
+      "status": "completed",
+      "example_id": "2506.01071v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 303543
+    },
+    {
+      "case_id": "q14",
+      "status": "completed",
+      "example_id": "2506.01037v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 344716
+    },
+    {
+      "case_id": "q15",
+      "status": "completed",
+      "example_id": "2506.00434v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 345663
+    },
+    {
+      "case_id": "q16",
+      "status": "completed",
+      "example_id": "2506.00333v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 265337
+    },
+    {
+      "case_id": "q17",
+      "status": "completed",
+      "example_id": "2505.24443v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 220748
+    },
+    {
+      "case_id": "q18",
+      "status": "completed",
+      "example_id": "2505.24334v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 26,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 248968
+    },
+    {
+      "case_id": "q19",
+      "status": "completed",
+      "example_id": "2505.23290v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 306767
+    },
+    {
+      "case_id": "q20",
+      "status": "completed",
+      "example_id": "2505.23180v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 334950
+    },
+    {
+      "case_id": "q21",
+      "status": "completed",
+      "example_id": "2505.22616v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 320689
+    },
+    {
+      "case_id": "q22",
+      "status": "failed",
+      "example_id": "2505.22458v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column https://github.com/KU-VGI/UniMAP not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 74247
+    },
+    {
+      "case_id": "q23",
+      "status": "completed",
+      "example_id": "2505.22427v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 22,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 314969
+    },
+    {
+      "case_id": "q24",
+      "status": "completed",
+      "example_id": "2505.22167v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 20,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 270700
+    },
+    {
+      "case_id": "q25",
+      "status": "completed",
+      "example_id": "2505.22552v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 250206
+    },
+    {
+      "case_id": "q26",
+      "status": "completed",
+      "example_id": "2504.21752v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 20,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 189247
+    },
+    {
+      "case_id": "q27",
+      "status": "completed",
+      "example_id": "2504.21282v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 360619
+    },
+    {
+      "case_id": "q28",
+      "status": "failed",
+      "example_id": "2504.17448v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column  not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 49451
+    },
+    {
+      "case_id": "q29",
+      "status": "completed",
+      "example_id": "2504.14861v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 24,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 255229
+    },
+    {
+      "case_id": "q30",
+      "status": "failed",
+      "example_id": "2504.06975v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column 3/2 not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 77471
+    },
+    {
+      "case_id": "q31",
+      "status": "failed",
+      "example_id": "2506.01833v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column S not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 82883
+    },
+    {
+      "case_id": "q32",
+      "status": "completed",
+      "example_id": "2506.00382v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 18,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 319766
+    },
+    {
+      "case_id": "q33",
+      "status": "completed",
+      "example_id": "2506.00205v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 243407
+    },
+    {
+      "case_id": "q34",
+      "status": "completed",
+      "example_id": "2505.24835v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 292439
+    },
+    {
+      "case_id": "q35",
+      "status": "completed",
+      "example_id": "2505.24203v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 29,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 248910
+    },
+    {
+      "case_id": "q36",
+      "status": "completed",
+      "example_id": "2506.02847v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 314361
+    },
+    {
+      "case_id": "q37",
+      "status": "completed",
+      "example_id": "2505.22194v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 327615
+    },
+    {
+      "case_id": "q38",
+      "status": "completed",
+      "example_id": "2505.11554v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 21,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 290738
+    },
+    {
+      "case_id": "q39",
+      "status": "completed",
+      "example_id": "2505.08071v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 14,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 323848
+    },
+    {
+      "case_id": "q40",
+      "status": "completed",
+      "example_id": "2504.06211v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 6,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 273574
+    },
+    {
+      "case_id": "q41",
+      "status": "completed",
+      "example_id": "2504.19283v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 20,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 202611
+    },
+    {
+      "case_id": "q42",
+      "status": "completed",
+      "example_id": "2504.11007v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 4,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 260387
+    },
+    {
+      "case_id": "q43",
+      "status": "completed",
+      "example_id": "2504.09307v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 329019
+    },
+    {
+      "case_id": "q44",
+      "status": "completed",
+      "example_id": "2506.02750v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 7,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 296867
+    },
+    {
+      "case_id": "q45",
+      "status": "completed",
+      "example_id": "2505.23452v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 29,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 273718
+    },
+    {
+      "case_id": "q46",
+      "status": "completed",
+      "example_id": "2505.21811v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 355992
+    },
+    {
+      "case_id": "q47",
+      "status": "completed",
+      "example_id": "2505.20227v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 266880
+    },
+    {
+      "case_id": "q48",
+      "status": "completed",
+      "example_id": "2505.19356v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 28,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 278918
+    },
+    {
+      "case_id": "q49",
+      "status": "completed",
+      "example_id": "2505.19307v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 19,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 287006
+    },
+    {
+      "case_id": "q50",
+      "status": "completed",
+      "example_id": "2505.17507v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 19,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 285633
+    },
+    {
+      "case_id": "q51",
+      "status": "completed",
+      "example_id": "2505.12791v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 256578
+    },
+    {
+      "case_id": "q52",
+      "status": "completed",
+      "example_id": "2505.07166v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 341204
+    },
+    {
+      "case_id": "q53",
+      "status": "completed",
+      "example_id": "2505.03484v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 335423
+    },
+    {
+      "case_id": "q54",
+      "status": "completed",
+      "example_id": "2505.00552v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 346198
+    },
+    {
+      "case_id": "q55",
+      "status": "completed",
+      "example_id": "2504.20458v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 330486
+    },
+    {
+      "case_id": "q56",
+      "status": "completed",
+      "example_id": "2504.18383v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 385712
+    },
+    {
+      "case_id": "q57",
+      "status": "failed",
+      "example_id": "2504.17519v1",
+      "benchmark": "deepscholar",
+      "error": "ValueError: Column numeric-based not found in DataFrame",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": "native_filter_template_error",
+      "provider_interruption": false,
+      "tokens": 56958
+    },
+    {
+      "case_id": "q58",
+      "status": "completed",
+      "example_id": "2504.15849v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 5,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 256559
+    },
+    {
+      "case_id": "q59",
+      "status": "completed",
+      "example_id": "2504.14991v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 30,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 318166
+    },
+    {
+      "case_id": "q60",
+      "status": "completed",
+      "example_id": "2504.14243v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 20,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 277192
+    },
+    {
+      "case_id": "q61",
+      "status": "completed",
+      "example_id": "2504.12900v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 23,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 284015
+    },
+    {
+      "case_id": "q62",
+      "status": "completed",
+      "example_id": "2504.09935v1",
+      "benchmark": "deepscholar",
+      "error": null,
+      "source_count": 26,
+      "narrative_artifact": "intro.md",
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "facet_mot_v3",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "expected_failure": null,
+      "provider_interruption": false,
+      "tokens": 286823
+    }
+  ],
+  "published_judge_comparable": false
+}

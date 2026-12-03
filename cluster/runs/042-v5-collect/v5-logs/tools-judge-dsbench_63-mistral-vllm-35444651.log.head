@@ -1,0 +1,60 @@
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299] 
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299]        █     █     █▄   ▄█
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.19.1
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299]   █▄█▀ █     █     █     █  model   /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:299] 
+(APIServer pid=1690516) INFO 12-02 11:32:56 [utils.py:233] non-default args: {'model_tag': '/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724', 'host': '127.0.0.1', 'port': 55579, 'model': '/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724', 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+(APIServer pid=1690516) INFO 12-02 11:32:56 [model.py:549] Resolved architecture: MistralForCausalLM
+(APIServer pid=1690516) INFO 12-02 11:32:56 [model.py:1678] Using max model len 16384
+(APIServer pid=1690516) INFO 12-02 11:32:56 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(APIServer pid=1690516) INFO 12-02 11:32:56 [vllm.py:790] Asynchronous scheduling is enabled.
+(EngineCore pid=1693736) INFO 12-02 11:33:03 [core.py:105] Initializing a V1 LLM engine (v0.19.1) with config: model='/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724', speculative_config=None, tokenizer='/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724', skip_tokenizer_init=False, tokenizer_mode=mistral, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=mistralai/Mistral-Small-24B-Instruct-2501, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=1693736) INFO 12-02 11:33:04 [parallel_state.py:1400] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.18.20.160:51091 backend=nccl
+(EngineCore pid=1693736) INFO 12-02 11:33:04 [parallel_state.py:1716] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1693736) INFO 12-02 11:33:04 [gpu_model_runner.py:4735] Starting to load model /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724...
+(EngineCore pid=1693736) INFO 12-02 11:33:05 [cuda.py:334] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1693736) INFO 12-02 11:33:05 [flash_attn.py:596] Using FlashAttention version 2
+(EngineCore pid=1693736) <frozen importlib._bootstrap_external>:1301: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore pid=1693736) <frozen importlib._bootstrap_external>:1301: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=1693736) INFO 12-02 11:33:06 [weight_utils.py:848] Prefetching checkpoint files into page cache started (in background)
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:   0% Completed | 0/10 [00:00<?, ?it/s]
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 10% (1/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 20% (2/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 30% (3/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 40% (4/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 50% (5/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 60% (6/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 70% (7/10)
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  10% Completed | 1/10 [00:04<00:39,  4.44s/it]
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 80% (8/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:10 [weight_utils.py:825] Prefetching checkpoint files: 90% (9/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:11 [weight_utils.py:825] Prefetching checkpoint files: 100% (10/10)
+(EngineCore pid=1693736) INFO 12-02 11:33:11 [weight_utils.py:843] Prefetching checkpoint files into page cache finished in 4.97s
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  20% Completed | 2/10 [00:04<00:17,  2.15s/it]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  30% Completed | 3/10 [00:05<00:09,  1.40s/it]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  40% Completed | 4/10 [00:06<00:06,  1.06s/it]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  50% Completed | 5/10 [00:06<00:04,  1.16it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  60% Completed | 6/10 [00:07<00:02,  1.35it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  70% Completed | 7/10 [00:07<00:02,  1.49it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  80% Completed | 8/10 [00:08<00:01,  1.61it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards:  90% Completed | 9/10 [00:08<00:00,  1.68it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards: 100% Completed | 10/10 [00:09<00:00,  1.77it/s]
+(EngineCore pid=1693736) 
+Loading safetensors checkpoint shards: 100% Completed | 10/10 [00:09<00:00,  1.10it/s]
+(EngineCore pid=1693736) 
+(EngineCore pid=1693736) INFO 12-02 11:33:15 [default_loader.py:384] Loading weights took 9.27 seconds
+(EngineCore pid=1693736) INFO 12-02 11:33:16 [gpu_model_runner.py:4820] Model loading took 43.91 GiB memory and 10.551502 seconds
+(EngineCore pid=1693736) INFO 12-02 11:33:19 [backends.py:1051] Using cache directory: /home/cpsc4880_hyx2/.cache/vllm/torch_compile_cache/7edf909239/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=1693736) INFO 12-02 11:33:19 [backends.py:1111] Dynamo bytecode transform time: 2.65 s

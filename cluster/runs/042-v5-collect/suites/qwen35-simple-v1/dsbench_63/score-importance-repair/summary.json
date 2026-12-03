@@ -1,0 +1,329 @@
+{
+  "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+  "count": 47,
+  "metrics": [
+    "document_importance"
+  ],
+  "arms": {
+    "simple": {
+      "n_parsed": 47,
+      "per_metric": {
+        "document_importance": 0.23528135454343985
+      },
+      "per_question": {
+        "15": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.03918495297805643
+          }
+        },
+        "16": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.007446342531756461
+          }
+        },
+        "17": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "18": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.05451127819548872
+          }
+        },
+        "19": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.14571948998178508
+          }
+        },
+        "20": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.07100591715976332
+          }
+        },
+        "21": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.10454545454545454
+          }
+        },
+        "22": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.08352668213457076
+          }
+        },
+        "23": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.21323529411764705
+          }
+        },
+        "24": {
+          "document_importance": {
+            "status": "completed",
+            "value": 1.0
+          }
+        },
+        "25": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.06320224719101124
+          }
+        },
+        "26": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.975
+          }
+        },
+        "27": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "28": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.03499562554680665
+          }
+        },
+        "30": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "31": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.004868855033767865
+          }
+        },
+        "32": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.09308072487644152
+          }
+        },
+        "33": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.18250950570342206
+          }
+        },
+        "34": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.00680786686838124
+          }
+        },
+        "35": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.18246445497630331
+          }
+        },
+        "36": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.025150905432595575
+          }
+        },
+        "37": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.2153846153846154
+          }
+        },
+        "38": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.9
+          }
+        },
+        "39": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.0004255620966025959
+          }
+        },
+        "40": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.45714285714285713
+          }
+        },
+        "41": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.11347517730496454
+          }
+        },
+        "42": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "43": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.08065994500458296
+          }
+        },
+        "44": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.33111849390919157
+          }
+        },
+        "45": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.445859872611465
+          }
+        },
+        "46": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.005007824726134585
+          }
+        },
+        "47": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "48": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.01531058617672791
+          }
+        },
+        "49": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.10517090271691498
+          }
+        },
+        "50": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.8048780487804879
+          }
+        },
+        "51": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.12093023255813953
+          }
+        },
+        "52": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.007711740460045207
+          }
+        },
+        "53": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.12272727272727273
+          }
+        },
+        "54": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.34844192634560905
+          }
+        },
+        "55": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.05241935483870968
+          }
+        },
+        "56": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.4752475247524752
+          }
+        },
+        "57": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.10330578512396695
+          }
+        },
+        "58": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.08029197080291971
+          }
+        },
+        "59": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.3828125
+          }
+        },
+        "60": {
+          "document_importance": {
+            "status": "completed",
+            "value": 1.0
+          }
+        },
+        "61": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.3905109489051095
+          }
+        },
+        "62": {
+          "document_importance": {
+            "status": "completed",
+            "value": 0.7
+          }
+        }
+      },
+      "metric_counts": {
+        "document_importance": {
+          "completed_count": 47,
+          "failed_count": 0,
+          "pending_count": 0,
+          "mean_valid": 0.23528135454343985,
+          "mean_all_questions": 0.23528135454343985
+        }
+      },
+      "per_metric_valid_mean": {
+        "document_importance": 0.23528135454343985
+      }
+    }
+  },
+  "status": "completed",
+  "protocol": {
+    "structured_judge_max_attempts": 3,
+    "initial_temperature": 0.0,
+    "retry_temperature": 0.2,
+    "retry_scope": "invalid items only, per trial",
+    "structured_output_instruction": "compact JSON, no blank lines or prose",
+    "slurm_structured_output_config": {
+      "backend": "xgrammar",
+      "disable_any_whitespace": true
+    },
+    "trial_execution": "sequential; two trials retained for citation relevance",
+    "judge_max_tokens": 1024,
+    "missing_or_failed_scores": null,
+    "aggregation": "all-question mean is null unless every question succeeded; mean_valid is partial",
+    "coverage_relevance_trial": 1,
+    "coverage_relevance_scale": 0.5
+  }
+}

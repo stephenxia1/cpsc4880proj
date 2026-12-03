@@ -1,0 +1,15 @@
+{"job_id": "34386025", "name": "base-researchqa_dev_50-s0", "dependencies": [], "mode": "afterok"}
+{"job_id": "34386026", "name": "base-researchqa_dev_50-s1", "dependencies": [], "mode": "afterok"}
+{"job_id": "34386027", "name": "judge-researchqa_dev_50-llama", "dependencies": ["34386025", "34386026"], "mode": "afterany"}
+{"job_id": "34386028", "name": "judge-researchqa_dev_50-mistral", "dependencies": ["34386025", "34386026"], "mode": "afterany"}
+{"job_id": "34386029", "name": "gate-researchqa_dev_50", "dependencies": ["34386025", "34386026", "34386027", "34386028"], "mode": "afterany"}
+{"job_id": "34386030", "name": "base-dsbench_63-s0", "dependencies": ["34386029"], "mode": "afterok"}
+{"job_id": "34386031", "name": "base-dsbench_63-s1", "dependencies": ["34386029"], "mode": "afterok"}
+{"job_id": "34386032", "name": "judge-dsbench_63-llama", "dependencies": ["34386030", "34386031"], "mode": "afterany"}
+{"job_id": "34386033", "name": "judge-dsbench_63-mistral", "dependencies": ["34386030", "34386031"], "mode": "afterany"}
+{"job_id": "34386034", "name": "gate-dsbench_63", "dependencies": ["34386030", "34386031", "34386032", "34386033"], "mode": "afterany"}
+{"job_id": "34386035", "name": "base-researchqa_test_mini_776-s0", "dependencies": ["34386034"], "mode": "afterok"}
+{"job_id": "34386036", "name": "base-researchqa_test_mini_776-s1", "dependencies": ["34386034"], "mode": "afterok"}
+{"job_id": "34386037", "name": "judge-researchqa_test_mini_776-llama", "dependencies": ["34386035", "34386036"], "mode": "afterany"}
+{"job_id": "34386038", "name": "judge-researchqa_test_mini_776-mistral", "dependencies": ["34386035", "34386036"], "mode": "afterany"}
+{"job_id": "34386039", "name": "gate-researchqa_test_mini_776", "dependencies": ["34386035", "34386036", "34386037", "34386038"], "mode": "afterany"}

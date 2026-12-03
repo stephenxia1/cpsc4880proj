@@ -1,0 +1,505 @@
+/apps/software/system/software/CUDA/12.8.0/bin/nvcc
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin/ninja
+/usr/bin/c++
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Jan_15_19:20:09_PST_2025
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+1.13.2.git.kitware.jobserver-pipe-1
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+curl: (7) Failed to connect to 127.0.0.1 port 56013: Connection refused
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+[0/63] Running facet_mot_v5 q00 (2506.02838v1)
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+2026-12-02 10:35:01,595 - INFO - Running search step 1 of 2
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:03<00:00,  3.46s/it]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:03<00:00,  3.46s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 10:35:05,056 - INFO - queries: ['LLM agent-based modeling tax policy optimization', 'heterogeneous agent simulation economic inequality LLM']
+2026-12-02 10:35:05,056 - INFO - Searching [<WebSearchCorpus.ARXIV: 'arxiv'>] for queries: ['LLM agent-based modeling tax policy optimization', 'heterogeneous agent simulation economic inequality LLM']
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.48s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.48s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 10:35:20,735 - INFO - Running search step 2 of 2
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.29s/it]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.29s/it]
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/2 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 2/2 LM calls [00:06<00:00,  3.15s/it]
+Aggregating: 100%|██████████ 2/2 LM calls [00:06<00:00,  3.15s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.39s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.39s/it]
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Filtering:   0%|           0/172 LM calls [00:00<?, ?it/s]
+Filtering: 100%|██████████ 172/172 LM calls [00:45<00:00,  3.77it/s]
+Filtering: 100%|██████████ 172/172 LM calls [00:45<00:00,  3.77it/s]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/sem_ops/sem_filter.py:662: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  new_df["explanation" + suffix] = filtered_explanations
+2026-12-02 10:36:27,320 - INFO - Filtered 172 results to 33 results
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+... (trimmed) ...
+[0/63] Running facet_mot_v5 q00 (2506.02838v1)
+2026-12-02 10:35:01,595 - INFO - Running search step 1 of 2
+2026-12-02 10:35:20,735 - INFO - Running search step 2 of 2
+[1/63] Running facet_mot_v5 q01 (2506.02634v1)
+2026-12-02 10:36:46,495 - INFO - Running search step 1 of 2
+2026-12-02 10:36:59,980 - INFO - Running search step 2 of 2
+[2/63] Running facet_mot_v5 q02 (2506.00958v1)
+2026-12-02 10:38:49,188 - INFO - Running search step 1 of 2
+2026-12-02 10:39:03,569 - INFO - Running search step 2 of 2
+[3/63] Running facet_mot_v5 q03 (2506.00832v1)
+2026-12-02 10:40:40,578 - INFO - Running search step 1 of 2
+2026-12-02 10:40:52,587 - INFO - Running search step 2 of 2
+[4/63] Running facet_mot_v5 q04 (2506.00418v1)
+2026-12-02 10:42:52,203 - INFO - Running search step 1 of 2
+2026-12-02 10:43:11,421 - INFO - Running search step 2 of 2
+[5/63] Running facet_mot_v5 q05 (2505.24754v1)
+2026-12-02 10:44:42,540 - INFO - Running search step 1 of 2
+2026-12-02 10:44:59,236 - INFO - Running search step 2 of 2
+[6/63] Running facet_mot_v5 q06 (2505.24575v1)
+2026-12-02 10:46:26,509 - INFO - Running search step 1 of 2
+2026-12-02 10:46:43,064 - INFO - Running search step 2 of 2
+[7/63] Running facet_mot_v5 q07 (2506.00085v1)
+2026-12-02 10:48:43,416 - INFO - Running search step 1 of 2
+2026-12-02 10:49:06,588 - INFO - Running search step 2 of 2
+[7] FAILED q07: ValueError: Column COSMIC not found in DataFrame
+[8/63] Running facet_mot_v5 q08 (2505.23996v1)
+2026-12-02 10:49:28,474 - INFO - Running search step 1 of 2
+2026-12-02 10:49:42,164 - INFO - Running search step 2 of 2
+[9/63] Running facet_mot_v5 q09 (2505.23353v1)
+2026-12-02 10:50:57,944 - INFO - Running search step 1 of 2
+2026-12-02 10:51:12,258 - INFO - Running search step 2 of 2
+[10/63] Running facet_mot_v5 q10 (2505.22757v1)
+2026-12-02 10:52:50,654 - INFO - Running search step 1 of 2
+2026-12-02 10:53:12,617 - INFO - Running search step 2 of 2
+[11/63] Running facet_mot_v5 q11 (2506.02853v1)
+2026-12-02 10:54:37,698 - INFO - Running search step 1 of 2
+2026-12-02 10:54:49,431 - INFO - Running search step 2 of 2
+[12/63] Running facet_mot_v5 q12 (2506.02547v1)
+2026-12-02 10:56:25,172 - INFO - Running search step 1 of 2
+2026-12-02 10:56:39,381 - INFO - Running search step 2 of 2
+[13/63] Running facet_mot_v5 q13 (2506.01071v1)
+2026-12-02 10:58:07,829 - INFO - Running search step 1 of 2
+2026-12-02 10:58:25,783 - INFO - Running search step 2 of 2
+[14/63] Running facet_mot_v5 q14 (2506.01037v1)
+2026-12-02 11:00:01,725 - INFO - Running search step 1 of 2
+2026-12-02 11:00:28,618 - INFO - Running search step 2 of 2
+[15/63] Running facet_mot_v5 q15 (2506.00434v1)
+2026-12-02 11:02:48,667 - INFO - Running search step 1 of 2
+2026-12-02 11:03:14,231 - INFO - Running search step 2 of 2
+[16/63] Running facet_mot_v5 q16 (2506.00333v1)
+2026-12-02 11:05:06,674 - INFO - Running search step 1 of 2
+2026-12-02 11:05:27,616 - INFO - Running search step 2 of 2
+[17/63] Running facet_mot_v5 q17 (2505.24443v1)
+2026-12-02 11:07:08,861 - INFO - Running search step 1 of 2
+2026-12-02 11:07:30,694 - INFO - Running search step 2 of 2
+[18/63] Running facet_mot_v5 q18 (2505.24334v1)
+2026-12-02 11:08:54,430 - INFO - Running search step 1 of 2
+2026-12-02 11:09:12,415 - INFO - Running search step 2 of 2
+[19/63] Running facet_mot_v5 q19 (2505.23290v1)
+2026-12-02 11:10:26,179 - INFO - Running search step 1 of 2
+2026-12-02 11:10:38,030 - INFO - Running search step 2 of 2
+[20/63] Running facet_mot_v5 q20 (2505.23180v1)
+2026-12-02 11:12:24,800 - INFO - Running search step 1 of 2
+  df["_date"] = pd.to_datetime(df["date"], errors="coerce")
+2026-12-02 11:12:37,082 - INFO - Running search step 2 of 2
+[21/63] Running facet_mot_v5 q21 (2505.22616v1)
+2026-12-02 11:14:16,554 - INFO - Running search step 1 of 2
+2026-12-02 11:14:34,183 - INFO - Running search step 2 of 2
+[22/63] Running facet_mot_v5 q22 (2505.22458v1)
+2026-12-02 11:16:18,805 - INFO - Running search step 1 of 2
+2026-12-02 11:16:37,807 - INFO - Running search step 2 of 2
+[22] FAILED q22: ValueError: Column this https URL not found in DataFrame
+[23/63] Running facet_mot_v5 q23 (2505.22427v1)
+2026-12-02 11:17:05,676 - INFO - Running search step 1 of 2
+2026-12-02 11:17:23,524 - INFO - Running search step 2 of 2
+[24/63] Running facet_mot_v5 q24 (2505.22167v1)
+2026-12-02 11:19:20,364 - INFO - Running search step 1 of 2
+2026-12-02 11:19:32,219 - INFO - Running search step 2 of 2
+[25/63] Running facet_mot_v5 q25 (2505.22552v1)
+2026-12-02 11:20:51,484 - INFO - Running search step 1 of 2
+2026-12-02 11:21:14,697 - INFO - Running search step 2 of 2
+[26/63] Running facet_mot_v5 q26 (2504.21752v1)
+2026-12-02 11:22:57,922 - INFO - Running search step 1 of 2
+2026-12-02 11:23:27,103 - INFO - Running search step 2 of 2
+[27/63] Running facet_mot_v5 q27 (2504.21282v1)
+2026-12-02 11:24:41,090 - INFO - Running search step 1 of 2
+2026-12-02 11:24:53,218 - INFO - Running search step 2 of 2
+[28/63] Running facet_mot_v5 q28 (2504.17448v1)
+2026-12-02 11:26:49,150 - INFO - Running search step 1 of 2
+2026-12-02 11:27:13,407 - INFO - Running search step 2 of 2
+[28] FAILED q28: ValueError: Column  not found in DataFrame
+[29/63] Running facet_mot_v5 q29 (2504.14861v1)
+2026-12-02 11:27:34,593 - INFO - Running search step 1 of 2
+2026-12-02 11:27:51,898 - INFO - Running search step 2 of 2
+[30/63] Running facet_mot_v5 q30 (2504.06975v1)
+2026-12-02 11:29:09,794 - INFO - Running search step 1 of 2
+2026-12-02 11:29:27,519 - INFO - Running search step 2 of 2
+[30] FAILED q30: ValueError: Column 3/2 not found in DataFrame
+[31/63] Running facet_mot_v5 q31 (2506.01833v1)
+2026-12-02 11:29:47,369 - INFO - Running search step 1 of 2
+2026-12-02 11:30:00,119 - INFO - Running search step 2 of 2
+[31] FAILED q31: ValueError: Column C not found in DataFrame
+{"manifest": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json", "architecture": "facet_mot_v5", "start": 0, "end": 32, "completed": 27, "failed": 5}
+... (tail) ...
+
+
+Filtering:   0%|           0/6 LM calls [00:00<?, ?it/s]
+Filtering: 100%|██████████ 6/6 LM calls [00:04<00:00,  1.32it/s]
+Filtering: 100%|██████████ 6/6 LM calls [00:04<00:00,  1.32it/s]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/sem_ops/sem_filter.py:662: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  new_df["explanation" + suffix] = filtered_explanations
+2026-12-02 11:29:01,719 - INFO - Filtered 6 results to 2 results
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:02<00:00,  2.74s/it]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:02<00:00,  2.74s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.56s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.56s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 11:29:09,060 - WARNING - Columns missing in DataFrame and excluded from output: ['key idea/summary']
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[30/63] Running facet_mot_v5 q30 (2504.06975v1)
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+2026-12-02 11:29:09,794 - INFO - Running search step 1 of 2
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:00<00:00,  4.66it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:00<00:00,  4.66it/s]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 11:29:10,010 - INFO - queries: ['database isolation testing complexity polynomial time', 'weak isolation levels read atomic causal consistency testing']
+2026-12-02 11:29:10,010 - INFO - Searching [<WebSearchCorpus.ARXIV: 'arxiv'>] for queries: ['database isolation testing complexity polynomial time', 'weak isolation levels read atomic causal consistency testing']
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.58s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.58s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 11:29:27,519 - INFO - Running search step 2 of 2
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.32s/it]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.32s/it]
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/2 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 2/2 LM calls [00:05<00:00,  2.94s/it]
+Aggregating: 100%|██████████ 2/2 LM calls [00:05<00:00,  2.94s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:03<00:00,  3.97s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:03<00:00,  3.97s/it]
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[30] FAILED q30: ValueError: Column 3/2 not found in DataFrame
+[31/63] Running facet_mot_v5 q31 (2506.01833v1)
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\['
+utils/summary_generation.py:170: SyntaxWarning: invalid escape sequence '\]'
+2026-12-02 11:29:47,369 - INFO - Running search step 1 of 2
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:00<00:00,  3.80it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:00<00:00,  3.80it/s]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 11:29:47,634 - INFO - queries: ['supervised pretraining genomic profile prediction DNA representation learning', 'Mixture of Experts multi-species multi-profile DNA sequence modeling']
+2026-12-02 11:29:47,634 - INFO - Searching [<WebSearchCorpus.ARXIV: 'arxiv'>] for queries: ['supervised pretraining genomic profile prediction DNA representation learning', 'Mixture of Experts multi-species multi-profile DNA sequence modeling']
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.60s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:04<00:00,  4.60s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+2026-12-02 11:30:00,119 - INFO - Running search step 2 of 2
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Processing uncached messages:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.26s/it]
+Processing uncached messages: 100%|██████████ 1/1 LM calls [00:01<00:00,  1.26s/it]
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+Aggregating:   0%|           0/1 LM calls [00:00<?, ?it/s]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.44s/it]
+Aggregating: 100%|██████████ 1/1 LM calls [00:05<00:00,  5.44s/it]
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/lib/python3.12/site-packages/lotus/models/lm.py:520: UserWarning: No pricing information available for model openai/Qwen/Qwen3.5-122B-A10B. 
+  warnings.warn(f"No pricing information available for model {self.model}. ")
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+[31] FAILED q31: ValueError: Column C not found in DataFrame
+{"manifest": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json", "architecture": "facet_mot_v5", "start": 0, "end": 32, "completed": 27, "failed": 5}

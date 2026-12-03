@@ -1,0 +1,229 @@
+{
+  "phase": "researchqa_dev_50",
+  "status": "blocked_after_failure",
+  "total_questions": 50,
+  "n_completed": 0,
+  "total_generation_tokens": 127433,
+  "scores": {
+    "llama": {
+      "status": "missing"
+    },
+    "mistral": {
+      "status": "missing"
+    }
+  },
+  "generation": [
+    {
+      "case_id": "q000",
+      "status": "failed",
+      "example_id": "5811b2cad14bb5aacd8e002ec945ffa8",
+      "benchmark": "researchqa",
+      "error": "RuntimeError: No sources passed relevance filtering",
+      "source_count": 0,
+      "narrative_artifact": null,
+      "retrieval_policy_enforced": true,
+      "global_budget_enforced": true,
+      "architecture": "deepscholar",
+      "output_limit_enforced": true,
+      "overlay": "deepscholar-compat-v2",
+      "tokens": 127433
+    },
+    {
+      "case_id": "q001",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q002",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q003",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q004",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q005",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q006",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q007",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q008",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q009",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q010",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q011",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q012",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q013",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q014",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q015",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q016",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q017",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q018",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q019",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q020",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q021",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q022",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q023",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q024",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q025",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q026",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q027",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q028",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q029",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q030",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q031",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q032",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q033",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q034",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q035",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q036",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q037",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q038",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q039",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q040",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q041",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q042",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q043",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q044",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q045",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q046",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q047",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q048",
+      "status": "not_completed"
+    },
+    {
+      "case_id": "q049",
+      "status": "not_completed"
+    }
+  ],
+  "published_judge_comparable": false
+}

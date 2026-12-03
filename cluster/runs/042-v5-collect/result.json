@@ -1,0 +1,9 @@
+{
+  "request": "042-v5-collect",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35566225",
+  "ran_at_commit": "0af991d503611e045681c50fb8c961b4c8a0c0d4",
+  "finished": "2026-12-03T23:58:48.824326+00:00"
+}

@@ -1,0 +1,1648 @@
+{
+  "model": "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+  "count": 63,
+  "metrics": [
+    "nugget_coverage"
+  ],
+  "arms": {
+    "planner_tools": {
+      "n_parsed": 56,
+      "per_metric": {
+        "nugget_coverage": null
+      },
+      "per_question": {
+        "0": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "1": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.09090909090909091
+          }
+        },
+        "2": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "3": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "4": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.36363636363636365
+          }
+        },
+        "5": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2727272727272727
+          }
+        },
+        "6": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "7": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "8": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "9": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.14285714285714285
+          }
+        },
+        "10": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "11": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "12": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "13": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05263157894736842
+          }
+        },
+        "14": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "15": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "16": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "17": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4666666666666667
+          }
+        },
+        "18": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "19": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.35
+          }
+        },
+        "20": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "21": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "22": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "23": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "24": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "25": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "26": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "27": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        },
+        "28": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "29": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "30": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "31": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "32": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "33": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5294117647058824
+          }
+        },
+        "34": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "35": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "36": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        },
+        "37": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "38": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.47058823529411764
+          }
+        },
+        "39": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "40": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "41": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "42": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "43": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07692307692307693
+          }
+        },
+        "44": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "45": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "46": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "47": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "48": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "49": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.36363636363636365
+          }
+        },
+        "50": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "51": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "52": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "53": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.35294117647058826
+          }
+        },
+        "54": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "55": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "56": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0625
+          }
+        },
+        "57": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "58": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.11764705882352941
+          }
+        },
+        "59": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "60": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "61": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "62": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3076923076923077
+          }
+        }
+      },
+      "metric_counts": {
+        "nugget_coverage": {
+          "completed_count": 56,
+          "failed_count": 7,
+          "pending_count": 0,
+          "mean_valid": 0.19511113264775912,
+          "mean_all_questions": null
+        }
+      },
+      "per_metric_valid_mean": {
+        "nugget_coverage": 0.19511113264775912
+      }
+    },
+    "deepscholar": {
+      "n_parsed": 56,
+      "per_metric": {
+        "nugget_coverage": null
+      },
+      "per_question": {
+        "0": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "1": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.09090909090909091
+          }
+        },
+        "2": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "3": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "4": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "5": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "6": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "7": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "8": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "9": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "10": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "11": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "12": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "13": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05263157894736842
+          }
+        },
+        "14": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.14285714285714285
+          }
+        },
+        "15": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.09090909090909091
+          }
+        },
+        "16": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "17": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "18": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "19": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.35
+          }
+        },
+        "20": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "21": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "22": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "23": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "24": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "25": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "26": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "27": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        },
+        "28": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "29": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "30": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "31": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "32": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4666666666666667
+          }
+        },
+        "33": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5294117647058824
+          }
+        },
+        "34": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "35": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "36": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3076923076923077
+          }
+        },
+        "37": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "38": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.47058823529411764
+          }
+        },
+        "39": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "40": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "41": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "42": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "43": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "44": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "45": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "46": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.25
+          }
+        },
+        "47": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "48": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.42857142857142855
+          }
+        },
+        "49": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "50": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4
+          }
+        },
+        "51": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "52": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "53": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.29411764705882354
+          }
+        },
+        "54": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "55": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "56": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.125
+          }
+        },
+        "57": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "58": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.058823529411764705
+          }
+        },
+        "59": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "60": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05555555555555555
+          }
+        },
+        "61": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "62": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.46153846153846156
+          }
+        }
+      },
+      "metric_counts": {
+        "nugget_coverage": {
+          "completed_count": 56,
+          "failed_count": 7,
+          "pending_count": 0,
+          "mean_valid": 0.18432094390326367,
+          "mean_all_questions": null
+        }
+      },
+      "per_metric_valid_mean": {
+        "nugget_coverage": 0.18432094390326367
+      }
+    },
+    "planner_search_hop": {
+      "n_parsed": 54,
+      "per_metric": {
+        "nugget_coverage": null
+      },
+      "per_question": {
+        "0": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "1": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "2": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "3": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "4": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "5": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "6": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3888888888888889
+          }
+        },
+        "7": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "8": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "9": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.14285714285714285
+          }
+        },
+        "10": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "11": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "12": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "13": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05263157894736842
+          }
+        },
+        "14": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "15": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.09090909090909091
+          }
+        },
+        "16": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "17": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4666666666666667
+          }
+        },
+        "18": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "19": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.35
+          }
+        },
+        "20": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "21": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "22": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "23": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "24": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "25": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "26": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "27": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        },
+        "28": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "29": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "30": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "31": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "32": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "33": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5294117647058824
+          }
+        },
+        "34": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.06666666666666667
+          }
+        },
+        "35": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "36": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3076923076923077
+          }
+        },
+        "37": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "38": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.47058823529411764
+          }
+        },
+        "39": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "40": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "empty_parsed_documents"
+          }
+        },
+        "41": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "42": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "43": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "44": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05263157894736842
+          }
+        },
+        "45": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "46": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4166666666666667
+          }
+        },
+        "47": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "48": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2857142857142857
+          }
+        },
+        "49": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.36363636363636365
+          }
+        },
+        "50": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4
+          }
+        },
+        "51": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.25
+          }
+        },
+        "52": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "53": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.23529411764705882
+          }
+        },
+        "54": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "55": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "56": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.125
+          }
+        },
+        "57": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "58": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "empty_parsed_documents"
+          }
+        },
+        "59": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "60": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05555555555555555
+          }
+        },
+        "61": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "62": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.46153846153846156
+          }
+        }
+      },
+      "metric_counts": {
+        "nugget_coverage": {
+          "completed_count": 54,
+          "failed_count": 9,
+          "pending_count": 0,
+          "mean_valid": 0.18773372517352563,
+          "mean_all_questions": null
+        }
+      },
+      "per_metric_valid_mean": {
+        "nugget_coverage": 0.18773372517352563
+      }
+    },
+    "planner_search_read": {
+      "n_parsed": 57,
+      "per_metric": {
+        "nugget_coverage": null
+      },
+      "per_question": {
+        "0": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "1": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "2": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "3": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "4": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2727272727272727
+          }
+        },
+        "5": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "6": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "7": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "8": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.5
+          }
+        },
+        "9": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.21428571428571427
+          }
+        },
+        "10": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "11": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4666666666666667
+          }
+        },
+        "12": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "13": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.10526315789473684
+          }
+        },
+        "14": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "15": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.18181818181818182
+          }
+        },
+        "16": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "17": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4666666666666667
+          }
+        },
+        "18": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1
+          }
+        },
+        "19": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.35
+          }
+        },
+        "20": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4166666666666667
+          }
+        },
+        "21": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "22": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "23": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "24": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "25": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "26": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "27": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        },
+        "28": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "29": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "30": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "31": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "32": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "33": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.47058823529411764
+          }
+        },
+        "34": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.13333333333333333
+          }
+        },
+        "35": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "36": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.23076923076923078
+          }
+        },
+        "37": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "38": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.47058823529411764
+          }
+        },
+        "39": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1111111111111111
+          }
+        },
+        "40": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07142857142857142
+          }
+        },
+        "41": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.08333333333333333
+          }
+        },
+        "42": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.07692307692307693
+          }
+        },
+        "43": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.15384615384615385
+          }
+        },
+        "44": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05263157894736842
+          }
+        },
+        "45": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.17647058823529413
+          }
+        },
+        "46": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.4166666666666667
+          }
+        },
+        "47": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "48": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.42857142857142855
+          }
+        },
+        "49": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.36363636363636365
+          }
+        },
+        "50": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.0
+          }
+        },
+        "51": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.3333333333333333
+          }
+        },
+        "52": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "53": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.29411764705882354
+          }
+        },
+        "54": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.16666666666666666
+          }
+        },
+        "55": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2222222222222222
+          }
+        },
+        "56": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.1875
+          }
+        },
+        "57": {
+          "nugget_coverage": {
+            "status": "failed",
+            "value": null,
+            "error_type": "missing_report"
+          }
+        },
+        "58": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.29411764705882354
+          }
+        },
+        "59": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.2
+          }
+        },
+        "60": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.05555555555555555
+          }
+        },
+        "61": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.26666666666666666
+          }
+        },
+        "62": {
+          "nugget_coverage": {
+            "status": "completed",
+            "value": 0.38461538461538464
+          }
+        }
+      },
+      "metric_counts": {
+        "nugget_coverage": {
+          "completed_count": 57,
+          "failed_count": 6,
+          "pending_count": 0,
+          "mean_valid": 0.2014852181566374,
+          "mean_all_questions": null
+        }
+      },
+      "per_metric_valid_mean": {
+        "nugget_coverage": 0.2014852181566374
+      }
+    }
+  },
+  "status": "completed_with_failures",
+  "protocol": {
+    "structured_judge_max_attempts": 3,
+    "initial_temperature": 0.0,
+    "retry_temperature": 0.2,
+    "retry_scope": "invalid items only, per trial",
+    "structured_output_instruction": "compact JSON, no blank lines or prose",
+    "slurm_structured_output_config": {
+      "backend": "xgrammar",
+      "disable_any_whitespace": true
+    },
+    "trial_execution": "sequential; two trials retained for citation relevance",
+    "judge_max_tokens": 1024,
+    "missing_or_failed_scores": null,
+    "aggregation": "all-question mean is null unless every question succeeded; mean_valid is partial",
+    "coverage_relevance_trial": 1,
+    "coverage_relevance_scale": 0.5
+  }
+}

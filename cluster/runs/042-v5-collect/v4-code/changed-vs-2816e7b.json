@@ -1,0 +1,86 @@
+[
+ {
+  "path": "PROJECT_DESCRIPTION.md",
+  "status": "deleted"
+ },
+ {
+  "path": "README.md",
+  "status": "deleted"
+ },
+ {
+  "path": "pyproject.toml",
+  "status": "deleted"
+ },
+ {
+  "path": "scripts/compare_dsbench_stages.py",
+  "status": "deleted"
+ },
+ {
+  "path": "scripts/merge_dsbench_score_repairs.py",
+  "status": "deleted"
+ },
+ {
+  "path": "scripts/qwen35_build_env.sh",
+  "status": "new",
+  "mtime": "2026-11-22 07:35",
+  "sha256": "f970e42ccbd6b1540b0804bb8bbcd7fcff652fd9dade2d8da67ea51f3663f256"
+ },
+ {
+  "path": "scripts/slurm/score_baseline_judge.sbatch",
+  "status": "modified",
+  "mtime": "2026-11-27 21:29",
+  "sha256": "35ede9a8482b9c010ac6f4977ffbdc4ebe29c99c31c2b39f50b44bfe630faac5"
+ },
+ {
+  "path": "scripts/watch_baseline_suite.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/conftest.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_arxiv_and_knobs.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_exports.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_free_tools.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_harness.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_job_scripts.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_official_scorers.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_policy_and_citations.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_researchqa_scoring.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_review_fixes.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_review_fixes_2.py",
+  "status": "deleted"
+ },
+ {
+  "path": "tests/test_single_agent_and_runner.py",
+  "status": "deleted"
+ }
+]

@@ -1,0 +1,5 @@
+{"job_id": "35210240", "name": "tools-base-dsbench_63-s0", "dependencies": [], "mode": "afterok"}
+{"job_id": "35210241", "name": "tools-base-dsbench_63-s1", "dependencies": [], "mode": "afterok"}
+{"job_id": "35210242", "name": "tools-judge-dsbench_63-llama", "dependencies": ["35210240", "35210241"], "mode": "afterany"}
+{"job_id": "35210243", "name": "tools-judge-dsbench_63-mistral", "dependencies": ["35210240", "35210241"], "mode": "afterany"}
+{"job_id": "35210244", "name": "tools-gate-dsbench_63", "dependencies": ["35210240", "35210241", "35210242", "35210243"], "mode": "afterany"}

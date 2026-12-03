@@ -1,0 +1,1124 @@
+--- 2816e7b/experiments/deepscholar_baseline/comparison.py
++++ project-checkout-code/experiments/deepscholar_baseline/comparison.py
+@@ -254,7 +254,7 @@
+     async def search(configs, topic, end_date=None):
+         if architecture == "simple":
+             return await simple_search(configs, topic, end_date, retrieval)
+-        if architecture in {"facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4"}:
++        if architecture in {"facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline"}:
+             from .facet_mot import facet_search
+             return await facet_search(configs, topic, end_date, retrieval, ledger, audit)
+         if architecture.startswith("planner_"):
+@@ -281,7 +281,7 @@
+ async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, configs,
+                        acquisition_only=False, postfilter_hop=False, facet_mot=False,
+                        facet_mot_outline=False, facet_mot_v2=False, facet_mot_v3=False,
+-                       facet_mot_v4=False, measure=None):
++                       facet_mot_v4=False, facet_mot_v4_no_outline=False, measure=None):
+     """Native stages; only search coordination differs across comparison arms.
+ 
+     Native filter/rank and synthesis must complete normally without unranked
+@@ -295,11 +295,11 @@
+         raise RuntimeError("No admitted evidence available for synthesis")
+     full_docs = docs.copy()
+     ledger.set_stage("filter_rank")
+-    if facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4:
++    if facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline:
+         from .facet_mot import (
+             HOP_SEEDS, V2_HOP_SEEDS, V3_COCITE_SEEDS, build_facet_outline, filter_expand_select,
+         )
+-        use_cocite = facet_mot_v3 or facet_mot_v4
++        use_cocite = facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline
+         hop_seeds = V3_COCITE_SEEDS if use_cocite else (V2_HOP_SEEDS if facet_mot_v2 else HOP_SEEDS)
+         docs = filter_expand_select(
+             module.filter, configs, docs.copy(), topic, retrieval, audit, measure,
+--- 2816e7b/experiments/deepscholar_baseline/integration.py
++++ project-checkout-code/experiments/deepscholar_baseline/integration.py
+@@ -83,7 +83,7 @@
+                 "tools_adaptive", "tools_keyword", "tools_fixed", "tools_gap",
+                   "planner_tools", "planner_keyword", "planner_fixed", "planner_search_hop", "planner_search_read",
+                   "planner_augmented_hop", "postfilter_hop", "facet_mot", "facet_mot_outline",
+-                  "facet_mot_v2", "facet_mot_v3", "facet_mot_v4"}:
++                  "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline"}:
+             raise ValueError("Unknown comparison architecture")
+         if not self.model or not self.api_base.startswith(("http://", "https://")):
+             raise ValueError("An explicit model and API endpoint are required")
+--- 2816e7b/experiments/deepscholar_baseline/retrieval.py
++++ project-checkout-code/experiments/deepscholar_baseline/retrieval.py
+@@ -29,6 +29,12 @@
+ ARXIV_MAX_BACKOFF = 60.0
+ 
+ 
++_OA_WORK_SELECT = (
++    "id,title,doi,publication_date,abstract_inverted_index,"
++    "primary_location,locations,cited_by_count,authorships"
++)
++
++
+ class _ArxivRetry(Exception):
+     def __init__(self, record, delay):
+         self.record, self.delay = record, delay
+@@ -37,8 +43,14 @@
+ class Retrieval:
+     def __init__(self, request, ledger, *, enable_web=False, tavily_key=None, client=None,
+                  arxiv_interval=None, clock=time.monotonic, sleep=time.sleep,
+-                 shared_state_dir=None):
++                 shared_state_dir=None, search_backend=None):
+         self.request, self.ledger, self.enable_web, self.tavily_key = request, ledger, enable_web, tavily_key
++        backend = (search_backend or os.environ.get("DS_SEARCH_BACKEND") or "arxiv").strip().lower()
++        if backend not in {"arxiv", "openalex"}:
++            raise GuardError("Unsupported search backend")
++        if request.benchmark == "deepscholar" and backend != "arxiv":
++            raise GuardError("DeepScholar-Bench requires arXiv-only search")
++        self.search_backend = backend
+         self.policy = ToolPolicy.build(
+             blocked_urls=[*request.blocked_urls, *ALWAYS_BLOCKED],
+             blocked_titles=request.blocked_titles,
+@@ -49,10 +61,12 @@
+             raise GuardError("DeepScholar-Bench requires arXiv-only search")
+         self.client = client or httpx.Client(timeout=30, follow_redirects=False, trust_env=False)
+         self.sources = {}
++        self.openalex_ids = {}
+         self.fulltext = {}
+         self.findings = []
+         self.audit = []
+         self.arxiv_interval = (3.0 if client is None else 0.0) if arxiv_interval is None else arxiv_interval
++        self.graph_interval = 3.0 if backend == "arxiv" else (0.0 if client is not None else 0.25)
+         self.clock, self.sleep = clock, sleep
+         self.last_arxiv_end = None
+         self.last_graph_end = None
+@@ -266,7 +280,17 @@
+             if corpus != "ARXIV" or K > 50:
+                 raise GuardError("Matched comparison requires arXiv and at most 50 results")
+             self.ledger.acquire_query()
+-        if corpus == "ARXIV":
++        if corpus == "ARXIV" and self.search_backend == "openalex":
++            flt = ["has_abstract:true"]
++            if self.request.cutoff:
++                flt.append(f"to_publication_date:{self.request.cutoff}")
++            payload = self._graph_get("works", {
++                "search": query, "filter": ",".join(flt),
++                "per_page": K, "select": _OA_WORK_SELECT,
++            })
++            results = payload.get("results", []) if isinstance(payload, dict) else []
++            rows = [r for r in (self._openalex_row(p) for p in results) if r is not None]
++        elif corpus == "ARXIV":
+             params = {"search_query": query, "start": 0, "max_results": K}
+             # Bound retrieval on the provider side too; the local admission check
+             # below remains authoritative and uses the request's strict cutoff.
+@@ -296,13 +320,18 @@
+             } for row in response.json().get("results", [])]
+         else:
+             raise GuardError("Corpus disabled or missing explicit search credentials")
+-        accepted = [
+-            row for row in rows[:K]
+-            if (corpus != "ARXIV" or urlsplit(row["url"]).hostname in {"arxiv.org", "www.arxiv.org"})
+-            and self._admit(row)
+-        ]
++        accepted = []
++        for row in rows[:K]:
++            oid = row.pop("_openalex_id", "")
++            if corpus == "ARXIV" and self.search_backend == "arxiv":
++                if urlsplit(row["url"]).hostname not in {"arxiv.org", "www.arxiv.org"}:
++                    continue
++            admitted = self._admit_row_with_oid(row, oid)
++            if admitted is not None:
++                accepted.append(admitted)
+         # Do not log rejected text, query contents, titles, or provider keys.
+-        self.audit.append({"operation": "search", "corpus": corpus,
++        provider = "openalex" if (corpus == "ARXIV" and self.search_backend == "openalex") else corpus
++        self.audit.append({"operation": "search", "corpus": corpus, "provider": provider,
+                            "returned": len(rows), "accepted": len(accepted)})
+         frame = pd.DataFrame(accepted, columns=COLUMNS)
+         if corpus == "ARXIV":
+@@ -314,6 +343,10 @@
+         if corpus == "ARXIV":
+             aid = arxiv_id(doc_id) or arxiv_id("https://arxiv.org/abs/" + doc_id)
+             matches = [row for row in self.sources.values() if arxiv_id(row["url"]) == aid and aid]
++            if not matches and self.search_backend == "openalex":
++                key = normalize_url(doc_id)
++                if key in self.sources:
++                    matches = [self.sources[key]]
+             if not matches:
+                 raise GuardError("Read requires an already admitted source")
+             self.ledger.retrieval("admitted_abstract_read")
+@@ -358,8 +391,8 @@
+                 self.audit.append({"operation": "graph_cache_hit", "provider": "openalex"})
+                 return self.graph_cache[cache_key]
+             for attempt in range(3):
+-                if self.last_graph_end is not None:
+-                    wait = 3.0 - (self.clock() - self.last_graph_end)
++                if self.last_graph_end is not None and self.graph_interval > 0:
++                    wait = self.graph_interval - (self.clock() - self.last_graph_end)
+                     if wait > 0:
+                         self.sleep(wait)
+                 try:
+@@ -405,6 +438,230 @@
+                 return aid
+         return None
+ 
++    @staticmethod
++    def _reconstruct_abstract(inv_index):
++        """Reconstruct a whitespace-joined abstract from OpenAlex inverted index."""
++        if not isinstance(inv_index, dict) or not inv_index:
++            return ""
++        positions = []
++        for word, locs in inv_index.items():
++            if not isinstance(word, str) or not isinstance(locs, list):
++                continue
++            for pos in locs:
++                if type(pos) is int and pos >= 0:
++                    positions.append((pos, word))
++        if not positions:
++            return ""
++        positions.sort(key=lambda item: item[0])
++        return " ".join(word for _, word in positions)
++
++    @classmethod
++    def _openalex_row(cls, paper):
++        """Convert an OpenAlex work payload into an adapter source row."""
++        if not isinstance(paper, dict):
++            return None
++        title = " ".join(str(paper.get("title") or "").split())
++        snippet = " ".join(cls._reconstruct_abstract(paper.get("abstract_inverted_index")).split())
++        primary = paper.get("primary_location") or {}
++        candidates = [
++            paper.get("doi"),
++            primary.get("landing_page_url") if isinstance(primary, dict) else None,
++            paper.get("id"),
++        ]
++        url = ""
++        for cand in candidates:
++            if isinstance(cand, str) and cand.strip().startswith(("http://", "https://")):
++                url = cand.strip()
++                break
++        if not url or not title or not snippet:
++            return None
++        authors = []
++        for auth in paper.get("authorships") or []:
++            if isinstance(auth, dict):
++                name = ((auth.get("author") or {}).get("display_name") or "").strip()
++                if name:
++                    authors.append(name)
++        return {
++            "url": url,
++            "title": title,
++            "snippet": snippet,
++            "date": str(paper.get("publication_date") or ""),
++            "authors": authors,
++            "_openalex_id": str(paper.get("id") or ""),
++        }
++
++    def _admit_row_with_oid(self, row, oid=""):
++        if not self._admit(row):
++            return None
++        key = normalize_url(row["url"])
++        if oid and re.fullmatch(r"https://openalex.org/W\d+", oid):
++            self.openalex_ids[key] = oid
++        return self.sources[key]
++
++    def _admit_openalex_rows(self, candidate_rows, *, select=None):
++        """Deduplicate, optionally run select callback, and admit OpenAlex neighbor rows."""
++        accepted, candidates = [], {}
++        existing_keys = set(self.sources) if select else set()
++        for raw_row in candidate_rows:
++            row = dict(raw_row)
++            oid = row.pop("_openalex_id", "")
++            key = normalize_url(row.get("url", ""))
++            if not key or not self._eligible(row):
++                continue
++            if select is not None:
++                if key not in existing_keys and key not in candidates:
++                    candidates[key] = (row, oid)
++            elif key not in {normalize_url(r["url"]) for r in accepted}:
++                admitted = self._admit_row_with_oid(row, oid)
++                if admitted is not None:
++                    accepted.append(admitted)
++        if select is not None and candidates:
++            pairs = list(candidates.values())
++            rows = [p[0] for p in pairs]
++            chosen = tuple(select(rows))
++            if len(set(chosen)) != len(chosen) or any(type(i) is not int or not 0 <= i < len(rows) for i in chosen):
++                raise GuardError("Invalid citation-hop candidate selection")
++            for i in chosen:
++                row, oid = pairs[i]
++                admitted = self._admit_row_with_oid(row, oid)
++                if admitted is not None:
++                    accepted.append(admitted)
++        return accepted, candidates
++
++    def _citation_hop_openalex(self, key, K, direction, *, select=None, sort_by_citations=False):
++        """OpenAlex-native citation hop for general-literature ResearchQA sources."""
++        oid = self.openalex_ids.get(key)
++        if hasattr(self.ledger, "acquire_query"):
++            self.ledger.acquire_query()
++        if not oid or not re.fullmatch(r"https://openalex.org/W\d+", oid):
++            self.audit.append({"operation": "citation_hop", "seed_url": key,
++                               "provider": "openalex", "direction": direction,
++                               "edges": [], "accepted": 0, "seed_missing": True,
++                               **({"eligible_new": 0} if select is not None else {})})
++            return pd.DataFrame([], columns=COLUMNS).rename(
++                columns={"url": "link", "snippet": "abstract", "date": "published"})
++        seed = self._graph_get("works/" + oid.rsplit("/", 1)[-1])
++        if seed is not None and not re.fullmatch(r"https://openalex.org/W\d+", str(seed.get("id", ""))):
++            raise GuardError("Invalid OpenAlex seed identifier")
++        directions = ("references", "citations") if direction == "both" else (direction,)
++        candidate_rows, edges, seen_oids = [], [], {oid}
++        missing = seed is None
++        cutoff_suffix = f",to_publication_date:{self.request.cutoff}" if self.request.cutoff else ""
++        for index, edge_direction in enumerate(directions):
++            if missing:
++                break
++            limit = K // len(directions) + (index < K % len(directions))
++            if not limit:
++                continue
++            if edge_direction == "references":
++                references = seed.get("referenced_works", [])
++                if not isinstance(references, list):
++                    raise GuardError("Invalid OpenAlex references")
++                ref_limit = max(limit, 50) if sort_by_citations else limit
++                references = [r for r in references if isinstance(r, str)
++                              and re.fullmatch(r"https://openalex.org/W\d+", r)][:ref_limit]
++                if not references:
++                    continue
++                work_filter = "openalex_id:" + "|".join(references) + ",has_abstract:true" + cutoff_suffix
++            else:
++                work_filter = "cites:" + seed["id"] + ",has_abstract:true" + cutoff_suffix
++            params = {"filter": work_filter, "per_page": limit, "select": _OA_WORK_SELECT}
++            if sort_by_citations:
++                params["sort"] = "cited_by_count:desc"
++            payload = self._graph_get("works", params)
++            if payload is None or not isinstance(payload.get("results"), list):
++                raise GuardError("Invalid citation graph response")
++            for paper in payload["results"][:limit]:
++                row = self._openalex_row(paper)
++                if not row:
++                    continue
++                n_oid = row.get("_openalex_id", "")
++                if n_oid in seen_oids or not self._safe_url(row["url"]) or self.policy.is_blocked(row["url"], row["title"]):
++                    continue
++                seen_oids.add(n_oid)
++                candidate_rows.append(row)
++                edges.append({"openalex_id": n_oid, "direction": edge_direction})
++        accepted, candidates = self._admit_openalex_rows(candidate_rows, select=select)
++        self.audit.append({"operation": "citation_hop", "seed_url": key,
++                           "provider": "openalex", "direction": direction,
++                           "edges": edges, "accepted": len(accepted), "seed_missing": missing,
++                           **({"eligible_new": len(candidates)} if select is not None else {})})
++        return pd.DataFrame(accepted, columns=COLUMNS).rename(
++            columns={"url": "link", "snippet": "abstract", "date": "published"})
++
++    def _cocitation_hop_openalex(self, seed_urls, K, *, select=None):
++        """OpenAlex-native specificity-ranked co-citation hop across multiple seeds."""
++        seed_oids = []
++        for seed_url in seed_urls:
++            key = normalize_url(seed_url)
++            if key not in self.sources or not self._safe_url(seed_url):
++                raise GuardError("Citation hop requires an already admitted source")
++            oid = self.openalex_ids.get(key)
++            if oid and re.fullmatch(r"https://openalex.org/W\d+", oid) and oid not in seed_oids:
++                seed_oids.append(oid)
++                if len(seed_oids) >= 10:
++                    break
++        if hasattr(self.ledger, "acquire_query"):
++            self.ledger.acquire_query()
++        if not seed_oids:
++            self.audit.append({"operation": "cocitation_hop", "provider": "openalex",
++                               "seed_count": 0, "candidates": 0, "returned": 0,
++                               **({"eligible_new": 0} if select is not None else {})})
++            return pd.DataFrame([], columns=COLUMNS).rename(
++                columns={"url": "link", "snippet": "abstract", "date": "published"})
++        seed_payload = self._graph_get("works", {
++            "filter": "openalex_id:" + "|".join(seed_oids),
++            "per_page": len(seed_oids),
++            "select": "id,referenced_works",
++        })
++        if seed_payload is None or not isinstance(seed_payload.get("results"), list):
++            raise GuardError("Invalid citation graph response")
++        co_counts = {}
++        for work in seed_payload["results"]:
++            if not isinstance(work, dict):
++                continue
++            refs = work.get("referenced_works") or []
++            if not isinstance(refs, list):
++                raise GuardError("Invalid OpenAlex references")
++            for ref in {r for r in refs if isinstance(r, str) and re.fullmatch(r"https://openalex.org/W\d+", r)}:
++                co_counts[ref] = co_counts.get(ref, 0) + 1
++        seed_oid_set = set(seed_oids)
++        top_refs = [r for r, _ in sorted(co_counts.items(), key=lambda kv: (-kv[1], kv[0]))
++                    if r not in seed_oid_set][:50]
++        existing_keys = set(self.sources) if select else set()
++        scored_rows = []
++        if top_refs:
++            cutoff_suffix = f",to_publication_date:{self.request.cutoff}" if self.request.cutoff else ""
++            meta_payload = self._graph_get("works", {
++                "filter": "openalex_id:" + "|".join(top_refs) + ",has_abstract:true" + cutoff_suffix,
++                "per_page": len(top_refs),
++                "select": _OA_WORK_SELECT,
++            })
++            if meta_payload is None or not isinstance(meta_payload.get("results"), list):
++                raise GuardError("Invalid citation graph response")
++            for paper in meta_payload["results"]:
++                row = self._openalex_row(paper)
++                if not row:
++                    continue
++                n_oid = row.get("_openalex_id", "")
++                n_key = normalize_url(row["url"])
++                if (n_oid in seed_oid_set or (select is not None and n_key in existing_keys)
++                        or not self._safe_url(row["url"]) or self.policy.is_blocked(row["url"], row["title"])):
++                    continue
++                local = co_counts.get(n_oid, 1)
++                cites = max(0, int(paper.get("cited_by_count") or 0))
++                specificity = local / ((cites + 10) ** 0.3)
++                scored_rows.append(((specificity, local, cites, n_oid), row))
++        scored_rows.sort(key=lambda item: (-item[0][0], -item[0][1], -item[0][2], item[0][3]))
++        top_rows = [row for _, row in scored_rows[:K]]
++        accepted, candidates = self._admit_openalex_rows(top_rows, select=select)
++        self.audit.append({"operation": "cocitation_hop", "provider": "openalex",
++                           "seed_count": len(seed_oids), "candidates": len(scored_rows),
++                           "returned": len(accepted),
++                           **({"eligible_new": len(candidates)} if select is not None else {})})
++        return pd.DataFrame(accepted, columns=COLUMNS).rename(
++            columns={"url": "link", "snippet": "abstract", "date": "published"})
++
+     def citation_hop(self, seed_url, K=30, direction="both", *, select=None, sort_by_citations=False):
+         """Traverse graph edges, then hydrate arXiv neighbors under the source policy."""
+         key = normalize_url(seed_url)
+@@ -413,6 +670,9 @@
+         if type(K) is not int or not 1 <= K <= 30 or direction not in {
+                 "both", "references", "citations"}:
+             raise GuardError("Invalid citation-hop bounds")
++        if self.search_backend == "openalex":
++            return self._citation_hop_openalex(
++                key, K, direction, select=select, sort_by_citations=sort_by_citations)
+         aid = arxiv_id(self.sources[key]["url"])
+         if not aid:
+             raise GuardError("Citation hop requires an arXiv seed")
+@@ -512,6 +772,8 @@
+         """Find sub-field seminal arXiv references co-cited by multiple admitted seeds."""
+         if not seed_urls or type(K) is not int or not 1 <= K <= 30:
+             raise GuardError("Invalid co-citation hop bounds")
++        if self.search_backend == "openalex":
++            return self._cocitation_hop_openalex(seed_urls, K, select=select)
+         seed_aids = []
+         for seed_url in seed_urls:
+             key = normalize_url(seed_url)
+--- 2816e7b/experiments/deepscholar_baseline/runtime.py
++++ project-checkout-code/experiments/deepscholar_baseline/runtime.py
+@@ -6,6 +6,7 @@
+ import json
+ import os
+ from pathlib import Path
++import re
+ import sys
+ import secrets as secret_tokens
+ import time
+@@ -17,6 +18,13 @@
+ from .overlay import materialize
+ from .retrieval import Retrieval
+ from mot.policy import normalize_url
++
++_EXPANDED_CITATION_RE = re.compile(r"\\?\[\[[^\]]+\]\([^)]+\)\\?\]")
++
++
++def _narrative_for_length_check(narrative: str) -> str:
++    """Normalize postprocessed citation links back to '[0]' before checking max_report_tokens."""
++    return _EXPANDED_CITATION_RE.sub("[0]", narrative)
+ 
+ 
+ def load_runtime(upstream: Path, cache: Path):
+@@ -103,10 +111,11 @@
+     facet_mot_v2 = settings.architecture == "facet_mot_v2"
+     facet_mot_v3 = settings.architecture == "facet_mot_v3"
+     facet_mot_v4 = settings.architecture == "facet_mot_v4"
++    facet_mot_v4_no_outline = settings.architecture == "facet_mot_v4_no_outline"
+     acquisition_limit = (
+         7 if facet_mot_v2 else (
+             6 if (facet_mot or facet_mot_outline) else (
+-                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 else 4
++                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline else 4
+             )
+         )
+     )
+@@ -179,6 +188,7 @@
+                             postfilter_hop=postfilter_hop, facet_mot=facet_mot,
+                             facet_mot_outline=facet_mot_outline, facet_mot_v2=facet_mot_v2,
+                             facet_mot_v3=facet_mot_v3, facet_mot_v4=facet_mot_v4,
++                            facet_mot_v4_no_outline=facet_mot_v4_no_outline,
+                             measure=lambda stage: measure_stage(ledger, filter_substages, stage), **kwargs)
+                     else:
+                         report, docs, stats = await module.deepscholar_base(**kwargs)
+@@ -189,7 +199,7 @@
+                     if any(normalize_url(str(url)) not in retrieval.sources for url in docs["url"]):
+                         raise GuardError("Upstream returned an unadmitted source")
+                 narrative = stats.get("intro_section", "")
+-                if settings.max_report_tokens is not None and len(tokenizer.encode(narrative).ids) > settings.max_report_tokens:
++                if settings.max_report_tokens is not None and len(tokenizer.encode(_narrative_for_length_check(narrative)).ids) > settings.max_report_tokens:
+                     raise GuardError("Native narrative exceeds the declared output-length limit")
+                 return report, docs, stats
+             outcome = await run_one(request, configs, pipeline, output, secrets=secrets, on_created=created,
+@@ -210,7 +220,7 @@
+             _write_json(output / "environment.json", environment, secrets)
+             _write_json(output / "profile-metrics.json", {
+                 "pipeline_elapsed_seconds": pipeline_seconds, "stages": stage_metrics,
+-                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4) else {}),
++                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline) else {}),
+                 "mode": "matched" if matched else ("observation" if profile else "guarded"),
+                 "architecture": settings.architecture,
+                 "comparison_audit": comparison_audit,
+--- 2816e7b/experiments/deepscholar_baseline/tests/test_facet_mot.py
++++ project-checkout-code/experiments/deepscholar_baseline/tests/test_facet_mot.py
+@@ -514,3 +514,19 @@
+     )
+     assert s_v4.architecture == "facet_mot_v4"
+     assert released_arm({"architecture": "facet_mot_v4"}) == "facet_mot_v4"
++
++    s_v4_no = Settings(
++        model="openai/Qwen/Qwen3.5-122B-A10B",
++        api_base="http://127.0.0.1:8000/v1",
++        search_mode="recursive",
++        max_tokens_per_call=4096,
++        max_context_tokens=40960,
++        enable_web_search=False,
++        search_steps=2,
++        queries_per_step=2,
++        results_per_query=50,
++        final_sources=30,
++        architecture="facet_mot_v4_no_outline",
++    )
++    assert s_v4_no.architecture == "facet_mot_v4_no_outline"
++    assert released_arm({"architecture": "facet_mot_v4_no_outline"}) == "facet_mot_v4_no_outline"
+--- 2816e7b/experiments/deepscholar_baseline/tests/test_openalex_search.py
++++ project-checkout-code/experiments/deepscholar_baseline/tests/test_openalex_search.py
+@@ -0,0 +1,188 @@
++import json
++import httpx
++import pytest
++
++from experiments.deepscholar_baseline.budget import GuardError, MatchedLedger, MatchedLimits
++from experiments.deepscholar_baseline.integration import Request
++from experiments.deepscholar_baseline.retrieval import Retrieval
++from scripts.prepare_qwen35_benchmarks import build_rqa_test_100
++
++
++def _inv_index(text: str) -> dict[str, list[int]]:
++    idx = {}
++    for pos, word in enumerate(text.split()):
++        idx.setdefault(word, []).append(pos)
++    return idx
++
++
++def _work(wid: str, title: str, abstract: str, *, doi=None, landing=None, date="2023-05-01", cites=10, refs=()):
++    return {
++        "id": f"https://openalex.org/{wid}",
++        "title": title,
++        "doi": doi,
++        "publication_date": date,
++        "abstract_inverted_index": _inv_index(abstract),
++        "primary_location": {"landing_page_url": landing} if landing else {},
++        "locations": [{"landing_page_url": landing}] if landing else [],
++        "cited_by_count": cites,
++        "referenced_works": list(refs),
++        "authorships": [{"author": {"display_name": "Ada Lovelace"}}],
++    }
++
++
++def _rqa_adapter(transport):
++    ledger = MatchedLedger(MatchedLimits(), acquisition_limit=5)
++    req = Request("q000", "researchqa", "Clinical effect of vitamin D on asthma", original_id="orig-0")
++    retrieval = Retrieval(
++        req,
++        ledger,
++        client=httpx.Client(transport=httpx.MockTransport(transport)),
++        search_backend="openalex",
++    )
++    return retrieval, ledger
++
++
++def test_deepscholar_rejects_openalex_search_backend():
++    ledger = MatchedLedger(MatchedLimits())
++    req = Request("fixture", "deepscholar", "OPAQUE", "2024-01-01", 0, blocked_urls=("https://arxiv.org/abs/2001.00001",))
++    with pytest.raises(GuardError, match="arXiv-only"):
++        Retrieval(req, ledger, search_backend="openalex")
++
++
++def test_openalex_search_reconstructs_abstracts_and_tracks_ids():
++    seen_params = []
++
++    def transport(request):
++        assert request.url.host == "api.openalex.org"
++        seen_params.append(dict(request.url.params))
++        return httpx.Response(200, json={"results": [
++            _work(
++                "W101",
++                "Randomized trial of vitamin D in asthma",
++                "Vitamin D supplementation reduced asthma exacerbations.",
++                doi="https://doi.org/10.1000/asthma.1",
++            ),
++            _work(
++                "W102",
++                "Observational lung cohort",
++                "Lung function improved across adults.",
++                landing="https://pubmed.ncbi.nlm.nih.gov/12345/",
++            ),
++            # Missing abstract -> filtered out before admission
++            {
++                "id": "https://openalex.org/W103",
++                "title": "Empty abstract work",
++                "doi": "https://doi.org/10.1000/empty",
++                "abstract_inverted_index": None,
++            },
++        ]})
++
++    retrieval, ledger = _rqa_adapter(transport)
++    frame = retrieval.search("ARXIV", "vitamin D asthma trial", K=10)
++    assert seen_params[0]["filter"] == "has_abstract:true"
++    assert list(frame.columns) == ["title", "link", "abstract", "date"] or list(frame.columns) == ["title", "link", "abstract", "published"]
++    assert frame["link"].tolist() == [
++        "https://doi.org/10.1000/asthma.1",
++        "https://pubmed.ncbi.nlm.nih.gov/12345/",
++    ]
++    assert frame["abstract"].tolist()[0] == "Vitamin D supplementation reduced asthma exacerbations."
++    assert retrieval.openalex_ids["doi.org/10.1000/asthma.1"] == "https://openalex.org/W101"
++    assert retrieval.openalex_ids["pubmed.ncbi.nlm.nih.gov/12345"] == "https://openalex.org/W102"
++    assert ledger.acquisition_queries == 1
++    assert retrieval.audit[-1]["provider"] == "openalex"
++    # extract() resolves non-arXiv URLs cleanly when OpenAlex backend is enabled
++    extracted = retrieval.extract("ARXIV", "https://doi.org/10.1000/asthma.1")
++    assert "Vitamin D supplementation" in extracted["full_text"].iloc[0]
++
++
++def test_openalex_citation_and_cocitation_hops_work_for_non_arxiv_seeds():
++    def transport(request):
++        assert request.url.host == "api.openalex.org"
++        if request.url.path == "/works/W101":
++            return httpx.Response(200, json=_work(
++                "W101", "Seed A", "Seed A abstract",
++                doi="https://doi.org/10.1000/seed.a",
++                refs=["https://openalex.org/W201"],
++            ))
++        flt = request.url.params.get("filter", "")
++        if flt.startswith("openalex_id:https://openalex.org/W101|https://openalex.org/W102"):
++            return httpx.Response(200, json={"results": [
++                {"id": "https://openalex.org/W101", "referenced_works": ["https://openalex.org/W301", "https://openalex.org/W302"]},
++                {"id": "https://openalex.org/W102", "referenced_works": ["https://openalex.org/W301", "https://openalex.org/W302"]},
++            ]})
++        if flt.startswith("openalex_id:https://openalex.org/W301"):
++            return httpx.Response(200, json={"results": [
++                _work("W302", "Generic Stat Primer", "General statistical primer.", doi="https://doi.org/10.1000/gen", cites=200000),
++                _work("W301", "Specific Asthma Mechanism", "Specific bronchial mechanism study.", doi="https://doi.org/10.1000/spec", cites=120),
++            ]})
++        if "openalex_id:https://openalex.org/W201" in flt:
++            return httpx.Response(200, json={"results": [
++                _work("W201", "Ref Paper", "Foundational trial design.", doi="https://doi.org/10.1000/ref.201"),
++            ]})
++        if flt.startswith("cites:https://openalex.org/W101"):
++            return httpx.Response(200, json={"results": [
++                _work("W202", "Citing Paper", "Follow-up meta analysis.", doi="https://doi.org/10.1000/cite.202"),
++            ]})
++        raise AssertionError(f"Unexpected OpenAlex request: {request.url}")
++
++    retrieval, ledger = _rqa_adapter(transport)
++    for wid, url, title in [
++        ("W101", "https://doi.org/10.1000/seed.a", "Seed A"),
++        ("W102", "https://doi.org/10.1000/seed.b", "Seed B"),
++    ]:
++        retrieval._admit({"url": url, "title": title, "snippet": f"{title} abstract", "date": "2022-01-01"})
++        retrieval.openalex_ids[url.replace("https://", "")] = f"https://openalex.org/{wid}"
++
++    hop_df = retrieval.citation_hop("https://doi.org/10.1000/seed.a", K=10, select=lambda rows: range(len(rows)))
++    assert hop_df["link"].tolist() == [
++        "https://doi.org/10.1000/ref.201",
++        "https://doi.org/10.1000/cite.202",
++    ]
++
++    cocite_df = retrieval.cocitation_hop(
++        ["https://doi.org/10.1000/seed.a", "https://doi.org/10.1000/seed.b"],
++        K=10,
++        select=lambda rows: range(len(rows)),
++    )
++    # Specificity penalty puts W301 ahead of ultra-high-citation W302
++    assert cocite_df["link"].tolist() == [
++        "https://doi.org/10.1000/spec",
++        "https://doi.org/10.1000/gen",
++    ]
++    assert ledger.acquisition_queries == 2
++
++
++def test_build_rqa_test_100_stratified(tmp_path):
++    domains = (
++        [("Health", 200), ("Physical", 150), ("CS", 150), ("Humanities", 100), ("Social", 100), ("Econ", 76)]
++    )
++    rows, ids = [], []
++    idx = 0
++    for dom, count in domains:
++        for _ in range(count):
++            qid = f"id-{idx:04d}"
++            rows.append({"id": qid, "general_domain": dom, "query": f"Question {idx} about {dom}?"})
++            ids.append(qid)
++            idx += 1
++    test_path = tmp_path / "test.json"
++    ids_path = tmp_path / "subset.json"
++    test_path.write_text(json.dumps(rows))
++    ids_path.write_text(json.dumps(ids))
++
++    manifest = build_rqa_test_100(test_path, ids_path)
++    assert len(manifest) == 100
++    assert [m["case_id"] for m in manifest] == [f"q{i:03d}" for i in range(100)]
++    manifest2 = build_rqa_test_100(test_path, ids_path)
++    assert manifest == manifest2
++
++
++def test_narrative_for_length_check_normalizes_expanded_citation_links():
++    from experiments.deepscholar_baseline.runtime import _narrative_for_length_check
++
++    expanded = (
++        r"Keratoplasty improves vision \[[Author' 2024-01-01](https://doi.org/10.1097/ICO.0000000000002845)\] "
++        r"and lowers rejection \[[Smith 2023-05-12](https://openalex.org/W1234567890)\]."
++    )
++    assert _narrative_for_length_check(expanded) == "Keratoplasty improves vision [0] and lowers rejection [0]."
++    prose = "Normal prose with [brackets] and a plain word remains unchanged."
++    assert _narrative_for_length_check(prose) == prose
+--- 2816e7b/experiments/deepscholar_quality/dsbench.py
++++ project-checkout-code/experiments/deepscholar_quality/dsbench.py
+@@ -365,13 +365,11 @@
+ 
+     import nuggetizer.models.nuggetizer as nug_mod
+     orig_assign = nug_mod.Nuggetizer.assign
+-    nugget_errors = []
+ 
+     def bounded_assign(self, query, context, nuggets):
+         # Replace 500-retry loop with 3-retry loop by temporarily wrapping assigner_llm.run
+         calls = {}
+         base_run = self.assigner_llm.run
+-        original_model = self.assigner_llm.model
+ 
+         def limited_run(prompt, temperature=0.0):
+             key = json.dumps(prompt, sort_keys=True)
+@@ -381,19 +379,13 @@
+             return base_run(prompt, temperature=temperature)
+ 
+         self.assigner_llm.run = limited_run
+-        # Nuggetizer uses the OpenAI client directly, not LiteLLM's provider alias.
+-        self.assigner_llm.model = args.model_name
+         try:
+             result = orig_assign(self, query, context, nuggets)
+             if len(result) != len(nuggets) or any(n.assignment == "failed" for n in result):
+                 raise EvaluationFailure("Incomplete nugget assignments")
+             return result
+-        except Exception as exc:
+-            nugget_errors.append(type(exc).__name__)
+-            raise
+         finally:
+             self.assigner_llm.run = base_run
+-            self.assigner_llm.model = original_model
+ 
+     nug_mod.Nuggetizer.assign = bounded_assign
+ 
+@@ -416,18 +408,13 @@
+     dataset = pd.read_csv(args.dataset_dir / "papers_with_related_works.csv")
+     fixed_nuggets = ensure_fixed_nuggets(args.dataset_dir, args.output_root / "fixed_nuggets")
+     important_path = str(args.dataset_dir / "important_citations.csv")
+-    selected_rows = getattr(args, "rows", None)
+-    if selected_rows is not None and (len(set(selected_rows)) != len(selected_rows)
+-                                       or any(i < 0 or i >= len(dataset) for i in selected_rows)):
+-        raise ValueError("Scoring rows must be unique valid dataset indices")
+-    file_ids = [str(i) for i in (selected_rows if selected_rows is not None else range(args.count))]
+-    metrics = getattr(args, "metrics", None) or EVAL_METRICS
++    file_ids = [str(i) for i in range(args.count)]
+ 
+     arms = tuple(args.arms) if getattr(args, "arms", None) else ARMS
+     summary = {
+         "model": args.model_name,
+-        "count": len(file_ids),
+-        "metrics": list(metrics),
++        "count": args.count,
++        "metrics": list(EVAL_METRICS),
+         "arms": {arm: {} for arm in arms},
+         "status": "running",
+         "protocol": {
+@@ -486,7 +473,7 @@
+         arm_scores = {"n_parsed": len(parsers), "per_metric": {}, "per_question": {},
+                       "metric_counts": {}, "per_metric_valid_mean": {}}
+         summary["arms"][arm] = arm_scores
+-        for metric_name in metrics:
++        for metric_name in EVAL_METRICS:
+             ef = EvaluationFunction(metric_name)
+             scale = 0.5 if metric_name == "coverage_relevance_rate" else 1.0
+             cells = []
+@@ -496,7 +483,6 @@
+                     cell = {"status": "failed", "value": None, "error_type": unavailable[fid]}
+                 else:
+                     def calculate():
+-                        nugget_errors.clear()
+                         failures = Path(os.environ["MOT_OA_SCORER_FAILURES"]) if os.environ.get("MOT_OA_SCORER_FAILURES") else None
+                         before = failures.stat().st_size if failures and failures.exists() else 0
+                         value = ef.calculate(
+@@ -507,14 +493,12 @@
+                         )
+                         if metric_name == "document_importance" and failures and failures.exists() and failures.stat().st_size > before:
+                             raise EvaluationFailure("Citation-count provider lookup failed")
+-                        if metric_name == "nugget_coverage" and nugget_errors:
+-                            raise EvaluationFailure("Nugget assignment failed")
+                         return value
+                     cell = evaluate_cell(
+                         calculate, metric_name, scale)
+                 cells.append(cell)
+                 arm_scores["per_question"].setdefault(fid, {})[metric_name] = cell
+-                totals = metric_totals(cells, len(file_ids))
++                totals = metric_totals(cells, args.count)
+                 arm_scores["metric_counts"][metric_name] = totals
+                 arm_scores["per_metric"][metric_name] = totals["mean_all_questions"]
+                 arm_scores["per_metric_valid_mean"][metric_name] = totals["mean_valid"]
+@@ -551,8 +535,6 @@
+     sc.add_argument("--backend", required=True)
+     sc.add_argument("--model-name", required=True)
+     sc.add_argument("--count", type=int, default=10)
+-    sc.add_argument("--rows", type=int, nargs="+", help="Score only these zero-based dataset rows")
+-    sc.add_argument("--metrics", nargs="+", choices=EVAL_METRICS, help="Score only these metrics")
+     sc.add_argument("--arms", nargs="+", default=None)
+ 
+     args = parser.parse_args()
+--- 2816e7b/experiments/deepscholar_quality/test_batch_baselines.py
++++ project-checkout-code/experiments/deepscholar_quality/test_batch_baselines.py
+@@ -98,7 +98,7 @@
+         return {"status": "failed", "error": "fixture"}
+     monkeypatch.setattr(runner, "run_guarded", fail)
+     assert runner.main() == 1
+-    assert len(calls) == 1 and not (suite / "STOP").exists()
++    assert len(calls) == 1 and (suite / "STOP").exists()
+ 
+ 
+ def test_shard_preserves_partial_directory(shard):
+@@ -136,12 +136,6 @@
+     (output / "per_question.jsonl").write_text(
+         '{"case_id":"q0","status":"generation_failed"}\n{"case_id":"q1","status":"judge_failed"}\n')
+     assert not accounted_scores(output, "researchqa", {"status":"completed_with_failures"}, rows)
+-    audit = run / "retrieval-audit.json"
+-    http = {"operation": "http", "provider": "arxiv", "status": 429, "will_retry": True}
+-    audit.write_text(json.dumps([http, {"operation": "search", "accepted": 4}]))
+-    assert expected_failure(run, outcome) is None
+-    audit.write_text(json.dumps([{**http, "recovered": True}, {"operation": "search", "accepted": 4}]))
+-    assert expected_failure(run, outcome) == "no_relevant_sources"
+     (run / "resources.json").write_text('{"fatal":"Provider unavailable"}')
+     assert expected_failure(run, outcome) is None
+ 
+@@ -185,71 +179,3 @@
+     assert len(seen) == 1
+     assert "extra_body" not in seen[0]
+ 
+-
+[EMAIL]("column", ["FIXTURE", "https://example.org/team/project", "fixture label", ""])
+-def test_native_filter_template_failure_is_task_local(tmp_path, column):
+-    from scripts.baseline_outcomes import expected_failure
+-
+-    outcome = {"status": "failed", "error": f"ValueError: Column {column} not found in DataFrame"}
+-    (tmp_path / "resources.json").write_text('{"fatal":null,"stage":"filter_rank"}')
+-    (tmp_path / "retrieval-audit.json").write_text('[{"operation":"search","accepted":2}]')
+-    request = tmp_path / "request.json"
+-    request.write_text(json.dumps({"prompt": f"Summarize {{{column}}}"}))
+-    assert expected_failure(tmp_path, outcome) == "native_filter_template_error"
+-    request.write_text(json.dumps({"prompt": f"Summarize {column}"}))
+-    assert expected_failure(tmp_path, outcome) is None
+-
+-
+-def test_unknown_finalized_pipeline_failure_is_task_local(tmp_path):
+-    from scripts.baseline_outcomes import expected_failure
+-    outcome = dict(status="failed", architecture="deepscholar", global_budget_enforced=True,
+-                   retrieval_policy_enforced=True, error="TypeError: unexpected fixture")
+-    audit = tmp_path / "retrieval-audit.json"
+-    audit.write_text("[]")
+-    resources = tmp_path / "resources.json"
+-    resources.write_text('{"fatal":null,"stage":"synthesis"}')
+-    assert expected_failure(tmp_path, outcome) == "pipeline_error"
+-    assert expected_failure(tmp_path, {**outcome, "error": "GuardError: integrity"}) is None
+-    resources.write_text('{"fatal":"Model dispatch failed","stage":"synthesis"}')
+-    assert expected_failure(tmp_path, outcome) is None
+-
+-
+-def test_provider_interruption_is_not_a_model_failure(tmp_path):
+-    from scripts.baseline_outcomes import expected_failure, provider_interruption
+-    outcome = {"status": "failed", "error": "GuardError: Provider unavailable: arxiv (429)"}
+-    (tmp_path / "resources.json").write_text('{"fatal":"Provider unavailable: arxiv (429)"}')
+-    (tmp_path / "retrieval-audit.json").write_text('[]')
+-    assert provider_interruption(tmp_path, outcome)
+-    assert expected_failure(tmp_path, outcome) is None
+-
+-
+-def test_handled_read_404_does_not_mask_filter_failure(tmp_path):
+-    from scripts.baseline_outcomes import expected_failure
+-    outcome = {"status": "failed", "error": "ValueError: Column  not found in DataFrame"}
+-    (tmp_path / "resources.json").write_text('{"fatal":null,"stage":"filter_rank"}')
+-    (tmp_path / "request.json").write_text('{"prompt":"Summarize {}"}')
+-    events = [{"operation": "search", "accepted": 50},
+-              {"operation": "http", "provider": "arxiv", "status": 404}]
+-    audit = tmp_path / "retrieval-audit.json"
+-    audit.write_text(json.dumps(events))
+-    assert expected_failure(tmp_path, outcome) is None
+-    audit.write_text(json.dumps(events + [{"operation": "read_fulltext", "format": "pdf_missing"}]))
+-    assert expected_failure(tmp_path, outcome) == "native_filter_template_error"
+-
+-
+-def test_shard_continues_after_provider_interruption(shard, monkeypatch):
+-    _, suite, _ = shard
+-    calls = []
+-
+-    async def generate(req, settings, limits, upstream, cache, run, **kwargs):
+-        calls.append(req.example_id)
+-        if len(calls) == 1:
+-            run.mkdir()
+-            (run / "resources.json").write_text('{"fatal":"Provider unavailable: arxiv (429)"}')
+-            return {"status": "failed", "error": "GuardError: Provider unavailable: arxiv (429)"}
+-        return {"status": "completed"}
+-
+-    monkeypatch.setattr(runner, "run_guarded", generate)
+-    assert runner.main() == 0
+-    assert calls == ["fixture-0", "fixture-1"]
+-    assert not (suite / "STOP").exists()
+--- 2816e7b/mot/scorer_shims/sitecustomize.py
++++ project-checkout-code/mot/scorer_shims/sitecustomize.py
+@@ -15,8 +15,6 @@
+ import os
+ import sqlite3
+ import threading
+-import time
+-from urllib.parse import urlencode
+ 
+ try:
+     import requests
+@@ -29,7 +27,6 @@
+     _lock = threading.Lock()
+     _db = sqlite3.connect(os.environ["MOT_OA_SCORER_CACHE"], check_same_thread=False, timeout=60)
+     _db.execute("CREATE TABLE IF NOT EXISTS responses (url TEXT PRIMARY KEY, body TEXT)")
+-    _db.execute("CREATE TABLE IF NOT EXISTS cooldown (id INTEGER PRIMARY KEY, until_epoch REAL)")
+     _db.commit()
+ 
+     class _Cached:
+@@ -53,26 +50,17 @@
+     def get(url, *args, **kwargs):
+         if not isinstance(url, str) or not url.startswith(_HOST):
+             return _get(url, *args, **kwargs)
+-        prefix = _HOST + "works?search="
+-        if url.startswith(prefix) and "&mailto=" in url:
+-            title, mail = url[len(prefix):].rsplit("&mailto=", 1)
+-            if any(c in title for c in "&\n#+%"):
+-                url = _HOST + "works?" + urlencode({"search": title, "mailto": mail})
+         with _lock:
+             row = _db.execute("SELECT body FROM responses WHERE url = ?", (url,)).fetchone()
+-            cooldown = _db.execute("SELECT until_epoch FROM cooldown WHERE id = 1").fetchone()
+         if row is not None:
+             return _Cached(row[0])
+-        if cooldown and cooldown[0] > time.time():
+-            _record_failure(url, "HTTP 429 (shared OpenAlex quota cooldown)")
+-            return _cooldown_response(url)
+         params = dict(kwargs.pop("params", None) or {})
+         if os.environ.get("OPENALEX_API_KEY"):
+             params["api_key"] = os.environ["OPENALEX_API_KEY"]
+         try:
+             response = _get(url, *args, params=params, **kwargs)
+         except Exception as e:
+-            _record_failure(url, type(e).__name__)
++            _record_failure(url, repr(e))
+             raise
+         if response.status_code == 200:
+             with _lock:
+@@ -80,22 +68,6 @@
+                 _db.commit()
+         else:
+             _record_failure(url, f"HTTP {response.status_code}")
+-            if response.status_code == 429:
+-                try:
+-                    delay = max(3.0, float(response.headers.get("Retry-After", 60)))
+-                except (TypeError, ValueError):
+-                    delay = 60.0
+-                with _lock:
+-                    _db.execute("INSERT INTO cooldown VALUES (1, ?) ON CONFLICT(id) DO UPDATE "
+-                                "SET until_epoch = max(until_epoch, excluded.until_epoch)",
+-                                (time.time() + delay,))
+-                    _db.commit()
+-        return response
+-
+-    def _cooldown_response(url):
+-        response = requests.Response()
+-        response.status_code = 429
+-        response.url = url
+         return response
+ 
+     requests.get = get
+--- 2816e7b/scripts/baseline_outcomes.py
++++ project-checkout-code/scripts/baseline_outcomes.py
+@@ -64,7 +64,7 @@
+     if (outcome.get("architecture") in {"deepscholar", "planner_tools", "planner_search_hop",
+                                         "planner_search_read", "planner_augmented_hop",
+                                         "postfilter_hop", "facet_mot", "facet_mot_outline",
+-                                        "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}
++                                        "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "simple"}
+             and outcome.get("global_budget_enforced") is True
+             and outcome.get("retrieval_policy_enforced") is True
+             and ledger.get("stage") in {"search", "filter_rank", "synthesis"}
+--- 2816e7b/scripts/baseline_release.py
++++ project-checkout-code/scripts/baseline_release.py
+@@ -12,7 +12,7 @@
+     arm = release.get("architecture", "deepscholar")
+     if arm not in {"deepscholar", "planner_tools", "planner_search_hop", "planner_search_read",
+                    "planner_augmented_hop", "postfilter_hop", "facet_mot", "facet_mot_outline",
+-                   "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}:
++                   "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "simple"}:
+         raise GuardError("Unexpected released benchmark arm")
+     return arm
+ 
+--- 2816e7b/scripts/prepare_qwen35_benchmarks.py
++++ project-checkout-code/scripts/prepare_qwen35_benchmarks.py
+@@ -100,10 +100,74 @@
+     return items
+ 
+ 
++def build_rqa_test_100(test_path: Path, subset_ids_path: Path, *, n: int = 100, seed: int = 42) -> list[dict]:
++    """Build a deterministic stratified sample of `n` questions from test_mini_776."""
++    from collections import defaultdict
++
++    rows = json.loads(test_path.read_text(encoding="utf-8"))
++    official_ids = set(json.loads(subset_ids_path.read_text(encoding="utf-8")))
++    filtered = sorted((r for r in rows if r["id"] in official_ids), key=lambda r: str(r["id"]))
++    by_domain: dict[str, list[dict]] = defaultdict(list)
++    for row in filtered:
++        by_domain[str(row.get("general_domain") or "unknown")].append(row)
++
++    total = len(filtered)
++    exact = {dom: (len(dom_rows) * n) / total for dom, dom_rows in by_domain.items()}
++    counts = {dom: int(val) for dom, val in exact.items()}
++    remainder = n - sum(counts.values())
++    for dom, _ in sorted(exact.items(), key=lambda kv: (-(kv[1] - int(kv[1])), kv[0]))[:remainder]:
++        counts[dom] += 1
++
++    rng = random.Random(seed)
++    sampled = []
++    for dom in sorted(by_domain):
++        sampled.extend(rng.sample(by_domain[dom], counts[dom]))
++    rng.shuffle(sampled)
++
++    items = []
++    for i, r in enumerate(sampled):
++        eid = hashlib.md5(r["query"].encode()).hexdigest()
++        items.append({
++            "case_id": f"q{i:03d}",
++            "request": {
++                "example_id": eid,
++                "benchmark": "researchqa",
++                "prompt": r["query"],
++                "original_id": r["id"],
++            },
++        })
++    return items
++
++
+ def main():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--root", type=Path, required=True)
++    parser.add_argument("--root", type=Path, required=False)
++    parser.add_argument("--rqa-test-100-only", action="store_true")
++    parser.add_argument("--datasets-dir", type=Path, default=SCRATCH_ROOT / "datasets")
+     args = parser.parse_args()
++    if args.rqa_test_100_only:
++        from collections import Counter
++
++        datasets_dir = args.datasets_dir
++        eval_dir = datasets_dir / "eval_only"
++        test_json = eval_dir / "test.json"
++        subset_json = eval_dir / "researchqa_official_subset_ids.json"
++        items = build_rqa_test_100(test_json, subset_json)
++        assert len(items) == 100
++        out_path = datasets_dir / "researchqa_test_100.json"
++        with out_path.open("x", encoding="utf-8") as stream:
++            stream.write(json.dumps(items, indent=2) + "\n")
++        by_id = {r["id"]: r for r in json.loads(test_json.read_text(encoding="utf-8"))}
++        domains = Counter(by_id[it["request"]["original_id"]].get("general_domain") for it in items)
++        print(json.dumps({
++            "path": str(out_path),
++            "count": len(items),
++            "sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),
++            "general_domain_counts": dict(domains),
++        }, indent=2))
++        return
++    if args.root is None:
++        parser.error("--root is required unless --rqa-test-100-only is set")
+     datasets_dir = SCRATCH_ROOT / "datasets"
+     eval_dir = datasets_dir / "eval_only"
+     datasets_dir.mkdir(parents=True, exist_ok=True)
+--- 2816e7b/scripts/queue_baselines.py
++++ project-checkout-code/scripts/queue_baselines.py
+@@ -24,7 +24,7 @@
+     arm = released_arm(release)
+     config_arm = "planner_tools" if arm in {"planner_search_hop", "planner_search_read",
+                                           "planner_augmented_hop"} else arm
+-    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}:
++    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "simple"}:
+         config_arm = "deepscholar"
+     job_prefix = "" if arm == "deepscholar" else "tools-"
+     journal = suite_root / "submission.jsonl"
+@@ -67,6 +67,7 @@
+                        DS_OUTPUT_ROOT=str(out), DS_BENCHMARK=phase["benchmark"],
+                        DS_CONFIG=base["DS_ROOT"] + f"/configs/deepscholar_baseline/qwen35_{config_arm}.yaml",
+                        DS_ARM=arm,
++                       DS_SEARCH_BACKEND=phase.get("search_backend", "arxiv"),
+                        DS_COUNT=str(phase["count"]), DS_MAX_TOKENS="1000000")
+             if phase.get("rubric"):
+                 env["DS_RUBRIC_FILE"] = phase["rubric"]
+--- 2816e7b/scripts/qwen35_build_env.sh
++++ project-checkout-code/scripts/qwen35_build_env.sh
+@@ -0,0 +1,13 @@
++# Shared by CPU kernel prebuild and GPU inference; source after module initialization.
++module load CUDA/12.8.0
++export DS_VLLM_BIN=/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin
++export PATH="$DS_VLLM_BIN:$PATH"
++export CUDA_HOME="$(dirname "$(dirname "$(command -v nvcc)")")"
++export MAX_JOBS=4
++export FLASHINFER_CUDA_ARCH_LIST=9.0a
++export FLASHINFER_WORKSPACE_BASE=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/flashinfer-build
++export CUDA_CACHE_PATH=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/cuda-cache
++export TORCHINDUCTOR_CACHE_DIR=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/inductor-cache
++command -v nvcc ninja g++
++nvcc --version
++ninja --version
+--- 2816e7b/scripts/run_baseline_shard.py
++++ project-checkout-code/scripts/run_baseline_shard.py
+@@ -35,6 +35,8 @@
+     phases = [p for p in release["phases"] if p["manifest"] == str(args.manifest)]
+     if len(phases) != 1 or args.output_root != Path(release["output_root"]) / phases[0]["name"]:
+         raise RuntimeError("Manifest/output pair outside the released suite")
++    if os.environ.get("DS_SEARCH_BACKEND", "arxiv") != phases[0].get("search_backend", "arxiv"):
++        raise RuntimeError("Search backend outside the released suite")
+     arm = released_arm(release)
+     pilot = os.environ.get("DS_PILOT_POLICY")
+     if pilot is not None and (arm != "planner_augmented_hop"
+@@ -44,7 +46,7 @@
+         raise RuntimeError("Pilot phase cannot use the report runner")
+     forced = arm in {"planner_search_hop", "planner_search_read"} or bool(pilot)
+     config_arm = "planner_tools" if forced or arm == "planner_augmented_hop" else arm
+-    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}:
++    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "simple"}:
+         config_arm = "deepscholar"
+     if args.config.resolve() != (ROOT / f"configs/deepscholar_baseline/qwen35_{config_arm}.yaml").resolve():
+         raise RuntimeError("Configuration outside the released baseline")
+--- 2816e7b/scripts/slurm/qwen35_baseline_shard.sbatch
++++ project-checkout-code/scripts/slurm/qwen35_baseline_shard.sbatch
+@@ -22,7 +22,7 @@
+ export DS_AUTHORIZE_LIVE=yes
+ export DS_RETRIEVAL_STATE="$DS_SUITE_ROOT/arxiv-transport"
+ PY="$DS_ROOT/.venv/bin/python"
+-if [[ "${DS_ARM:-deepscholar}" == planner_tools || "${DS_ARM:-deepscholar}" == planner_search_hop || "${DS_ARM:-deepscholar}" == planner_augmented_hop || "${DS_ARM:-deepscholar}" == postfilter_hop || "${DS_ARM:-deepscholar}" == facet_mot || "${DS_ARM:-deepscholar}" == facet_mot_outline || "${DS_ARM:-deepscholar}" == facet_mot_v2 || "${DS_ARM:-deepscholar}" == facet_mot_v3 || "${DS_ARM:-deepscholar}" == facet_mot_v4 ]]; then
++if [[ "${DS_SEARCH_BACKEND:-arxiv}" == openalex || "${DS_ARM:-deepscholar}" == planner_tools || "${DS_ARM:-deepscholar}" == planner_search_hop || "${DS_ARM:-deepscholar}" == planner_augmented_hop || "${DS_ARM:-deepscholar}" == postfilter_hop || "${DS_ARM:-deepscholar}" == facet_mot || "${DS_ARM:-deepscholar}" == facet_mot_outline || "${DS_ARM:-deepscholar}" == facet_mot_v2 || "${DS_ARM:-deepscholar}" == facet_mot_v3 || "${DS_ARM:-deepscholar}" == facet_mot_v4 || "${DS_ARM:-deepscholar}" == facet_mot_v4_no_outline ]]; then
+   export OPENALEX_API_KEY="$("$PY" -c 'from dotenv import dotenv_values; print(dotenv_values("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/.env").get("OPENALEX_API_KEY") or "")')"
+   [[ -n "$OPENALEX_API_KEY" ]]
+ fi
+--- 2816e7b/scripts/slurm/qwen35_build_env.sh
++++ project-checkout-code/scripts/slurm/qwen35_build_env.sh
+@@ -12,7 +12,7 @@
+ export FLASHINFER_CUDA_ARCH_LIST=9.0a
+ export FLASHINFER_WORKSPACE_BASE=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/build
+ export CUDA_CACHE_PATH="$FLASHINFER_WORKSPACE_BASE/cuda-cache"
+-export TORCHINDUCTOR_CACHE_DIR="$FLASHINFER_WORKSPACE_BASE/inductor-cache"
++export TORCHINDUCTOR_CACHE_DIR="${SLURM_TMPDIR:-/tmp}/inductor-${SLURM_JOB_ID:-local}"
+ export PYTHONPATH="$DS_ROOT"
+ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1
+ export OPENAI_AGENTS_DISABLE_TRACING=1 LITELLM_LOCAL_MODEL_COST_MAP=True

@@ -1,0 +1,317 @@
+{
+ "suite": "qwen35-baselines-1m-v8-dsbench",
+ "output_root": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench",
+ "model_snapshot": {
+  "model": "Qwen/Qwen3.5-122B-A10B",
+  "revision": "dc4d348443bc740c68e2d77492492c11606384d5",
+  "snapshot": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/hf/hub/models--Qwen--Qwen3.5-122B-A10B/snapshots/dc4d348443bc740c68e2d77492492c11606384d5",
+  "weight_bytes": 250173250864,
+  "metadata_sha256": {
+   "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "config.json": "af07d0423658865afb52bd0d6fd3c2cc45d988425b76193467fd19129655cecd",
+   "generation_config.json": "303aba891d66ab63908a7b3cc9163bcb835fdf8b9f6301c73216f3f1eb3992dd",
+   "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+   "model.safetensors.index.json": "c77116075a29fc3472512618b981645c84752348c350e34a87ca87d7bf6d2ba7",
+   "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+   "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+   "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+   "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+   "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  }
+ },
+ "kernel_preflight": {
+  "status": "compiled",
+  "scope": "CPU cross-compilation only; GPU execution not yet tested",
+  "library": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/build/.cache/flashinfer/0.6.6/90a/cached_ops/gdn_prefill_sm90/gdn_prefill_sm90.so",
+  "library_sha256": "5a6d9af928f97fa55a7c0878dad404462cb12e1bbd6ad26a3bea5483e2645b88",
+  "cuda_arch": "9.0a"
+ },
+ "orchestration_sha256": {
+  "experiments/deepscholar_baseline/__init__.py": "040ef3353c303d827bbf1f95c1696ad8c035c02442cac63d168c35285caa2f16",
+  "experiments/deepscholar_baseline/budget.py": "e668550f78bee38f92b7090bbcef0e2a96f4f082af59c7afc617b4e89f1b97d8",
+  "experiments/deepscholar_baseline/cli.py": "995ffac5263881ff3e582e9d318e89368a3b804aff5ef7e88a10d97167ce79f1",
+  "experiments/deepscholar_baseline/comparison.py": "9f296f774e02e3c4fd78a60ff9636cb183a170b9c46e97ca3f81d493d016813d",
+  "experiments/deepscholar_baseline/environment.py": "d6627f131d7af281312eb16c640430c4f4d1fc0654dd97a9fbfc7e3be4a96b57",
+  "experiments/deepscholar_baseline/exports.py": "849376e4fe98be85027c5a869ab9862132f939c5bdea0ebce2fa7ae2ee16f341",
+  "experiments/deepscholar_baseline/gap_router.py": "2a7d6f89e329ee65af0aeb2bb4e078233e996d4edef96466dfb97b99f4e77d32",
+  "experiments/deepscholar_baseline/gateway.py": "3676fecd484d21c6269e925009c155b55bf7fde9246d90f6b5c1f165536689cd",
+  "experiments/deepscholar_baseline/integration.py": "83a7ac911e50eae63c0b4a0c06f432bac53dac4de18c9ad1704d635da17574e5",
+  "experiments/deepscholar_baseline/launch.py": "edee4c364a4abe61884bec4629dd9f8bb7ebc00889ed9e0f7f141b2d6560ad24",
+  "experiments/deepscholar_baseline/overlay.py": "8403ab230252b12b547473d5e88b230560151965bf083ada61e61a44d1b412e1",
+  "experiments/deepscholar_baseline/pdf_text.py": "b110c5657fe1b30ae569839f7f22535559aa3db67416214dd026d4b474358228",
+  "experiments/deepscholar_baseline/planner_tools.py": "735226109e7e754b6b357d813981ddcd8c6761df36137995d9854b9e612f147d",
+  "experiments/deepscholar_baseline/profiling.py": "a3f7818fc4c8175e9a39dd6915bbfdbf939d7e07da5de6505c3b0af82a2babec",
+  "experiments/deepscholar_baseline/provider_preflight.py": "95a7bd349e1358bfa55b917ac520d280880f284b48660d331b5f174f6bb83450",
+  "experiments/deepscholar_baseline/retrieval.py": "64e24545614fc920528ba0c4e5b40715f2f0079a7f97fefc2f65f8e41ea34044",
+  "experiments/deepscholar_baseline/runtime.py": "4639d2dccafc119bef70fe3ad6da6f2527ba11caeb7cb7dcbea1b412927bd523",
+  "experiments/deepscholar_baseline/shared_arxiv.py": "273ffa36cc0db66710d3d707c6eafb9061b9fcd112990b36ef4dd4f390560dba",
+  "experiments/deepscholar_baseline/tests/__init__.py": "84e9d563f207109a4c85c81c123262ecfef33fd6f8b0479e7c8de6ccc9229835",
+  "experiments/deepscholar_baseline/tests/conftest.py": "58f74b3a63e961d7cb4cfcab4cbf33d23f124656db327649949021edc60843ae",
+  "experiments/deepscholar_baseline/tests/test_citation_hop.py": "34ca41cb682e9a57978f84dcc5f4c58e5803c0f40a4d3f833b7950470de3f587",
+  "experiments/deepscholar_baseline/tests/test_comparison.py": "454f398218bd4a11d3582c3896b707481a372e0765210916861d277971dcd9c4",
+  "experiments/deepscholar_baseline/tests/test_end_to_end.py": "2b1696662fcb7572a1dd2ef9b4b018bd9af4fdb70ea3731fef219148e7f7d89b",
+  "experiments/deepscholar_baseline/tests/test_gap_router.py": "195cd1f8533ab1ccd81494e55bb64c8b627462acf12df8f2013d3cfb99991641",
+  "experiments/deepscholar_baseline/tests/test_gateway_concurrency.py": "74ded6683d9e8b8957b539080547ee5ff11cef8f5bfcf4014e9345044398715a",
+  "experiments/deepscholar_baseline/tests/test_guards.py": "f67b22484764b325d398b2e18337a543fc4bf6af80053361732f26e7eb31088f",
+  "experiments/deepscholar_baseline/tests/test_integration.py": "2a5f0c8958da63f85e201640fa0f7779d75ddb43ef2053d61948ca6899014e94",
+  "experiments/deepscholar_baseline/tests/test_pdf_read.py": "8e7be11e1ae2e5b8a5a158f84d9a36fb004ee84150933e3c445722f627637d8d",
+  "experiments/deepscholar_baseline/tests/test_planner_tools.py": "596ac8bbdeaa0ceef32ec80cbc4c9b4ec55c7c0bb701d2b5178f6e058731e0f0",
+  "experiments/deepscholar_baseline/tests/test_profiling.py": "2753eb993ef6b1229cb1d35ea6babde3ca562321e61ea70f23a181f5a9a60184",
+  "experiments/deepscholar_baseline/tests/test_provider_failures.py": "dc7658b94bd2bbcc123e3a6d438e54e77f87c9697d802d936f0175f0e2850c55",
+  "experiments/deepscholar_baseline/tests/test_release_exports.py": "fe946ef9be7e31aa6c80a823cb8d80d304b186d078ab9a81d02d6ee96467014e",
+  "experiments/deepscholar_baseline/tests/test_shared_arxiv.py": "8d14ed1606ab539940f3ef81bf10062f29f382c5611021077c0ce722707d617c",
+  "experiments/deepscholar_baseline/tests/test_tool_search.py": "b894434e4b2f3dfa17f8a9f4d01f582b5597999e3bac410a5a34071c2bf06630",
+  "experiments/deepscholar_baseline/tool_search.py": "e7f38dfff7df08b27425d396a48905dcb185e477e974cc9ca744cc17972c8253",
+  "experiments/deepscholar_baseline/requirements-linux.lock": "1316649aed8ec1a893e24a4d99b6a3a4106293ceea25df1f384b073c3924c38e",
+  "experiments/deepscholar_baseline/requirements-macos.lock": "bb6f3308b7871bc3bcebf9084c371dee70edcc53ca3ae4690799880f92da1db0",
+  "scripts/slurm/deepscholar_readiness.sbatch": "29fffb9c2301125180061d9db8ac7f56e22e40668551c3efdc63f126f1a7c861",
+  "scripts/slurm/deepscholar_offline_preflight.sbatch": "06ec7ed7ff5213252ad98639afdb5b89507362679b33f6ddc2377ec1b814b2e9",
+  "scripts/slurm/deepscholar_fix_preflight.sbatch": "0cde2579fff23293023fdf839dc2ab3370ef58f3338777b2c03a999523be0543",
+  "scripts/slurm/deepscholar_profile.sbatch": "ada197a16ae2466a823c1636b8bfe0534223ac879826fc130b6043d2ce4651e3",
+  "scripts/slurm/deepscholar_comparison.sbatch": "84d7403cb195d3492cc9dedb8606c25a68552c257af994f7d5d85db7b23f756f",
+  "mot/__init__.py": "33a19c11d14a520f7c4b85f4197da8462b40ba910560b63b8b782d023f9f70ff",
+  "mot/policy.py": "868337cd534ad75df12f6724ed9eb1c1292e5e254c54fab1790f4c65a55fd753",
+  "mot/citations.py": "d165bd2103a2200f0a4efa4f22468fd07769dbbce813440cf024d73d4fc6aca9",
+  "mot/env.py": "758821945ed64ab96f2437057a7c146623a1bee3b9401d79e0ca8b2a1ec72c6d",
+  "mot/benchmarks/__init__.py": "2c355cd86902177ffa78e836a5c9c0268d586cd0c1d0ff3e897982dd34d14672",
+  "mot/benchmarks/base.py": "60caea849b23aece76419ac3778108af679246033502e9e7526847f499b274ee",
+  "mot/benchmarks/drb2.py": "97716eaada22fd9aa00199907da70fee8298479cdb68ba661fe7cabb9e5723ff",
+  "scripts/prepare_qwen35_benchmarks.py": "2eb55529f91bad31b55ab9c9b7e0b77585294941ee113f3a19e7296489011b40",
+  "scripts/run_baseline_shard.py": "db99cb665059f59dde8c76a50318631bb9b98182ad9a1bb75264b2e58d46edde",
+  "scripts/baseline_release.py": "9f4fee13930a04d92cf886fc7e8243f35cbd3c0e8f8a4251c3bde65efeb5ca40",
+  "scripts/queue_baselines.py": "b9c1de368d775d5a86cfdc1fddb6ed86e1b9b4976364c54de4db759ac80f7358",
+  "scripts/baseline_gate.py": "c382cdd680d5bc7b9066682391dc269a767bc40c25a292f3b80e037f176d35d8",
+  "scripts/score_researchqa_batch.py": "16aecb56f50b6b91ad0d86790ac9d9a8ac3bcd39dd74e39ca88b7d50777f9e2f",
+  "scripts/slurm/qwen35_baseline_shard.sbatch": "855551b31281af5324d9d7f84a7cb0cd44b2908c90f76b396b95d1c0824ff0fb",
+  "scripts/slurm/score_baseline_judge.sbatch": "242a462ef2b41f2400802563196e48eadbd92131e0e454125cb4988073c48a60",
+  "scripts/slurm/baseline_gate.sbatch": "4fb537874fc9f5fb171f91d916c600e5078be1de68f72d58b52501de83182244",
+  "scripts/slurm/qwen35_build_env.sh": "3c3c2bdaf0e929c8d22f0475c95e41dfb5e0eec99f2d27801f1bad5c0c846bc0",
+  "scripts/run_qwen35_case.py": "82d13a274cec8a5ddf53864d80d407863b4032772ff0db219646a7b251b73f15",
+  "configs/deepscholar_baseline/qwen35_deepscholar.yaml": "003c19145701b7bfd527710b1afefc1af6f8431c1ae103edd8e2363332b3b537",
+  "experiments/deepscholar_quality/dsbench.py": "3b288009f617952c4641da4b61fe24be7e01b6e6f4c3d15f5cffd7daff8691e7",
+  "experiments/deepscholar_quality/judge_resilience.py": "cb3ce3d7667289a058fb7b5463e91ed2d7ef539a4348af00c706eb35312bfc8f",
+  "experiments/deepscholar_quality/phi4.py": "35ab8034d4f1a30fbfb05c3288da0809bd48e379919d956c59112409e5d7c578",
+  "mot/scorer_shims/sitecustomize.py": "5535a488f0cc773abc4140a9be35c63ee21f982fd3896f5597c19967d38d4c81",
+  "scripts/baseline_outcomes.py": "856e2bf2a371570d85ba0fbb54bdf1302c7ed1667709882e2d1411f47d1234a7"
+ },
+ "limits": {
+  "total_model_tokens": 1000000,
+  "synthesis_reserve_tokens": 25000,
+  "context_tokens": 40960,
+  "output_tokens": 4096
+ },
+ "architecture": "deepscholar",
+ "reasoning": "disabled",
+ "scope": "DeepScholar-Bench only; prior ResearchQA results preserved",
+ "dataset_revisions": {
+  "ResearchQA": "87cdd81df0c5ea96de293859233e8e64dac3d168",
+  "official_subset_ids": "d4e311c0f57fa7eb8da0b93bc9280680c73caa5c"
+ },
+ "phases": [
+  {
+   "name": "dsbench_63",
+   "benchmark": "dsbench",
+   "count": 63,
+   "manifest": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json",
+   "walltime": "08:00:00",
+   "generation_ranges": [
+    [
+     29,
+     46
+    ],
+    [
+     46,
+     63
+    ]
+   ]
+  }
+ ],
+ "failure_policy": "Continue after any finalized case-local pipeline failure with intact infrastructure and audit. Stop on unresolved provider/model failures, integrity errors, or incomplete state.",
+ "judges": [
+  "AtlaAI/Selene-1-Mini-Llama-3.1-8B",
+  "mistralai/Mistral-Small-24B-Instruct-2501"
+ ],
+ "judge_scope": "open-weight substitutions, not published-judge reproduction",
+ "max_concurrent_generation_instances": 2,
+ "gpus_per_instance": 4,
+ "parent_release_sha256": "3f7dc21e74265ebf907439b441b3860b56e76af5faf9b35f9eb122b0710e94dd",
+ "carry_over": [
+  {
+   "phase": "dsbench_63",
+   "case_id": "q00",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q00",
+   "outcome_sha256": "5774d4b5a2ec645d057ceb149d76469a9f21dad6e71aada9c000bcec851a8730"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q01",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q01",
+   "outcome_sha256": "d7b608d3f6de533488af0eb81b3056e56045e14eeb95fa869da52c64647db183"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q02",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q02",
+   "outcome_sha256": "502dc0590c626cda39fd7f4ba37adb4c5cc8563b0ac50436b86ff429a02c63ec"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q03",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q03",
+   "outcome_sha256": "dbe613a39acc5e31269a4dd2593838b22f5c38650d608637a5ab98cb10b522bf"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q04",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q04",
+   "outcome_sha256": "c614c26ff4c951484095bcfd2f24d5836bcafc4555c16e77d645acb71b3d1546"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q05",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q05",
+   "outcome_sha256": "04425fd943873504d86e4c8ab18ca3a9b6e12d31e43a21ddd856c30182580187"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q06",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q06",
+   "outcome_sha256": "3eec80c6010e0cf3bd4a99dbaad1286f8f4ecab14a5caa080baaf1becd1fcacc"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q07",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q07",
+   "outcome_sha256": "569ca95a161ee961a2a206c08aba6c69caf2367b4eda3bc33d9a6fb42a048056"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q08",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q08",
+   "outcome_sha256": "d374cbe6368f00582223c8acc45b104449e8ffeef9240af5dde40afc49978246"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q09",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q09",
+   "outcome_sha256": "a90b6122e813f50a3f9abf5d411a12fb69f29f61dfa52f415ff8d3d63db94b4e"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q10",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q10",
+   "outcome_sha256": "fcbe4f2750daa7ab1e3a36f596e20cf55a2987a26461025ffa7b4f9cd4dbb325"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q11",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q11",
+   "outcome_sha256": "78ff1a300e8f81e08a854eed5808179d10ecc47f0b8971511ec73545dab4cc4d"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q12",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q12",
+   "outcome_sha256": "285b663e6fcb1f99d210cb9285e0dcf138c0b4ee9bc9091fbd93a2b0abd1a07b"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q13",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q13",
+   "outcome_sha256": "b39c6a8a2b1fdc1cc3d50dc34839ac48b4c1be2b7ee9eff9cfe7e01be53949f3"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q14",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q14",
+   "outcome_sha256": "f615826f2572a84de7b80400afd0933f18002c9b823bb43176f5a17092e97b1d"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q15",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q15",
+   "outcome_sha256": "3c78e74e6a87d7f171e562d5a1d877625582b80cd6d52d5ad7090325d0b090b6"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q16",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q16",
+   "outcome_sha256": "827b4e1265a21baf727da1f86ac3974402b206408204079c9c42c42aa25fa789"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q17",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q17",
+   "outcome_sha256": "02d74ae75e701bad4e442e85efb9e331ff12718c1bd15b8861e648ea66dbf95f"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q18",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q18",
+   "outcome_sha256": "7f50ca87cf20eb7b42fc2427ae7a48e0c008323ccc2f5f1bc7c7da55d7b14769"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q19",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q19",
+   "outcome_sha256": "9723f839c018efa5fe853d97296099ce675521de99f1a3c54c3e6e02170daf1f"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q20",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q20",
+   "outcome_sha256": "14d04a3d5fe77e51628d0a1ad8c63567f92229b6073fd7d97250dfc549b48942"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q21",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q21",
+   "outcome_sha256": "3e7dd9abfa948022b34d084d9bf024e0d21d4aa72e2ec9748d7d35a49d2fac8b"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q22",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q22",
+   "outcome_sha256": "a13d604cfdfcfb8b00f528b41cf954d296d85177f0b23306a14deb906ff957d1"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q23",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q23",
+   "outcome_sha256": "13e8646857b3a2f7b272608e07dee71180edfb13129ef0ad6da05b0e1ae74b77"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q24",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q24",
+   "outcome_sha256": "6076583a8428028c4a459753d658ec00c6d41337831db5d4aeea7147c662d9d6"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q25",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q25",
+   "outcome_sha256": "111c8034c04673d5bd43e08fb23b44d0bfb047dcd0cb52bb15043c7000063c28"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q26",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q26",
+   "outcome_sha256": "2069bbe94dd3098dd0a7c385440ed459521d45c4091bdf02fe4ae9cf78947be0"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q27",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q27",
+   "outcome_sha256": "6e06c11945dc230e89d94b7ffdef31b03aebb125c255bf778bd6beaaae824211"
+  },
+  {
+   "phase": "dsbench_63",
+   "case_id": "q28",
+   "source": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/dsbench_63/runs/deepscholar/q28",
+   "outcome_sha256": "8163d88402e079de3d14945fcdc91a16db711af738f7113ec86960676f170f8d"
+  }
+ ],
+ "transport_policy": "Shared arXiv cache and cooldown; up to two same-request retries for 429/500/502/503/504, respecting Retry-After. Stop on exhaustion.",
+ "date_query": "arXiv lower bound 1991-01-01; strict local paper-specific cutoff unchanged",
+ "artifact_count": 152
+}

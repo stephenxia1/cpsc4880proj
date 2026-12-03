@@ -1,0 +1,41 @@
+--- 2816e7b/scripts/qwen35_build_env.sh
++++ v4-code/scripts/qwen35_build_env.sh
+@@ -0,0 +1,13 @@
++# Shared by CPU kernel prebuild and GPU inference; source after module initialization.
++module load CUDA/12.8.0
++export DS_VLLM_BIN=/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin
++export PATH="$DS_VLLM_BIN:$PATH"
++export CUDA_HOME="$(dirname "$(dirname "$(command -v nvcc)")")"
++export MAX_JOBS=4
++export FLASHINFER_CUDA_ARCH_LIST=9.0a
++export FLASHINFER_WORKSPACE_BASE=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/flashinfer-build
++export CUDA_CACHE_PATH=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/cuda-cache
++export TORCHINDUCTOR_CACHE_DIR=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/inductor-cache
++command -v nvcc ninja g++
++nvcc --version
++ninja --version
+--- 2816e7b/scripts/slurm/score_baseline_judge.sbatch
++++ v4-code/scripts/slurm/score_baseline_judge.sbatch
+@@ -29,10 +29,6 @@
+ assert os.environ.get("DS_ARM", "deepscholar") == arm
+ assert os.environ.get("DS_SCORE_ARMS", arm).split() == release.get("score_arms", [arm])
+ assert os.environ.get("DS_SCORE_METRICS", "").split() == release.get("score_metrics", [])
+-retry_rows = next((p["retry_rows"] for p in release["phases"]
+-                   if "retry_rows" in p and p["name"] == Path(os.environ["DS_OUTPUT_ROOT"]).name), None)
+-if retry_rows is not None or os.environ.get("DS_SCORE_ROWS"):
+-    assert list(map(int, os.environ.get("DS_SCORE_ROWS", "").split())) == retry_rows
+ runs=Path(os.environ["DS_OUTPUT_ROOT"])/"runs"/arm
+ assert any(runs.glob("*/outcome.json")), "No generation outcomes to evaluate"
+ PY
+@@ -80,11 +76,6 @@
+     [[ "$DS_SCORE_ROW" =~ ^[0-9]+$ ]]
+     SCORE_ROWS=(--rows "$DS_SCORE_ROW")
+   fi
+-  if [[ -n "${DS_SCORE_ROWS:-}" ]]; then
+-    [[ -z "${DS_SCORE_ROW:-}" && "$DS_SCORE_ROWS" =~ ^[0-9]+(\ [0-9]+)*$ ]]
+-    read -ra SELECTED_ROWS <<< "$DS_SCORE_ROWS"
+-    SCORE_ROWS=(--rows "${SELECTED_ROWS[@]}")
+-  fi
+   "$PY" -m experiments.deepscholar_quality.dsbench score \
+     --eval-repo /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench \
+     --dataset-dir /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/dataset \

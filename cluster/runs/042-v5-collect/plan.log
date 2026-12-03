@@ -1,0 +1,172 @@
+12-03 18:58 plan scripts/plans/v5_collect.sh
+===== 1. code =====
+v5-code: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: 32 files differ from 2816e7b
+  modified experiments/deepscholar_baseline/comparison.py 2026-12-02 08:47
+  modified experiments/deepscholar_baseline/facet_mot.py 2026-12-02 08:47
+  modified experiments/deepscholar_baseline/gateway.py 2026-12-02 08:47
+  modified experiments/deepscholar_baseline/integration.py 2026-12-02 08:47
+  modified experiments/deepscholar_baseline/retrieval.py 2026-11-30 20:52
+  modified experiments/deepscholar_baseline/runtime.py 2026-12-02 08:47
+  modified experiments/deepscholar_baseline/tests/test_facet_mot.py 2026-12-02 08:47
+  new      experiments/deepscholar_baseline/tests/test_openalex_search.py 2026-12-01 09:32
+  modified experiments/deepscholar_quality/dsbench.py 2026-11-24 11:44
+  modified experiments/deepscholar_quality/test_batch_baselines.py 2026-11-24 15:42
+  modified mot/scorer_shims/sitecustomize.py 2026-11-17 17:06
+  modified scripts/baseline_outcomes.py 2026-12-02 08:47
+  modified scripts/baseline_release.py 2026-12-02 08:47
+  modified scripts/prepare_qwen35_benchmarks.py 2026-11-30 20:52
+  modified scripts/queue_baselines.py 2026-12-02 08:47
+  new      scripts/qwen35_build_env.sh 2026-11-22 07:35
+  modified scripts/run_baseline_shard.py 2026-12-02 08:47
+  modified scripts/slurm/qwen35_baseline_shard.sbatch 2026-12-02 08:47
+  modified scripts/slurm/qwen35_build_env.sh 2026-12-01 06:59
+  (13 files of 2816e7b absent from this copy)
+v4-code: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code: 20 files differ from 2816e7b
+  new      scripts/qwen35_build_env.sh 2026-11-22 07:35
+  modified scripts/slurm/score_baseline_judge.sbatch 2026-11-27 21:29
+  (18 files of 2816e7b absent from this copy)
+project-checkout-code: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: 30 files differ from 2816e7b
+  modified experiments/deepscholar_baseline/comparison.py 2026-12-01 21:55
+  modified experiments/deepscholar_baseline/integration.py 2026-12-01 21:55
+  modified experiments/deepscholar_baseline/retrieval.py 2026-11-30 20:52
+  modified experiments/deepscholar_baseline/runtime.py 2026-12-01 21:55
+  modified experiments/deepscholar_baseline/tests/test_facet_mot.py 2026-12-01 21:55
+  new      experiments/deepscholar_baseline/tests/test_openalex_search.py 2026-12-01 09:32
+  modified experiments/deepscholar_quality/dsbench.py 2026-11-24 11:44
+  modified experiments/deepscholar_quality/test_batch_baselines.py 2026-11-24 15:42
+  modified mot/scorer_shims/sitecustomize.py 2026-11-17 17:06
+  modified scripts/baseline_outcomes.py 2026-12-01 21:55
+  modified scripts/baseline_release.py 2026-12-01 21:55
+  modified scripts/prepare_qwen35_benchmarks.py 2026-11-30 20:52
+  modified scripts/queue_baselines.py 2026-12-01 21:55
+  new      scripts/qwen35_build_env.sh 2026-11-22 07:35
+  modified scripts/run_baseline_shard.py 2026-12-01 21:55
+  modified scripts/slurm/qwen35_baseline_shard.sbatch 2026-12-01 21:55
+  modified scripts/slurm/qwen35_build_env.sh 2026-12-01 06:59
+  (13 files of 2816e7b absent from this copy)
+
+===== 2. v5 logs =====
+  tools-base-dsbench_63-s0-35444648.log: copied (505 lines)
+  tools-base-dsbench_63-s1-35444649.log: copied (499 lines)
+  tools-gate-dsbench_63-35444652.log: copied (4183 lines)
+  tools-judge-dsbench_63-llama-35444650.log: summary saved; 60206 lines
+  tools-judge-dsbench_63-mistral-35444651.log: summary saved; 53912 lines
+
+===== 3. suites =====
+path names found in the v5 checkouts and logs: cpsc4880proj-mot-het, qwen35-baselines-1m-v1, qwen35-research
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: exists, listable=True, release.json=False
+  contains: ['.cache', '.venv', 'README.md', 'configs', 'experiments', 'logs', 'mot', 'pyproject.toml', 'quality', 'scripts', 'third_party']
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1: exists, listable=True, release.json=True
+  contains: ['STOP', 'all-job-ids.json', 'arxiv-transport', 'datasets', 'dsbench_63', 'release.json', 'researchqa_dev_50', 'researchqa_test_mini_776', 'scorer-smoke-xmrsz_wh', 'submission.jsonl']
+  arch deepscholar; phases ['researchqa_dev_50', 'dsbench_63', 'researchqa_test_mini_776']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1
+  researchqa_dev_50: stage blocked_after_failure completed 0/50 expected failures None tokens 127433
+    runs/deepscholar: 1 case directories
+  dsbench_63: stage blocked_after_failure completed 0/63 expected failures None tokens 0
+  researchqa_test_mini_776: stage blocked_after_failure completed 0/776 expected failures None tokens 0
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench: exists, listable=True, release.json=True
+  contains: ['STOP', 'all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch deepscholar; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench
+  dsbench_63: stage blocked_after_failure completed 56/63 expected failures 7 tokens 18922369
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    openalex-failures-AtlaAI__Selene-1-Mini-Llama-3.1-8B.jsonl: 2 failed lookups
+    openalex-failures-mistralai__Mistral-Small-24B-Instruct-2501.jsonl: 2 failed lookups
+    runs/deepscholar: 63 case directories
+  OpenAlex scorer cache: 543.9 MiB, 1292 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot_outline; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1
+  dsbench_63: stage completed completed 56/63 expected failures 7 tokens 16298767
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    runs/facet_mot_outline: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1
+  dsbench_63: stage blocked_after_failure completed 56/63 expected failures 6 tokens 15455485
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    runs/facet_mot: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot_v2; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2
+  dsbench_63: stage blocked_after_failure completed 56/63 expected failures 6 tokens 16608034
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    runs/facet_mot_v2: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot_v3; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3
+  dsbench_63: stage completed completed 57/63 expected failures 6 tokens 17128428
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    runs/facet_mot_v3: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot_v4; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4
+  dsbench_63: stage completed completed 57/63 expected failures 6 tokens 17270468
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    runs/facet_mot_v4: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch facet_mot_v5; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5
+  dsbench_63: stage blocked_after_failure completed 57/63 expected failures 6 tokens 16951178
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    openalex-failures-AtlaAI__Selene-1-Mini-Llama-3.1-8B.jsonl: 757 failed lookups
+    openalex-failures-mistralai__Mistral-Small-24B-Instruct-2501.jsonl: 757 failed lookups
+    runs/facet_mot_v5: 63 case directories
+  OpenAlex scorer cache: 152.7 MiB, 358 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1: exists, listable=True, release.json=False
+  contains: ['arxiv-transport', 'code', 'control-q06-score', 'full-hop', 'full-read', 'hop-importance-repair', 'hop-importance-repair-v2', 'nugget-repair', 'read-q29-q31-repair', 'read-q29-score', 'replay', 'smoke-hop', 'smoke-q06-control', 'smoke-read', 'smoke-submission.jsonl']
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2: exists, listable=True, release.json=False
+  contains: ['all-job-ids.json', 'dsbench_63', 'hop-importance-repair-34908097.log', 'score.sbatch', 'submission.jsonl']
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch planner_tools; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['nugget_coverage']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['nugget_coverage']
+    runs/deepscholar: 63 case directories
+    runs/planner_search_hop: 63 case directories
+    runs/planner_search_read: 63 case directories
+    runs/planner_tools: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research: exists, listable=True, release.json=False
+  contains: ['build', 'cuda-cache', 'hf', 'inductor-cache']
+
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1: exists, listable=True, release.json=True
+  contains: ['all-job-ids.json', 'arxiv-transport', 'code', 'dsbench_63', 'openalex-citation-cache.sqlite', 'release.json', 'submission.jsonl']
+  arch simple; phases ['dsbench_63']; output_root /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1
+  dsbench_63: stage blocked_after_failure completed 63/63 expected failures 0 tokens 643558
+    score-importance-repair: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed metrics ['document_importance']
+    score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 completed_with_failures metrics ['reference_coverage', 'document_importance', 'organization', 'nugget_coverage', 'cite_p', 'claim_coverage', 'coverage_relevance_rate']
+    openalex-failures-AtlaAI__Selene-1-Mini-Llama-3.1-8B.jsonl: 386 failed lookups
+    openalex-failures-mistralai__Mistral-Small-24B-Instruct-2501.jsonl: 386 failed lookups
+    runs/simple: 63 case directories
+  OpenAlex scorer cache: 1714.4 MiB, 4191 responses, readable=True
+
+suites with a release.json: ['qwen35-baselines-1m-v1', 'qwen35-baselines-1m-v8-dsbench', 'qwen35-facet-mot-outline-v1', 'qwen35-facet-mot-v1', 'qwen35-facet-mot-v2', 'qwen35-facet-mot-v3', 'qwen35-facet-mot-v4', 'qwen35-facet-mot-v5', 'qwen35-forced-ablation-v1/nugget-repair', 'qwen35-simple-v1']
+collect done
+3.1M	cluster/runs/042-v5-collect
+12-03 18:58 v5 collect done
+12-03 18:58 plan done

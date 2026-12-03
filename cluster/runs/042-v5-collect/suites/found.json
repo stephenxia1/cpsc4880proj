@@ -1,0 +1,12 @@
+{
+ "qwen35-baselines-1m-v1": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1",
+ "qwen35-baselines-1m-v8-dsbench": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench",
+ "qwen35-facet-mot-outline-v1": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1",
+ "qwen35-facet-mot-v1": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1",
+ "qwen35-facet-mot-v2": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2",
+ "qwen35-facet-mot-v3": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3",
+ "qwen35-facet-mot-v4": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4",
+ "qwen35-facet-mot-v5": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5",
+ "qwen35-forced-ablation-v1/nugget-repair": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair",
+ "qwen35-simple-v1": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1"
+}
