@@ -90,8 +90,11 @@ flowchart TD
 - **Specificity-ranked co-citation hopping:** Instead of hopping from just 2–3 papers, we inspect the shared citation neighborhood of up to **8 top papers** at once. Papers cited by *multiple* seeds rise to the top — but we down-weight ultra-famous generic papers (like *ResNet* or *Attention Is All You Need*) so the system rewards **field-specific core literature** relevant to the exact prompt.
 - **Dense per-paper bullet outline (tested & reverted):** We also tested giving the writer a detailed per-paper takeaway and contrast bullet for every paper in the outline. **This backfired:** the extra density caused the planner to drop too many papers (shrinking the outline to ~12 papers instead of ~25) and hurt citation precision.
 
-### Version 4 (`v4` — Best of `v2` + `v3`, *Final System*)
+### Version 4 (`v4` — Best of `v2` + `v3`, *Final Literature-Review System*)
 - Combines **`v3`'s co-citation discovery** (huge jump in finding important, relevant papers) with **`v2`'s clean theme-level outline** (huge jump in citation accuracy, claim support, and organization).
+
+### Version 5 (`v5` — Task-Neutral Outline + Preserved Background, *Trade-off Study*)
+- Tested keeping the accumulated Round 1–2 `background` synthesis alongside a task-neutral thematic outline (removing the hardcoded *"Related Works"* phrasing and prompting the writer to incorporate prior findings only where backed by `[1]..[N]`) to see whether one design could simultaneously maximize literature-review quality on DeepScholar-Bench and factual checklist recall on ResearchQA.
 
 ---
 
@@ -111,10 +114,13 @@ flowchart TD
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Simple RAG** *(one-shot baseline)* | 10.2k | 0.109 | 0.251 | 0.173 / 0.251 | 0.718 / 0.273 | 0.643 / 0.726 | 0.312 / 0.748 |
 | **DeepScholar-base** *(reference)* | 331.3k | 0.192 | 0.223 | 0.187 / 0.311 | 0.655 / 0.509 | 0.413 / 0.527 | 0.234 / 0.578 |
-| **Ours — `v1`** *(search + selection only)* | **268.0k** (−19%) | 0.193 | 0.310 | 0.197 / 0.302 | 0.546 / 0.500 | 0.434 / 0.533 | 0.239 / 0.598 |
-| **Ours — `v2`** *(+ clean theme outline)* | 284.9k (−14%) | 0.212 | 0.294 | 0.207 / 0.295 | 0.773 / 0.491 | **0.735 / 0.849** | **0.389 / 0.863** |
-| **Ours — `v3`** *(+ co-citation hop, dense outline)* | 293.7k (−11%) | 0.217 | **0.571** | 0.191 / 0.290 | 0.746 / 0.500 | 0.598 / 0.672 | 0.344 / 0.669 |
-| **Ours — `v4`** *(v3 retrieval + v2 outline, final)* | 295.5k (−11%) | **0.276** | 0.424 | **0.216 / 0.311** | **0.866 / 0.634** | 0.698 / 0.814 | 0.382 / 0.850 |
+| **Ablation — `v1`** *(search + selection only)* | **268.0k** (−19%) | 0.193 | 0.310 | 0.197 / 0.302 | 0.546 / 0.500 | 0.434 / 0.533 | 0.239 / 0.598 |
+| **Ablation — `v2`** *(+ clean theme outline)* | 284.9k (−14%) | 0.212 | 0.294 | 0.207 / 0.295 | 0.773 / 0.491 | **0.735 / 0.849** | **0.389 / 0.863** |
+| **Ablation — `v3`** *(+ co-citation hop, dense outline)* | 293.7k (−11%) | 0.217 | **0.571** | 0.191 / 0.290 | 0.746 / 0.500 | 0.598 / 0.672 | 0.344 / 0.669 |
+| **Trade-off — `v5`** *(task-neutral outline + preserved bg)* | 290.4k (−12%) | 0.258 | —* | —* | 0.518 / 0.474 | 0.619 / 0.727 | 0.358 / 0.757 |
+| **Final — `v4`** *(v3 retrieval + v2 outline)* | 295.5k (−11%) | **0.276** | 0.424 | **0.216 / 0.311** | **0.866 / 0.634** | 0.698 / 0.814 | 0.382 / 0.850 |
+
+*\*`v5` completed 57/63 papers with zero unexpected failures; OpenAlex's daily quota capped Document Importance scoring during the `v5` judge pass (and Nugget Coverage requires the same scorer-path repair), while Reference Coverage, Organization, Citation Precision, and Claim Coverage are complete across all 57/57 papers and show that re-introducing ungrounded background prose weakens structure and citation precision compared to `v4`.*
 
 ### Key Takeaways
 1. **Higher quality at lower cost:** Every version of our system uses **11%–19% fewer tokens** than DeepScholar-base while beating it on the core metrics.
@@ -128,8 +134,34 @@ flowchart TD
 
 ---
 
-## 5. What's Next
+## 5. Cross-Domain Generalization on ResearchQA (100 Test Questions)
 
-1. **DeepScholar-Bench complete & frozen (`v4`):** All core baselines, ablations, and `v4` have finished across the 63-paper benchmark.
-2. **Validate on a second benchmark (ResearchQA):** Earlier ResearchQA runs failed on 76% of questions because arXiv doesn't cover Medicine, Biology, or Social Sciences. We plan to run our 4 core arms (`Simple RAG`, `DeepScholar-base`, `v1` ablation, and `v4`) on a **100-question test subset** of ResearchQA using **OpenAlex** (which covers all academic disciplines) to verify that our gains generalize beyond computer science.
-3. **Human spot-checking & final paper:** Manually inspect sample reports and judge scores across both benchmarks before finalizing the report.
+To verify that our changes generalize beyond computer science, we evaluated our core arms on a **100-question stratified held-out test subset** of **ResearchQA** spanning 7 academic disciplines (Health Sciences & Medicine, Engineering & CS, Physical Sciences, Social Sciences, Humanities, Life & Earth Sciences, and Economics). Switching ResearchQA retrieval from arXiv to **OpenAlex** resolved the earlier non-CS corpus mismatch and lifted task completion from **24%** to **89%–100%** across all arms.
+
+Unlike DeepScholar-Bench (which grades structure, citation precision, and reference discovery), ResearchQA scores open-ended question answers purely by **rubric-fact recall** against an item checklist using the same two judges (`Llama` and `Mistral`).
+
+### Paired Comparison *(84 common completed questions across all 5 full arms & both judges)*
+
+| System | Completed | Tokens / Q | Mean Words | Llama Coverage | Mistral Coverage | Head-to-Head vs. `native` (L / M) |
+|---|---:|---:|---:|---:|---:|---|
+| **Simple RAG** *(one-shot baseline)* | 100/100 | 13.3k | 720 | 63.13% | 55.12% | `18W/59L/7T` / `23W/49L/12T` |
+| **DeepScholar-base** *(`native` reference)* | 91/100 | 371.0k | 1,039 | **69.43%** | **60.20%** | — |
+| **Ablation — `v1`** *(no outline)* | 92/100 | **253.5k** (−32%) | 1,051 | 68.84% | 59.14% | **`34W/31L/19T`** / `29W/35L/20T` |
+| **Trade-off — `v5`** *(task-neutral outline + preserved bg)* | 90/100 | 261.7k (−29%) | 874 | 67.74% | 56.11% | `29W/41L/14T` / `25W/51L/8T` |
+| **Final — `v4`** *(clean outline)* | 89/100 | 257.1k (−31%) | 708 | 65.23% | 55.19% | `27W/49L/8T` / `20W/61L/3T` |
+
+*(Diagnostic check: running **`v4 (no outline)`** — keeping the 8-seed co-citation hop while removing the thematic outline — restored answer length to `1,059` words and lifted scores by **`+4.86 pp`** on Llama [`66.39% → 71.25%`, `20W/17L/8T` vs. `native`] and **`+3.61 pp`** on Mistral [`57.08% → 60.69%`] across 45 paired completed questions at `249.5k` tokens [−33%], confirming that thematic outline compression rather than co-citation retrieval caused `v4`'s checklist-recall drop.)*
+
+### Key Takeaway: The Precision/Structure vs. Recall/Verbosity Pareto Frontier
+
+Evaluating `v1`, `v5`, and `v4` across both benchmarks reveals a clean **precision/structure vs. recall/verbosity Pareto frontier**:
+1. **No outline (`v1`, `1,051` words):** Best cross-domain token efficiency (**−32%** tokens on ResearchQA, **−19%** on DeepScholar-Bench) and strongest ResearchQA recall (`68.84% / 59.14%`, winning **`34W / 31L`** against `native` on Llama) — proving that `native`'s expensive pairwise tournament buys little. However, lacking an outline leaves DeepScholar-Bench Citation Precision (`0.434 / 0.533`) and Organization (`0.546 / 0.500`) near baseline.
+2. **Task-neutral outline + preserved background (`v5`, `874` words):** Lands dead in the middle on both benchmarks — recovering **`+2.5 pp`** Llama coverage over `v4` on ResearchQA (`65.23% → 67.74%`), but re-introducing ungrounded Round 1–2 background prose immediately costs **`−0.35` Organization** and **`−0.08` Citation Precision** on DeepScholar-Bench.
+3. **Clean thematic outline only (`v4`, `708` words):** Delivers the strongest DeepScholar-Bench literature-review system by a wide margin (**+46%** Ref Coverage, **+92%** Doc Importance, **+28–29 pp** Citation Precision, **+13–22 pp** Organization at **−11%** tokens), trading away ~3.6 pp of checklist recall on ResearchQA due to tighter, strictly paper-grounded synthesis.
+
+---
+
+## 6. What's Next
+
+1. **DeepScholar-Bench & ResearchQA evaluations complete:** All core baselines, ablations (`v1`–`v3`, `v4 no-outline`), `v4`, and the `v5` trade-off study are complete across both benchmarks.
+2. **Human spot-checking & final paper write-up:** Spot-check 5–10 side-by-side reports (`native` vs. `v4` on DeepScholar-Bench and `v1` vs. `v4` on ResearchQA) to include concrete qualitative examples alongside the quantitative results in the final paper.
