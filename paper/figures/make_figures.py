@@ -68,7 +68,7 @@ def study1():
     systems = {
         "Simple RAG":       ((63.13, 55.12), 720, True, (6, -5)),
         "DeepScholar-base": ((69.43, 60.20), 1039, True, (-6, 5)),
-        "Per-seed, w/o outline": ((68.84, 59.14), 1051, False, (-6, -6)),
+        "Per-seed, w/o grouping": ((68.84, 59.14), 1051, False, (-6, -6)),
         "W/ summary":       ((67.74, 56.11), 874, False, (6, -6)),
         "Ours":             ((65.23, 55.19), 708, False, (6, 5)),
     }
@@ -106,14 +106,14 @@ def _arrow(ax, x0, x1, y, color=MUTED):
 
 
 def pipeline_diagram():
-    """DeepScholar-base and v4 aligned stage by stage; changed or added stages are shaded."""
+    """DeepScholar-base and our pipeline aligned stage by stage; changed or added stages are shaded."""
     cols = [1.05, 2.0, 2.95, 3.9, 4.85, 5.8, 6.75]
     w, h = 0.78, 0.64
     base = ["Keyword\nsearch\n(round 1)", "Keyword\nsearch\n(round 2)", "Relevance\nfilter", None,
-            "Pairwise\nreranking", None, "Write from\npapers and\nsummary"]
+            "Pairwise\nranking", None, "Write from\npapers and\nsummary"]
     ours = ["Keyword\nsearch\n(round 1)", "Queries for\nuncovered\nsubtopics", "Relevance\nfilter",
-            "Citation\nsearch from\n8 seeds", "All if ≤30,\nelse listwise\nreranking",
-            "Thematic\noutline", "Write from\npapers and\noutline"]
+            "Citation-\ngraph\nsearch", "All if ≤30,\nelse rank\nlist-wise",
+            "Group\npapers by\ntheme", "Write from\npapers and\ngroups"]
     changed = [False, True, False, True, True, True, True]
     fig, ax = plt.subplots(figsize=(5.5, 1.12))
     ax.set_xlim(0, 7.25); ax.set_ylim(0.15, 2.05); ax.axis("off")
