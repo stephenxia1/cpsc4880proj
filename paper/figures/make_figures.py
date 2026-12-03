@@ -33,38 +33,57 @@ OURS, BASE = "#257de0", "#666666"   # validated categorical slot 1; neutral for 
 
 
 def study1():
-    # name: (DS-Bench citation precision Selene/Mistral, ResearchQA coverage Selene/Mistral (%),
-    #        ResearchQA mean words, is_baseline)
+    """(a) DeepScholar-Bench: our method against DeepScholar-base on every metric.
+    (b) ResearchQA rubric coverage against mean answer length."""
+    # metric: (DeepScholar-base, ours, paired wins-losses of ours where reported). Judged metrics give
+    # (Selene-1-Mini, Mistral-Small-24B); bars show their mean and ticks mark each judge.
+    metrics = [
+        ("Reference\ncoverage", (0.192,), (0.276,), "30–5"),
+        ("Document\nimportance", (0.223,), (0.424,), "36–13"),
+        ("Nugget\ncoverage", (0.187, 0.311), (0.216, 0.311), None),
+        ("Organization", (0.655, 0.509), (0.866, 0.634), None),
+        ("Citation\nprecision", (0.413, 0.527), (0.698, 0.814), "52–4"),
+        ("Claim\ncoverage", (0.234, 0.578), (0.382, 0.850), "51–3"),
+    ]
+    mean = lambda v: sum(v) / len(v)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.68), constrained_layout=True,
+                                   gridspec_kw={"width_ratios": [3.1, 1.9]})
+    w = 0.36
+    for i, (name, base, ours, wl) in enumerate(metrics):
+        for dx, vals, color, label in ((-w / 2 - 0.01, base, BASE, "DeepScholar-base"),
+                                       (w / 2 + 0.01, ours, OURS, "Ours")):
+            ax1.bar(i + dx, mean(vals), width=w, color=color, label=label if i == 0 else None, zorder=2)
+        if wl:
+            ax1.text(i + w / 2 + 0.01, mean(ours) + 0.02, wl, ha="center", va="bottom", fontsize=6.6,
+                     color=TEXT)
+    ax1.set_xticks(range(len(metrics)))
+    ax1.set_xticklabels([m[0] for m in metrics], fontsize=6.8)
+    ax1.tick_params(axis="x", length=0)
+    ax1.set_ylim(0, 0.9); ax1.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
+    ax1.set_ylabel("Score")
+    ax1.grid(axis="x", visible=False)
+    ax1.set_title("(a) DeepScholar-Bench", loc="left")
+    ax1.legend(loc="upper left", frameon=False, ncol=2, handlelength=1.0, columnspacing=1.0,
+               borderaxespad=0.1, fontsize=7)
+
+    # (b) ResearchQA: mean of the two judges.
     systems = {
-        "Simple RAG":       ((0.643, 0.726), (63.13, 55.12), 720, True),
-        "DeepScholar-base": ((0.413, 0.527), (69.43, 60.20), 1039, True),
-        "Per-seed, w/o outline": ((0.434, 0.533), (68.84, 59.14), 1051, False),
-        "W/ summary":       ((0.619, 0.727), (67.74, 56.11), 874, False),
-        "Ours":             ((0.698, 0.814), (65.23, 55.19), 708, False),
+        "Simple RAG":       ((63.13, 55.12), 720, True, (6, -5)),
+        "DeepScholar-base": ((69.43, 60.20), 1039, True, (-6, 5)),
+        "Per-seed, w/o outline": ((68.84, 59.14), 1051, False, (-6, -6)),
+        "W/ summary":       ((67.74, 56.11), 874, False, (6, -6)),
+        "Ours":             ((65.23, 55.19), 708, False, (6, 5)),
     }
-    mean = lambda p: sum(p) / 2
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.44), constrained_layout=True)
-    offsets_a = {"Simple RAG": (4, -9), "DeepScholar-base": (-5, -8), "Per-seed, w/o outline": (-5, 7),
-                 "W/ summary": (4, -9), "Ours": (5, 2)}
-    offsets_b = {"Simple RAG": (5, -3), "DeepScholar-base": (-7, 3), "Per-seed, w/o outline": (-7, -6),
-                 "W/ summary": (5, -3), "Ours": (5, -3)}
-    for name, (prec, cov, words, base) in systems.items():
+    for name, (cov, words, base, off) in systems.items():
         color = BASE if base else OURS
-        marker = "s" if base else "o"
-        for ax, x, y, off in ((ax1, mean(cov), mean(prec), offsets_a[name]),
-                              (ax2, words, mean(cov), offsets_b[name])):
-            ax.scatter(x, y, s=34, c=color, marker=marker, edgecolors="white", linewidths=1.0, zorder=3)
-            ha = "right" if off[0] < 0 else "left"
-            ax.annotate(name, (x, y), xytext=off, textcoords="offset points", ha=ha, va="center",
-                        fontsize=7.5, color=TEXT)
-    ax1.set_xlabel("ResearchQA rubric coverage (%)")
-    ax1.set_ylabel("DS-Bench precision")
-    ax1.set_title("(a) Cross-benchmark trade-off", loc="left")
-    ax1.set_xlim(58.2, 66.2); ax1.set_ylim(0.38, 0.82)
-    ax2.set_xlabel("ResearchQA mean answer length (words)")
-    ax2.set_ylabel("ResearchQA coverage (%)")
-    ax2.set_title("(b) Coverage and answer length", loc="left")
-    ax2.set_xlim(650, 1110); ax2.set_ylim(58.2, 66.2)
+        ax2.scatter(words, mean(cov), s=30, c=color, marker="s" if base else "o",
+                    edgecolors="white", linewidths=1.0, zorder=3)
+        ax2.annotate(name, (words, mean(cov)), xytext=off, textcoords="offset points",
+                     ha="right" if off[0] < 0 else "left", va="center", fontsize=6.6, color=TEXT)
+    ax2.set_xlabel("Mean answer length (words)")
+    ax2.set_ylabel("Coverage (%)")
+    ax2.set_title("(b) ResearchQA", loc="left")
+    ax2.set_xlim(640, 1120); ax2.set_ylim(57.6, 66.4)
     for ax in (ax1, ax2):
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
@@ -140,7 +159,7 @@ def pipeline_diagram():
             "Citation\nsearch from\n8 seeds", "All if ≤30,\nelse listwise\nreranking",
             "Thematic\noutline", "Write from\npapers and\noutline"]
     changed = [False, True, False, True, True, True, True]
-    fig, ax = plt.subplots(figsize=(5.5, 1.2))
+    fig, ax = plt.subplots(figsize=(5.5, 1.12))
     ax.set_xlim(0, 7.25); ax.set_ylim(0.15, 2.05); ax.axis("off")
     for y, row, label, flags in ((1.62, base, "DeepScholar-base", [False] * 7), (0.62, ours, "Ours", changed)):
         ax.text(0.5, y, label, ha="right", va="center", fontsize=7.5, color=TEXT, fontweight="bold")
