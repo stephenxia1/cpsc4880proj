@@ -1,0 +1,197 @@
+\documentclass{article}
+
+% Anonymous submission format. For a version with author names, use [preprint] or [final].
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+\title{Evidence Organization and Citation-Graph Expansion\\in Budget-Matched Research Synthesis Agents}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We study which modifications to retrieval, evidence selection, and synthesis improve a literature synthesis agent when the backbone model and the token budget are held fixed. Starting from DeepScholar-base, we add facet-targeted search, citation-graph expansion after relevance filtering, listwise selection, and a pre-writing thematic outline. On DeepScholar-Bench (63 papers; Qwen3.5-122B-A10B; 1M tokens per report), the full system raises reference coverage from 0.19 to 0.28 and citation precision from 0.41 to 0.70 and from 0.53 to 0.81 under two judges, with 11\% fewer tokens. On held-out ResearchQA questions from seven disciplines, the same system covers fewer rubric items than DeepScholar-base; removing the outline raises its coverage by 3.6 to 4.9 points, and coverage tracks answer length across systems. In a pre-registered study with Qwen3-8B, replacing keyword searches with citation hops under a fixed retrieval budget produced no detectable improvement, and structured-generation failures removed 28 of 64 runs. Citation-graph expansion complemented keyword search after filtering but did not replace it.
+\end{abstract}
+
+\section{Introduction}
+
+Research synthesis agents retrieve scientific literature, select evidence, and write a cited report in response to an open-ended query \citep{shao2024storm,asai2024openscholar,skarlinski2024paperqa2,shao2025drtulu}. Reported improvements often combine changes to the backbone model, the search tools, and the inference budget, which obscures the contribution of individual design decisions. We ask a narrower question: \emph{with the backbone model and the per-query token budget held fixed, which changes to retrieval, evidence selection, and synthesis improve the completeness and reliability of the report?}
+
+We begin from DeepScholar-base, the reference pipeline released with DeepScholar-Bench \citep{patel2025deepscholar}. An audit identified three limitations: its keyword searches retrieved only 19\% of the arXiv papers cited by the target papers (116 of 608 over 54 papers); pairwise ranking spent about 115{,}000 tokens per paper although, for 68\% of papers, fewer than 30 sources passed the filter and all were kept; and only 41--53\% of citations were judged to support their claims. We address these limitations with a sequence of ablated modifications evaluated on DeepScholar-Bench and ResearchQA \citep{li2025researchqa}.
+
+Our contributions are a budget-matched ablation that separates the effect of a pre-writing outline (citation precision) from that of co-citation expansion (reference coverage); a cross-domain evaluation in which the outline reduces rubric coverage, analyzed in relation to answer length; and a pre-registered study of citation hops as a substitute for keyword search, with a failure diagnosis.
+
+\section{Related Work}
+
+STORM \citep{shao2024storm} constructs an outline through multi-perspective questioning before writing; OpenScholar \citep{asai2024openscholar} and PaperQA \citep{lala2023paperqa,skarlinski2024paperqa2} synthesize cited answers from large scientific corpora; DR Tulu \citep{shao2025drtulu} and Tongyi DeepResearch \citep{tongyi2025deepresearch} train agents for long-form research; our modifications are inference-time changes to a fixed pipeline. For evaluation, DeepScholar-Bench \citep{patel2025deepscholar} scores related-work sections on synthesis, retrieval, and verifiability; ResearchQA \citep{li2025researchqa} derives rubrics from survey articles in 75 fields; DeepResearch Bench and its successor \citep{du2025deepresearchbench,li2026deepresearchbench2} evaluate broader reports; ALCE \citep{gao2023alce} introduced citation precision and recall for generated text. PaSa \citep{he2025pasa} expands searches through the references of retrieved papers, and LitSearch \citep{ajith2024litsearch} benchmarks scientific retrieval; we use the OpenAlex citation graph \citep{priem2022openalex}.
+
+\section{Approach}
+
+\paragraph{Baseline.} DeepScholar-base, implemented with semantic operators \citep{patel2024lotus}, runs two rounds of two keyword queries against arXiv (up to 50 results each) and updates a background summary after each round. A semantic filter judges the relevance of each abstract, a pairwise ranking stage selects at most 30 sources, and the writer composes the report from these sources and the background summary.
+
+\paragraph{Modifications.} In v1, the model lists three to five facets of prior work before the second round, marks each as covered or not, and targets its remaining two queries at uncovered facets. After filtering, v1 and v2 retrieve from OpenAlex the references and citing papers of two or three seed papers drawn from the filtered set; v3 and v4 instead score each work cited by any of eight seeds by $c(p)/(n(p)+10)^{0.3}$, where $c(p)$ counts the seeds citing it and $n(p)$ is its total citation count, which favors works cited by several seeds but not widely cited across fields. The 24 highest-scoring arXiv papers are retrieved, and all expanded candidates pass the same relevance filter. If at most 30 papers pass, all are kept; otherwise one listwise call selects up to 30 covering distinct approaches. In v2 and v4, a planning call groups the selected papers into two to five themes with short syntheses, and this outline replaces the background summary given to the writer. Variant v3 used a denser per-paper outline, and v5 kept the background summary beside an outline without task-specific phrasing. The full system, v4, joins v3's expansion with v2's outline.
+
+\paragraph{Citation hops as retrieval actions (Study 2).} To test whether following references can replace search, Study 2 fixes the number of retrieval actions at four and compares four conditions (arms): four keyword searches; one search plus three model-chosen hops, each admitting the arXiv papers that a selected paper cites; one search plus a forced chain of hops to depth two; and one search alone.
+
+\section{Experimental Setup}
+
+\paragraph{Study 1.} All systems use Qwen3.5-122B-A10B at temperature zero, served with vLLM \citep{kwon2023vllm}, with one million model tokens per report and retrieval restricted to papers published before the target paper. We report the DeepScholar-Bench metrics \citep{patel2025deepscholar} on its 63 papers. Judged metrics use Selene-1-Mini, a Llama-3.1-8B evaluator \citep{alexandru2025selene}, and Mistral-Small-24B-Instruct-2501. For ResearchQA, we use 100 stratified test questions from seven disciplines, retrieve from OpenAlex because arXiv covers few non-computing fields, and score rubric coverage with the same judges. The variants add one to three graph requests to the baseline's four searches (Appendix~\ref{app:facet}). Comparisons are paired over commonly completed items, with exact sign tests that are not corrected for multiplicity.
+
+\paragraph{Study 2.} We use Qwen3-8B \citep{yang2025qwen3} at temperature zero, an arXiv corpus, and 300{,}000 tokens per run. Eight ResearchQA validation questions with arXiv-heavy reference lists were selected in advance (Appendix~\ref{app:hops}) and run twice per arm. The pre-registered primary metrics are rubric coverage averaged over four judges (Qwen3-8B, phi-4 \citep{abdin2024phi4}, Selene-1-Mini, Mistral-Small-24B) and claim coverage judged by Mistral-Small-24B, compared with exact Wilcoxon signed-rank tests and Holm correction over six tests.
+
+\section{Results}
+
+\begin{table}[t]
+\caption{DeepScholar-Bench results (Study 1). Paired columns: Selene-1-Mini / Mistral-Small-24B. Tokens per paper. v5 completed 57 of 63 papers; two of its metrics were not scored.}
+\label{tab:dsbench}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lrcccccc}
+\toprule
+System & Tokens & Ref.\ cov. & Doc.\ imp. & Nugget cov. & Organization & Cite precision & Claim cov. \\
+\midrule
+Simple RAG & 10.2k & 0.109 & 0.251 & 0.173 / 0.251 & 0.718 / 0.273 & 0.643 / 0.726 & 0.312 / 0.748 \\
+DeepScholar-base & 331.3k & 0.192 & 0.223 & 0.187 / 0.311 & 0.655 / 0.509 & 0.413 / 0.527 & 0.234 / 0.578 \\
+\midrule
+v1: facet search, expansion & 268.0k & 0.193 & 0.310 & 0.197 / 0.302 & 0.546 / 0.500 & 0.434 / 0.533 & 0.239 / 0.598 \\
+v2: v1 + outline & 284.9k & 0.212 & 0.294 & 0.207 / 0.295 & 0.773 / 0.491 & \textbf{0.735 / 0.849} & \textbf{0.389 / 0.863} \\
+v3: co-citation, dense outline & 293.7k & 0.217 & \textbf{0.571} & 0.191 / 0.290 & 0.746 / 0.500 & 0.598 / 0.672 & 0.344 / 0.669 \\
+v5: outline + background & 290.4k & 0.258 & -- & -- & 0.518 / 0.474 & 0.619 / 0.727 & 0.358 / 0.757 \\
+v4: co-citation + outline & 295.5k & \textbf{0.276} & 0.424 & \textbf{0.216 / 0.311} & \textbf{0.866 / 0.634} & 0.698 / 0.814 & 0.382 / 0.850 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{DeepScholar-Bench.} Table~\ref{tab:dsbench} shows that the outline accounts for most of the improvement in verifiability: adding it to v1 raises citation precision from 0.434 to 0.735 and from 0.533 to 0.849, and v2 exceeds DeepScholar-base on all 55 papers completed by both systems under the Mistral judge. Co-citation expansion (v3) more than doubles document importance, but its dense outline retained only about 12 papers instead of about 25 and lowered precision. The full system v4 attains the highest reference coverage (30 wins and 5 losses against DeepScholar-base, $p<10^{-4}$) and organization, ties or leads in nugget coverage, and reaches citation precision of 0.698 and 0.814 (52 wins and 4 losses under each judge, $p<10^{-10}$) and 11\% fewer tokens. That its reference coverage exceeds those of v2 and v3 indicates that the theme-level outline lets the writer cite more of the expanded papers. Retaining the background summary (v5) lowered organization and precision.
+
+\begin{table}[t]
+\caption{ResearchQA rubric coverage (\%) on the 84 questions completed by all systems (Study 1). W / L: wins / losses against DeepScholar-base; $p$: exact sign test; each listed for Selene-1-Mini, then Mistral-Small-24B.}
+\label{tab:rqa}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrrcc}
+\toprule
+System & Done & Tokens & Words & Selene & Mistral & W / L & $p$ \\
+\midrule
+Simple RAG & 100 & 13.3k & 720 & 63.1 & 55.1 & 18 / 59, 23 / 49 & $<$0.001, 0.003 \\
+DeepScholar-base & 91 & 371.0k & 1{,}039 & \textbf{69.4} & \textbf{60.2} & -- & -- \\
+v1 & 92 & 253.5k & 1{,}051 & 68.8 & 59.1 & 34 / 31, 29 / 35 & 0.80, 0.53 \\
+v5 & 90 & 261.7k & 874 & 67.7 & 56.1 & 29 / 41, 25 / 51 & 0.19, 0.004 \\
+v4 & 89 & 257.1k & 708 & 65.2 & 55.2 & 27 / 49, 20 / 61 & 0.015, $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tradeoff.pdf}
+\caption{Study 1, means of the two judges. (a) DeepScholar-Bench (DS-Bench) citation precision against ResearchQA rubric coverage. (b) ResearchQA rubric coverage against mean answer length. Squares denote baselines.}
+\label{fig:tradeoff}
+\end{figure}
+
+\paragraph{ResearchQA.} Retrieving from OpenAlex instead of arXiv raised completion from 24\% to 89--100\%. No variant exceeds DeepScholar-base (Table~\ref{tab:rqa}): v1 matches it with 32\% fewer tokens, suggesting that the pairwise ranking it replaces contributes little to rubric coverage, whereas v4 is significantly worse under both judges. On 45 questions, removing the outline from v4 lengthened its answers to 1{,}059 words and raised coverage from 66.4\% to 71.3\% and from 57.1\% to 60.7\%, which attributes the reduction to the outline rather than to expansion (Figure~\ref{fig:tradeoff}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_hops.pdf}
+\caption{Pre-registered comparisons in Study 2 (Qwen3-8B). Each point is one question's paired difference between two-replicate means; bars mark the mean. Hops: one search, then three model-chosen hops.}
+\label{fig:hops}
+\end{figure}
+
+\paragraph{Citation hops.} On two development questions (three replicates per arm), no arm differed beyond replicate spread, even when a forced chain drew most final sources from depth two (Appendix~\ref{app:hops}). In the pre-registered study, 28 of 64 runs failed, leaving three or four questions per comparison; the smallest attainable exact $p$-values are then 0.25 and 0.125, and all Holm-adjusted $p$-values equal 1.0. Hops scored lower than four searches on rubric coverage for two of three questions but higher on claim coverage for all three, and a single search matched or exceeded hops on rubric coverage for all three with 33{,}000--99{,}000 fewer tokens (Figure~\ref{fig:hops}). The forced chain matched model-chosen hops.
+
+\section{Discussion and Conclusion}
+
+\paragraph{Precision and length.} The outline assigns each paper to a theme and removes the background summary, which is written before final selection and is not organized around the selected sources; the rise in citation precision is consistent with fewer unsupported claims. The same constraint shortens the answer from 1{,}039 words (DeepScholar-base) to 708 (v4), with v5 between them in length and coverage. Rubric coverage counts checklist facts, which longer answers contain in greater number, and judges prefer longer responses \citep{zheng2023judge}; a comparison at matched length \citep{dubois2024lengthcontrolled} is needed to tell whether the outline reduces content or only length.
+
+\paragraph{Why hops do not replace search.} Under a fixed number of retrieval actions, each hop forgoes a search, and its yield depends on one paper's reference list; these lists were short or partly off topic, and the model rarely followed them beyond one link. A Qwen3.5-122B-A10B pilot that replaced the final search with a hop on ten DeepScholar-Bench papers agrees: the hop added fewer papers surviving the filter in eight of ten cases (17 against 39). Expansion after filtering differs because its seeds have already been judged relevant and co-citation requires a candidate to be cited by several of them, which is consistent with the graph helping in Study 1 but not in Study 2, although the studies also differ in backbone and corpus.
+
+\paragraph{Reliability.} With the 8B backbone, structured-generation failures were the largest source of lost evidence, and each recurred in both temperature-zero replicates. Schema constraints enforced during decoding \citep{dong2024xgrammar}, seeded resampling, and a fallback to the papers selected after each retrieval step when the filter rejects every candidate let all six previously failing question-arm pairs complete (Appendix~\ref{app:hops}). Because the arm that fails depends on small prompt differences, such failures bias comparisons.
+
+\paragraph{Limitations.} Study 1 was developed on the 63 DeepScholar-Bench papers it is evaluated on, leaving ResearchQA as its held-out test; each system ran once per item, its statistics derive from win and loss counts, and the variants receive more retrieval actions. Study 2 cannot detect moderate effects.
+
+\paragraph{Conclusion.} Under a fixed budget, a pre-writing outline improves citation precision and co-citation expansion improves reference coverage, but the outline lowers rubric coverage with answer length, and citation hops did not improve on search. Evaluations should report precision- and recall-oriented metrics, control for length, and treat pipeline failures as outcomes.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Study 1 Details}
+\label{app:facet}
+
+\paragraph{Retrieval actions.} DeepScholar-base issues four keyword searches. Variant v1 adds one graph request per seed for two seeds, v2 one per seed for three seeds, and v3 and v4 one co-citation request over eight seeds, giving four, six, seven, and five retrieval actions, respectively. All variants share the one-million-token cap. Seeds are the filtered papers ranked highest by BM25 similarity to the query. Each request returns at most 12 neighbors per seed for v1 and v2 and 24 co-cited papers for v3 and v4, all of which pass the relevance filter before selection.
+
+\paragraph{Statistical tests.} The sign tests in Section~5 exclude ties and are computed from the paired win and loss counts. For DeepScholar-Bench, v4 against DeepScholar-base obtained 30 wins and 5 losses in reference coverage ($p=2.2\times10^{-5}$), 36 and 13 in document importance ($p=1.4\times10^{-3}$), 52 and 4 in citation precision under each judge ($p=1.1\times10^{-11}$), and 51 and 3 in claim coverage under Mistral-Small-24B ($p=2.9\times10^{-12}$).
+
+\section{Study 2 Details}
+\label{app:hops}
+
+\paragraph{Questions.} Table~\ref{tab:questions} lists the eight questions. Candidates were drawn from ResearchQA validation rows in computing, engineering, and physical-science fields, excluding questions used during development. For each candidate, we retrieved the five most relevant OpenAlex works with at least ten references and measured the share of their references with an arXiv version; the eight highest shares (all at least 0.20) were selected without inspecting any rubric, after one biomedical candidate was excluded on scope grounds. Where the source survey was identifiable, it was blocked from retrieval in every arm.
+
+\begin{table}[h]
+\caption{Study 2 questions, arXiv reference share, and completed runs per arm out of two (four searches / hops / forced chain / one search). Failure causes: F, relevance filter rejected the pool; T, planner or router output truncated at the output limit; W, invalid workflow name.}
+\label{tab:questions}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{8.6cm}rc}
+\toprule
+Question & Share & Completed runs \\
+\midrule
+How are recent methods modifying token distribution to control sentiment in text generation? & 0.751 & 2 / 2 / 2 / 2 \\
+How do the KITTI, NuScenes, and Waymo datasets compare in terms of sensor configurations, data diversity, and annotation details for 3D object detection? & 0.653 & 0F / 2 / 2 / 0F \\
+What are the main components involved in deep learning-based speech coding, and what roles do they play in the process? & 0.392 & 2 / 2 / 2 / 2 \\
+How did Word2Vec overcome the limitations of traditional word representation methods in natural language processing? & 0.329 & 0T / 0T / 0T / 2 \\
+In what ways have deep neural networks enhanced the accuracy of radar-based object identification in vehicles? & 0.319 & 2 / 2 / 2 / 2 \\
+How is data pre-processed and tokenized in Cantonese automatic speech recognition datasets? & 0.290 & 0W / 0F / 0F / 0W \\
+How does spatial pyramid pooling (SPP) enhance a CNN's ability to handle input images of varying sizes and scales? & 0.266 & 2 / 0T / 2 / 2 \\
+How do color-based global features enhance low-resolution face recognition, and what challenges limit their effectiveness? & 0.231 & 0F / 0F / 0F / 0F \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Failure analysis.} We inspected the model traces of every failed run. Truncation occurred when the planner (Word2Vec question) or the call that chooses the next hop (spatial pyramid pooling question) generated a single objective of more than 21{,}000 characters. Invalid workflows occurred when the planner named categories such as ``data\_preprocessing'', which the response schema did not exclude. Filter rejections occurred in pools of 50 to 137 papers in which the retrieved papers were related to the question but not specific to it; on the KITTI question, the forced chain completed from the same initial search because its hops reached papers cited by the retrieved detection methods. Unparseable filter answers are counted as relevant by the filter implementation, so these rejections were explicit negative judgments rather than parsing errors.
+
+\paragraph{Remedies and verification.} We restricted workflow names to an enumeration and objectives to 1{,}500 characters in the decoding schema, treated an objective that reaches this limit as malformed, resampled malformed replies up to twice (temperature 0.7, top-$p$ 0.8, seeds 1 and 2), and, when the filter rejects every candidate, retained the papers selected after each retrieval step, in selection order. A generation-only test on six question-arm pairs that had failed in both replicates completed all six: one through a resampled plan, three through the filter fallback, and two without either. Because the constrained schemas change the model's replies even when no retry occurs, these runs cannot be pooled with the pre-registered runs, and a repeated study at the corrected code is required.
+
+\paragraph{Development questions.} Table~\ref{tab:dev} reports the two development questions, each run three times per arm. On the neuron-ablation question, the depth-2 chain drew 22--23 of its final sources from depth two in two runs and none in the third; the depth-3 chain ended with 7--8 final sources, at most two from depth three. On the battery question, depths two and three together supplied one or two of the 30 final sources in every chain run. Model-chosen hops went beyond depth one in one of the twelve runs that permitted it.
+
+\begin{table}[h]
+\caption{Development questions in Study 2: four-judge rubric coverage, mean (minimum--maximum) over three replicates, and mean tokens per run. Router arms may follow citations to the stated depth; chain arms are forced to it.}
+\label{tab:dev}
+\centering
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Neuron ablation (arXiv, 300k)} & \multicolumn{2}{c}{Battery cooling (OpenAlex, 600k)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Arm & Coverage & Tokens & Coverage & Tokens \\
+\midrule
+Router, depth $\le 1$ & 52.7 (49.1--55.4) & 165{,}339 & 83.1 (76.6--89.1) & 233{,}152 \\
+Router, depth $\le 2$ & 49.1 (43.8--52.7) & 173{,}465 & 76.3 (72.7--82.0) & 237{,}578 \\
+Router, depth $\le 3$ & 53.0 (45.5--57.1) & 168{,}839 & 80.5 (76.6--85.2) & 221{,}038 \\
+Forced chain, depth 2 & 53.3 (50.9--55.4) & 179{,}000 & 81.5 (78.1--83.6) & 241{,}039 \\
+Forced chain, depth 3 & 53.3 (42.9--58.9) & 116{,}430 & 82.6 (82.0--83.6) & 228{,}609 \\
+One search & 51.2 (50.0--52.7) & 44{,}069 & 82.0 (79.7--84.4) & 168{,}482 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
