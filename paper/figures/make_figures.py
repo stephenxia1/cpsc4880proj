@@ -40,14 +40,14 @@ def study1():
         "DeepScholar-base": ((0.413, 0.527), (69.43, 60.20), 1039, True),
         "v1":               ((0.434, 0.533), (68.84, 59.14), 1051, False),
         "v5":               ((0.619, 0.727), (67.74, 56.11), 874, False),
-        "v4 (full)":        ((0.698, 0.814), (65.23, 55.19), 708, False),
+        "v4":               ((0.698, 0.814), (65.23, 55.19), 708, False),
     }
     mean = lambda p: sum(p) / 2
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.52), constrained_layout=True)
     offsets_a = {"Simple RAG": (4, -9), "DeepScholar-base": (-5, -8), "v1": (-5, 7), "v5": (4, -9),
-                 "v4 (full)": (5, 2)}
+                 "v4": (5, 2)}
     offsets_b = {"Simple RAG": (5, -3), "DeepScholar-base": (-7, 3), "v1": (-7, -6), "v5": (5, -3),
-                 "v4 (full)": (5, -3)}
+                 "v4": (5, -3)}
     for name, (prec, cov, words, base) in systems.items():
         color = BASE if base else OURS
         marker = "s" if base else "o"
@@ -75,9 +75,9 @@ def study1():
 def study2():
     data = json.loads((ROOT / "reports/sweeps/hopq-multiquestion.json").read_text())["preregistered"]
     qs = data["questions"]
-    comps = [("mot_hop_d1", "mot", "Hops \u2212 four searches"),
-             ("mot_hop_d1", "mot_search1", "Hops \u2212 one search"),
-             ("mot_hop_chain_d2", "mot_hop_d1", "Forced chain \u2212 hops")]
+    comps = [("mot_hop_d1", "mot", "1S+3C \u2212 4S"),
+             ("mot_hop_d1", "mot_search1", "1S+3C \u2212 1S"),
+             ("mot_hop_chain_d2", "mot_hop_d1", "Chain \u2212 1S+3C")]
     fig, axes = plt.subplots(1, 2, figsize=(5.5, 1.28), sharey=True, constrained_layout=True)
     for ax, (metric, title) in zip(axes, (("coverage4", "(a) Rubric coverage, four-judge mean"),
                                           ("claim_mistral", "(b) Claim coverage, Mistral-Small-24B"))):
@@ -114,7 +114,71 @@ def study2():
     plt.close(fig)
 
 
+def _box(ax, x, y, w, h, text, changed, fontsize=6.6, dashed=False):
+    from matplotlib.patches import FancyBboxPatch
+    face = "#e3eefb" if changed else "white"
+    edge = OURS if changed else MUTED
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.06",
+                                facecolor=face, edgecolor=edge, linewidth=0.9 if changed else 0.7,
+                                linestyle="--" if dashed else "-", zorder=2))
+    ax.text(x, y, text, ha="center", va="center", fontsize=fontsize, color=TEXT, zorder=3, linespacing=1.1)
+
+
+def _arrow(ax, x0, x1, y, color=MUTED):
+    ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=0.7, shrinkA=0, shrinkB=0,
+                                mutation_scale=6), zorder=1)
+
+
+def pipeline_diagram():
+    """DeepScholar-base and v4 aligned stage by stage; changed or added stages are shaded."""
+    cols = [1.05, 2.0, 2.95, 3.9, 4.85, 5.8, 6.75]
+    w, h = 0.78, 0.64
+    base = ["Keyword\nsearch\n(round 1)", "Keyword\nsearch\n(round 2)", "Relevance\nfilter", None,
+            "Pairwise\nreranking", None, "Write from\npapers and\nsummary"]
+    ours = ["Keyword\nsearch\n(round 1)", "Queries for\nuncovered\nsubtopics", "Relevance\nfilter",
+            "Citation\nsearch from\n8 seeds", "All if ≤30,\nelse listwise\nreranking",
+            "Thematic\noutline", "Write from\npapers and\noutline"]
+    changed = [False, True, False, True, True, True, True]
+    fig, ax = plt.subplots(figsize=(5.5, 1.2))
+    ax.set_xlim(0, 7.25); ax.set_ylim(0.15, 2.05); ax.axis("off")
+    for y, row, label, flags in ((1.62, base, "DeepScholar-base", [False] * 7), (0.62, ours, "v4", changed)):
+        ax.text(0.5, y, label, ha="right", va="center", fontsize=7.5, color=TEXT, fontweight="bold")
+        present = [i for i, t in enumerate(row) if t]
+        for i in present:
+            _box(ax, cols[i], y, w, h, row[i], flags[i], fontsize=6.3)
+        for a, b in zip(present, present[1:]):
+            _arrow(ax, cols[a] + w / 2, cols[b] - w / 2, y)
+    fig.savefig(OUT / "fig_pipeline.pdf")
+    plt.close(fig)
+
+
+def study2_configs():
+    """The four retrieval configurations of Study 2, four retrieval calls each."""
+    rows = [("4S", "KKKK", False), ("1S+3C", "KCCC", False), ("1S+3C-chain", "KCCC", True), ("1S", "K", False)]
+    fig, ax = plt.subplots(figsize=(3.6, 1.25))
+    ax.set_xlim(0, 4.9); ax.set_ylim(0.2, 4.35); ax.axis("off")
+    w, h = 0.62, 0.62
+    for r, (name, calls, chained) in enumerate(rows):
+        y = 3.8 - r
+        ax.text(0.95, y, name, ha="right", va="center", fontsize=7.5, color=TEXT)
+        for k in range(4):
+            x = 1.45 + 0.95 * k
+            if k < len(calls):
+                kind = calls[k]
+                _box(ax, x, y, w, h, "Keyword" if kind == "K" else "Citation", kind == "C", fontsize=6.2)
+                if k > 0:
+                    _arrow(ax, x - 0.95 + w / 2, x - w / 2, y,
+                           color=OURS if (chained and kind == "C") else MUTED)
+            else:
+                _box(ax, x, y, w, h, "unused", False, fontsize=6.2, dashed=True)
+    fig.savefig(OUT / "fig_configs.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     study1()
     study2()
+    pipeline_diagram()
+    study2_configs()
     print("wrote", sorted(p.name for p in OUT.glob("*.pdf")))
