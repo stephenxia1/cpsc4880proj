@@ -1,0 +1,9 @@
+{
+  "request": "041-v5-probe-paths",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35566225",
+  "ran_at_commit": "999d6eb6e341f25f848ee9cab8d0e6061b23afcc",
+  "finished": "2026-12-03T23:48:26.537933+00:00"
+}

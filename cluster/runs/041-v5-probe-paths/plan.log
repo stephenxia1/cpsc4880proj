@@ -1,0 +1,778 @@
+12-03 18:47 plan scripts/plans/v5_probe_paths.sh
+
+===== A. teammate's DeepScholar-Bench jobs (Slurm accounting) =====
+sacct exit 0; 199 DeepScholar/ResearchQA jobs since 2026-11-20 
+work directories: ['/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code']
+sacct supports --env-vars: True
+  34386032 judge-dsbench_63-llama FAILED 2026-11-23T13:04:52: (no allowed variables; exit 0: )
+  34386033 judge-dsbench_63-mistral FAILED 2026-11-23T13:04:52: (no allowed variables; exit 0: )
+  34386034 gate-dsbench_63 FAILED 2026-11-23T13:04:57: (no allowed variables; exit 0: )
+  34559996 judge-dsbench_63-llama FAILED 2026-11-24T14:11:57: (no allowed variables; exit 0: )
+  34559997 judge-dsbench_63-mistral FAILED 2026-11-24T14:15:23: (no allowed variables; exit 0: )
+  34559998 gate-dsbench_63 FAILED 2026-11-24T14:15:28: (no allowed variables; exit 0: )
+  34574465 base-dsbench_63-s0 FAILED 2026-11-24T18:35:21: (no allowed variables; exit 0: )
+  34574466 base-dsbench_63-s1 FAILED 2026-11-24T18:39:10: (no allowed variables; exit 0: )
+  34574467 judge-dsbench_63-llama COMPLETED 2026-11-24T18:42:56: (no allowed variables; exit 0: )
+  34574468 judge-dsbench_63-mistral COMPLETED 2026-11-24T18:42:56: (no allowed variables; exit 0: )
+  34574469 gate-dsbench_63 FAILED 2026-11-24T18:44:18: (no allowed variables; exit 0: )
+  34592128 base-dsbench_63-s0 FAILED 2026-11-24T19:02:22: (no allowed variables; exit 0: )
+  34592129 base-dsbench_63-s1 FAILED 2026-11-24T19:09:53: (no allowed variables; exit 0: )
+  34592130 judge-dsbench_63-llama COMPLETED 2026-11-24T19:13:38: (no allowed variables; exit 0: )
+  34592131 judge-dsbench_63-mistral COMPLETED 2026-11-24T19:17:23: (no allowed variables; exit 0: )
+  34592132 gate-dsbench_63 FAILED 2026-11-24T19:18:27: (no allowed variables; exit 0: )
+  34595036 base-dsbench_63-s0 FAILED 2026-11-24T23:08:52: (no allowed variables; exit 0: )
+  34595037 base-dsbench_63-s1 FAILED 2026-11-25T00:22:58: (no allowed variables; exit 0: )
+  34595038 judge-dsbench_63-llama COMPLETED 2026-11-25T00:26:19: (no allowed variables; exit 0: )
+  34595039 judge-dsbench_63-mistral COMPLETED 2026-11-25T00:29:38: (no allowed variables; exit 0: )
+  34595040 gate-dsbench_63 FAILED 2026-11-25T00:32:35: (no allowed variables; exit 0: )
+  34667813 base-dsbench_63-s0 FAILED 2026-11-25T13:50:56: (no allowed variables; exit 0: )
+  34667814 base-dsbench_63-s1 FAILED 2026-11-25T15:14:35: (no allowed variables; exit 0: )
+  34667815 judge-dsbench_63-llama COMPLETED 2026-11-25T15:17:59: (no allowed variables; exit 0: )
+  34667816 judge-dsbench_63-mistral COMPLETED 2026-11-25T15:17:59: (no allowed variables; exit 0: )
+  34667817 gate-dsbench_63 FAILED 2026-11-25T15:29:06: (no allowed variables; exit 0: )
+  34706357 base-dsbench_63-s0 FAILED 2026-11-25T17:28:35: (no allowed variables; exit 0: )
+  34706358 base-dsbench_63-s1 FAILED 2026-11-25T17:38:50: (no allowed variables; exit 0: )
+  34706359 judge-dsbench_63-llama COMPLETED 2026-11-25T17:52:37: (no allowed variables; exit 0: )
+  34706360 judge-dsbench_63-mistral COMPLETED 2026-11-25T18:06:52: (no allowed variables; exit 0: )
+  34706361 gate-dsbench_63 FAILED 2026-11-25T18:15:22: (no allowed variables; exit 0: )
+  34723210 base-dsbench_63-s0 COMPLETED 2026-11-25T19:49:23: (no allowed variables; exit 0: )
+  34723211 base-dsbench_63-s1 COMPLETED 2026-11-25T20:17:41: (no allowed variables; exit 0: )
+  34723212 judge-dsbench_63-llama COMPLETED 2026-11-25T20:45:23: (no allowed variables; exit 0: )
+  34723213 judge-dsbench_63-mistral COMPLETED 2026-11-25T20:45:23: (no allowed variables; exit 0: )
+  34723214 gate-dsbench_63 FAILED 2026-11-25T21:09:05: (no allowed variables; exit 0: )
+  34743037 tools-base-dsbench_63-s0 FAILED 2026-11-26T01:10:55: (no allowed variables; exit 0: )
+  34743038 tools-base-dsbench_63-s1 FAILED 2026-11-26T01:28:04: (no allowed variables; exit 0: )
+  34743039 tools-judge-dsbench_63-llama COMPLETED 2026-11-26T01:49:20: (no allowed variables; exit 0: )
+  34743040 tools-judge-dsbench_63-mistral COMPLETED 2026-11-26T01:53:27: (no allowed variables; exit 0: )
+  34743041 tools-gate-dsbench_63 FAILED 2026-11-26T01:56:32: (no allowed variables; exit 0: )
+  34784998 tools-base-dsbench_63-s0 COMPLETED 2026-11-26T19:27:54: (no allowed variables; exit 0: )
+  34784999 tools-base-dsbench_63-s1 COMPLETED 2026-11-26T20:10:29: (no allowed variables; exit 0: )
+  34785000 tools-judge-dsbench_63-llama COMPLETED 2026-11-26T21:14:01: (no allowed variables; exit 0: )
+  34785001 tools-judge-dsbench_63-mistral COMPLETED 2026-11-26T21:14:01: (no allowed variables; exit 0: )
+  34785002 tools-gate-dsbench_63 FAILED 2026-11-26T21:35:50: (no allowed variables; exit 0: )
+  34890067 tools-base-dsbench_63-s0 COMPLETED 2026-11-27T15:55:44: (no allowed variables; exit 0: )
+  34890068 tools-base-dsbench_63-s1 COMPLETED 2026-11-27T16:29:20: (no allowed variables; exit 0: )
+  34890069 tools-judge-dsbench_63-llama COMPLETED 2026-11-27T17:10:15: (no allowed variables; exit 0: )
+  34890070 tools-judge-dsbench_63-mistral COMPLETED 2026-11-27T17:21:15: (no allowed variables; exit 0: )
+  34890071 tools-gate-dsbench_63 FAILED 2026-11-27T17:41:26: (no allowed variables; exit 0: )
+  34890072 tools-base-dsbench_63-s0 FAILED 2026-11-27T17:10:15: (no allowed variables; exit 0: )
+  34890073 tools-base-dsbench_63-s1 COMPLETED 2026-11-27T19:23:56: (no allowed variables; exit 0: )
+  34890074 tools-judge-dsbench_63-llama COMPLETED 2026-11-27T20:02:09: (no allowed variables; exit 0: )
+  34890075 tools-judge-dsbench_63-mistral COMPLETED 2026-11-27T20:15:47: (no allowed variables; exit 0: )
+  34890076 tools-gate-dsbench_63 FAILED 2026-11-27T20:32:42: (no allowed variables; exit 0: )
+  34911945 tools-base-dsbench_63-s0 COMPLETED 2026-11-28T00:56:18: (no allowed variables; exit 0: )
+  34911946 tools-base-dsbench_63-s1 COMPLETED 2026-11-28T01:07:45: (no allowed variables; exit 0: )
+  34911947 tools-judge-dsbench_63-llama COMPLETED 2026-11-28T03:53:22: (no allowed variables; exit 0: )
+  34911948 tools-judge-dsbench_63-mistral COMPLETED 2026-11-28T04:04:26: (no allowed variables; exit 0: )
+  34911949 tools-gate-dsbench_63 FAILED 2026-11-28T04:18:25: (no allowed variables; exit 0: )
+  34953300 tools-base-dsbench_63-s0 COMPLETED 2026-11-28T11:26:54: (no allowed variables; exit 0: )
+  34953301 tools-judge-dsbench_63-llama COMPLETED 2026-11-28T11:51:33: (no allowed variables; exit 0: )
+  34953302 tools-judge-dsbench_63-mistral COMPLETED 2026-11-28T11:57:42: (no allowed variables; exit 0: )
+  35018100 tools-base-dsbench_63-s0 COMPLETED 2026-11-29T00:56:57: (no allowed variables; exit 0: )
+  35018101 tools-base-dsbench_63-s1 COMPLETED 2026-11-29T01:22:32: (no allowed variables; exit 0: )
+  35018102 tools-judge-dsbench_63-llama COMPLETED 2026-11-29T02:28:02: (no allowed variables; exit 0: )
+  35018103 tools-judge-dsbench_63-mistral COMPLETED 2026-11-29T02:31:02: (no allowed variables; exit 0: )
+  35018104 tools-gate-dsbench_63 FAILED 2026-11-29T02:47:46: (no allowed variables; exit 0: )
+  35081389 tools-base-dsbench_63-s0 COMPLETED 2026-11-29T16:34:47: (no allowed variables; exit 0: )
+  35081390 tools-judge-dsbench_63-llama COMPLETED 2026-11-29T17:26:42: (no allowed variables; exit 0: )
+  35081391 tools-judge-dsbench_63-mistral COMPLETED 2026-11-29T17:29:59: (no allowed variables; exit 0: )
+  35106598 tools-base-dsbench_63-s0 COMPLETED 2026-11-29T20:37:13: (no allowed variables; exit 0: )
+  35106599 tools-base-dsbench_63-s1 COMPLETED 2026-11-29T20:39:42: (no allowed variables; exit 0: )
+  35106600 tools-judge-dsbench_63-llama COMPLETED 2026-11-29T21:51:20: (no allowed variables; exit 0: )
+  35106601 tools-judge-dsbench_63-mistral COMPLETED 2026-11-29T21:57:51: (no allowed variables; exit 0: )
+  35106602 tools-gate-dsbench_63 FAILED 2026-11-29T22:17:17: (no allowed variables; exit 0: )
+  35138379 tools-base-dsbench_63-s0 COMPLETED 2026-11-29T22:51:02: (no allowed variables; exit 0: )
+  35138380 tools-base-dsbench_63-s1 COMPLETED 2026-11-29T22:58:52: (no allowed variables; exit 0: )
+  35138381 tools-judge-dsbench_63-llama COMPLETED 2026-11-30T00:10:48: (no allowed variables; exit 0: )
+  35138382 tools-judge-dsbench_63-mistral COMPLETED 2026-11-30T00:19:44: (no allowed variables; exit 0: )
+  35138383 tools-gate-dsbench_63 COMPLETED 2026-11-30T00:39:09: (no allowed variables; exit 0: )
+  35178297 tools-base-dsbench_63-s0 COMPLETED 2026-11-30T07:01:09: (no allowed variables; exit 0: )
+  35178298 tools-base-dsbench_63-s1 COMPLETED 2026-11-30T07:05:36: (no allowed variables; exit 0: )
+  35178299 tools-judge-dsbench_63-llama COMPLETED 2026-11-30T08:20:32: (no allowed variables; exit 0: )
+  35178300 tools-judge-dsbench_63-mistral COMPLETED 2026-11-30T08:20:32: (no allowed variables; exit 0: )
+  35178301 tools-gate-dsbench_63 FAILED 2026-11-30T08:41:05: (no allowed variables; exit 0: )
+  35187909 tools-base-dsbench_63-s0 COMPLETED 2026-11-30T09:18:27: (no allowed variables; exit 0: )
+  35187910 tools-base-dsbench_63-s1 COMPLETED 2026-11-30T09:18:27: (no allowed variables; exit 0: )
+  35187911 tools-judge-dsbench_63-llama COMPLETED 2026-11-30T09:51:20: (no allowed variables; exit 0: )
+  35187912 tools-judge-dsbench_63-mistral COMPLETED 2026-11-30T10:09:41: (no allowed variables; exit 0: )
+  35187913 tools-gate-dsbench_63 FAILED 2026-11-30T10:28:49: (no allowed variables; exit 0: )
+  35197761 tools-base-dsbench_63-s0 COMPLETED 2026-11-30T11:12:00: (no allowed variables; exit 0: )
+  35197762 tools-base-dsbench_63-s1 COMPLETED 2026-11-30T11:16:01: (no allowed variables; exit 0: )
+  35197763 tools-judge-dsbench_63-llama COMPLETED 2026-11-30T12:22:12: (no allowed variables; exit 0: )
+  35197764 tools-judge-dsbench_63-mistral COMPLETED 2026-11-30T12:22:12: (no allowed variables; exit 0: )
+  35197765 tools-gate-dsbench_63 COMPLETED 2026-11-30T12:42:45: (no allowed variables; exit 0: )
+  35210240 tools-base-dsbench_63-s0 COMPLETED 2026-11-30T14:54:04: (no allowed variables; exit 0: )
+  35210241 tools-base-dsbench_63-s1 COMPLETED 2026-11-30T19:02:24: (no allowed variables; exit 0: )
+  35210242 tools-judge-dsbench_63-llama COMPLETED 2026-11-30T19:59:03: (no allowed variables; exit 0: )
+  35210243 tools-judge-dsbench_63-mistral COMPLETED 2026-11-30T19:59:03: (no allowed variables; exit 0: )
+  35210244 tools-gate-dsbench_63 COMPLETED 2026-11-30T20:23:50: (no allowed variables; exit 0: )
+  35444648 tools-base-dsbench_63-s0 COMPLETED 2026-12-02T10:32:39: (no allowed variables; exit 0: )
+  35444649 tools-base-dsbench_63-s1 COMPLETED 2026-12-02T10:32:39: (no allowed variables; exit 0: )
+  35444650 tools-judge-dsbench_63-llama COMPLETED 2026-12-02T11:31:54: (no allowed variables; exit 0: )
+  35444651 tools-judge-dsbench_63-mistral COMPLETED 2026-12-02T11:32:37: (no allowed variables; exit 0: )
+  35444652 tools-gate-dsbench_63 FAILED 2026-12-02T11:52:22: (no allowed variables; exit 0: )
+
+===== B. reachability of known and discovered paths =====
+  teammate project: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2: dir drwx--s--x 2026-11-17 21:03 list=no enter=yes
+  teammate scratch: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2: dir drwx--s--x 2026-12-02 09:22 list=no enter=yes
+  teammate checkout (judge scripts): /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline: dir drwxr-xr-x 2026-11-16 11:47 list=yes enter=yes
+  teammate original checkout: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj: dir drwxr-xr-x 2026-11-15 13:08 list=yes enter=yes
+  deepscholar-bench: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench: dir drwxr-xr-x 2026-11-12 20:44 list=yes enter=yes
+  deepscholar-bench eval: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/eval: dir drwxr-xr-x 2026-11-16 19:47 list=yes enter=yes
+  important citations: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/dataset/important_citations.csv: file -rw-r--r-- 2026-11-12 20:44 read=yes exec=no
+  judge root: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3: dir drwxr-xr-x 2026-11-16 17:34 list=yes enter=yes
+  judge deps: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/dependencies: dir drwxr-xr-x 2026-11-16 17:34 list=yes enter=yes
+  nltk: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/nltk_data: dir drwxr-xr-x 2026-11-16 17:34 list=yes enter=yes
+  Selene pointer: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/AtlaAI__Selene-1-Mini-Llama-3.1-8B.model.json: file -rw-r--r-- 2026-11-16 16:49 read=yes exec=no
+  Mistral pointer: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/mistralai__Mistral-Small-24B-Instruct-2501.model.json: file -rw-r--r-- 2026-11-16 16:48 read=yes exec=no
+  vLLM env: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm: dir drwxr-sr-x 2026-11-12 20:45 list=yes enter=yes
+  vLLM bin: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin/vllm: file -rwxr-xr-x 2026-11-12 20:56 read=yes exec=yes
+  Qwen3.5 research dir: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research: dir drwxr-sr-x 2026-11-22 17:09 list=yes enter=yes
+  Qwen3.5 snapshot: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/hf/hub/models--Qwen--Qwen3.5-122B-A10B/snapshots/dc4d348443bc740c68e2d77492492c11606384d5: dir drwxr-sr-x 2026-11-22 06:46 list=yes enter=yes
+  Qwen3.5 config: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/hf/hub/models--Qwen--Qwen3.5-122B-A10B/snapshots/dc4d348443bc740c68e2d77492492c11606384d5/config.json: file -rw-r--r-- 2026-11-22 06:33 read=yes exec=no
+  kernel build dir: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-research/build: dir drwxr-sr-x 2026-11-22 17:29 list=yes enter=yes
+  base suite: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1: dir drwxr-sr-x 2026-11-23 12:48 list=yes enter=yes
+  base suite release: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/release.json: file -rw-r--r-- 2026-11-23 12:05 read=yes exec=no
+  dsbench manifest: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json: file -rw-r--r-- 2026-11-23 12:05 read=yes exec=no
+    pointed snapshot: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B/snapshots/427792f1c3e2073cb7da216924fd884b1ba496e0: dir drwxr-xr-x 2026-11-16 16:49 list=yes enter=yes
+    pointed snapshot: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724: dir drwxr-xr-x 2026-11-16 16:48 list=yes enter=yes
+
+work directory /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het
+  DS_ROOT: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: dir drwxr-sr-x 2026-11-19 19:24 list=yes enter=yes
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-30 12:50 read=yes exec=no
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-12-01 21:55 read=yes exec=no
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-12-01 21:55 read=yes exec=no
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/scripts/queue_baselines.py: file -rw-r--r-- 2026-12-01 21:55 read=yes exec=no
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/logs: dir drwxr-sr-x 2026-12-02 00:39 list=yes enter=yes
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: dir drwxr-sr-x 2026-12-02 09:20 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-12-02 08:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-12-02 08:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-12-02 08:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/scripts/queue_baselines.py: file -rw-r--r-- 2026-12-02 08:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/logs: dir drwxr-sr-x 2026-12-02 11:52 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]
+    log tools-base-dsbench_63-s0-35444648.log: 32 runs started, arms ['facet_mot_v5']; failures/summary: ['[28] FAILED q28: ValueError: Column  not found in DataFrame', '[30] FAILED q30: ValueError: Column 3/2 not found in DataFrame', '[31] FAILED q31: ValueError: Column C not found in DataFrame', '{"manifest": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json", "architecture": "facet_mot_v5", "start": 0, "end": 32, "completed": 27, "failed": 5}']
+    log tools-base-dsbench_63-s1-35444649.log: 31 runs started, arms ['facet_mot_v5']; failures/summary: ['[57] FAILED q57: ValueError: Column text-based not found in DataFrame', '{"manifest": "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1/datasets/dsbench_63.json", "architecture": "facet_mot_v5", "start": 32, "end": 63, "completed": 30, "failed": 1}']
+    log tools-judge-dsbench_63-llama-35444650.log: 0 runs started, arms []; failures/summary: ["{'title': 'Planning Ahead in Generative Retrieval: Guiding Autoregressive\\n  Generation through Simultaneous Decoding', 'arxiv_link': 'http://arxiv.org/abs/2404.14600v1', 'abstract': 'This paper intro", "{'title': 'CorpusLM: Towards a Unified Language Model on Corpus for\\n  Knowledge-Intensive Tasks', 'arxiv_link': 'http://arxiv.org/abs/2402.01176v2', 'abstract': 'Large language models (LLMs) have gai", "{'title': 'UniGen: A Unified Generative Framework for Retrieval and Question\\n  Answering with Large Language Models', 'arxiv_link': 'http://arxiv.org/abs/2312.11036v1', 'abstract': 'Generative inform", '{']
+    log tools-judge-dsbench_63-mistral-35444651.log: 0 runs started, arms []; failures/summary: ["{'title': 'Planning Ahead in Generative Retrieval: Guiding Autoregressive\\n  Generation through Simultaneous Decoding', 'arxiv_link': 'http://arxiv.org/abs/2404.14600v1', 'abstract': 'This paper intro", "{'title': 'CorpusLM: Towards a Unified Language Model on Corpus for\\n  Knowledge-Intensive Tasks', 'arxiv_link': 'http://arxiv.org/abs/2402.01176v2', 'abstract': 'Large language models (LLMs) have gai", "{'title': 'UniGen: A Unified Generative Framework for Retrieval and Question\\n  Answering with Large Language Models', 'arxiv_link': 'http://arxiv.org/abs/2312.11036v1', 'abstract': 'Generative inform", '{']
+    log tools-gate-dsbench_63-35444652.log: 0 runs started, arms []; failures/summary: ['{']
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code: dir drwxr-sr-x 2026-11-28 11:15 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-27 13:58 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-28 11:15 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/logs: dir drwxr-sr-x 2026-11-28 11:57 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-provider-retry-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code: dir drwxr-sr-x 2026-11-27 22:35 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-27 13:58 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-27 22:35 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/logs: dir drwxr-sr-x 2026-11-28 04:18 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-augmented-hop-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code: dir drwxr-sr-x 2026-11-24 11:44 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 11:44 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/logs: dir drwxr-sr-x 2026-11-24 14:57 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v2/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code: dir drwxr-sr-x 2026-11-24 15:51 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/logs: dir drwxr-sr-x 2026-11-24 18:50 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v3/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code: dir drwxr-sr-x 2026-11-24 19:00 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/logs: dir drwxr-sr-x 2026-11-24 19:18 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v4-dsbench/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code: dir drwxr-sr-x 2026-11-24 19:38 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/logs: dir drwxr-sr-x 2026-11-25 00:32 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v5-dsbench/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code: dir drwxr-sr-x 2026-11-25 10:08 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/logs: dir drwxr-sr-x 2026-11-25 15:29 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v6-dsbench/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code: dir drwxr-sr-x 2026-11-25 15:49 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/logs: dir drwxr-sr-x 2026-11-25 18:15 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v7-dsbench/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code: dir drwxr-sr-x 2026-11-25 19:09 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-17 22:11 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-24 15:51 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/logs: dir drwxr-sr-x 2026-11-25 21:09 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code: dir drwxr-sr-x 2026-11-29 22:47 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-29 22:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-29 22:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-29 22:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-29 22:47 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/logs: dir drwxr-sr-x 2026-11-30 00:39 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code: dir drwxr-sr-x 2026-11-29 17:45 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-29 17:45 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-29 17:45 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-29 17:45 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-29 17:45 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/logs: dir drwxr-sr-x 2026-11-29 22:17 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code: dir drwxr-sr-x 2026-11-30 06:42 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/logs: dir drwxr-sr-x 2026-11-30 08:41 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code: dir drwxr-sr-x 2026-11-30 11:08 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-30 11:08 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-30 11:08 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-30 11:08 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-30 11:08 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/logs: dir drwxr-sr-x 2026-11-30 12:42 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code: dir drwxr-sr-x 2026-11-30 12:53 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-30 12:53 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-30 12:53 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-30 12:53 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-30 12:53 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/logs: dir drwxr-sr-x 2026-11-30 20:23 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code: dir drwxr-sr-x 2026-11-27 13:59 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-27 13:58 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-27 15:26 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/logs: dir drwxr-sr-x 2026-11-27 20:32 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair: dir drwxr-sr-x 2026-11-27 21:28 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/experiments/deepscholar_baseline/comparison.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/experiments/deepscholar_baseline/runtime.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/scripts/queue_baselines.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/configs/deepscholar_baseline/qwen35_deepscholar.yaml: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/.venv/bin/python: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/logs: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2: dir drwxr-sr-x 2026-11-27 21:30 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/experiments/deepscholar_baseline/comparison.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/experiments/deepscholar_baseline/runtime.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/scripts/queue_baselines.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/configs/deepscholar_baseline/qwen35_deepscholar.yaml: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/.venv/bin/python: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/logs: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/hop-importance-repair-v2/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code: dir drwxr-sr-x 2026-11-27 21:30 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-27 13:58 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-27 15:26 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/logs: dir drwxr-sr-x 2026-11-27 21:35 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-forced-ablation-v1/nugget-repair/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code: dir drwxr-sr-x 2026-11-25 23:37 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-25 23:37 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-25 23:37 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/logs: dir drwxr-sr-x 2026-11-26 01:56 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code: dir drwxr-sr-x 2026-11-26 11:05 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-20 09:30 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-25 23:37 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-26 11:04 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/logs: dir drwxr-sr-x 2026-11-26 21:35 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-planner-tools-1m-dsbench-v2/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code: dir drwxr-sr-x 2026-11-29 14:22 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/logs: dir drwxr-sr-x 2026-11-29 17:30 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-provider-retry-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code: dir drwxr-sr-x 2026-11-29 00:03 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/experiments/deepscholar_baseline/facet_mot.py: missing (or hidden by an unreadable parent)
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-28 23:59 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/logs: dir drwxr-sr-x 2026-11-29 02:47 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-postfilter-hop-v1/code/.git: missing (or hidden by an unreadable parent)
+
+work directory /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code
+  DS_ROOT: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code: dir drwxr-sr-x 2026-11-30 09:16 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/experiments/deepscholar_baseline/facet_mot.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/experiments/deepscholar_baseline/comparison.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/experiments/deepscholar_baseline/runtime.py: file -rw-r--r-- 2026-11-30 06:42 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/scripts/queue_baselines.py: file -rw-r--r-- 2026-11-30 09:16 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/configs/deepscholar_baseline/qwen35_deepscholar.yaml: file -rw-r--r-- 2026-11-22 17:39 read=yes exec=no
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/.venv/bin/python: file -rwxr-xr-x 2026-11-12 20:44 read=yes exec=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/logs: dir drwxr-sr-x 2026-11-30 10:28 list=yes enter=yes
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/.git: missing (or hidden by an unreadable parent)
+    facet_mot.py arms: [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2')]
+
+paths named in the job environments:
+
+===== B2. group shared space =====
+  /nfs/roberts/project/cpsc4880/shared: dir drwxrwsr-x 2026-11-14 19:20 list=yes enter=yes
+
+===== C. this account's own weights, judges and environments =====
+  MOT_DATA: /home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880: dir drwxr-sr-x 2026-11-20 19:58 list=yes enter=yes
+  hf/hub/models--Qwen--Qwen3-8B: snapshots ['b968826d9c46dd6066d109eabc6255188de91218']
+  hf/hub/models--microsoft--phi-4: snapshots ['2db69c1c3e91a05d2c64a3185acfbaf36f744e25']
+  hf/hub/models--rl-research--DR-Tulu-8B: snapshots ['80181f15805fe8532efe24ec233717678fd66588']
+  hf-judges/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B: snapshots ['427792f1c3e2073cb7da216924fd884b1ba496e0']
+  hf-judges/models--microsoft--phi-4: snapshots ['2db69c1c3e91a05d2c64a3185acfbaf36f744e25']
+  hf-judges/models--mistralai--Mistral-Small-24B-Instruct-2501: snapshots ['9527884be6e5616bdd54de542f9ae13384489724']
+  hf-judges/.locks/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B: snapshots []
+  hf-judges/.locks/models--microsoft--phi-4: snapshots []
+  hf-judges/.locks/models--mistralai--Mistral-Small-24B-Instruct-2501: snapshots []
+checkout .venv: 3.12.15 | lotus-ai 1.2.4 | litellm 1.109.1 | openai 3.51.0 | pandas 2.3.2 | tokenizers 0.22.2 | httpx 0.28.1 | vllm - | nuggetizer - | 
+  third_party/deepscholar-bench at c95413b3b2f3255b461b90d0ce650f685ae2d1ff
+  third_party/dr-tulu at 9d7b0371c085e9311ddec483ed39768c0bd9fe99
+
+===== D. OpenAlex quota (this checkout's key) =====
+OPENALEX_API_KEY in .env: yes
+/rate-limit: HTTP 200
+{
+ "api_key": "[REDACTED]",
+ "is_grandfathered": false,
+ "rate_limit": {
+  "daily_budget_usd": 1,
+  "daily_used_usd": 0,
+  "daily_remaining_usd": 1,
+  "prepaid_balance_usd": 0,
+  "prepaid_remaining_usd": 0,
+  "prepaid_expires_at": null,
+  "resets_at": "2026-12-04T00:00:00.000Z",
+  "resets_in_seconds": 719,
+  "per_second_limits": {
+   "all_requests": 30,
+   "searches_with_more_than_5_boolean_operators": 2,
+   "filters_with_more_than_10_topic_or_concept_ids": 1,
+   "semantic_search": 1,
+   "docs": "https://help.openalex.org/api/authentication/#rate-limits"
+  },
+  "endpoint_costs_usd": {
+   "singleton": 0,
+   "list": 0.0001,
+   "search": 0.001,
+   "search_rerank": 0.002,
+   "rerank_extra": 0.001,
+   "content": 0.01,
+   "semantic": 0.001,
+   "text": 0.01
+  },
+  "credits_limit": 10000,
+  "credits_used": 0,
+  "credits_remaining": 10000,
+  "onetime_credits_balance": 0,
+  "onetime_credits_remaining": 0,
+  "onetime_credits_expires_at": null,
+  "credit_costs": {
+   "singleton": 0,
+   "list": 1,
+   "search": 10,
+   "search_rerank": 20,
+   "rerank_extra": 10,
+   "content": 100,
+   "semantic": 10,
+   "text": 100
+  }
+ }
+}
+headers: {}
+
+readable roots for locate.py: ['/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code']
+probe done
+
+===== 1. identity and access =====
+user cpsc4880_sx279; groups cpsc4880_sx279 cpsc4880; host c1106u03n02.mghpcc.ycrc.yale.edu; utc 2026-12-03T23:48:02Z
+checkout /home/cpsc4880_sx279/cpsc4880proj-hop at 999d6eb; MOT_DATA=/home/cpsc4880_sx279/project_cpsc4880/cpsc4880_sx279/cpsc4880
+/nfs/roberts/project/cpsc4880: drwxr-s--- root:cpsc4880
+  80 entries; readable by this account: 2
+    cpsc4880_sx279           drwx--s--x cpsc4880_sx279:cpsc4880
+    shared                   drwxrwsr-x root:cpsc4880
+  non-user entries: ['shared']
+  cpsc4880_hyx2: drwx--s--x cpsc4880_hyx2:cpsc4880 readable=False
+  cpsc4880_sx279: drwx--s--x cpsc4880_sx279:cpsc4880 readable=True
+/nfs/roberts/scratch/cpsc4880: drwxr-s--- root:cpsc4880
+  79 entries; readable by this account: 1
+    cpsc4880_sx279           drwx--s--x cpsc4880_sx279:cpsc4880
+  cpsc4880_hyx2: drwx--s--x cpsc4880_hyx2:cpsc4880 readable=False
+  cpsc4880_sx279: drwx--s--x cpsc4880_sx279:cpsc4880 readable=True
+home /home/cpsc4880_hyx2: drwx------ cpsc4880_hyx2:cpsc4880_hyx2 readable=False
+home /home/cpsc4880_sx279: drwx------ cpsc4880_sx279:cpsc4880_sx279 readable=True
+walking only the probed roots: ['/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code', '/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code']
+
+layout of /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het (two levels, names only):
+  .cache
+  .pytest_cache/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-19 19:24: ['.gitignore', 'CACHEDIR.TAG', 'README.md', 'v']
+  .venv
+  README.md
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-12-02 00:39: ['base-researchqa_dev_50-s0-34386025.log', 'base-researchqa_dev_50-s0-vllm-34386025.log', 'base-researchqa_dev_50-s1-34386026.log', 'base-researchqa_test_100-s0-35270660.log', 'base-researchqa_test_100-s0-35323218.log', 'base-researchqa_test_100-s0-35331544.log', 'base-researchqa_test_100-s0-vllm-35270660.log', 'base-researchqa_test_100-s0-vllm-35323218.log', 'base-researchqa_test_100-s0-vllm-35331544.log', 'base-researchqa_test_100-s1-35270661.log', 'base-researchqa_test_100-s1-35323219.log', 'base-researchqa_test_100-s1-35331545.log', 'base-researchqa_test_100-s1-vllm-35270661.log', 'base-researchqa_test_100-s1-vllm-35323219.log', 'base-researchqa_test_100-s1-vllm-35331545.log', 'deepscholar-matched-33743528.log', 'deepscholar-matched-33743529.log', 'deepscholar-matched-33745206.log', 'deepscholar-matched-33745207.log', 'deepscholar-matched-33750010.log', 'deepscholar-matched-33755752.log', 'deepscholar-matched-33756666.log', 'deepscholar-matched-33760270.log', 'deepscholar-matched-33761546.log', 'deepscholar-matched-33797567.log', 'deepscholar-matched-33798233.log', 'deepscholar-matched-33798714.log', 'deepscholar-matched-33798937.log', 'deepscholar-matched-33799177.log', 'deepscholar-matched-33802153.log', 'deepscholar-matched-33824466.log', 'deepscholar-matched-33828732.log', 'deepscholar-matched-33829726.log', 'deepscholar-matched-33830089.log', 'deepscholar-matched-33858855.log', 'deepscholar-matched-33858986.log', 'deepscholar-matched-33920106.log', 'deepscholar-matched-33920532.log', 'deepscholar-matched-33920814.log', 'deepscholar-matched-33921112.log'] ...
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:10: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  pyproject.toml
+  quality
+  releases/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-22 17:42: ['deepscholar-paper-profile-v1', 'deepscholar-paper-profile-v2', 'deepscholar-paper-profile-v3', 'deepscholar-provider-fix-inputs', 'deepscholar-readiness-v3', 'gap-v1-tools_adaptive', 'gap-v1-tools_fixed', 'gap-v1-tools_gap', 'gap-v1-tools_keyword', 'gap-v2-tools_adaptive', 'gap-v2-tools_fixed', 'gap-v2-tools_gap', 'gap-v2-tools_keyword', 'gap-v3-tools_adaptive', 'gap-v3-tools_fixed', 'gap-v3-tools_gap', 'gap-v3-tools_keyword', 'gap-v4-tools_adaptive', 'gap-v4-tools_fixed', 'gap-v4-tools_gap', 'gap-v4-tools_keyword', 'gap-v5-tools_adaptive', 'gap-v5-tools_fixed', 'gap-v5-tools_gap', 'gap-v5-tools_keyword', 'matched-150k-v1-deepscholar', 'matched-150k-v1-mot', 'matched-150k-v1-mot_no_specialization', 'matched-150k-v1-simple', 'matched-300k-v1-deepscholar', 'matched-300k-v1-mot', 'matched-300k-v1-mot_no_specialization', 'matched-300k-v1-simple', 'matched-300k-v2-deepscholar', 'matched-300k-v2-mot', 'matched-300k-v2-mot_no_specialization', 'matched-300k-v2-simple', 'matched-300k-v3-deepscholar', 'matched-300k-v3-mot', 'matched-300k-v3-mot_no_specialization'] ...
+  reports/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 21:30: ['citation-hop-implementation.md']
+  results/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-22 17:51: ['gap-v1-submission.txt', 'gap-v1-tools_gap-r0.provider-preflight.json', 'gap-v2-submission.txt', 'gap-v2-tools_gap-r0', 'gap-v2-tools_gap-r0.gpu.csv', 'gap-v2-tools_gap-r0.provider-preflight.json', 'gap-v2-tools_gap-r0.server-ready.utc', 'gap-v2-tools_gap-r0.server-start.utc', 'gap-v3-submission.txt', 'gap-v3-tools_adaptive-r0', 'gap-v3-tools_adaptive-r0.gpu.csv', 'gap-v3-tools_adaptive-r0.provider-preflight.json', 'gap-v3-tools_adaptive-r0.server-ready.utc', 'gap-v3-tools_adaptive-r0.server-start.utc', 'gap-v3-tools_gap-r0', 'gap-v3-tools_gap-r0.gpu.csv', 'gap-v3-tools_gap-r0.provider-preflight.json', 'gap-v3-tools_gap-r0.server-ready.utc', 'gap-v3-tools_gap-r0.server-start.utc', 'gap-v3-tools_keyword-r0', 'gap-v3-tools_keyword-r0.gpu.csv', 'gap-v3-tools_keyword-r0.provider-preflight.json', 'gap-v3-tools_keyword-r0.server-ready.utc', 'gap-v3-tools_keyword-r0.server-start.utc', 'gap-v4-submission.txt', 'gap-v4-tools_adaptive-r0', 'gap-v4-tools_adaptive-r0.gpu.csv', 'gap-v4-tools_adaptive-r0.provider-preflight.json', 'gap-v4-tools_adaptive-r0.server-ready.utc', 'gap-v4-tools_adaptive-r0.server-start.utc', 'gap-v4-tools_gap-r0', 'gap-v4-tools_gap-r0.gpu.csv', 'gap-v4-tools_gap-r0.provider-preflight.json', 'gap-v4-tools_gap-r0.server-ready.utc', 'gap-v4-tools_gap-r0.server-start.utc', 'gap-v5-submission.txt', 'gap-v5-tools_adaptive-r0', 'gap-v5-tools_adaptive-r0.gpu.csv', 'gap-v5-tools_adaptive-r0.provider-preflight.json', 'gap-v5-tools_adaptive-r0.server-ready.utc'] ...
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:01: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_dsbench_stages.py', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'merge_dsbench_score_repairs.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm', 'watch_baseline_suite.py']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het (two levels, names only):
+  .cache/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-12-02 09:24: ['deepscholar-overlays']
+  .venv
+  README.md
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-12-02 11:52: ['tools-base-dsbench_63-s0-35444648.log', 'tools-base-dsbench_63-s0-vllm-35444648.log', 'tools-base-dsbench_63-s1-35444649.log', 'tools-base-dsbench_63-s1-vllm-35444649.log', 'tools-base-researchqa_test_100-s0-35444643.log', 'tools-base-researchqa_test_100-s0-vllm-35444643.log', 'tools-base-researchqa_test_100-s1-35444644.log', 'tools-base-researchqa_test_100-s1-vllm-35444644.log', 'tools-gate-dsbench_63-35444652.log', 'tools-gate-researchqa_test_100-35444647.log', 'tools-judge-dsbench_63-llama-35444650.log', 'tools-judge-dsbench_63-llama-vllm-35444650.log', 'tools-judge-dsbench_63-mistral-35444651.log', 'tools-judge-dsbench_63-mistral-vllm-35444651.log', 'tools-judge-researchqa_test_100-llama-35444645.log', 'tools-judge-researchqa_test_100-llama-vllm-35444645.log', 'tools-judge-researchqa_test_100-mistral-35444646.log', 'tools-judge-researchqa_test_100-mistral-vllm-35444646.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-12-02 09:22: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  pyproject.toml
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-12-02 09:22: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_dsbench_stages.py', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'merge_dsbench_score_repairs.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm', 'watch_baseline_suite.py']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-30 00:39: ['tools-base-dsbench_63-s0-35138379.log', 'tools-base-dsbench_63-s0-vllm-35138379.log', 'tools-base-dsbench_63-s1-35138380.log', 'tools-base-dsbench_63-s1-vllm-35138380.log', 'tools-gate-dsbench_63-35138383.log', 'tools-judge-dsbench_63-llama-35138381.log', 'tools-judge-dsbench_63-llama-vllm-35138381.log', 'tools-judge-dsbench_63-mistral-35138382.log', 'tools-judge-dsbench_63-mistral-vllm-35138382.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 22:17: ['tools-base-dsbench_63-s0-35106598.log', 'tools-base-dsbench_63-s0-vllm-35106598.log', 'tools-base-dsbench_63-s1-35106599.log', 'tools-base-dsbench_63-s1-vllm-35106599.log', 'tools-gate-dsbench_63-35106602.log', 'tools-judge-dsbench_63-llama-35106600.log', 'tools-judge-dsbench_63-llama-vllm-35106600.log', 'tools-judge-dsbench_63-mistral-35106601.log', 'tools-judge-dsbench_63-mistral-vllm-35106601.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-30 08:41: ['tools-base-dsbench_63-s0-35178297.log', 'tools-base-dsbench_63-s0-vllm-35178297.log', 'tools-base-dsbench_63-s1-35178298.log', 'tools-base-dsbench_63-s1-vllm-35178298.log', 'tools-gate-dsbench_63-35178301.log', 'tools-judge-dsbench_63-llama-35178299.log', 'tools-judge-dsbench_63-llama-vllm-35178299.log', 'tools-judge-dsbench_63-mistral-35178300.log', 'tools-judge-dsbench_63-mistral-vllm-35178300.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-30 12:42: ['tools-base-dsbench_63-s0-35197761.log', 'tools-base-dsbench_63-s0-vllm-35197761.log', 'tools-base-dsbench_63-s1-35197762.log', 'tools-base-dsbench_63-s1-vllm-35197762.log', 'tools-gate-dsbench_63-35197765.log', 'tools-judge-dsbench_63-llama-35197763.log', 'tools-judge-dsbench_63-llama-vllm-35197763.log', 'tools-judge-dsbench_63-mistral-35197764.log', 'tools-judge-dsbench_63-mistral-vllm-35197764.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-30 20:23: ['tools-base-dsbench_63-s0-35210240.log', 'tools-base-dsbench_63-s0-vllm-35210240.log', 'tools-base-dsbench_63-s1-35210241.log', 'tools-base-dsbench_63-s1-vllm-35210241.log', 'tools-gate-dsbench_63-35210244.log', 'tools-judge-dsbench_63-llama-35210242.log', 'tools-judge-dsbench_63-llama-vllm-35210242.log', 'tools-judge-dsbench_63-mistral-35210243.log', 'tools-judge-dsbench_63-mistral-vllm-35210243.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+layout of /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code (two levels, names only):
+  .cache
+  .venv
+  configs/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'systems']
+  experiments/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-17 17:06: ['deepscholar_baseline', 'deepscholar_quality']
+  logs/ [drwxr-sr-x cpsc4880_hyx2:cpsc4880] 2026-11-30 10:28: ['tools-base-dsbench_63-s0-35187909.log', 'tools-base-dsbench_63-s0-vllm-35187909.log', 'tools-base-dsbench_63-s1-35187910.log', 'tools-base-dsbench_63-s1-vllm-35187910.log', 'tools-gate-dsbench_63-35187913.log', 'tools-judge-dsbench_63-llama-35187911.log', 'tools-judge-dsbench_63-llama-vllm-35187911.log', 'tools-judge-dsbench_63-mistral-35187912.log', 'tools-judge-dsbench_63-mistral-vllm-35187912.log']
+  mot/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__init__.py', '__pycache__', 'benchmarks', 'citation_check.py', 'citations.py', 'context.py', 'costs.py', 'endpoints.py', 'env.py', 'mcp_server.py', 'needs.py', 'policy.py', 'prompts', 'report.py', 'run.py', 'score.py', 'scorer_shims', 'systems', 'toolkit.py', 'tools.py', 'upstream.py']
+  quality
+  scripts/ [drwxr-xr-x cpsc4880_hyx2:cpsc4880] 2026-11-29 00:03: ['__pycache__', 'baseline_gate.py', 'baseline_outcomes.py', 'baseline_release.py', 'build_hop_pilot_review.py', 'common.sh', 'compare_postfilter_hop_usage.py', 'diagnose_deepscholar_failure_path.py', 'diagnose_deepscholar_provider.py', 'diagnose_retrieval_network.py', 'plans', 'prepare_dsbench_replay.py', 'prepare_hop_pilot.py', 'prepare_qwen35_benchmarks.py', 'prepare_qwen35_compat.py', 'queue_baselines.py', 'qwen35_build_env.sh', 'qwen35_compat.py', 'qwen35_kernel_check.py', 'run_baseline_shard.py', 'run_qwen35_case.py', 'run_qwen35_pilot.py', 'run_small_v1.py', 'score_researchqa_batch.py', 'setup', 'slurm']
+  third_party
+
+===== 2. search (release.json, runs/<arm>/, facet_mot.py, model caches) =====
+  walked /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: 274 directories in 1s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het: 27 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code: 21 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code: 21 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code: 21 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code: 21 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code: 21 directories in 0s
+  walked /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code: 21 directories in 0s
+directories whose names suggest v5/facet/retained (first 150):
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/gap-v5-tools_adaptive  2026-11-19 12:40
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/gap-v5-tools_fixed  2026-11-19 12:40
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/gap-v5-tools_gap  2026-11-19 12:40
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/gap-v5-tools_keyword  2026-11-19 12:40
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/matched-300k-v5-mot  2026-11-17 21:46
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/releases/matched-300k-v5-mot_no_specialization  2026-11-17 21:46
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/gap-v5-tools_adaptive-r0  2026-11-19 12:53
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/gap-v5-tools_fixed-r0  2026-11-19 13:01
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/gap-v5-tools_gap-r0  2026-11-19 12:50
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/gap-v5-tools_keyword-r0  2026-11-19 12:58
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/matched-300k-v5-mot-r0  2026-11-17 21:49
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/results/matched-300k-v5-mot_no_specialization-r0  2026-11-17 21:52
+
+===== 3. run directories (runs/<arm>/), by arm =====
+
+===== 4. suites (release.json) =====
+
+stage-summary.json / submission.jsonl files outside release roots:
+
+===== 5. pipeline code copies (facet_mot.py) and checkouts =====
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/facet_mot.py [2026-11-30 12:50] sha 9dae26d9d4f9bafe (same as 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/experiments/deepscholar_baseline/facet_mot.py [2026-12-02 08:47] sha ded65b466f496ecf (differs from 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-29 22:47] sha e3e89b39ee22090b (differs from 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-29 17:45] sha a55ef54e268a128f (differs from 2816e7b); arms [('ARM', 'facet_mot')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-30 06:42] sha f00796667889cef2 (differs from 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-30 11:08] sha 646973671efed1db (differs from 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-30 12:53] sha 9dae26d9d4f9bafe (same as 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2'), ('V3_ARM', 'facet_mot_v3'), ('V4_ARM', 'facet_mot_v4')]; 'v5' occurrences 0
+/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/experiments/deepscholar_baseline/facet_mot.py [2026-11-30 06:42] sha f00796667889cef2 (differs from 2816e7b); arms [('ARM', 'facet_mot'), ('OUTLINE_ARM', 'facet_mot_outline'), ('V2_ARM', 'facet_mot_v2')]; 'v5' occurrences 0
+
+checkout /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-12-01 21:55]', 'experiments/deepscholar_baseline/integration.py [2026-12-01 21:55]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-30 20:52]', 'experiments/deepscholar_baseline/runtime.py [2026-12-01 21:55]', 'experiments/deepscholar_quality/dsbench.py [2026-11-24 11:44]', 'experiments/deepscholar_quality/test_batch_baselines.py [2026-11-24 15:42]', 'mot/scorer_shims/sitecustomize.py [2026-11-17 17:06]', 'scripts/baseline_outcomes.py [2026-12-01 21:55]', 'scripts/baseline_release.py [2026-12-01 21:55]', 'scripts/prepare_qwen35_benchmarks.py [2026-11-30 20:52]', 'scripts/queue_baselines.py [2026-12-01 21:55]', 'scripts/run_baseline_shard.py [2026-12-01 21:55]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-12-01 21:55]', 'scripts/slurm/qwen35_build_env.sh [2026-12-01 06:59]']
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-researchqa_test_100-35409383.log', '2026-12-02 00:40'), ('tools-judge-researchqa_test_100-mistral-vllm-35409382.log', '2026-12-02 00:39'), ('tools-judge-researchqa_test_100-mistral-35409382.log', '2026-12-02 00:39'), ('tools-judge-researchqa_test_100-llama-vllm-35409381.log', '2026-12-02 00:39'), ('tools-judge-researchqa_test_100-llama-35409381.log', '2026-12-02 00:39'), ('tools-base-researchqa_test_100-s1-vllm-35409380.log', '2026-12-02 00:36'), ('tools-base-researchqa_test_100-s1-35409380.log', '2026-12-02 00:36'), ('tools-base-researchqa_test_100-s0-vllm-35409379.log', '2026-12-01 23:23'), ('tools-base-researchqa_test_100-s0-35409379.log', '2026-12-01 23:23'), ('tools-gate-researchqa_test_100-35369157.log', '2026-12-01 16:55'), ('tools-judge-researchqa_test_100-mistral-vllm-35369156.log', '2026-12-01 16:55'), ('tools-judge-researchqa_test_100-mistral-35369156.log', '2026-12-01 16:55'), ('tools-judge-researchqa_test_100-llama-vllm-35369155.log', '2026-12-01 16:54'), ('tools-judge-researchqa_test_100-llama-35369155.log', '2026-12-01 16:54'), ('tools-base-researchqa_test_100-s0-vllm-35369154.log', '2026-12-01 16:49'), ('tools-base-researchqa_test_100-s0-35369154.log', '2026-12-01 16:49'), ('tools-gate-researchqa_test_100-35331559.log', '2026-12-01 16:00'), ('tools-judge-researchqa_test_100-mistral-vllm-35331558.log', '2026-12-01 16:00'), ('tools-judge-researchqa_test_100-mistral-35331558.log', '2026-12-01 16:00'), ('tools-judge-researchqa_test_100-llama-vllm-35331557.log', '2026-12-01 15:54'), ('tools-judge-researchqa_test_100-llama-35331557.log', '2026-12-01 15:54'), ('tools-base-researchqa_test_100-s1-vllm-35331556.log', '2026-12-01 15:49'), ('tools-base-researchqa_test_100-s1-35331556.log', '2026-12-01 15:49'), ('tools-base-researchqa_test_100-s0-vllm-35331555.log', '2026-12-01 14:43'), ('tools-base-researchqa_test_100-s0-35331555.log', '2026-12-01 14:43'), ('tools-gate-researchqa_test_100-35331553.log', '2026-12-01 12:53'), ('tools-judge-researchqa_test_100-mistral-vllm-35331552.log', '2026-12-01 12:53'), ('tools-judge-researchqa_test_100-mistral-35331552.log', '2026-12-01 12:53'), ('tools-judge-researchqa_test_100-llama-vllm-35331551.log', '2026-12-01 12:48'), ('tools-judge-researchqa_test_100-llama-35331551.log', '2026-12-01 12:48'), ('tools-base-researchqa_test_100-s0-vllm-35331549.log', '2026-12-01 12:44'), ('tools-base-researchqa_test_100-s0-35331549.log', '2026-12-01 12:44'), ('tools-base-researchqa_test_100-s1-vllm-35331550.log', '2026-12-01 11:48'), ('tools-base-researchqa_test_100-s1-35331550.log', '2026-12-01 11:48'), ('gate-researchqa_test_100-35331548.log', '2026-12-01 11:43'), ('judge-researchqa_test_100-mistral-vllm-35331547.log', '2026-12-01 11:43'), ('judge-researchqa_test_100-mistral-35331547.log', '2026-12-01 11:43'), ('judge-researchqa_test_100-llama-vllm-35331546.log', '2026-12-01 11:37'), ('judge-researchqa_test_100-llama-35331546.log', '2026-12-01 11:37'), ('base-researchqa_test_100-s1-vllm-35331545.log', '2026-12-01 11:30')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-12-02 08:47]', 'experiments/deepscholar_baseline/facet_mot.py [2026-12-02 08:47]', 'experiments/deepscholar_baseline/gateway.py [2026-12-02 08:47]', 'experiments/deepscholar_baseline/integration.py [2026-12-02 08:47]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-30 20:52]', 'experiments/deepscholar_baseline/runtime.py [2026-12-02 08:47]', 'experiments/deepscholar_quality/dsbench.py [2026-11-24 11:44]', 'experiments/deepscholar_quality/test_batch_baselines.py [2026-11-24 15:42]', 'mot/scorer_shims/sitecustomize.py [2026-11-17 17:06]', 'scripts/baseline_outcomes.py [2026-12-02 08:47]', 'scripts/baseline_release.py [2026-12-02 08:47]', 'scripts/prepare_qwen35_benchmarks.py [2026-11-30 20:52]', 'scripts/queue_baselines.py [2026-12-02 08:47]', 'scripts/run_baseline_shard.py [2026-12-02 08:47]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-12-02 08:47]', 'scripts/slurm/qwen35_build_env.sh [2026-12-01 06:59]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/cpsc4880proj-mot-het/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35444652.log', '2026-12-02 11:52'), ('tools-judge-dsbench_63-mistral-vllm-35444651.log', '2026-12-02 11:52'), ('tools-judge-dsbench_63-mistral-35444651.log', '2026-12-02 11:52'), ('tools-judge-dsbench_63-llama-vllm-35444650.log', '2026-12-02 11:44'), ('tools-judge-dsbench_63-llama-35444650.log', '2026-12-02 11:44'), ('tools-base-dsbench_63-s1-vllm-35444649.log', '2026-12-02 11:30'), ('tools-base-dsbench_63-s1-35444649.log', '2026-12-02 11:30'), ('tools-base-dsbench_63-s0-vllm-35444648.log', '2026-12-02 11:30'), ('tools-base-dsbench_63-s0-35444648.log', '2026-12-02 11:30'), ('tools-gate-researchqa_test_100-35444647.log', '2026-12-02 10:34'), ('tools-judge-researchqa_test_100-mistral-vllm-35444646.log', '2026-12-02 10:34'), ('tools-judge-researchqa_test_100-mistral-35444646.log', '2026-12-02 10:34'), ('tools-judge-researchqa_test_100-llama-vllm-35444645.log', '2026-12-02 10:33'), ('tools-judge-researchqa_test_100-llama-35444645.log', '2026-12-02 10:33'), ('tools-base-researchqa_test_100-s0-vllm-35444643.log', '2026-12-02 10:32'), ('tools-base-researchqa_test_100-s0-35444643.log', '2026-12-02 10:32'), ('tools-base-researchqa_test_100-s1-vllm-35444644.log', '2026-12-02 10:28'), ('tools-base-researchqa_test_100-s1-35444644.log', '2026-12-02 10:28')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-11-29 22:47]', 'experiments/deepscholar_baseline/facet_mot.py [2026-11-29 22:47]', 'experiments/deepscholar_baseline/integration.py [2026-11-29 22:47]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-27 22:35]', 'experiments/deepscholar_baseline/runtime.py [2026-11-29 22:47]', 'scripts/baseline_outcomes.py [2026-11-29 22:47]', 'scripts/baseline_release.py [2026-11-29 22:47]', 'scripts/queue_baselines.py [2026-11-29 22:47]', 'scripts/run_baseline_shard.py [2026-11-29 22:47]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-11-29 22:47]', 'scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-outline-v1/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35138383.log', '2026-11-30 00:39'), ('tools-judge-dsbench_63-mistral-vllm-35138382.log', '2026-11-30 00:39'), ('tools-judge-dsbench_63-mistral-35138382.log', '2026-11-30 00:39'), ('tools-judge-dsbench_63-llama-vllm-35138381.log', '2026-11-30 00:22'), ('tools-judge-dsbench_63-llama-35138381.log', '2026-11-30 00:22'), ('tools-base-dsbench_63-s1-vllm-35138380.log', '2026-11-30 00:05'), ('tools-base-dsbench_63-s1-35138380.log', '2026-11-30 00:05'), ('tools-base-dsbench_63-s0-vllm-35138379.log', '2026-11-29 23:41'), ('tools-base-dsbench_63-s0-35138379.log', '2026-11-29 23:41')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-11-29 17:45]', 'experiments/deepscholar_baseline/facet_mot.py [2026-11-29 17:45]', 'experiments/deepscholar_baseline/integration.py [2026-11-29 17:45]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-27 22:35]', 'experiments/deepscholar_baseline/runtime.py [2026-11-29 17:45]', 'scripts/baseline_outcomes.py [2026-11-29 17:45]', 'scripts/baseline_release.py [2026-11-29 17:45]', 'scripts/queue_baselines.py [2026-11-29 17:45]', 'scripts/run_baseline_shard.py [2026-11-29 17:45]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-11-29 17:45]', 'scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35106602.log', '2026-11-29 22:17'), ('tools-judge-dsbench_63-mistral-vllm-35106601.log', '2026-11-29 22:17'), ('tools-judge-dsbench_63-mistral-35106601.log', '2026-11-29 22:17'), ('tools-judge-dsbench_63-llama-vllm-35106600.log', '2026-11-29 22:02'), ('tools-judge-dsbench_63-llama-35106600.log', '2026-11-29 22:02'), ('tools-base-dsbench_63-s1-vllm-35106599.log', '2026-11-29 21:48'), ('tools-base-dsbench_63-s1-35106599.log', '2026-11-29 21:48'), ('tools-base-dsbench_63-s0-vllm-35106598.log', '2026-11-29 21:42'), ('tools-base-dsbench_63-s0-35106598.log', '2026-11-29 21:42')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/facet_mot.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/integration.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/runtime.py [2026-11-30 06:42]', 'scripts/baseline_outcomes.py [2026-11-30 06:42]', 'scripts/baseline_release.py [2026-11-30 06:42]', 'scripts/queue_baselines.py [2026-11-30 06:42]', 'scripts/run_baseline_shard.py [2026-11-30 06:42]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-11-30 06:42]', 'scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35178301.log', '2026-11-30 08:41'), ('tools-judge-dsbench_63-mistral-vllm-35178300.log', '2026-11-30 08:41'), ('tools-judge-dsbench_63-mistral-35178300.log', '2026-11-30 08:41'), ('tools-judge-dsbench_63-llama-vllm-35178299.log', '2026-11-30 08:31'), ('tools-judge-dsbench_63-llama-35178299.log', '2026-11-30 08:31'), ('tools-base-dsbench_63-s1-vllm-35178298.log', '2026-11-30 08:17'), ('tools-base-dsbench_63-s1-35178298.log', '2026-11-30 08:17'), ('tools-base-dsbench_63-s0-vllm-35178297.log', '2026-11-30 07:59'), ('tools-base-dsbench_63-s0-35178297.log', '2026-11-30 07:59')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-11-30 11:08]', 'experiments/deepscholar_baseline/facet_mot.py [2026-11-30 11:08]', 'experiments/deepscholar_baseline/integration.py [2026-11-30 11:08]', 'experiments/deepscholar_baseline/runtime.py [2026-11-30 11:08]', 'scripts/baseline_outcomes.py [2026-11-30 11:08]', 'scripts/baseline_release.py [2026-11-30 11:08]', 'scripts/queue_baselines.py [2026-11-30 11:08]', 'scripts/run_baseline_shard.py [2026-11-30 11:08]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-11-30 11:08]', 'scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35197765.log', '2026-11-30 12:42'), ('tools-judge-dsbench_63-mistral-vllm-35197764.log', '2026-11-30 12:42'), ('tools-judge-dsbench_63-mistral-35197764.log', '2026-11-30 12:42'), ('tools-judge-dsbench_63-llama-vllm-35197763.log', '2026-11-30 12:34'), ('tools-judge-dsbench_63-llama-35197763.log', '2026-11-30 12:34'), ('tools-base-dsbench_63-s1-vllm-35197762.log', '2026-11-30 12:17'), ('tools-base-dsbench_63-s1-35197762.log', '2026-11-30 12:17'), ('tools-base-dsbench_63-s0-vllm-35197761.log', '2026-11-30 12:02'), ('tools-base-dsbench_63-s0-35197761.log', '2026-11-30 12:02')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35210244.log', '2026-11-30 20:23'), ('tools-judge-dsbench_63-mistral-vllm-35210243.log', '2026-11-30 20:23'), ('tools-judge-dsbench_63-mistral-35210243.log', '2026-11-30 20:23'), ('tools-judge-dsbench_63-llama-vllm-35210242.log', '2026-11-30 20:14'), ('tools-judge-dsbench_63-llama-35210242.log', '2026-11-30 20:14'), ('tools-base-dsbench_63-s1-vllm-35210241.log', '2026-11-30 19:56'), ('tools-base-dsbench_63-s1-35210241.log', '2026-11-30 19:56'), ('tools-base-dsbench_63-s0-vllm-35210240.log', '2026-11-30 15:43'), ('tools-base-dsbench_63-s0-35210240.log', '2026-11-30 15:43')]
+
+checkout /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code [drwxr-sr-x cpsc4880_hyx2:cpsc4880]
+  files differing from 2816e7b: ['experiments/deepscholar_baseline/comparison.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/facet_mot.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/integration.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/retrieval.py [2026-11-30 06:42]', 'experiments/deepscholar_baseline/runtime.py [2026-11-30 06:42]', 'scripts/baseline_outcomes.py [2026-11-30 09:16]', 'scripts/baseline_release.py [2026-11-30 09:16]', 'scripts/queue_baselines.py [2026-11-30 09:16]', 'scripts/run_baseline_shard.py [2026-11-30 09:16]', 'scripts/slurm/qwen35_baseline_shard.sbatch [2026-11-30 06:42]', 'scripts/slurm/score_baseline_judge.sbatch [2026-11-27 21:29]']
+  /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/code/.venv/bin/python: exists=True executable=True
+  newest logs: [('tools-gate-dsbench_63-35187913.log', '2026-11-30 10:28'), ('tools-judge-dsbench_63-mistral-vllm-35187912.log', '2026-11-30 10:28'), ('tools-judge-dsbench_63-mistral-35187912.log', '2026-11-30 10:28'), ('tools-judge-dsbench_63-llama-vllm-35187911.log', '2026-11-30 10:02'), ('tools-judge-dsbench_63-llama-35187911.log', '2026-11-30 10:02'), ('tools-base-dsbench_63-s1-vllm-35187910.log', '2026-11-30 09:51'), ('tools-base-dsbench_63-s1-35187910.log', '2026-11-30 09:51'), ('tools-base-dsbench_63-s0-vllm-35187909.log', '2026-11-30 09:50'), ('tools-base-dsbench_63-s0-35187909.log', '2026-11-30 09:50')]
+
+cross-check of each facet suite's recorded code against each checkout:
+
+===== 6. resources for a rerun or rescore =====
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/eval: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/dataset: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/dependencies: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/nltk_data: drwxr-xr-x cpsc4880_hyx2:cpsc4880_hyx2 readable=True
+/home/cpsc4880_sx279/cpsc4880proj-hop/third_party/deepscholar-bench: drwxr-xr-x cpsc4880_sx279:cpsc4880_sx279 readable=True
+/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin/vllm: -rwxr-xr-x cpsc4880_hyx2:cpsc4880 readable=True
+  /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench at c95413b3b2f3255b461b90d0ce650f685ae2d1ff
+  /home/cpsc4880_sx279/cpsc4880proj-hop/third_party/deepscholar-bench at c95413b3b2f3255b461b90d0ce650f685ae2d1ff
+  dataset/important_citations.csv: teammate 191157dc55d61802 ours 191157dc55d61802
+  dataset/papers_with_related_works.csv: teammate 4cecad6e9217d70b ours 4cecad6e9217d70b
+
+===== 7. OpenAlex quota (this checkout's key) =====
+OPENALEX_API_KEY in .env: yes
+/rate-limit: HTTP 200
+{
+ "api_key": "[REDACTED]",
+ "is_grandfathered": false,
+ "rate_limit": {
+  "daily_budget_usd": 1,
+  "daily_used_usd": 0,
+  "daily_remaining_usd": 1,
+  "prepaid_balance_usd": 0,
+  "prepaid_remaining_usd": 0,
+  "prepaid_expires_at": null,
+  "resets_at": "2026-12-04T00:00:00.000Z",
+  "resets_in_seconds": 715,
+  "per_second_limits": {
+   "all_requests": 30,
+   "searches_with_more_than_5_boolean_operators": 2,
+   "filters_with_more_than_10_topic_or_concept_ids": 1,
+   "semantic_search": 1,
+   "docs": "https://help.openalex.org/api/authentication/#rate-limits"
+  },
+  "endpoint_costs_usd": {
+   "singleton": 0,
+   "list": 0.0001,
+   "search": 0.001,
+   "search_rerank": 0.002,
+   "rerank_extra": 0.001,
+   "content": 0.01,
+   "semantic": 0.001,
+   "text": 0.01
+  },
+  "credits_limit": 10000,
+  "credits_used": 0,
+  "credits_remaining": 10000,
+  "onetime_credits_balance": 0,
+  "onetime_credits_remaining": 0,
+  "onetime_credits_expires_at": null,
+  "credit_costs": {
+   "singleton": 0,
+   "list": 1,
+   "search": 10,
+   "search_rerank": 20,
+   "rerank_extra": 10,
+   "content": 100,
+   "semantic": 10,
+   "text": 100
+  }
+ }
+}
+headers: {}
+
+locate done
+12-03 18:48 this account's conda environments
+
+base                     /apps/software/system/software/miniconda/26.9.4
+mot                      /home/cpsc4880_sx279/.conda/envs/mot
+mot-deepscholar          /home/cpsc4880_sx279/.conda/envs/mot-deepscholar
+mot-vllm                 /home/cpsc4880_sx279/.conda/envs/mot-vllm
+                         /home/cpsc4880_sx279/project/tractor-env
+                         /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/envs/tractor-cu128
+
+mot-vllm: 3.12.15, vllm 0.19.1, torch 2.10.0, transformers 5.19.0, lotus-ai -, flashinfer-python 0.6.6
+mot-deepscholar: 3.10.22, vllm -, torch 2.14.1, transformers 4.57.6, lotus-ai 1.2.4, flashinfer-python -
+12-03 18:48 v5 path probe done
+12-03 18:48 plan done
