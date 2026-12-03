@@ -91,20 +91,20 @@ Ours & 295.5k & \textbf{0.276} & 0.424 & \textbf{0.216 / 0.311} & \textbf{0.866 
 \paragraph{DeepScholar-Bench.} Our pipeline matches or beats DeepScholar-base on every metric while using 11\% fewer tokens (Table~\ref{tab:dsbench}, Figure~\ref{fig:tradeoff}a). The largest gains are in finding and citing papers. Reference coverage rises from 0.192 to 0.276 ($p<10^{-4}$, exact sign test), and document importance nearly doubles, from 0.223 to 0.424 ($p=0.001$). Citation precision rises from 0.413 to 0.698 under Selene-1-Mini and from 0.527 to 0.814 under Mistral-Small-24B ($p<10^{-10}$ for both), and claim coverage under Mistral-Small-24B rises from 0.578 to 0.850 ($p<10^{-11}$). Organization also improves under both judges. The ablations show where these gains come from. With per-seed search in place of our citation-graph search, reference coverage falls to 0.212 and document importance to 0.294, so pooling the references of all seed papers accounts for most of the retrieval gains. Citation precision stays high in this ablation, but once paper grouping is also removed, it drops back to 0.434 and 0.533, close to DeepScholar-base, so grouping accounts for the precision gain. The other two ablations do worse than our full pipeline on most metrics. With per-paper notes, the groups kept only about 12 of the roughly 25 selected papers, which lowered precision and reference coverage, and keeping the running summary hurt organization and precision.
 
 \begin{table}[t]
-\caption{ResearchQA rubric coverage (\%) on the 84 questions that all systems completed. W / L gives wins and losses against DeepScholar-base, and $p$ is the sign test, first for Selene-1-Mini and then for Mistral-Small-24B.}
+\caption{ResearchQA rubric coverage (\%) on the 84 questions that all systems completed, under Selene-1-Mini and Mistral-Small-24B.}
 \label{tab:rqa}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.6pt}
-\begin{tabular}{lrrrrrcc}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrr}
 \toprule
-System & Completed & Tokens & Words & Selene & Mistral & W / L & $p$ \\
+System & Completed & Tokens & Words & Selene & Mistral \\
 \midrule
-Simple RAG & 100 & 13.3k & 720 & 63.1 & 55.1 & 18 / 59, 23 / 49 & $<$0.001, 0.003 \\
-DeepScholar-base & 91 & 371.0k & 1{,}039 & \textbf{69.4} & \textbf{60.2} & -- & -- \\
-Ours & 89 & 257.1k & 708 & 65.2 & 55.2 & 27 / 49, 20 / 61 & 0.015, $<$0.001 \\
-\quad w/ per-seed, w/o grouping & 92 & 253.5k & 1{,}051 & 68.8 & 59.1 & 34 / 31, 29 / 35 & 0.80, 0.53 \\
-\quad w/ summary retained & 90 & 261.7k & 874 & 67.7 & 56.1 & 29 / 41, 25 / 51 & 0.19, 0.004 \\
+Simple RAG & 100 & 13.3k & 720 & 63.1 & 55.1 \\
+DeepScholar-base & 91 & 371.0k & 1{,}039 & \textbf{69.4} & \textbf{60.2} \\
+Ours & 89 & 257.1k & 708 & 65.2 & 55.2 \\
+\quad w/ per-seed, w/o grouping & 92 & 253.5k & 1{,}051 & 68.8 & 59.1 \\
+\quad w/ summary retained & 90 & 261.7k & 874 & 67.7 & 56.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -116,7 +116,7 @@ Ours & 89 & 257.1k & 708 & 65.2 & 55.2 & 27 / 49, 20 / 61 & 0.015, $<$0.001 \\
 \label{fig:tradeoff}
 \end{figure}
 
-\paragraph{ResearchQA.} On ResearchQA, no system beats DeepScholar-base (Table~\ref{tab:rqa}), and our pipeline scores significantly lower under both judges. This drop appears to come from paper grouping, which shortens answers (Figure~\ref{fig:tradeoff}b). In a diagnostic run on 45 questions, removing only grouping from our pipeline lengthened answers to 1{,}059 words and raised coverage from 66.4\% to 71.3\% under Selene-1-Mini and from 57.1\% to 60.7\% under Mistral-Small-24B. The per-seed ablation without grouping matches DeepScholar-base while using 32\% fewer tokens, which suggests that pairwise ranking adds little to rubric coverage.
+\paragraph{ResearchQA.} On ResearchQA, no system beats DeepScholar-base (Table~\ref{tab:rqa}), and our pipeline scores significantly lower under both judges ($p=0.015$ and $p<0.001$, exact sign test). This drop appears to come from paper grouping, which shortens answers (Figure~\ref{fig:tradeoff}b). In a diagnostic run on 45 questions, removing only grouping from our pipeline lengthened answers to 1{,}059 words and raised coverage from 66.4\% to 71.3\% under Selene-1-Mini and from 57.1\% to 60.7\% under Mistral-Small-24B. The per-seed ablation without grouping matches DeepScholar-base while using 32\% fewer tokens, which suggests that pairwise ranking adds little to rubric coverage.
 
 \paragraph{Citation Search Ablation.} This study did not show that citation searches can replace keyword searches. In exploratory runs on 2 development questions, no configuration differed from another by more than the normal variation between runs. In the pre-registered runs, 28 of 64 runs failed, which left only 3 or 4 questions per comparison, and no difference was significant (exact Wilcoxon signed-rank tests with Holm correction, all adjusted $p=1.0$). The individual questions also disagree. Replacing 3 keyword searches with citation searches lowered rubric coverage on 2 of 3 questions but raised claim coverage on all 3. A single keyword search matched or beat this configuration on rubric coverage for all 3 questions while using 33k--99k fewer tokens, and chaining the citation searches did not help.
 
