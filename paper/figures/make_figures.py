@@ -33,27 +33,24 @@ OURS, BASE = "#257de0", "#666666"   # validated categorical slot 1; neutral for 
 def study1():
     """(a) DeepScholar-Bench: our method against DeepScholar-base on every metric.
     (b) ResearchQA rubric coverage against mean answer length."""
-    # metric: (DeepScholar-base, ours, paired wins-losses of ours where reported). Judged metrics give
-    # (Selene-1-Mini, Mistral-Small-24B); bars show their mean and ticks mark each judge.
+    # metric: (DeepScholar-base, ours). Judged metrics give (Selene-1-Mini, Mistral-Small-24B);
+    # bars show their mean.
     metrics = [
-        ("Reference\ncoverage", (0.192,), (0.276,), "30–5"),
-        ("Document\nimportance", (0.223,), (0.424,), "36–13"),
-        ("Nugget\ncoverage", (0.187, 0.311), (0.216, 0.311), None),
-        ("Organization", (0.655, 0.509), (0.866, 0.634), None),
-        ("Citation\nprecision", (0.413, 0.527), (0.698, 0.814), "52–4"),
-        ("Claim\ncoverage", (0.234, 0.578), (0.382, 0.850), "51–3"),
+        ("Reference\ncoverage", (0.192,), (0.276,)),
+        ("Document\nimportance", (0.223,), (0.424,)),
+        ("Nugget\ncoverage", (0.187, 0.311), (0.216, 0.311)),
+        ("Organization", (0.655, 0.509), (0.866, 0.634)),
+        ("Citation\nprecision", (0.413, 0.527), (0.698, 0.814)),
+        ("Claim\ncoverage", (0.234, 0.578), (0.382, 0.850)),
     ]
     mean = lambda v: sum(v) / len(v)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.68), constrained_layout=True,
                                    gridspec_kw={"width_ratios": [3.1, 1.9]})
     w = 0.36
-    for i, (name, base, ours, wl) in enumerate(metrics):
+    for i, (name, base, ours) in enumerate(metrics):
         for dx, vals, color, label in ((-w / 2 - 0.01, base, BASE, "DeepScholar-base"),
                                        (w / 2 + 0.01, ours, OURS, "Ours")):
             ax1.bar(i + dx, mean(vals), width=w, color=color, label=label if i == 0 else None, zorder=2)
-        if wl:
-            ax1.text(i + w / 2 + 0.01, mean(ours) + 0.02, wl, ha="center", va="bottom", fontsize=6.6,
-                     color=TEXT)
     ax1.set_xticks(range(len(metrics)))
     ax1.set_xticklabels([m[0] for m in metrics], fontsize=6.8)
     ax1.tick_params(axis="x", length=0)
