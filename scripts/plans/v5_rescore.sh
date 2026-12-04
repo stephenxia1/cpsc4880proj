@@ -29,6 +29,15 @@ if [ ! -f "$V5_CACHE" ] || [ ! -d "$V5_OUTPUT_ROOT/runs/facet_mot_v5" ] || [ ! -
 fi
 mkdir -p "$V5R/scores"
 
+# The judge jobs start vLLM with the teammate's env interpreter (score_judge.sbatch). Check here,
+# before asking for a GPU, that this account can run that interpreter and see the vLLM package.
+VLLM_BIN=/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin
+if ! vver=$("$VLLM_BIN/python3.12" -c 'import importlib.metadata as m; print(m.version("vllm"))' 2>&1); then
+  log "cannot run the vLLM env interpreter: $vver"
+  exit 1
+fi
+log "vLLM env interpreter runs; vllm $vver; launcher first line: $(head -1 "$VLLM_BIN/vllm")"
+
 # Stop waiting an hour before the watcher job's own end, so it can commit and hand over.
 WATCHER_END=$(squeue -h -j "${SLURM_JOB_ID:-0}" -o %e 2>/dev/null | head -1 || true)
 if [[ "$WATCHER_END" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}$ ]]; then

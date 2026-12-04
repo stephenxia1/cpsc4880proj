@@ -11,6 +11,8 @@
 #   - the vLLM readiness wait is 20 minutes instead of 10 (cold compile cache on this account);
 #   - the scorer runs from a work folder in our scratch, not from the read-only code folder
 #     (dsbench.py takes only absolute paths; the code is found through PYTHONPATH as before).
+#   - vLLM is started through the env's own interpreter: the launcher's first line names the
+#     teammate's home folder, which this account cannot read (job 35642330 failed on it).
 # vLLM flags, dsbench.py arguments, the OpenAlex shim, eval repo, dataset and judge snapshots
 # are unchanged.
 #SBATCH --job-name=v5-judge
@@ -53,7 +55,7 @@ if [[ "$DS_JUDGE_MODEL" == mistralai/* ]]; then
   EXTRA_ARGS=(--tokenizer-mode mistral)
 fi
 EXTRA_ARGS+=(--structured-outputs-config '{"backend":"xgrammar","disable_any_whitespace":true}')
-"$VLLM_BIN/vllm" serve "$MODEL" --served-model-name "$DS_JUDGE_MODEL" \
+"$VLLM_BIN/python3.12" "$VLLM_BIN/vllm" serve "$MODEL" --served-model-name "$DS_JUDGE_MODEL" \
   "${EXTRA_ARGS[@]}" --host 127.0.0.1 --port "$PORT" --max-model-len 16384 \
   --dtype bfloat16 --gpu-memory-utilization 0.85 \
   > "$LOGS/${SLURM_JOB_NAME}-vllm-${SLURM_JOB_ID}.log" 2>&1 &
