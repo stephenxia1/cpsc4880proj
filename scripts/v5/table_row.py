@@ -29,10 +29,15 @@ Cell sources, as the published table used them:
   v5               original cells for the four metrics its judges scored correctly; the 044
                    rescore for document importance and nugget coverage
 Reference coverage and document importance are judge-free; they are taken from the Selene run.
+
+Part C, exact two-sided sign tests of Ours (v4) against DeepScholar-base on every Table 1 column
+and on tokens per paper, ties dropped, on the 56 papers the paper's p-values were computed on
+(a check: it reproduces the published win/loss counts) and on the common 55.
 """
 import json
 import sys
 from decimal import ROUND_HALF_UP, Decimal
+from math import comb
 from pathlib import Path
 from statistics import mean
 
@@ -188,6 +193,51 @@ for k, (label, _, _) in SYSTEMS.items():
     for col, e in row["columns"].items():
         n = "" if col == "tokens_k" or e["n"] == len(common) else f" (n={e['n']}, no cell for {e['missing_cells']})"
         print(f"  {col:30s} common {e['common']}{n} | published {e['published']} matches {e['published_matches'] or '-'}")
+
+# ---------------------------------------------------------------- C. sign tests, Ours vs base
+# Exact two-sided sign test on per-paper cells, ties (equal values) dropped. A win means Ours
+# scores higher, or for tokens uses fewer. "paired56" is the pairing the paper's p-values used
+# (the 56 papers Ours and DeepScholar-base both completed); "common55" is the proposed set.
+PUBLISHED_P = {  # (current main.tex line 91, main.tex before commit b648048 line 91)
+    "reference_coverage/llama": ("p<=0.001", "p<1e-4"),
+    "document_importance/llama": ("p<=0.001", "p=0.001"),
+    "cite_p/llama": ("p<=0.001", "p<1e-10"), "cite_p/mistral": ("p<=0.001", "p<1e-10"),
+    "claim_coverage/mistral": (None, "p<1e-11"),
+}
+PUBLISHED_WL = {  # reports/project-overview-and-progress-report.md at 2816e7b, lines 130-132
+    "reference_coverage/llama": "30W/5L", "document_importance/llama": "36W/13L",
+    "cite_p/llama": "52W/4L", "cite_p/mistral": "52W/4L", "claim_coverage/mistral": "51W/3L",
+}
+
+
+def sign_test(a, b, papers, lower_is_better=False):
+    ids = sorted(papers & a.keys() & b.keys())
+    wins = sum((a[q] < b[q]) if lower_is_better else (a[q] > b[q]) for q in ids)
+    ties = sum(a[q] == b[q] for q in ids)
+    losses = len(ids) - wins - ties
+    n, k = wins + losses, min(wins, losses)
+    p = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+    return {"pairs": len(ids), "wins": wins, "losses": losses, "ties": ties, "p": p,
+            "no_pair": sorted(papers - (a.keys() & b.keys()))}
+
+
+sign_sets = {"paired56": done["v4"] & done["base"], "common55": common}
+out["sign_tests_ours_vs_base"] = {}
+print(f"\n===== C. exact two-sided sign tests, Ours vs DeepScholar-base (ties dropped)")
+tests = [("tokens", tokens["v4"], tokens["base"], True)] + \
+        [(f"{m}/{j}", cells("v4", m, j), cells("base", m, j), False) for m, j in COLUMNS]
+for col, a, b, lower in tests:
+    res = out["sign_tests_ours_vs_base"][col] = {s: sign_test(a, b, p, lower) for s, p in sign_sets.items()}
+    res["published_p"] = PUBLISHED_P.get(col)
+    res["published_wl"] = PUBLISHED_WL.get(col)
+    line = "  ".join(f"{s}: {r['wins']}W/{r['losses']}L/{r['ties']}T p={r['p']:.2g}"
+                     + (f" (no pair for {r['no_pair']})" if r["no_pair"] else "") for s, r in res.items()
+                     if s in sign_sets)
+    pub = ""
+    if col in PUBLISHED_P:
+        now, before = PUBLISHED_P[col]
+        pub = f" | published {PUBLISHED_WL[col]}; p: main.tex now {now or '-'}, before b648048 {before}"
+    print(f"  {col:28s} {line}{pub}")
 
 (RESCORE / "table-row.json").write_text(json.dumps(out, indent=1) + "\n")
 print(f"\nwrote {RESCORE / 'table-row.json'}")
