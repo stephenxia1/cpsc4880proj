@@ -1,0 +1,9 @@
+12-03 19:29 plan scripts/plans/v5_rescore.sh
+12-03 19:29 watcher ends 2026-12-04T05:41:29; this plan stops waiting at 12-04 04:41
+12-03 19:29 submitted 35642330: scripts/v5/score_judge.sbatch
+12-03 20:12 job 35642330:  PENDING 00:00:00 None assigned 
+score-llama: no summary.json in /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama
+  failed OpenAlex lookups: none (no failures file)
+12-03 20:12 llama: scoring did not finish; not starting the next judge
+12-03 20:12 v5 rescore done
+12-03 20:12 plan done
