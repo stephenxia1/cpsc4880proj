@@ -1,0 +1,1 @@
+/var/spool/slurmd/job35642330/slurm_script: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin/vllm: /home/cpsc4880_hyx2/.conda/envs/mot-vllm/bin/python3.12: bad interpreter: Permission denied

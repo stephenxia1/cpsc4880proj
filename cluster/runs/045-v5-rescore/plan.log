@@ -1,0 +1,11 @@
+12-03 20:18 plan scripts/plans/v5_rescore.sh
+12-03 20:18 watcher ends 2026-12-04T05:41:29; this plan stops waiting at 12-04 04:41
+12-03 20:18 llama: judge job 35642330 from an earlier attempt is still in the queue; waiting for it
+12-03 21:18 job 35642330:  FAILED 00:00:06 a1112u13n01 
+score-llama: no summary.json in /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama
+  failed OpenAlex lookups: none (no failures file)
+  log v5-judge-llama-35642330.log: 1 lines kept (filtered copy saved)
+  log v5-judge-llama-vllm-35642330.log: 1 lines kept (filtered copy saved)
+12-03 21:18 llama: scoring did not finish; not starting the next judge
+12-03 21:18 v5 rescore done
+12-03 21:18 plan done
