@@ -39,7 +39,7 @@ def study1():
         ("Reference\ncoverage", (0.191,), (0.278,)),
         ("Document\nimportance", (0.224,), (0.424,)),
         ("Nugget\ncoverage", (0.187, 0.311), (0.218, 0.308)),
-        ("Organization", (0.655, 0.509), (0.873, 0.645)),
+        ("Organization", (0.771, 0.504), (0.802, 0.593)),
         ("Citation\nprecision", (0.413, 0.527), (0.699, 0.817)),
         ("Claim\ncoverage", (0.234, 0.578), (0.386, 0.854)),
     ]

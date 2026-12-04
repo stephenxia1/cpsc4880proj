@@ -67,7 +67,7 @@ Much of the recent work on deep research systems focuses on improving model capa
 \section{Results}
 
 \begin{table}[t]
-\caption{DeepScholar-Bench results on the 55 papers that all systems completed. Paired columns give Selene-1-Mini / Mistral-Small-24B.}
+\caption{DeepScholar-Bench results on the 55 papers that all systems completed. Paired columns give Selene-1-Mini / Mistral-Small-24B. Organization is the mean of five scoring runs (Section~\ref{sec:discussion}).}
 \label{tab:dsbench}
 \centering
 \footnotesize
@@ -76,21 +76,21 @@ Much of the recent work on deep research systems focuses on improving model capa
 \toprule
 System & Tokens & Ref.\ cov. & Doc.\ imp. & Nugget cov. & Organization & Cit.\ precision & Claim cov. \\
 \midrule
-Simple RAG & 10.2k & 0.109 & 0.251 & 0.173 / 0.251 & 0.718 / 0.273 & 0.643 / 0.726 & 0.312 / 0.748 \\
-DeepScholar-base & 331.3k & 0.191 & 0.224 & 0.187 / \textbf{0.311} & 0.655 / 0.509 & 0.413 / 0.527 & 0.234 / 0.578 \\
+Simple RAG & 10.2k & 0.109 & 0.251 & 0.173 / 0.251 & 0.704 / 0.342 & 0.643 / 0.726 & 0.312 / 0.748 \\
+DeepScholar-base & 331.3k & 0.191 & 0.224 & 0.187 / \textbf{0.311} & 0.771 / 0.504 & 0.413 / 0.527 & 0.234 / 0.578 \\
 \midrule
-Ours & 297.3k & \textbf{0.278} & 0.424 & \textbf{0.218} / 0.308 & \textbf{0.873 / 0.645} & 0.699 / 0.817 & 0.386 / 0.854 \\
-\quad w/ per-seed search & 284.9k & 0.212 & 0.294 & 0.207 / 0.295 & 0.773 / 0.491 & \textbf{0.735 / 0.849} & \textbf{0.389 / 0.863} \\
-\quad w/ per-seed, w/o grouping & 268.0k & 0.193 & 0.310 & 0.197 / 0.302 & 0.545 / 0.500 & 0.434 / 0.533 & 0.239 / 0.598 \\
-\quad w/ per-paper notes & 294.4k & 0.219 & \textbf{0.571} & 0.191 / 0.290 & 0.755 / 0.509 & 0.603 / 0.672 & 0.350 / 0.669 \\
-\quad w/ summary retained & 292.6k & 0.262 & 0.416 & 0.196 / 0.307 & 0.518 / 0.491 & 0.632 / 0.740 & 0.369 / 0.771 \\
+Ours & 297.3k & \textbf{0.278} & 0.424 & \textbf{0.218} / 0.308 & 0.802 / \textbf{0.593} & 0.699 / 0.817 & 0.386 / 0.854 \\
+\quad w/ per-seed search & 284.9k & 0.212 & 0.294 & 0.207 / 0.295 & 0.807 / 0.555 & \textbf{0.735 / 0.849} & \textbf{0.389 / 0.863} \\
+\quad w/ per-seed, w/o grouping & 268.0k & 0.193 & 0.310 & 0.197 / 0.302 & \textbf{0.816} / 0.518 & 0.434 / 0.533 & 0.239 / 0.598 \\
+\quad w/ per-paper notes & 294.4k & 0.219 & \textbf{0.571} & 0.191 / 0.290 & 0.784 / 0.500 & 0.603 / 0.672 & 0.350 / 0.669 \\
+\quad w/ summary retained & 292.6k & 0.262 & 0.416 & 0.196 / 0.307 & 0.771 / 0.527 & 0.632 / 0.740 & 0.369 / 0.771 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{DeepScholar-Bench.} Table~\ref{tab:dsbench} shows that our pipeline improves on DeepScholar-base on every metric except nugget coverage while using 10\% fewer tokens. The largest gains are in finding relevant papers and citing them correctly (Figure~\ref{fig:tradeoff}a). Reference coverage increases from 0.191 to 0.278, document importance nearly doubles, and citation precision increases by almost 0.3 under both judges ($p<0.01$ for each, exact sign test). Claim coverage and organization also improve under both judges, while nugget coverage changes little.
+\paragraph{DeepScholar-Bench.} Table~\ref{tab:dsbench} shows that our pipeline improves on DeepScholar-base on every metric except nugget coverage while using 10\% fewer tokens. The largest gains are in finding relevant papers and citing them correctly (Figure~\ref{fig:tradeoff}a). Reference coverage increases from 0.191 to 0.278, document importance nearly doubles, and citation precision increases by almost 0.3 under both judges ($p<0.01$ for each, exact sign test). Claim coverage also improves under both judges, while nugget coverage changes little. Organization, which we average over five scoring runs because single runs were unstable (Section~\ref{sec:discussion}), improves under Mistral-Small-24B ($p<0.001$) but not significantly under Selene-1-Mini ($p=0.10$).
 
-\paragraph{Ablations.} The ablations show that most of these gains come from citation-graph search and paper grouping. Without these two changes, the pipeline performs close to DeepScholar-base: the per-seed ablation without grouping has nearly the same reference coverage (0.193) and citation precision (0.434 / 0.533) as DeepScholar-base, but uses 19\% fewer tokens. This suggests that the subtopic queries and the list-wise ranking mainly reduce cost rather than improve quality. Adding paper grouping back raises citation precision to 0.735 / 0.849 but changes reference coverage little. Replacing per-seed search with our citation-graph search then raises reference coverage to 0.278 and document importance from 0.294 to 0.424, at a small cost in citation precision. The other two ablations score lower than our pipeline on most metrics. With per-paper notes, the model kept only about 12 of the roughly 25 selected papers in the groups, and keeping the running summary lowered organization and citation precision.
+\paragraph{Ablations.} The ablations show that most of these gains come from citation-graph search and paper grouping. Without these two changes, the pipeline performs close to DeepScholar-base: the per-seed ablation without grouping has nearly the same reference coverage (0.193) and citation precision (0.434 / 0.533) as DeepScholar-base, but uses 19\% fewer tokens. This suggests that the subtopic queries and the list-wise ranking mainly reduce cost rather than improve quality. Adding paper grouping back raises citation precision to 0.735 / 0.849 but changes reference coverage little. Replacing per-seed search with our citation-graph search then raises reference coverage to 0.278 and document importance from 0.294 to 0.424, at a small cost in citation precision. The other two ablations score lower than our pipeline on most metrics. With per-paper notes, the model kept only about 12 of the roughly 25 selected papers in the groups, and keeping the running summary lowered citation precision.
 
 \begin{table}[t]
 \caption{ResearchQA rubric coverage (\%) on the 84 questions that all systems completed, under Selene-1-Mini and Mistral-Small-24B.}
@@ -123,6 +123,7 @@ Ours & 89 & 257.1k & 708 & 65.2 & 55.2 \\
 \paragraph{Citation Search Ablation.} The citation search ablation was inconclusive. In the pre-registered runs, 28 of 64 runs failed, which left only 3 or 4 questions for each comparison, too few for any difference to be significant (exact Wilcoxon signed-rank tests with Holm correction, all adjusted $p=1.0$). The questions that did finish give no consistent picture. Replacing 3 keyword searches with citation searches lowered rubric coverage on 2 of 3 questions but raised claim coverage on all 3. A single keyword search did as well or better on rubric coverage for all 3 questions while using 33k--99k fewer tokens, and chaining the citation searches did not help. Earlier exploratory runs on 2 development questions had also shown no difference beyond normal variation between runs.
 
 \section{Discussion and Conclusion}
+\label{sec:discussion}
 
 \paragraph{Precision versus coverage.} Paper grouping improves citation precision on DeepScholar-Bench but lowers rubric coverage on ResearchQA, and we believe both effects have the same cause. When the model writes from a few themes that contain only the selected papers, it makes fewer claims that no selected paper supports, but it also writes shorter answers that mention fewer of the facts that the rubrics check. The ablation that keeps the running summary falls between our pipeline and DeepScholar-base on both length and coverage, which is consistent with this explanation. Judges also tend to prefer longer answers \citep{zheng2023judge}, so part of the drop may come from the judges rather than from missing content. Comparing systems at matched answer length \citep{dubois2024lengthcontrolled} would separate these two explanations.
 
@@ -130,9 +131,11 @@ Ours & 89 & 257.1k & 708 & 65.2 & 55.2 \\
 
 \paragraph{Reliability.} The 8B model in the citation search ablation failed in two systematic ways. In 12 runs, it produced structured outputs that were cut off or named a task type outside the allowed set, and in 16 runs, the relevance filter rejected every candidate, even though the candidates were related to the question. Each failure repeated in both runs at temperature zero and depended on small differences between prompts, so the failures removed whole configurations from some questions and biased the comparisons. We have since added constrained decoding \citep{dong2024xgrammar}, resampling of invalid outputs, and a fallback that keeps the selected papers when the filter rejects everything, and 6 of the failed runs now finish. However, constrained decoding also changes the outputs of runs that did not fail, so the study must be repeated before it can answer its question.
 
+\paragraph{Organization scores vary between runs.} The organization judge compares the generated section with the human-written one twice, once in each order, so a judge that always picks the same position gives the paper a score of 0.5. To check these scores, we scored all seven systems five more times from the same judge inputs, starting a new judge server each time. Two runs of the same judge made the same pair of decisions on a median of 36 of the 55 papers for Selene-1-Mini and 18 for Mistral-Small-24B, and a system's score varied by up to 0.24 between runs. In some runs, the judge picked the second section for at least 50 of the 55 papers. This happened in two of the five new Mistral-Small-24B runs, and in the original runs for four systems under Mistral-Small-24B and two under Selene-1-Mini. Prefix caching and the order in which systems were scored do not explain these differences, since two Selene-1-Mini runs that differed in both settings made nearly identical decisions. We therefore report the mean of the five new runs, each of which scored all seven systems.
+
 \paragraph{Limitations.} We developed our pipeline on the same DeepScholar-Bench papers that we use to evaluate it, so the reported gains may be optimistic. We also ran each system only once per item and did not correct the benchmark study's $p$-values for multiple comparisons, and the citation search ablation is too small to detect moderate effects.
 
-\paragraph{Conclusion.} With the model and token budget held fixed, two of our changes to DeepScholar-base produce most of the improvement: citation-graph search finds more of the papers that the target papers cite, and paper grouping makes citations more accurate. The other two changes appear mainly to reduce cost. Grouping also shortens answers, which lowers rubric coverage on ResearchQA, and citation searches that start from a single paper did not replace keyword searches. Based on these results, we recommend that evaluations of deep research agents report both precision and recall, control for answer length, and include failed runs.
+\paragraph{Conclusion.} With the model and token budget held fixed, two of our changes to DeepScholar-base produce most of the improvement: citation-graph search finds more of the papers that the target papers cite, and paper grouping makes citations more accurate. The other two changes appear mainly to reduce cost. Grouping also shortens answers, which lowers rubric coverage on ResearchQA, and citation searches that start from a single paper did not replace keyword searches. Based on these results, we recommend that evaluations of deep research agents report both precision and recall, control for answer length, include failed runs, and repeat judge scoring for pairwise metrics.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
