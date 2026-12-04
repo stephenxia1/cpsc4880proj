@@ -1,0 +1,357 @@
+12-03 23:16 plan scripts/plans/v5_org_probe.sh
+===== 1. judge servers per suite =====
+
+DeepScholar-base: qwen35-baselines-1m-v8-dsbench
+  llama 34723212: judge-dsbench_63-llama-vllm-34723212.log mtime 11-25 21:01
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=2553356) INFO 11-25 20:46:32 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 34723213: judge-dsbench_63-mistral-vllm-34723213.log mtime 11-25 21:09
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+Simple RAG: qwen35-simple-v1
+  llama 35187911: tools-judge-dsbench_63-llama-vllm-35187911.log mtime 11-30 10:02
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=3590709) INFO 11-30 09:51:56 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 35187912: tools-judge-dsbench_63-mistral-vllm-35187912.log mtime 11-30 10:28
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+per-seed, w/o grouping (v1): qwen35-facet-mot-v1
+  llama 35106600: tools-judge-dsbench_63-llama-vllm-35106600.log mtime 11-29 22:02
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=2476335) INFO 11-29 21:52:27 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 35106601: tools-judge-dsbench_63-mistral-vllm-35106601.log mtime 11-29 22:17
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+per-seed search (v2): qwen35-facet-mot-v2
+  llama 35178299: tools-judge-dsbench_63-llama-vllm-35178299.log mtime 11-30 08:31
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=1442754) INFO 11-30 08:21:27 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 35178300: tools-judge-dsbench_63-mistral-vllm-35178300.log mtime 11-30 08:41
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+per-paper notes (v3): qwen35-facet-mot-v3
+  llama 35197763: tools-judge-dsbench_63-llama-vllm-35197763.log mtime 11-30 12:34
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=1553068) INFO 11-30 12:24:18 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 35197764: tools-judge-dsbench_63-mistral-vllm-35197764.log mtime 11-30 12:42
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+Ours (v4): qwen35-facet-mot-v4
+  llama 35210242: tools-judge-dsbench_63-llama-vllm-35210242.log mtime 11-30 20:14
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['AtlaAI/Selene-1-Mini-Llama-3.1-8B'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+    (APIServer pid=1879351) INFO 11-30 19:59:56 [hf.py:314] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  mistral 35210243: tools-judge-dsbench_63-mistral-vllm-35210243.log mtime 11-30 20:23
+    version 0.19.1
+    args {'model_tag': <snapshot>, 'host': '127.0.0.1', 'model': <snapshot>, 'tokenizer_mode': 'mistral', 'dtype': 'bfloat16', 'max_model_len': 16384, 'served_model_name': ['mistralai/Mistral-Small-24B-Instruct-2501'], 'gpu_memory_utilization': 0.85, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_any_whitespace=True, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False)}
+
+summary retained (v5): qwen35-facet-mot-v5
+  llama 35444650: no vLLM log found under /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5/code/logs
+  mistral 35444651: no vLLM log found under /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5/code/logs
+
+===== 2. organization values in the original summaries =====
+  DeepScholar-base llama deepscholar: n=56 mean=0.643 0:8 0.5:24 1:24 1795658474
+  DeepScholar-base mistral deepscholar: n=56 mean=0.500 0:1 0.5:54 1:1 1795658939
+  Simple RAG llama simple: n=63 mean=0.698 0:12 0.5:14 1:37 1796050938
+  Simple RAG mistral simple: n=63 mean=0.278 0:38 0.5:15 1:10 1796052524
+  per-seed, w/o grouping (v1) llama facet_mot: n=56 mean=0.545 0:0 0.5:51 1:5 1796007764
+  per-seed, w/o grouping (v1) mistral facet_mot: n=56 mean=0.491 0:3 0.5:51 1:2 1796008634
+  per-seed search (v2) llama facet_mot_v2: n=56 mean=0.768 0:5 0.5:16 1:35 1796045491
+  per-seed search (v2) mistral facet_mot_v2: n=56 mean=0.491 0:1 0.5:55 1:0 1796046062
+  per-paper notes (v3) llama facet_mot_v3: n=57 mean=0.746 0:7 0.5:15 1:35 1796060064
+  per-paper notes (v3) mistral facet_mot_v3: n=57 mean=0.500 0:2 0.5:53 1:2 1796060560
+  Ours (v4) llama facet_mot_v4: n=57 mean=0.868 0:3 0.5:9 1:45 1796087675
+  Ours (v4) mistral facet_mot_v4: n=57 mean=0.640 0:9 0.5:23 1:25 1796088225
+  summary retained (v5) llama facet_mot_v5: n=57 mean=0.518 0:0 0.5:55 1:2 1796229841
+  summary retained (v5) mistral facet_mot_v5: n=57 mean=0.474 0:22 0.5:16 1:19 1796230334
+
+===== 3. original v4 Selene score folder vs this account's rescore =====
+
+original: /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama
+  ./ (2 files) ['judge-validation.jsonl', 'summary.json']
+  deepscholar_input/ (0 files) []
+  deepscholar_input/facet_mot_v4/ (0 files) []
+  deepscholar_input/facet_mot_v4/0/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/1/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/10/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/11/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/12/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/13/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/14/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/15/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/16/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/17/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/18/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/19/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/2/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/20/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/21/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/23/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/24/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/25/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/26/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/27/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/29/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/3/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/32/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/33/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/34/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/35/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/36/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/37/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/38/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/39/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/4/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/40/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/41/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/42/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/43/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/44/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/45/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/46/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/47/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/48/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/49/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/5/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/50/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/51/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/52/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/53/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/54/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/55/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/56/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/58/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/59/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/6/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/60/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/61/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/62/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/8/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/9/ (2 files) ['intro.md', 'paper.csv']
+  ...
+
+rescore: /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama
+  ./ (2 files) ['judge-validation.jsonl', 'summary.json']
+  deepscholar_input/ (0 files) []
+  deepscholar_input/facet_mot_v4/ (0 files) []
+  deepscholar_input/facet_mot_v4/0/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/1/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/10/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/11/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/12/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/13/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/14/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/15/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/16/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/17/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/18/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/19/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/2/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/20/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/21/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/23/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/24/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/25/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/26/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/27/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/29/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/3/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/32/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/33/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/34/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/35/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/36/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/37/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/38/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/39/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/4/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/40/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/41/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/42/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/43/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/44/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/45/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/46/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/47/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/48/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/49/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/5/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/50/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/51/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/52/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/53/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/54/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/55/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/56/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/58/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/59/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/6/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/60/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/61/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/62/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/8/ (2 files) ['intro.md', 'paper.csv']
+  deepscholar_input/facet_mot_v4/9/ (2 files) ['intro.md', 'paper.csv']
+  ...
+
+files: original 686, rescore 1370, same relative path 686
+  only in original (first 15): []
+  only in rescore (first 15): ['deepscholar_input/facet_mot_v5/0/intro.md', 'deepscholar_input/facet_mot_v5/0/paper.csv', 'deepscholar_input/facet_mot_v5/1/intro.md', 'deepscholar_input/facet_mot_v5/1/paper.csv', 'deepscholar_input/facet_mot_v5/10/intro.md', 'deepscholar_input/facet_mot_v5/10/paper.csv', 'deepscholar_input/facet_mot_v5/11/intro.md', 'deepscholar_input/facet_mot_v5/11/paper.csv', 'deepscholar_input/facet_mot_v5/12/intro.md', 'deepscholar_input/facet_mot_v5/12/paper.csv', 'deepscholar_input/facet_mot_v5/13/intro.md', 'deepscholar_input/facet_mot_v5/13/paper.csv', 'deepscholar_input/facet_mot_v5/14/intro.md', 'deepscholar_input/facet_mot_v5/14/paper.csv', 'deepscholar_input/facet_mot_v5/15/intro.md']
+  identical 285, different 401
+  different (first 40): ['facet_mot_v4/cite_p/0/deepscholar_base.csv', 'facet_mot_v4/cite_p/1/deepscholar_base.csv', 'facet_mot_v4/cite_p/10/deepscholar_base.csv', 'facet_mot_v4/cite_p/11/deepscholar_base.csv', 'facet_mot_v4/cite_p/12/deepscholar_base.csv', 'facet_mot_v4/cite_p/13/deepscholar_base.csv', 'facet_mot_v4/cite_p/14/deepscholar_base.csv', 'facet_mot_v4/cite_p/15/deepscholar_base.csv', 'facet_mot_v4/cite_p/16/deepscholar_base.csv', 'facet_mot_v4/cite_p/17/deepscholar_base.csv', 'facet_mot_v4/cite_p/18/deepscholar_base.csv', 'facet_mot_v4/cite_p/19/deepscholar_base.csv', 'facet_mot_v4/cite_p/2/deepscholar_base.csv', 'facet_mot_v4/cite_p/20/deepscholar_base.csv', 'facet_mot_v4/cite_p/21/deepscholar_base.csv', 'facet_mot_v4/cite_p/23/deepscholar_base.csv', 'facet_mot_v4/cite_p/24/deepscholar_base.csv', 'facet_mot_v4/cite_p/25/deepscholar_base.csv', 'facet_mot_v4/cite_p/26/deepscholar_base.csv', 'facet_mot_v4/cite_p/27/deepscholar_base.csv', 'facet_mot_v4/cite_p/29/deepscholar_base.csv', 'facet_mot_v4/cite_p/3/deepscholar_base.csv', 'facet_mot_v4/cite_p/32/deepscholar_base.csv', 'facet_mot_v4/cite_p/33/deepscholar_base.csv', 'facet_mot_v4/cite_p/34/deepscholar_base.csv', 'facet_mot_v4/cite_p/35/deepscholar_base.csv', 'facet_mot_v4/cite_p/36/deepscholar_base.csv', 'facet_mot_v4/cite_p/37/deepscholar_base.csv', 'facet_mot_v4/cite_p/38/deepscholar_base.csv', 'facet_mot_v4/cite_p/39/deepscholar_base.csv', 'facet_mot_v4/cite_p/4/deepscholar_base.csv', 'facet_mot_v4/cite_p/40/deepscholar_base.csv', 'facet_mot_v4/cite_p/41/deepscholar_base.csv', 'facet_mot_v4/cite_p/42/deepscholar_base.csv', 'facet_mot_v4/cite_p/43/deepscholar_base.csv', 'facet_mot_v4/cite_p/44/deepscholar_base.csv', 'facet_mot_v4/cite_p/45/deepscholar_base.csv', 'facet_mot_v4/cite_p/46/deepscholar_base.csv', 'facet_mot_v4/cite_p/47/deepscholar_base.csv', 'facet_mot_v4/cite_p/48/deepscholar_base.csv']
+
+--- diff of facet_mot_v4/cite_p/0/deepscholar_base.csv (original 2 lines, rescore 2 lines)
+  --- original
+  +++ rescore
+  @@ -1,2 +1,2 @@
+   folder_path,cite_p
+  -/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama/deepscholar_input/facet_mot_v4/0,0.7592592592592593
+  +/nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama/deepscholar_input/facet_mot_v4/0,0.7592592592592593
+
+--- diff of facet_mot_v4/cite_p/1/deepscholar_base.csv (original 2 lines, rescore 2 lines)
+  --- original
+  +++ rescore
+  @@ -1,2 +1,2 @@
+   folder_path,cite_p
+  -/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama/deepscholar_input/facet_mot_v4/1,0.6333333333333333
+  +/nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama/deepscholar_input/facet_mot_v4/1,0.6333333333333333
+
+--- diff of facet_mot_v4/cite_p/10/deepscholar_base.csv (original 2 lines, rescore 2 lines)
+  --- original
+  +++ rescore
+  @@ -1,2 +1,2 @@
+   folder_path,cite_p
+  -/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama/deepscholar_input/facet_mot_v4/10,0.5675925925925926
+  +/nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama/deepscholar_input/facet_mot_v4/10,0.5675925925925926
+
+--- diff of facet_mot_v4/cite_p/11/deepscholar_base.csv (original 2 lines, rescore 2 lines)
+  --- original
+  +++ rescore
+  @@ -1,2 +1,2 @@
+   folder_path,cite_p
+  -/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama/deepscholar_input/facet_mot_v4/11,0.717391304347826
+  +/nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/scores/score-llama/deepscholar_input/facet_mot_v4/11,0.717391304347826
+  organization file: facet_mot_v4/organization/0/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/1/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/10/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/11/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/12/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/13/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/14/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/15/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/16/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/17/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/18/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/19/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/2/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/20/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/21/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/23/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/24/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/25/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/26/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/27/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/29/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/3/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/32/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/33/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/34/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/35/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/36/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/37/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/38/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/39/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/4/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/40/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/41/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/42/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/43/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/44/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/45/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/46/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/47/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/48/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/49/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/5/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/50/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/51/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/52/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/53/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/54/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/55/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/56/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/58/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/59/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/6/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/60/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/61/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/62/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/8/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v4/organization/9/deepscholar_base.csv original=yes rescore=yes
+  organization file: facet_mot_v5/organization/0/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/1/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/10/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/11/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/12/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/13/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/14/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/15/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/16/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/17/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/18/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/19/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/2/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/20/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/21/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/23/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/24/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/25/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/26/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/27/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/29/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/3/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/32/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/33/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/34/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/35/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/36/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/37/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/38/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/39/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/4/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/40/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/41/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/42/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/43/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/44/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/45/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/46/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/47/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/48/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/49/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/5/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/50/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/51/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/52/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/53/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/54/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/55/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/56/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/58/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/59/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/6/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/60/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/61/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/62/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/8/deepscholar_base.csv original=no rescore=yes
+  organization file: facet_mot_v5/organization/9/deepscholar_base.csv original=no rescore=yes
+12-03 23:16 plan done
