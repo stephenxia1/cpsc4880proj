@@ -1,0 +1,9 @@
+{
+  "request": "046-v5-rescore",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35566225",
+  "ran_at_commit": "573fc1cd22478d3993659b501e78f021e91b7458",
+  "finished": "2026-12-04T04:16:24.919568+00:00"
+}

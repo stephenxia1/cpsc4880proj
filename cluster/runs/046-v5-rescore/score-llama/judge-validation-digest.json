@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "facet_mot_v4",
+  "metric": "coverage_relevance_rate",
+  "status": "valid",
+  "attempt": 1,
+  "n": 2142
+ },
+ {
+  "arm": "facet_mot_v4",
+  "metric": "organization",
+  "status": "valid",
+  "attempt": 1,
+  "n": 114
+ },
+ {
+  "arm": "facet_mot_v5",
+  "metric": "coverage_relevance_rate",
+  "status": "valid",
+  "attempt": 1,
+  "n": 1918
+ },
+ {
+  "arm": "facet_mot_v5",
+  "metric": "organization",
+  "status": "valid",
+  "attempt": 1,
+  "n": 114
+ }
+]

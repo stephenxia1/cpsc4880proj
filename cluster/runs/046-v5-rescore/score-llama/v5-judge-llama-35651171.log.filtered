@@ -1,0 +1,181 @@
+2004.13332
+Income Tax Evasion Dynamics: Evidence from an Agent-based Econophysics Model 0.14925373134328357
+On the role of backauditing for tax evasion in an agent-based Econophysics model 0.16393442622950818
+A Game of Tax Evasion: evidences from an agent-based model 0.1981981981981982
+Tax Compliance and Public Goods Provision -- An Agent-based Econophysics Approach 0.19548872180451127
+ABIDES-Economist: Agent-Based Simulator of Economic Systems with Learning Agents 0.3484848484848485
+Analyzing the Impact of Tax Credits on Households in Simulated Economic Systems with Learning Agents 0.27586206896551724
+Homophilic Effects on Economic Inequality: A Dynamic Network Agent-Based Model 0.3582089552238806
+Effects of taxes, redistribution actions and fiscal evasion on wealth inequality: an agent-based model approach 0.26582278481012656
+Optimal taxation and the Domar-Musgrave effect 0.26
+Optimal Taxation of Assets 0.3023255813953488
+ODE models of wealth concentration and taxation 0.2912621359223301
+Solving Heterogeneous General Equilibrium Economic Models with Deep Reinforcement Learning 0.1891891891891892
+Deep Reinforcement Learning in a Monetary Model 0.34285714285714286
+Simulating Macroeconomic Expectations in Survey Experiments with LLM-based Economic Agents 0.3055555555555556
+Can Large Language Model Agents Simulate Human Trust Behavior? 0.16129032258064516
+A Multi-LLM-Agent-Based Framework for Economic and Public Policy Analysis 0.34146341463414637
+EconEvals: Benchmarks and Litmus Tests for Economic Decision-Making by LLM Agents 0.32061068702290074
+OpenAI Cribbed Our Tax Example, But Can GPT-4 Really Do Tax? 0.2831858407079646
+A Methodology to Engineer and Validate Dynamic Multi-level Multi-agent Based Simulations 0.3142857142857143
+Verification & Validation of Agent Based Simulations using the VOMAS (Virtual Overlay Multi-agent System) approach 0.2787878787878788
+PolicySimEval: A Benchmark for Evaluating Policy Outcomes through Agent-Based Simulation 0.23776223776223776
+2309.06180
+Model Tells You Where to Merge: Adaptive KV Cache Merging for LLMs on Long-Context Tasks 0.25
+Scissorhands: Exploiting the Persistence of Importance Hypothesis for LLM KV Cache Compression at Test Time 0.2625
+EMS: Adaptive Evict-then-Merge Strategy for Head-wise KV Cache Compression Based on Global-Local Importance 0.26993865030674846
+Ada-KV: Optimizing KV Cache Eviction by Adaptive Budget Allocation for Efficient LLM Inference 0.20915032679738563
+Prompt Cache: Modular Attention Reuse for Low-Latency Inference 0.296875
+MemServe: Context Caching for Disaggregated LLM Serving with Elastic Memory Pool 0.3971631205673759
+LLMs Know What to Drop: Self-Attention Guided KV Cache Eviction for Efficient Long-Context Inference 0.189873417721519
+KeyDiff: Key Similarity-Based KV Cache Eviction for Long-Context LLM Inference in Resource-Constrained Environments 0.20930232558139536
+A Simple and Effective $L_2$ Norm-Based Strategy for KV Cache Compression 0.28125
+CriticalKV: Optimizing KV Cache Eviction from an Output Perturbation Perspective 0.20833333333333334
+BaKlaVa -- Budgeted Allocation of KV cache for Long-context Inference 0.1746031746031746
+PyramidInfer: Pyramid KV Cache Compression for High-throughput LLM Inference 0.2463768115942029
+KeepKV: Achieving Periodic Lossless KV Cache Compression for Efficient LLM Inference 0.21768707482993196
+KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache 0.24793388429752067
+KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization 0.30985915492957744
+Residual vector quantization for KV cache compression in large language model 0.4492753623188406
+Efficient Memory Management for Large Language Model Serving with PagedAttention 1.0
+2402.15220
+Model Tells You Where to Merge: Adaptive KV Cache Merging for LLMs on Long-Context Tasks 0.20270270270270271
+Scissorhands: Exploiting the Persistence of Importance Hypothesis for LLM KV Cache Compression at Test Time 0.2926829268292683
+EMS: Adaptive Evict-then-Merge Strategy for Head-wise KV Cache Compression Based on Global-Local Importance 0.31137724550898205
+Ada-KV: Optimizing KV Cache Eviction by Adaptive Budget Allocation for Efficient LLM Inference 0.2929936305732484
+Prompt Cache: Modular Attention Reuse for Low-Latency Inference 0.3939393939393939
+MemServe: Context Caching for Disaggregated LLM Serving with Elastic Memory Pool 0.2482758620689655
+LLMs Know What to Drop: Self-Attention Guided KV Cache Eviction for Efficient Long-Context Inference 0.345679012345679
+KeyDiff: Key Similarity-Based KV Cache Eviction for Long-Context LLM Inference in Resource-Constrained Environments 0.2840909090909091
+A Simple and Effective $L_2$ Norm-Based Strategy for KV Cache Compression 0.3939393939393939
+CriticalKV: Optimizing KV Cache Eviction from an Output Perturbation Perspective 0.2702702702702703
+BaKlaVa -- Budgeted Allocation of KV cache for Long-context Inference 0.24615384615384617
+PyramidInfer: Pyramid KV Cache Compression for High-throughput LLM Inference 0.2676056338028169
+KeepKV: Achieving Periodic Lossless KV Cache Compression for Efficient LLM Inference 0.304635761589404
+KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache 0.256
+KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization 0.4246575342465753
+Residual vector quantization for KV cache compression in large language model 0.29577464788732394
+Efficient Memory Management for Large Language Model Serving with PagedAttention 0.2876712328767123
+Cost-Efficient Large Language Model Serving for Multi-turn Conversations with CachedAttention 0.3057324840764331
+Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving 0.2773722627737226
+... (trimmed) ...
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+Error: Unknown encoding AtlaAI/Selene-1-Mini-Llama-3.1-8B.
+Plugins found: ['tiktoken_ext.openai_public']
+tiktoken version: 0.14.0 (are you on latest?)
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}
+model args: {}

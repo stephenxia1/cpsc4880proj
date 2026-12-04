@@ -1,0 +1,51 @@
+12-03 21:23 plan scripts/plans/v5_rescore.sh
+12-03 21:23 vLLM env interpreter runs; vllm 0.19.1; launcher first line: #!/home/cpsc4880_hyx2/.conda/envs/mot-vllm/bin/python3.12
+12-03 21:23 watcher ends 2026-12-04T05:41:29; this plan stops waiting at 12-04 04:41
+12-03 21:23 submitted 35651171: scripts/v5/score_judge.sbatch
+12-03 22:01 job 35651171:  COMPLETED 00:19:12 a1112u13n01 
+score-llama: AtlaAI/Selene-1-Mini-Llama-3.1-8B status completed_with_failures count 63
+  facet_mot_v5: n_parsed 57 (original summary found)
+    reference_coverage       new: 57 done, mean 0.2576, failed {'missing_report': 6} | original: 57 done, mean 0.2576 | on 57 common cells: new 0.2576 vs original 0.2576, equal 57, max |diff| 0.0000
+    document_importance      new: 57 done, mean 0.4189, failed {'missing_report': 6} | original: 11 done, mean 0.2166 | on 11 common cells: new 0.2175 vs original 0.2166, equal 1, max |diff| 0.0037
+    organization             new: 57 done, mean 0.5439, failed {'missing_report': 6} | original: 57 done, mean 0.5175 | on 57 common cells: new 0.5439 vs original 0.5175, equal 54, max |diff| 0.5000
+    nugget_coverage          new: 57 done, mean 0.1929, failed {'missing_report': 6} | original: 57 done, mean 0.0000 | on 57 common cells: new 0.1929 vs original 0.0000, equal 9, max |diff| 0.5000
+    cite_p                   new: 57 done, mean 0.6194, failed {'missing_report': 6} | original: 57 done, mean 0.6194 | on 57 common cells: new 0.6194 vs original 0.6194, equal 57, max |diff| 0.0000
+    claim_coverage           new: 57 done, mean 0.3581, failed {'missing_report': 6} | original: 57 done, mean 0.3581 | on 57 common cells: new 0.3581 vs original 0.3581, equal 57, max |diff| 0.0000
+    coverage_relevance_rate  new: 57 done, mean 0.4929, failed {'missing_report': 6} | original: 57 done, mean 0.4283 | on 57 common cells: new 0.4929 vs original 0.4283, equal 12, max |diff| 0.5000
+  facet_mot_v4: n_parsed 57 (original summary found)
+    reference_coverage       new: 57 done, mean 0.2714, failed {'missing_report': 6} | original: 57 done, mean 0.2714 | on 57 common cells: new 0.2714 vs original 0.2714, equal 57, max |diff| 0.0000
+    document_importance      new: 57 done, mean 0.4268, failed {'missing_report': 6} | original: 57 done, mean 0.4268 | on 57 common cells: new 0.4268 vs original 0.4268, equal 57, max |diff| 0.0000
+    organization             new: 57 done, mean 0.5088, failed {'missing_report': 6} | original: 57 done, mean 0.8684 | on 57 common cells: new 0.5088 vs original 0.8684, equal 10, max |diff| 0.5000
+    nugget_coverage          new: 57 done, mean 0.2120, failed {'missing_report': 6} | original: 57 done, mean 0.2120 | on 57 common cells: new 0.2120 vs original 0.2120, equal 57, max |diff| 0.0000
+    cite_p                   new: 57 done, mean 0.6970, failed {'missing_report': 6} | original: 57 done, mean 0.6970 | on 57 common cells: new 0.6970 vs original 0.6970, equal 57, max |diff| 0.0000
+    claim_coverage           new: 57 done, mean 0.3804, failed {'missing_report': 6} | original: 57 done, mean 0.3804 | on 57 common cells: new 0.3804 vs original 0.3804, equal 57, max |diff| 0.0000
+    coverage_relevance_rate  new: 57 done, mean 0.4620, failed {'missing_report': 6} | original: 57 done, mean 0.4040 | on 57 common cells: new 0.4620 vs original 0.4040, equal 11, max |diff| 0.3182
+  judge validation: 4288 records, 0 invalid (retried)
+  failed OpenAlex lookups: none (no failures file)
+  log v5-judge-llama-35651171.log: 22257 lines kept (filtered copy saved)
+  log v5-judge-llama-vllm-35651171.log: 12012 lines kept (filtered copy saved)
+12-03 22:01 submitted 35653691: scripts/v5/score_judge.sbatch
+12-03 23:16 job 35653691:  COMPLETED 00:38:24 a1112u17n01 
+score-mistral: mistralai/Mistral-Small-24B-Instruct-2501 status completed_with_failures count 63
+  facet_mot_v5: n_parsed 57 (original summary found)
+    reference_coverage       new: 57 done, mean 0.2576, failed {'missing_report': 6} | original: 57 done, mean 0.2576 | on 57 common cells: new 0.2576 vs original 0.2576, equal 57, max |diff| 0.0000
+    document_importance      new: 57 done, mean 0.4189, failed {'missing_report': 6} | original: 11 done, mean 0.2166 | on 11 common cells: new 0.2175 vs original 0.2166, equal 1, max |diff| 0.0037
+    organization             new: 57 done, mean 0.5263, failed {'missing_report': 6} | original: 57 done, mean 0.4737 | on 57 common cells: new 0.5263 vs original 0.4737, equal 45, max |diff| 0.5000
+    nugget_coverage          new: 57 done, mean 0.3036, failed {'missing_report': 6} | original: 57 done, mean 0.0000 | on 57 common cells: new 0.3036 vs original 0.0000, equal 2, max |diff| 0.6667
+    cite_p                   new: 57 done, mean 0.7280, failed {'missing_report': 6} | original: 57 done, mean 0.7269 | on 57 common cells: new 0.7280 vs original 0.7269, equal 54, max |diff| 0.0312
+    claim_coverage           new: 57 done, mean 0.7560, failed {'missing_report': 6} | original: 57 done, mean 0.7568 | on 57 common cells: new 0.7560 vs original 0.7568, equal 56, max |diff| 0.0417
+    coverage_relevance_rate  new: 57 done, mean 0.6365, failed {'missing_report': 6} | original: 57 done, mean 0.7614 | on 57 common cells: new 0.6365 vs original 0.7614, equal 6, max |diff| 0.6500
+  facet_mot_v4: n_parsed 57 (original summary found)
+    reference_coverage       new: 57 done, mean 0.2714, failed {'missing_report': 6} | original: 57 done, mean 0.2714 | on 57 common cells: new 0.2714 vs original 0.2714, equal 57, max |diff| 0.0000
+    document_importance      new: 57 done, mean 0.4268, failed {'missing_report': 6} | original: 57 done, mean 0.4268 | on 57 common cells: new 0.4268 vs original 0.4268, equal 57, max |diff| 0.0000
+    organization             new: 57 done, mean 0.6754, failed {'missing_report': 6} | original: 57 done, mean 0.6404 | on 57 common cells: new 0.6754 vs original 0.6404, equal 46, max |diff| 1.0000
+    nugget_coverage          new: 57 done, mean 0.3114, failed {'missing_report': 6} | original: 57 done, mean 0.3083 | on 57 common cells: new 0.3114 vs original 0.3083, equal 52, max |diff| 0.1667
+    cite_p                   new: 57 done, mean 0.8158, failed {'missing_report': 6} | original: 57 done, mean 0.8156 | on 57 common cells: new 0.8158 vs original 0.8156, equal 56, max |diff| 0.0080
+    claim_coverage           new: 57 done, mean 0.8510, failed {'missing_report': 6} | original: 57 done, mean 0.8501 | on 57 common cells: new 0.8510 vs original 0.8501, equal 56, max |diff| 0.0526
+    coverage_relevance_rate  new: 57 done, mean 0.6203, failed {'missing_report': 6} | original: 57 done, mean 0.7599 | on 57 common cells: new 0.6203 vs original 0.7599, equal 9, max |diff| 0.6429
+  judge validation: 4288 records, 0 invalid (retried)
+  failed OpenAlex lookups: none (no failures file)
+  log v5-judge-mistral-35653691.log: 22257 lines kept (filtered copy saved)
+  log v5-judge-mistral-vllm-35653691.log: 10044 lines kept (filtered copy saved)
+12-03 23:16 v5 rescore done
+12-03 23:16 plan done
