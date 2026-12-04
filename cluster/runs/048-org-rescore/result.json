@@ -1,0 +1,9 @@
+{
+  "request": "048-org-rescore",
+  "state": "rejected",
+  "exit_code": 2,
+  "reason": "line 6: ORG_OUT is not an accepted setting",
+  "watcher_job": "35659795",
+  "ran_at_commit": "cd668f62ae20facbfbd433427dbe35e6f485b2d1",
+  "finished": "2026-12-04T15:38:36.338032+00:00"
+}
