@@ -1,46 +1,104 @@
-"""Table 1 row for the summary-retained (v5) run, from the 044 rescore and the 042 suite copies.
+"""Table 1 (DeepScholar-Bench) rows from per-paper cells: the v5 row, the v4 fidelity check, and
+every row recomputed on one common paper set.
 
   python3 scripts/v5/table_row.py [cluster/runs/044-v5-rescore] [cluster/runs/042-v5-collect/suites]
 
-Runs locally on committed files. For every metric it prints the v5 mean on three paper sets,
-because the existing Table 1 rows do not share one set:
-  own57  - the 57 papers v5 completed (how the current v5 row was computed);
-  base56 - the 56 papers v5 and DeepScholar-base both completed (how "Ours" was computed);
-  all55  - the 55 papers DeepScholar-base, v1, v2, v3, v4 and v5 all completed (Simple RAG,
-           DeepScholar-base and two ablation rows).
-New cells come from the rescore; for the four metrics the v5 judges already scored correctly,
-the original cells are shown beside the rescored ones. It also repeats this for v4 against the
-published "Ours" row as the fidelity check, and writes everything to <rescore>/table-row.json.
+Runs locally on committed files and writes <rescore folder>/table-row.json. If the rescore
+summaries are not there yet, v5's document importance and nugget coverage are left empty.
+
+Part A, the v5 row and the v4 fidelity check. v5's mean on three paper sets, because the
+published rows do not share one set:
+  own57  - the 57 papers v5 completed (how the published v5 row was computed);
+  base56 - the 56 papers v5 and DeepScholar-base both completed (how "Ours" mostly was);
+  all55  - the 55 papers every system completed (Simple RAG, DeepScholar-base, v1, v2).
+New cells come from the rescore. The original cells sit beside them, and so does v4 against
+the published "Ours" row.
+
+Part B, all seven rows on the 55 papers every system completed, each beside its published
+values, with the paper set (or sets) each published value matches to the printed precision
+(rounding half up; "~" marks a set that matches only when the mean is first rounded to 4 places).
+Candidate sets: the system's own completed papers, the common 55, and the papers it shares
+with each other system ("&base" = also completed by DeepScholar-base, ...).
+Cell sources, as the published table used them:
+  Simple RAG       qwen35-simple-v1; document importance = its Selene run's 16 cells plus the
+                   47 cells of its score-importance-repair (judge-free)
+  DeepScholar-base qwen35-baselines-1m-v8-dsbench; nugget coverage from
+                   qwen35-forced-ablation-v1/nugget-repair (arm deepscholar), since the suite's
+                   own nugget cells are the broken zeros
+  v1..v4           their own suites
+  v5               original cells for the four metrics its judges scored correctly; the 044
+                   rescore for document importance and nugget coverage
+Reference coverage and document importance are judge-free; they are taken from the Selene run.
 """
 import json
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from statistics import mean
 
 RESCORE = Path(sys.argv[1] if len(sys.argv) > 1 else "cluster/runs/044-v5-rescore")
 SUITES = Path(sys.argv[2] if len(sys.argv) > 2 else "cluster/runs/042-v5-collect/suites")
-NAMES = {"base": "qwen35-baselines-1m-v8-dsbench", "v1": "qwen35-facet-mot-v1", "v2": "qwen35-facet-mot-v2",
-         "v3": "qwen35-facet-mot-v3", "v4": "qwen35-facet-mot-v4", "v5": "qwen35-facet-mot-v5"}
-ARM = {"v4": "facet_mot_v4", "v5": "facet_mot_v5"}
+SYSTEMS = {  # key: (Table 1 label, suite folder, arm)
+    "simple": ("Simple RAG", "qwen35-simple-v1", "simple"),
+    "base": ("DeepScholar-base", "qwen35-baselines-1m-v8-dsbench", "deepscholar"),
+    "v4": ("Ours", "qwen35-facet-mot-v4", "facet_mot_v4"),
+    "v2": ("w/ per-seed search", "qwen35-facet-mot-v2", "facet_mot_v2"),
+    "v1": ("w/ per-seed, w/o grouping", "qwen35-facet-mot-v1", "facet_mot"),
+    "v3": ("w/ per-paper notes", "qwen35-facet-mot-v3", "facet_mot_v3"),
+    "v5": ("w/ summary retained", "qwen35-facet-mot-v5", "facet_mot_v5"),
+}
 METRICS = ("reference_coverage", "document_importance", "nugget_coverage", "organization", "cite_p", "claim_coverage")
+JUDGE_FREE = ("reference_coverage", "document_importance")
 JUDGES = ("llama", "mistral")
-PUBLISHED = {  # paper/main.tex, Table 1
-    "v4": {"reference_coverage": (0.276,), "document_importance": (0.424,), "nugget_coverage": (0.216, 0.311),
-           "organization": (0.866, 0.634), "cite_p": (0.698, 0.814), "claim_coverage": (0.382, 0.850)},
-    "v5": {"reference_coverage": (0.258,), "organization": (0.518, 0.474), "cite_p": (0.619, 0.727),
-           "claim_coverage": (0.358, 0.757)},
+COLUMNS = [(m, "llama") for m in JUDGE_FREE] + [(m, j) for m in METRICS[2:] for j in JUDGES]
+PUBLISHED = {  # paper/main.tex, Table 1: tokens (k), then COLUMNS order (None = "--")
+    "simple": (10.2, 0.109, 0.251, 0.173, 0.251, 0.718, 0.273, 0.643, 0.726, 0.312, 0.748),
+    "base": (331.3, 0.192, 0.223, 0.187, 0.311, 0.655, 0.509, 0.413, 0.527, 0.234, 0.578),
+    "v4": (295.5, 0.276, 0.424, 0.216, 0.311, 0.866, 0.634, 0.698, 0.814, 0.382, 0.850),
+    "v2": (284.9, 0.212, 0.294, 0.207, 0.295, 0.773, 0.491, 0.735, 0.849, 0.389, 0.863),
+    "v1": (268.0, 0.193, 0.310, 0.197, 0.302, 0.546, 0.500, 0.434, 0.533, 0.239, 0.598),
+    "v3": (293.7, 0.217, 0.571, 0.191, 0.290, 0.746, 0.500, 0.598, 0.672, 0.344, 0.669),
+    "v5": (290.4, 0.258, None, None, None, 0.518, 0.474, 0.619, 0.727, 0.358, 0.757),
 }
 
-stage = {k: json.loads((SUITES / n / "dsbench_63/stage-summary.json").read_text()) for k, n in NAMES.items()}
-done = {k: {int(g["case_id"][1:]) for g in s["generation"] if g["status"] == "completed"} for k, s in stage.items()}
-sets = {"own57": done["v5"], "base56": done["v5"] & done["base"],
-        "all55": set.intersection(*(done[k] for k in ("base", "v1", "v2", "v3", "v4", "v5")))}
-assert done["v4"] == done["v5"], "v4 and v5 completed different papers"
+
+def load(path):
+    return json.loads(Path(path).read_text())
 
 
-def cells(summary, arm, metric):
+def suite(key, rel):
+    return load(SUITES / SYSTEMS[key][1] / rel)
+
+
+def cells_of(summary, arm, metric):
     pq = summary["arms"][arm]["per_question"]
     return {int(q): c[metric]["value"] for q, c in pq.items() if metric in c and c[metric]["status"] == "completed"}
+
+
+have_rescore = all((RESCORE / f"score-{j}/summary.json").is_file() for j in JUDGES)
+rescored = {j: load(RESCORE / f"score-{j}/summary.json") for j in JUDGES} if have_rescore else {}
+
+
+def cells(key, metric, judge, source="table"):
+    """Per-paper cells of one system as the table uses them (source="original" for v5's suite)."""
+    arm = SYSTEMS[key][2]
+    if key == "v5" and source == "table" and metric in ("document_importance", "nugget_coverage"):
+        return cells_of(rescored[judge], arm, metric) if have_rescore else {}
+    if key == "base" and metric == "nugget_coverage":
+        return cells_of(load(SUITES / f"qwen35-forced-ablation-v1/nugget-repair/dsbench_63/score-{judge}/summary.json"),
+                        arm, metric)
+    out = cells_of(suite(key, f"dsbench_63/score-{judge}/summary.json"), arm, metric)
+    if key == "simple" and metric == "document_importance":
+        out.update(cells_of(suite(key, "dsbench_63/score-importance-repair/summary.json"), arm, metric))
+    return out
+
+
+stage = {k: suite(k, "dsbench_63/stage-summary.json") for k in SYSTEMS}
+done = {k: {int(g["case_id"][1:]) for g in s["generation"] if g["status"] == "completed"} for k, s in stage.items()}
+tokens = {k: {int(g["case_id"][1:]): g["tokens"] for g in s["generation"] if g["status"] == "completed"}
+          for k, s in stage.items()}
+common = set.intersection(*done.values())
+assert done["v4"] == done["v5"], "v4 and v5 completed different papers"
 
 
 def on(values, papers):
@@ -49,41 +107,87 @@ def on(values, papers):
             "missing": sorted(papers - values.keys())}
 
 
-out = {"paper_sets": {k: len(v) for k, v in sets.items()}, "rows": {}}
-for key in ("v5", "v4"):
-    arm = ARM[key]
-    toks = [g["tokens"] for g in stage[key]["generation"] if g["status"] == "completed"]
-    row = out["rows"][key] = {"tokens_per_completed_paper": round(mean(toks)), "metrics": {}}
-    print(f"\n===== {key} ({arm}): tokens per completed paper {mean(toks) / 1000:.1f}k over {len(toks)} papers")
-    for metric in METRICS:
-        for j, judge in enumerate(JUDGES):
-            if metric in ("reference_coverage", "document_importance") and judge == "mistral":
-                continue  # judge-free: shown once (both judge runs are compared below)
-            new_s = json.loads((RESCORE / f"score-{judge}/summary.json").read_text())
-            old_s = json.loads((SUITES / NAMES[key] / f"dsbench_63/score-{judge}/summary.json").read_text())
-            new, old = cells(new_s, arm, metric), cells(old_s, arm, metric)
-            common = sorted(new.keys() & old.keys())
-            entry = {
+out = {"completed_papers": {k: len(v) for k, v in done.items()}, "common_papers": sorted(common),
+       "rescore_present": have_rescore}
+
+# ---------------------------------------------------------------- A. v5 row and v4 fidelity
+print(f"Completed papers: { {k: len(v) for k, v in done.items()} }; common to all seven: {len(common)}")
+if have_rescore:
+    sets = {"own57": done["v5"], "base56": done["v5"] & done["base"], "all55": common}
+    out["fidelity"] = {}
+    for key in ("v5", "v4"):
+        arm = SYSTEMS[key][2]
+        print(f"\n===== A. {key} ({arm}): rescored vs original cells; tokens per completed paper "
+              f"{mean(tokens[key].values()) / 1000:.1f}k over {len(tokens[key])} papers")
+        res = out["fidelity"][key] = {}
+        for i, (metric, judge) in enumerate(COLUMNS):
+            new = cells_of(rescored[judge], arm, metric)
+            old = cells(key, metric, judge, source="original")
+            both = sorted(new.keys() & old.keys())
+            e = res[f"{metric}/{judge}"] = {
                 "rescored": {s: on(new, p) for s, p in sets.items()},
                 "original": {s: on(old, p) for s, p in sets.items()},
-                "cells_equal": sum(new[q] == old[q] for q in common), "cells_common": len(common),
-                "max_abs_diff": round(max((abs(new[q] - old[q]) for q in common), default=0.0), 6),
-            }
-            pub = PUBLISHED.get(key, {}).get(metric)
-            if pub:
-                entry["published"] = pub[min(j, len(pub) - 1)]
-            row["metrics"][f"{metric}/{judge}"] = entry
-            r, o = entry["rescored"], entry["original"]
+                "cells_equal": sum(new[q] == old[q] for q in both), "cells_common": len(both),
+                "max_abs_diff": round(max((abs(new[q] - old[q]) for q in both), default=0.0), 6),
+                "published": PUBLISHED[key][1 + i]}
+            r, o = e["rescored"], e["original"]
             print(f"  {metric:20s} {judge:7s} rescored " + "  ".join(f"{s} {r[s]['mean']} (n={r[s]['n']})" for s in sets)
-                  + f"\n  {'':20s} {'':7s} original " + "  ".join(f"{s} {o[s]['mean']} (n={o[s]['n']})" for s in sets)
-                  + f"\n  {'':20s} {'':7s} cells equal {entry['cells_equal']}/{entry['cells_common']},"
-                  f" max |diff| {entry['max_abs_diff']}" + (f", published {entry['published']}" if pub else ""))
-    for metric in ("reference_coverage", "document_importance"):
-        a = cells(json.loads((RESCORE / "score-llama/summary.json").read_text()), arm, metric)
-        b = cells(json.loads((RESCORE / "score-mistral/summary.json").read_text()), arm, metric)
-        same = a == b
-        row["metrics"][f"{metric}/judges_identical"] = same
-        print(f"  {metric}: identical under both judge runs: {same}")
+                  + f"\n  {'':28s} original " + "  ".join(f"{s} {o[s]['mean']} (n={o[s]['n']})" for s in sets)
+                  + f"\n  {'':28s} cells equal {e['cells_equal']}/{e['cells_common']}, max |diff| {e['max_abs_diff']},"
+                  f" published {e['published']}")
+        for metric in JUDGE_FREE:
+            same = cells_of(rescored["llama"], arm, metric) == cells_of(rescored["mistral"], arm, metric)
+            res[f"{metric}/same_in_both_judge_runs"] = same
+            print(f"  {metric}: identical in both judge runs: {same}")
+else:
+    print(f"\n(no rescore summaries in {RESCORE}: part A skipped, v5 document importance and nugget coverage empty)")
+
+# ---------------------------------------------------------------- B. all rows on the common set
+candidates = {k: {"own": done[k], "common55": common,
+                  **{f"&{o}": done[k] & done[o] for o in SYSTEMS if o != k}} for k in SYSTEMS}
+
+
+def half_up(x, digits):
+    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
+
+def matches(values, k, published, digits):
+    """Sets whose mean rounds to the published value; "~" marks a match only after rounding to
+    4 decimals first (double rounding, e.g. 0.54545 -> 0.5455 -> 0.546)."""
+    if published is None:
+        return []
+    found = []
+    for name, papers in candidates[k].items():
+        ids = papers & values.keys()
+        if not ids:
+            continue
+        m = mean(values[q] for q in ids)
+        if half_up(m, digits) == published:
+            found.append(f"{name}({len(ids)})")
+        elif digits < 4 and half_up(half_up(m, 4), digits) == published:
+            found.append(f"~{name}({len(ids)})")
+    return found
+
+
+print(f"\n===== B. every row on the {len(common)} papers all seven systems completed "
+      f"(missing for all of them: {sorted(set(range(63)) - common)})")
+out["common_set_rows"] = {}
+for k, (label, _, _) in SYSTEMS.items():
+    pub = PUBLISHED[k]
+    tok = {q: t / 1000 for q, t in tokens[k].items()}
+    row = out["common_set_rows"][k] = {"label": label, "columns": {}}
+    row["columns"]["tokens_k"] = {"common": round(mean(tok[q] for q in common), 1), "published": pub[0],
+                                  "published_matches": matches(tok, k, pub[0], 1)}
+    for i, (metric, judge) in enumerate(COLUMNS):
+        vals = cells(k, metric, judge)
+        c = on(vals, common)
+        row["columns"][f"{metric}/{judge}"] = {
+            "common": c["mean"], "n": c["n"], "missing_cells": c["missing"],
+            "published": pub[1 + i], "published_matches": matches(vals, k, pub[1 + i], 3)}
+    print(f"\n{label} ({k})")
+    for col, e in row["columns"].items():
+        n = "" if col == "tokens_k" or e["n"] == len(common) else f" (n={e['n']}, no cell for {e['missing_cells']})"
+        print(f"  {col:30s} common {e['common']}{n} | published {e['published']} matches {e['published_matches'] or '-'}")
 
 (RESCORE / "table-row.json").write_text(json.dumps(out, indent=1) + "\n")
 print(f"\nwrote {RESCORE / 'table-row.json'}")
