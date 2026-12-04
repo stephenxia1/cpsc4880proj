@@ -9,8 +9,9 @@
 # Restartable: a judge whose score folder holds a finished summary is not rerun, and a judge job
 # still queued or running from an earlier attempt is waited for, not resubmitted. If the
 # watcher's own time runs low, the plan stops waiting and leaves the judge job to a later request.
-# A job counts as finished only when squeue no longer lists it and sacct gives a final state
-# (044 stopped waiting early because one squeue call printed nothing while the job was pending).
+# A job counts as finished only when sacct gives it a final state; while Slurm cannot be reached
+# the plan keeps waiting, and it never submits a judge job unless squeue answered (044 stopped
+# early because the Slurm controller was unreachable and squeue printed nothing).
 # Set DS_V5_OUT in the request to the request's own cluster/runs folder.
 
 source scripts/common.sh   # .env: OPENALEX_API_KEY reaches the judge jobs through the environment
@@ -38,23 +39,28 @@ fi
 log "watcher ends ${WATCHER_END:-unknown}; this plan stops waiting at $(date -d "@$DEADLINE" '+%m-%d %H:%M')"
 
 ACTIVE="PENDING|RUNNING|CONFIGURING|COMPLETING|REQUEUED|RESIZING|SUSPENDED|REQUEUE_HOLD|REQUEUE_FED"
-job_active() {  # job_active <id>: queued or running per squeue or sacct; a silent check is retried
-  local try st
-  for try in 1 2 3; do
-    [ -n "$(squeue -h -j "$1" -o %T 2>/dev/null || true)" ] && return 0
-    st=$(sacct -j "$1" -X -n -o State 2>/dev/null | head -1 | tr -d ' ' || true)
-    [[ "$st" =~ ^($ACTIVE)$ ]] && return 0
-    [ -n "$st" ] && return 1   # sacct gives a final state
+job_active() {  # job_active <id>: true unless sacct gives the job a final state (an unreachable
+  local st        # controller counts as "still active": the caller keeps waiting until DEADLINE)
+  [ -n "$(squeue -h -j "$1" -o %T 2>/dev/null || true)" ] && return 0
+  st=$(sacct -j "$1" -X -n -o State 2>/dev/null | head -1 | tr -d ' ' || true)
+  [[ "$st" =~ ^($ACTIVE)$ ]] && return 0
+  [ -n "$st" ] && return 1
+  log "no state for job $1 from squeue or sacct (Slurm unreachable?); still waiting"
+  return 0
+}
+active_job_named() {  # active_job_named <name>: id of this account's queued or running job with that
+  local id try    # name; exits the plan if Slurm cannot be asked, so it never submits a duplicate
+  for try in $(seq 1 10); do
+    if id=$(squeue -h -u "$(id -un)" -n "$1" -o %i 2>/dev/null); then
+      [ -z "$id" ] && id=$(sacct -u "$(id -un)" -X -n -P -S now-3days --name="$1" -o JobID,State 2>/dev/null \
+        | awk -F'|' -v a="^($ACTIVE)" '$2 ~ a {print $1}' | tail -1 || true)
+      echo "$id" | head -1
+      return 0
+    fi
     sleep 60
   done
-  return 1
-}
-active_job_named() {  # active_job_named <name>: id of this account's queued or running job with that name
-  local id
-  id=$(squeue -h -u "$(id -un)" -n "$1" -o %i 2>/dev/null | head -1 || true)
-  [ -z "$id" ] && id=$(sacct -u "$(id -un)" -X -n -P -S now-3days --name="$1" -o JobID,State 2>/dev/null \
-    | awk -F'|' -v a="^($ACTIVE)" '$2 ~ a {print $1}' | tail -1 || true)
-  echo "$id"
+  log "squeue failed 10 times (Slurm unreachable?); not submitting anything, queue this plan again later" >&2
+  exit 0
 }
 
 finished() {  # finished <score folder>: its summary.json exists and the scoring loop ended
