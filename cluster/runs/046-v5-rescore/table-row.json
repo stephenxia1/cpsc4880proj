@@ -1,0 +1,2094 @@
+{
+ "completed_papers": {
+  "simple": 63,
+  "base": 56,
+  "v4": 57,
+  "v2": 56,
+  "v1": 56,
+  "v3": 57,
+  "v5": 57
+ },
+ "common_papers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  23,
+  24,
+  25,
+  26,
+  27,
+  29,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  59,
+  60,
+  61,
+  62
+ ],
+ "rescore_present": true,
+ "fidelity": {
+  "v5": {
+   "reference_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.2576,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2622,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2624,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.2576,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2622,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2624,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.258
+   },
+   "document_importance/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.4189,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.4263,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.4159,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 11,
+      "mean": 0.2166,
+      "missing": [
+       10,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       23,
+       24,
+       25,
+       26,
+       27,
+       29,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       58,
+       59,
+       60,
+       61,
+       62
+      ]
+     },
+     "base56": {
+      "n": 11,
+      "mean": 0.2166,
+      "missing": [
+       10,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       23,
+       24,
+       25,
+       26,
+       27,
+       29,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       58,
+       59,
+       60,
+       61,
+       62
+      ]
+     },
+     "all55": {
+      "n": 11,
+      "mean": 0.2166,
+      "missing": [
+       10,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       23,
+       24,
+       25,
+       26,
+       27,
+       29,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       59,
+       60,
+       61,
+       62
+      ]
+     }
+    },
+    "cells_equal": 1,
+    "cells_common": 11,
+    "max_abs_diff": 0.003717,
+    "published": null
+   },
+   "nugget_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.1929,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.195,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.1964,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.0,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.0,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.0,
+      "missing": []
+     }
+    },
+    "cells_equal": 9,
+    "cells_common": 57,
+    "max_abs_diff": 0.5,
+    "published": null
+   },
+   "nugget_coverage/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3036,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3077,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3069,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.0,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.0,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.0,
+      "missing": []
+     }
+    },
+    "cells_equal": 2,
+    "cells_common": 57,
+    "max_abs_diff": 0.666667,
+    "published": null
+   },
+   "organization/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.5439,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.5446,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.5455,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.5175,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.5179,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.5182,
+      "missing": []
+     }
+    },
+    "cells_equal": 54,
+    "cells_common": 57,
+    "max_abs_diff": 0.5,
+    "published": 0.518
+   },
+   "organization/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.5263,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.5357,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.5364,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.4737,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.4821,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.4909,
+      "missing": []
+     }
+    },
+    "cells_equal": 45,
+    "cells_common": 57,
+    "max_abs_diff": 0.5,
+    "published": 0.474
+   },
+   "cite_p/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.6194,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6296,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6319,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.6194,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6296,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6319,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.619
+   },
+   "cite_p/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.728,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.7393,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.7411,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.7269,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.7381,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.7399,
+      "missing": []
+     }
+    },
+    "cells_equal": 54,
+    "cells_common": 57,
+    "max_abs_diff": 0.03125,
+    "published": 0.727
+   },
+   "claim_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3581,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3636,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3686,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3581,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3636,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3686,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.358
+   },
+   "claim_coverage/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.756,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.7669,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.7701,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.7568,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.7676,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.7708,
+      "missing": []
+     }
+    },
+    "cells_equal": 56,
+    "cells_common": 57,
+    "max_abs_diff": 0.041667,
+    "published": 0.757
+   },
+   "reference_coverage/same_in_both_judge_runs": true,
+   "document_importance/same_in_both_judge_runs": true
+  },
+  "v4": {
+   "reference_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.2714,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2762,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2782,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.2714,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2762,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2782,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.276
+   },
+   "document_importance/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.4268,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.4344,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.4241,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.4268,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.4344,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.4241,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.424
+   },
+   "nugget_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.212,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2158,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2176,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.212,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.2158,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.2176,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.216
+   },
+   "nugget_coverage/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3114,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3142,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3113,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3083,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.311,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3081,
+      "missing": []
+     }
+    },
+    "cells_equal": 52,
+    "cells_common": 57,
+    "max_abs_diff": 0.166667,
+    "published": 0.311
+   },
+   "organization/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.5088,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.5,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.5,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.8684,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.8661,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.8727,
+      "missing": []
+     }
+    },
+    "cells_equal": 10,
+    "cells_common": 57,
+    "max_abs_diff": 0.5,
+    "published": 0.866
+   },
+   "organization/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.6754,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6696,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6818,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.6404,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6339,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6455,
+      "missing": []
+     }
+    },
+    "cells_equal": 46,
+    "cells_common": 57,
+    "max_abs_diff": 1.0,
+    "published": 0.634
+   },
+   "cite_p/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.697,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6975,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6991,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.697,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.6975,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.6991,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.698
+   },
+   "cite_p/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.8158,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.8143,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.817,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.8156,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.8141,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.8168,
+      "missing": []
+     }
+    },
+    "cells_equal": 56,
+    "cells_common": 57,
+    "max_abs_diff": 0.008,
+    "published": 0.814
+   },
+   "claim_coverage/llama": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3804,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3825,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3864,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.3804,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.3825,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.3864,
+      "missing": []
+     }
+    },
+    "cells_equal": 57,
+    "cells_common": 57,
+    "max_abs_diff": 0.0,
+    "published": 0.382
+   },
+   "claim_coverage/mistral": {
+    "rescored": {
+     "own57": {
+      "n": 57,
+      "mean": 0.851,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.8508,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.8551,
+      "missing": []
+     }
+    },
+    "original": {
+     "own57": {
+      "n": 57,
+      "mean": 0.8501,
+      "missing": []
+     },
+     "base56": {
+      "n": 56,
+      "mean": 0.8498,
+      "missing": []
+     },
+     "all55": {
+      "n": 55,
+      "mean": 0.8542,
+      "missing": []
+     }
+    },
+    "cells_equal": 56,
+    "cells_common": 57,
+    "max_abs_diff": 0.052632,
+    "published": 0.85
+   },
+   "reference_coverage/same_in_both_judge_runs": true,
+   "document_importance/same_in_both_judge_runs": true
+  }
+ },
+ "common_set_rows": {
+  "simple": {
+   "label": "Simple RAG",
+   "columns": {
+    "tokens_k": {
+     "common": 10.2,
+     "published": 10.2,
+     "published_matches": [
+      "own(63)",
+      "common55(55)",
+      "&base(56)",
+      "&v4(57)",
+      "&v2(56)",
+      "&v1(56)",
+      "&v3(57)",
+      "&v5(57)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.1092,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.109,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.251,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.251,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "nugget_coverage/llama": {
+     "common": 0.1728,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.173,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.2513,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.251,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.7182,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.718,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.2727,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.273,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.6431,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.643,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.7257,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.726,
+     "published_matches": [
+      "common55(55)",
+      "&v2(56)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.3118,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.312,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.7484,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.748,
+     "published_matches": [
+      "own(63)",
+      "common55(55)"
+     ]
+    }
+   }
+  },
+  "base": {
+   "label": "DeepScholar-base",
+   "columns": {
+    "tokens_k": {
+     "common": 331.3,
+     "published": 331.3,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.1915,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.192,
+     "published_matches": [
+      "~common55(55)",
+      "~&v2(55)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.2237,
+     "n": 54,
+     "missing_cells": [
+      10
+     ],
+     "published": 0.223,
+     "published_matches": []
+    },
+    "nugget_coverage/llama": {
+     "common": 0.1866,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.187,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.311,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.311,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.6545,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.655,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.5091,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.509,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.4131,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.413,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.5266,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.527,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.2335,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.234,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.5779,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.578,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    }
+   }
+  },
+  "v4": {
+   "label": "Ours",
+   "columns": {
+    "tokens_k": {
+     "common": 297.3,
+     "published": 295.5,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v3(57)",
+      "&v5(57)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.2782,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.276,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.4241,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.424,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "nugget_coverage/llama": {
+     "common": 0.2176,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.216,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.3081,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.311,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.8727,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.866,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.6455,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.634,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.6991,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.698,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.8168,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.814,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.3864,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.382,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.8542,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.85,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&base(56)",
+      "&v1(56)",
+      "&v3(57)",
+      "&v5(57)"
+     ]
+    }
+   }
+  },
+  "v2": {
+   "label": "w/ per-seed search",
+   "columns": {
+    "tokens_k": {
+     "common": 284.9,
+     "published": 284.9,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.2122,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.212,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.2936,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.294,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "nugget_coverage/llama": {
+     "common": 0.2066,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.207,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.2947,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.295,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.7727,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.773,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.4909,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.491,
+     "published_matches": [
+      "own(56)",
+      "common55(55)",
+      "&simple(56)",
+      "&base(55)",
+      "&v4(56)",
+      "&v1(55)",
+      "&v3(56)",
+      "&v5(56)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.7351,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.735,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.8488,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.849,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.3885,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.389,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.863,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.863,
+     "published_matches": [
+      "common55(55)",
+      "&base(55)",
+      "&v1(55)"
+     ]
+    }
+   }
+  },
+  "v1": {
+   "label": "w/ per-seed, w/o grouping",
+   "columns": {
+    "tokens_k": {
+     "common": 268.0,
+     "published": 268.0,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.1931,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.193,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.3096,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.31,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "nugget_coverage/llama": {
+     "common": 0.1971,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.197,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.3018,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.302,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.5455,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.546,
+     "published_matches": [
+      "~common55(55)",
+      "~&v2(55)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.5,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.5,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.4337,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.434,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.5331,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.533,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.2392,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.239,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.5978,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.598,
+     "published_matches": [
+      "common55(55)",
+      "&v2(55)"
+     ]
+    }
+   }
+  },
+  "v3": {
+   "label": "w/ per-paper notes",
+   "columns": {
+    "tokens_k": {
+     "common": 294.4,
+     "published": 293.7,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.2191,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.217,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.5713,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.571,
+     "published_matches": [
+      "common55(55)"
+     ]
+    },
+    "nugget_coverage/llama": {
+     "common": 0.1907,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.191,
+     "published_matches": [
+      "own(57)",
+      "common55(55)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v5(57)"
+     ]
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.2903,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.29,
+     "published_matches": [
+      "own(57)",
+      "common55(55)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v5(57)"
+     ]
+    },
+    "organization/llama": {
+     "common": 0.7545,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.746,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v5(57)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.5091,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.5,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&base(56)",
+      "&v4(57)",
+      "&v1(56)",
+      "&v5(57)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.6029,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.598,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.6721,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.672,
+     "published_matches": [
+      "common55(55)",
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.35,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.344,
+     "published_matches": [
+      "&base(56)",
+      "&v1(56)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.6692,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.669,
+     "published_matches": [
+      "common55(55)",
+      "&base(56)",
+      "&v1(56)"
+     ]
+    }
+   }
+  },
+  "v5": {
+   "label": "w/ summary retained",
+   "columns": {
+    "tokens_k": {
+     "common": 292.6,
+     "published": 290.4,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    },
+    "reference_coverage/llama": {
+     "common": 0.2624,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.258,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v2(56)",
+      "&v3(57)"
+     ]
+    },
+    "document_importance/llama": {
+     "common": 0.4159,
+     "n": 55,
+     "missing_cells": [],
+     "published": null,
+     "published_matches": []
+    },
+    "nugget_coverage/llama": {
+     "common": 0.1964,
+     "n": 55,
+     "missing_cells": [],
+     "published": null,
+     "published_matches": []
+    },
+    "nugget_coverage/mistral": {
+     "common": 0.3069,
+     "n": 55,
+     "missing_cells": [],
+     "published": null,
+     "published_matches": []
+    },
+    "organization/llama": {
+     "common": 0.5182,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.518,
+     "published_matches": [
+      "own(57)",
+      "common55(55)",
+      "&simple(57)",
+      "&base(56)",
+      "&v4(57)",
+      "&v2(56)",
+      "&v1(56)",
+      "&v3(57)"
+     ]
+    },
+    "organization/mistral": {
+     "common": 0.4909,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.474,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    },
+    "cite_p/llama": {
+     "common": 0.6319,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.619,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    },
+    "cite_p/mistral": {
+     "common": 0.7399,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.727,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    },
+    "claim_coverage/llama": {
+     "common": 0.3686,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.358,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    },
+    "claim_coverage/mistral": {
+     "common": 0.7708,
+     "n": 55,
+     "missing_cells": [],
+     "published": 0.757,
+     "published_matches": [
+      "own(57)",
+      "&simple(57)",
+      "&v4(57)",
+      "&v3(57)"
+     ]
+    }
+   }
+  }
+ },
+ "sign_tests_ours_vs_base": {
+  "tokens": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 33,
+    "losses": 23,
+    "ties": 0,
+    "p": 0.22880554123435617,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 33,
+    "losses": 22,
+    "ties": 0,
+    "p": 0.17700136477035816,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "reference_coverage/llama": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 30,
+    "losses": 5,
+    "ties": 21,
+    "p": 2.2361520677804947e-05,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 29,
+    "losses": 5,
+    "ties": 21,
+    "p": 3.8558151572942734e-05,
+    "no_pair": []
+   },
+   "published_p": [
+    "p<=0.001",
+    "p<1e-4"
+   ],
+   "published_wl": "30W/5L"
+  },
+  "document_importance/llama": {
+   "paired56": {
+    "pairs": 55,
+    "wins": 36,
+    "losses": 13,
+    "ties": 6,
+    "p": 0.001402688503695515,
+    "no_pair": [
+     10
+    ]
+   },
+   "common55": {
+    "pairs": 54,
+    "wins": 35,
+    "losses": 13,
+    "ties": 6,
+    "p": 0.0020881073339964473,
+    "no_pair": [
+     10
+    ]
+   },
+   "published_p": [
+    "p<=0.001",
+    "p=0.001"
+   ],
+   "published_wl": "36W/13L"
+  },
+  "nugget_coverage/llama": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 22,
+    "losses": 8,
+    "ties": 26,
+    "p": 0.016124801710247993,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 21,
+    "losses": 8,
+    "ties": 26,
+    "p": 0.0241195447742939,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "nugget_coverage/mistral": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 18,
+    "losses": 18,
+    "ties": 20,
+    "p": 1.0,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 17,
+    "losses": 18,
+    "ties": 20,
+    "p": 1.0,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "organization/llama": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 25,
+    "losses": 3,
+    "ties": 28,
+    "p": 2.744048833847046e-05,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 24,
+    "losses": 3,
+    "ties": 28,
+    "p": 4.9233436584472656e-05,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "organization/mistral": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 24,
+    "losses": 9,
+    "ties": 23,
+    "p": 0.013530986849218607,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 24,
+    "losses": 9,
+    "ties": 22,
+    "p": 0.013530986849218607,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "cite_p/llama": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 52,
+    "losses": 4,
+    "ties": 0,
+    "p": 1.1008055578187737e-11,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 51,
+    "losses": 4,
+    "ties": 0,
+    "p": 2.0474233419776056e-11,
+    "no_pair": []
+   },
+   "published_p": [
+    "p<=0.001",
+    "p<1e-10"
+   ],
+   "published_wl": "52W/4L"
+  },
+  "cite_p/mistral": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 52,
+    "losses": 4,
+    "ties": 0,
+    "p": 1.1008055578187737e-11,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 51,
+    "losses": 4,
+    "ties": 0,
+    "p": 2.0474233419776056e-11,
+    "no_pair": []
+   },
+   "published_p": [
+    "p<=0.001",
+    "p<1e-10"
+   ],
+   "published_wl": "52W/4L"
+  },
+  "claim_coverage/llama": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 43,
+    "losses": 13,
+    "ties": 0,
+    "p": 7.333218396948782e-05,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 42,
+    "losses": 13,
+    "ties": 0,
+    "p": 0.00011361060320691507,
+    "no_pair": []
+   },
+   "published_p": null,
+   "published_wl": null
+  },
+  "claim_coverage/mistral": {
+   "paired56": {
+    "pairs": 56,
+    "wins": 51,
+    "losses": 3,
+    "ties": 2,
+    "p": 2.9187763317395365e-12,
+    "no_pair": []
+   },
+   "common55": {
+    "pairs": 55,
+    "wins": 50,
+    "losses": 3,
+    "ties": 2,
+    "p": 5.519584789226428e-12,
+    "no_pair": []
+   },
+   "published_p": [
+    null,
+    "p<1e-11"
+   ],
+   "published_wl": "51W/3L"
+  }
+ }
+}
