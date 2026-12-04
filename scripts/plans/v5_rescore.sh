@@ -9,9 +9,12 @@
 # Restartable: a judge whose score folder holds a finished summary is not rerun, and a judge job
 # still queued or running from an earlier attempt is waited for, not resubmitted. If the
 # watcher's own time runs low, the plan stops waiting and leaves the judge job to a later request.
+# A job counts as finished only when squeue no longer lists it and sacct gives a final state
+# (044 stopped waiting early because one squeue call printed nothing while the job was pending).
+# Set DS_V5_OUT in the request to the request's own cluster/runs folder.
 
 source scripts/common.sh   # .env: OPENALEX_API_KEY reaches the judge jobs through the environment
-OUT=cluster/runs/044-v5-rescore
+OUT="${DS_V5_OUT:-cluster/runs/044-v5-rescore}"
 mkdir -p "$OUT"
 export V5R="${V5R:-/nfs/roberts/scratch/cpsc4880/$(id -un)/v5-rescore}"
 export V5_CODE=/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/code
@@ -34,6 +37,26 @@ else
 fi
 log "watcher ends ${WATCHER_END:-unknown}; this plan stops waiting at $(date -d "@$DEADLINE" '+%m-%d %H:%M')"
 
+ACTIVE="PENDING|RUNNING|CONFIGURING|COMPLETING|REQUEUED|RESIZING|SUSPENDED|REQUEUE_HOLD|REQUEUE_FED"
+job_active() {  # job_active <id>: queued or running per squeue or sacct; a silent check is retried
+  local try st
+  for try in 1 2 3; do
+    [ -n "$(squeue -h -j "$1" -o %T 2>/dev/null || true)" ] && return 0
+    st=$(sacct -j "$1" -X -n -o State 2>/dev/null | head -1 | tr -d ' ' || true)
+    [[ "$st" =~ ^($ACTIVE)$ ]] && return 0
+    [ -n "$st" ] && return 1   # sacct gives a final state
+    sleep 60
+  done
+  return 1
+}
+active_job_named() {  # active_job_named <name>: id of this account's queued or running job with that name
+  local id
+  id=$(squeue -h -u "$(id -un)" -n "$1" -o %i 2>/dev/null | head -1 || true)
+  [ -z "$id" ] && id=$(sacct -u "$(id -un)" -X -n -P -S now-3days --name="$1" -o JobID,State 2>/dev/null \
+    | awk -F'|' -v a="^($ACTIVE)" '$2 ~ a {print $1}' | tail -1 || true)
+  echo "$id"
+}
+
 finished() {  # finished <score folder>: its summary.json exists and the scoring loop ended
   .venv/bin/python -c 'import json, sys
 s = json.load(open(sys.argv[1]))
@@ -49,7 +72,7 @@ for pair in "llama AtlaAI/Selene-1-Mini-Llama-3.1-8B" "mistral mistralai/Mistral
   if finished "$score"; then
     log "$tag: a finished summary is already in $score"
   else
-    job=$(squeue -h -u "$(id -un)" -n "$name" -o %i 2>/dev/null | head -1)
+    job=$(active_job_named "$name")
     if [ -n "$job" ]; then
       log "$tag: judge job $job from an earlier attempt is still in the queue; waiting for it"
     else
@@ -61,9 +84,9 @@ for pair in "llama AtlaAI/Selene-1-Mini-Llama-3.1-8B" "mistral mistralai/Mistral
       job=$(submit V5_SCORE_OUTPUT="$score" DS_JUDGE_MODEL="$model" \
         sbatch --parsable --job-name="$name" scripts/v5/score_judge.sbatch)
     fi
-    while [ -n "$(squeue -h -j "$job" -o %T 2>/dev/null)" ]; do
+    while job_active "$job"; do
       if [ "$(date +%s)" -ge "$DEADLINE" ]; then
-        log "$tag: judge job $job is still $(squeue -h -j "$job" -o %T); the watcher's time is short, so this plan stops here"
+        log "$tag: judge job $job is still $(sacct -j "$job" -X -n -o State | head -1 | tr -d ' '); the watcher's time is short, so this plan stops here"
         log "queue this plan again to collect it (it waits for the job instead of resubmitting)"
         exit 0
       fi
