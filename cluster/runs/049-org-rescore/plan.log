@@ -1,0 +1,230 @@
+12-04 10:43 plan scripts/plans/v5_org_rescore.sh
+12-04 10:43 vllm 0.19.1; in arg_utils.py: 4 BooleanOptionalAction uses, 9 enable_prefix_caching mentions
+12-04 10:43 copying the original judge inputs
+llama base   deepscholar   rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/dsbench_63/score-llama/deepscholar_input/deepscholar
+llama simple simple        rows 63 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/dsbench_63/score-llama/deepscholar_input/simple
+llama v1     facet_mot     rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/dsbench_63/score-llama/deepscholar_input/facet_mot
+llama v2     facet_mot_v2  rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/dsbench_63/score-llama/deepscholar_input/facet_mot_v2
+llama v3     facet_mot_v3  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/dsbench_63/score-llama/deepscholar_input/facet_mot_v3
+llama v4     facet_mot_v4  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-llama/deepscholar_input/facet_mot_v4
+llama v5     facet_mot_v5  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5/dsbench_63/score-llama/deepscholar_input/facet_mot_v5
+mistral base   deepscholar   rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v8-dsbench/dsbench_63/score-mistral/deepscholar_input/deepscholar
+mistral simple simple        rows 63 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-simple-v1/dsbench_63/score-mistral/deepscholar_input/simple
+mistral v1     facet_mot     rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v1/dsbench_63/score-mistral/deepscholar_input/facet_mot
+mistral v2     facet_mot_v2  rows 56 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v2/dsbench_63/score-mistral/deepscholar_input/facet_mot_v2
+mistral v3     facet_mot_v3  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v3/dsbench_63/score-mistral/deepscholar_input/facet_mot_v3
+mistral v4     facet_mot_v4  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/score-mistral/deepscholar_input/facet_mot_v4
+mistral v5     facet_mot_v5  rows 57 from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5/dsbench_63/score-mistral/deepscholar_input/facet_mot_v5
+
+inputs identical between the two judges' original exports:
+  base   rows in both 56, identical 56, differ []
+  simple rows in both 63, identical 63, differ []
+  v1     rows in both 56, identical 56, differ []
+  v2     rows in both 56, identical 56, differ []
+  v3     rows in both 57, identical 57, differ []
+  v4     rows in both 57, identical 57, differ []
+  v5     rows in both 57, identical 57, differ []
+
+original decision patterns (v1,v2): 1,1 prefers ours both ways; 0,0 prefers human both ways; 1,0 always picks A; 0,1 always picks B
+  llama   base   {'0,0': 8, '0,1': 10, '1,0': 14, '1,1': 24}
+  llama   simple {'0,0': 12, '0,1': 1, '1,0': 13, '1,1': 37}
+  llama   v1     {'0,1': 51, '1,1': 5}
+  llama   v2     {'0,0': 5, '0,1': 12, '1,0': 4, '1,1': 35}
+  llama   v3     {'0,0': 7, '0,1': 7, '1,0': 8, '1,1': 35}
+  llama   v4     {'0,0': 3, '0,1': 9, '1,1': 45}
+  llama   v5     {'0,1': 55, '1,1': 2}
+  mistral base   {'0,0': 1, '0,1': 54, '1,1': 1}
+  mistral simple {'0,0': 38, '0,1': 4, '1,0': 11, '1,1': 10}
+  mistral v1     {'0,0': 3, '0,1': 51, '1,1': 2}
+  mistral v2     {'0,0': 1, '0,1': 55}
+  mistral v3     {'0,0': 2, '0,1': 53, '1,1': 2}
+  mistral v4     {'0,0': 9, '0,1': 23, '1,1': 25}
+  mistral v5     {'0,0': 22, '0,1': 12, '1,0': 4, '1,1': 19}
+12-04 10:44 watcher ends 2026-12-04T23:15:33; this plan stops waiting at 12-04 22:15
+12-04 10:44 submitted 35716412: scripts/v5/org_judge.sbatch
+12-04 10:44 submitted 35716413: scripts/v5/org_judge.sbatch
+12-04 10:44 submitted 35716414: scripts/v5/org_judge.sbatch
+12-04 10:44 submitted 35716415: scripts/v5/org_judge.sbatch
+12-04 11:04 no state for job 35716412 from squeue or sacct (Slurm unreachable?); still waiting
+12-04 11:34 org-judge-llama-on job 35716412:  COMPLETED 00:38:36 a1112u21n01 
+    session llama-c1: server ready (prefix caching on); arms deepscholar simple facet_mot facet_mot_v2 facet_mot_v3 facet_mot_v4 facet_mot_v5
+    session llama-c1: scored (11:12)
+    session llama-c2: server ready (prefix caching on); arms facet_mot_v5 facet_mot_v4 facet_mot_v3 facet_mot_v2 facet_mot simple deepscholar
+    session llama-c2: scored (11:22)
+    session llama-c3: server ready (prefix caching on); arms facet_mot_v4 deepscholar facet_mot_v5 simple facet_mot_v3 facet_mot facet_mot_v2
+    session llama-c3: scored (11:33)
+    org-judge-llama-on-35716412-llama-c1.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-llama-on-35716412-llama-c2.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-llama-on-35716412-llama-c3.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-llama-on-vllm-35716412-llama-c1.log: enable_prefix_caching=True
+    org-judge-llama-on-vllm-35716412-llama-c2.log: enable_prefix_caching=True
+    org-judge-llama-on-vllm-35716412-llama-c3.log: enable_prefix_caching=True
+12-04 11:34 org-judge-llama-off job 35716413:  COMPLETED 00:27:45 a1112u21n01 
+    session llama-n1: server ready (prefix caching off); arms deepscholar simple facet_mot facet_mot_v2 facet_mot_v3 facet_mot_v4 facet_mot_v5
+    session llama-n1: scored (11:12)
+    session llama-n2: server ready (prefix caching off); arms facet_mot_v5 facet_mot_v4 facet_mot_v3 facet_mot_v2 facet_mot simple deepscholar
+    session llama-n2: scored (11:22)
+    org-judge-llama-off-35716413-llama-n1.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-llama-off-35716413-llama-n2.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-llama-off-vllm-35716413-llama-n1.log: enable_prefix_caching=False
+    org-judge-llama-off-vllm-35716413-llama-n2.log: enable_prefix_caching=False
+12-04 12:23 org-judge-mistral-on job 35716414:  COMPLETED 01:28:03 a1112u21n01 
+    session mistral-c1: server ready (prefix caching on); arms deepscholar simple facet_mot facet_mot_v2 facet_mot_v3 facet_mot_v4 facet_mot_v5
+    session mistral-c1: scored (11:27)
+    session mistral-c2: server ready (prefix caching on); arms facet_mot_v5 facet_mot_v4 facet_mot_v3 facet_mot_v2 facet_mot simple deepscholar
+    session mistral-c2: scored (11:55)
+    session mistral-c3: server ready (prefix caching on); arms facet_mot_v4 deepscholar facet_mot_v5 simple facet_mot_v3 facet_mot facet_mot_v2
+    session mistral-c3: scored (12:22)
+    org-judge-mistral-on-35716414-mistral-c1.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-mistral-on-35716414-mistral-c2.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-mistral-on-35716414-mistral-c3.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-mistral-on-vllm-35716414-mistral-c1.log: enable_prefix_caching=True
+    org-judge-mistral-on-vllm-35716414-mistral-c2.log: enable_prefix_caching=True
+    org-judge-mistral-on-vllm-35716414-mistral-c3.log: enable_prefix_caching=True
+12-04 12:23 org-judge-mistral-off job 35716415:  COMPLETED 01:01:57 a1112u21n01 
+    session mistral-n1: server ready (prefix caching off); arms deepscholar simple facet_mot facet_mot_v2 facet_mot_v3 facet_mot_v4 facet_mot_v5
+    session mistral-n1: scored (11:28)
+    session mistral-n2: server ready (prefix caching off); arms facet_mot_v5 facet_mot_v4 facet_mot_v3 facet_mot_v2 facet_mot simple deepscholar
+    session mistral-n2: scored (11:56)
+    org-judge-mistral-off-35716415-mistral-n1.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-mistral-off-35716415-mistral-n2.score.log: 8078 lines, 39 lines mention an error
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+                  "error_type": "missing_report"
+    org-judge-mistral-off-vllm-35716415-mistral-n1.log: enable_prefix_caching=False
+    org-judge-mistral-off-vllm-35716415-mistral-n2.log: enable_prefix_caching=False
+inputs unchanged after scoring: True []
+rows every system completed: 55; same as the published 55: True
+llama session llama-c1: status completed_with_failures, prefix caching True
+llama session llama-c2: status completed_with_failures, prefix caching True
+llama session llama-c3: status completed_with_failures, prefix caching True
+llama session llama-n1: status completed_with_failures, prefix caching False
+llama session llama-n2: status completed_with_failures, prefix caching False
+mistral session mistral-c1: status completed_with_failures, prefix caching True
+mistral session mistral-c2: status completed_with_failures, prefix caching True
+mistral session mistral-c3: status completed_with_failures, prefix caching True
+mistral session mistral-n1: status completed_with_failures, prefix caching False
+mistral session mistral-n2: status completed_with_failures, prefix caching False
+
+===== llama: organization on the 55 common papers =====
+system                   original   llama-c1   llama-c2   llama-c3   llama-n1   llama-n2   mean   min-max
+DeepScholar-base            0.655      0.627      0.836      0.782      0.836      0.773   0.771  0.627-0.836
+Simple RAG                  0.718      0.573      0.809      0.673      0.800      0.664   0.704  0.573-0.809
+per-seed, w/o grouping      0.545      0.673      0.882      0.827      0.891      0.809   0.816  0.673-0.891
+per-seed search             0.773      0.673      0.891      0.773      0.900      0.800   0.807  0.673-0.900
+per-paper notes             0.755      0.673      0.827      0.791      0.827      0.800   0.784  0.673-0.827
+Ours                        0.873      0.691      0.873      0.809      0.864      0.773   0.802  0.691-0.873
+summary retained            0.518      0.718      0.818      0.745      0.818      0.755   0.771  0.718-0.818
+
+rows with the same score as the original (of 55):
+  DeepScholar-base         llama-c1 36  llama-c2 30  llama-c3 33  llama-n1 30  llama-n2 34
+  Simple RAG               llama-c1 26  llama-c2 38  llama-c3 44  llama-n1 39  llama-n2 40
+  per-seed, w/o grouping   llama-c1 29  llama-c2 18  llama-c3 14  llama-n1 17  llama-n2 14
+  per-seed search          llama-c1 31  llama-c2 40  llama-c3 53  llama-n1 39  llama-n2 47
+  per-paper notes          llama-c1 31  llama-c2 42  llama-c3 37  llama-n1 42  llama-n2 37
+  Ours                     llama-c1 23  llama-c2 45  llama-c3 41  llama-n1 46  llama-n2 39
+  summary retained         llama-c1 27  llama-c2 18  llama-c3 18  llama-n1 18  llama-n2 15
+
+rows with identical decisions in two sessions:
+  DeepScholar-base         llama-c1~llama-c2 26  llama-c1~llama-c3 23  llama-c1~llama-n1 26  llama-c1~llama-n2 24  llama-c2~llama-c3 41  llama-c2~llama-n1 55  llama-c2~llama-n2 38  llama-c3~llama-n1 41  llama-c3~llama-n2 43  llama-n1~llama-n2 38
+  Simple RAG               llama-c1~llama-c2 19  llama-c1~llama-c3 23  llama-c1~llama-n1 19  llama-c1~llama-n2 23  llama-c2~llama-c3 31  llama-c2~llama-n1 54  llama-c2~llama-n2 32  llama-c3~llama-n1 31  llama-c3~llama-n2 40  llama-n1~llama-n2 33
+  per-seed, w/o grouping   llama-c1~llama-c2 26  llama-c1~llama-c3 26  llama-c1~llama-n1 25  llama-c1~llama-n2 23  llama-c2~llama-c3 39  llama-c2~llama-n1 54  llama-c2~llama-n2 38  llama-c3~llama-n1 38  llama-c3~llama-n2 44  llama-n1~llama-n2 37
+  per-seed search          llama-c1~llama-c2 30  llama-c1~llama-c3 33  llama-c1~llama-n1 29  llama-c1~llama-n2 28  llama-c2~llama-c3 40  llama-c2~llama-n1 54  llama-c2~llama-n2 40  llama-c3~llama-n1 39  llama-c3~llama-n2 44  llama-n1~llama-n2 41
+  per-paper notes          llama-c1~llama-c2 29  llama-c1~llama-c3 27  llama-c1~llama-n1 29  llama-c1~llama-n2 27  llama-c2~llama-c3 38  llama-c2~llama-n1 55  llama-c2~llama-n2 43  llama-c3~llama-n1 38  llama-c3~llama-n2 44  llama-n1~llama-n2 43
+  Ours                     llama-c1~llama-c2 28  llama-c1~llama-c3 28  llama-c1~llama-n1 27  llama-c1~llama-n2 29  llama-c2~llama-c3 47  llama-c2~llama-n1 54  llama-c2~llama-n2 41  llama-c3~llama-n1 47  llama-c3~llama-n2 47  llama-n1~llama-n2 41
+  summary retained         llama-c1~llama-c2 30  llama-c1~llama-c3 29  llama-c1~llama-n1 30  llama-c1~llama-n2 33  llama-c2~llama-c3 32  llama-c2~llama-n1 55  llama-c2~llama-n2 36  llama-c3~llama-n1 32  llama-c3~llama-n2 45  llama-n1~llama-n2 36
+
+decision patterns 1,1 / 0,0 / 1,0 (always A) / 0,1 (always B):
+  DeepScholar-base         original 24/7/14/10  llama-c1 18/4/20/13  llama-c2 39/2/1/13  llama-c3 35/4/7/9  llama-n1 39/2/1/13  llama-n2 36/6/4/9
+  Simple RAG               original 34/10/10/1  llama-c1 16/8/22/9  llama-c2 38/4/3/10  llama-c3 29/10/12/4  llama-n1 37/4/3/11  llama-n2 29/11/5/10
+  per-seed, w/o grouping   original 5/0/0/50  llama-c1 23/4/19/9  llama-c2 42/0/1/12  llama-c3 40/4/7/4  llama-n1 43/0/1/11  llama-n2 39/5/4/7
+  per-seed search          original 35/5/3/12  llama-c1 27/8/5/15  llama-c2 45/2/1/7  llama-c3 36/6/3/10  llama-n1 46/2/1/6  llama-n2 37/4/1/13
+  per-paper notes          original 34/6/8/7  llama-c1 27/8/12/8  llama-c2 39/3/4/9  llama-c3 39/7/7/2  llama-n1 39/3/4/9  llama-n2 40/7/3/5
+  Ours                     original 44/3/0/8  llama-c1 25/4/6/20  llama-c2 43/2/3/7  llama-c3 38/4/2/11  llama-n1 42/2/3/8  llama-n2 34/4/2/15
+  summary retained         original 2/0/0/53  llama-c1 27/3/9/16  llama-c2 37/2/2/14  llama-c3 33/6/10/6  llama-n1 37/2/2/14  llama-n2 35/7/3/10
+
+Ours vs DeepScholar-base, exact sign test on the common papers:
+  original                     24W/3L/28T p=4.92e-05
+  llama-c1                     15W/10L/30T p=0.424
+  llama-c2                     8W/3L/44T p=0.227
+  llama-c3                     9W/5L/41T p=0.424
+  llama-n1                     8W/4L/43T p=0.388
+  llama-n2                     9W/8L/38T p=1
+  per-row mean over sessions   24W/13L/18T p=0.0989
+
+===== mistral: organization on the 55 common papers =====
+system                   original  mistral-c1  mistral-c2  mistral-c3  mistral-n1  mistral-n2   mean   min-max
+DeepScholar-base            0.509      0.500      0.500      0.555      0.536      0.427   0.504  0.427-0.555
+Simple RAG                  0.273      0.455      0.455      0.273      0.309      0.218   0.342  0.218-0.455
+per-seed, w/o grouping      0.500      0.500      0.500      0.564      0.609      0.418   0.518  0.418-0.609
+per-seed search             0.491      0.500      0.500      0.636      0.636      0.500   0.555  0.500-0.636
+per-paper notes             0.509      0.491      0.491      0.527      0.564      0.427     0.5  0.427-0.564
+Ours                        0.645      0.500      0.500      0.691      0.673      0.600   0.593  0.500-0.691
+summary retained            0.491      0.491      0.491      0.555      0.582      0.518   0.527  0.491-0.582
+
+rows with the same score as the original (of 55):
+  DeepScholar-base         mistral-c1 54  mistral-c2 54  mistral-c3 14  mistral-n1 20  mistral-n2 16
+  Simple RAG               mistral-c1 17  mistral-c2 17  mistral-c3 55  mistral-n1 39  mistral-n2 41
+  per-seed, w/o grouping   mistral-c1 51  mistral-c2 51  mistral-c3 20  mistral-n1 23  mistral-n2 22
+  per-seed search          mistral-c1 54  mistral-c2 54  mistral-c3 11  mistral-n1 15  mistral-n2 18
+  per-paper notes          mistral-c1 53  mistral-c2 53  mistral-c3 17  mistral-n1 19  mistral-n2 18
+  Ours                     mistral-c1 25  mistral-c2 25  mistral-c3 41  mistral-n1 46  mistral-n2 42
+  summary retained         mistral-c1 19  mistral-c2 19  mistral-c3 40  mistral-n1 45  mistral-n2 50
+
+rows with identical decisions in two sessions:
+  DeepScholar-base         mistral-c1~mistral-c2 55  mistral-c1~mistral-c3 11  mistral-c1~mistral-n1 19  mistral-c1~mistral-n2 14  mistral-c2~mistral-c3 11  mistral-c2~mistral-n1 19  mistral-c2~mistral-n2 14  mistral-c3~mistral-n1 39  mistral-c3~mistral-n2 36  mistral-n1~mistral-n2 40
+  Simple RAG               mistral-c1~mistral-c2 55  mistral-c1~mistral-c3  9  mistral-c1~mistral-n1 18  mistral-c1~mistral-n2 11  mistral-c2~mistral-c3  9  mistral-c2~mistral-n1 18  mistral-c2~mistral-n2 11  mistral-c3~mistral-n1 36  mistral-c3~mistral-n2 40  mistral-n1~mistral-n2 42
+  per-seed, w/o grouping   mistral-c1~mistral-c2 55  mistral-c1~mistral-c3 10  mistral-c1~mistral-n1 17  mistral-c1~mistral-n2 15  mistral-c2~mistral-c3 10  mistral-c2~mistral-n1 17  mistral-c2~mistral-n2 15  mistral-c3~mistral-n1 42  mistral-c3~mistral-n2 33  mistral-n1~mistral-n2 34
+  per-seed search          mistral-c1~mistral-c2 55  mistral-c1~mistral-c3  8  mistral-c1~mistral-n1 13  mistral-c1~mistral-n2 18  mistral-c2~mistral-c3  8  mistral-c2~mistral-n1 13  mistral-c2~mistral-n2 18  mistral-c3~mistral-n1 46  mistral-c3~mistral-n2 37  mistral-n1~mistral-n2 39
+  per-paper notes          mistral-c1~mistral-c2 55  mistral-c1~mistral-c3 16  mistral-c1~mistral-n1 18  mistral-c1~mistral-n2 14  mistral-c2~mistral-c3 16  mistral-c2~mistral-n1 18  mistral-c2~mistral-n2 14  mistral-c3~mistral-n1 41  mistral-c3~mistral-n2 38  mistral-n1~mistral-n2 34
+  Ours                     mistral-c1~mistral-c2 55  mistral-c1~mistral-c3 14  mistral-c1~mistral-n1 16  mistral-c1~mistral-n2 18  mistral-c2~mistral-c3 14  mistral-c2~mistral-n1 16  mistral-c2~mistral-n2 18  mistral-c3~mistral-n1 40  mistral-c3~mistral-n2 39  mistral-n1~mistral-n2 46
+  summary retained         mistral-c1~mistral-c2 55  mistral-c1~mistral-c3 11  mistral-c1~mistral-n1 16  mistral-c1~mistral-n2 16  mistral-c2~mistral-c3 11  mistral-c2~mistral-n1 16  mistral-c2~mistral-n2 16  mistral-c3~mistral-n1 44  mistral-c3~mistral-n2 41  mistral-n1~mistral-n2 45
+
+decision patterns 1,1 / 0,0 / 1,0 (always A) / 0,1 (always B):
+  DeepScholar-base         original 1/0/0/54  mistral-c1 0/0/0/55  mistral-c2 0/0/0/55  mistral-c3 24/18/2/11  mistral-n1 19/15/2/19  mistral-n2 15/23/3/14
+  Simple RAG               original 9/34/8/4  mistral-c1 0/5/0/50  mistral-c2 0/5/0/50  mistral-c3 9/34/8/4  mistral-n1 10/31/1/13  mistral-n2 7/38/4/6
+  per-seed, w/o grouping   original 2/2/0/51  mistral-c1 0/0/0/55  mistral-c2 0/0/0/55  mistral-c3 23/16/6/10  mistral-n1 24/12/2/17  mistral-n2 14/23/3/15
+  per-seed search          original 0/1/0/54  mistral-c1 0/0/0/55  mistral-c2 0/0/0/55  mistral-c3 30/15/2/8  mistral-n1 28/13/1/13  mistral-n2 18/18/1/18
+  per-paper notes          original 2/1/0/52  mistral-c1 1/2/0/52  mistral-c2 1/2/0/52  mistral-c3 22/19/1/13  mistral-n1 23/16/1/15  mistral-n2 16/24/4/11
+  Ours                     original 24/8/0/23  mistral-c1 1/1/0/53  mistral-c2 1/1/0/53  mistral-c3 31/10/2/12  mistral-n1 29/10/2/14  mistral-n2 24/13/2/16
+  summary retained         original 19/20/4/12  mistral-c1 1/2/0/52  mistral-c2 1/2/0/52  mistral-c3 26/20/1/8  mistral-n1 25/16/1/13  mistral-n2 20/18/4/13
+
+Ours vs DeepScholar-base, exact sign test on the common papers:
+  original                     24W/9L/22T p=0.0135
+  mistral-c1                   1W/1L/53T p=1
+  mistral-c2                   1W/1L/53T p=1
+  mistral-c3                   15W/4L/36T p=0.0192
+  mistral-n1                   17W/4L/34T p=0.0072
+  mistral-n2                   19W/3L/33T p=0.000855
+  per-row mean over sessions   29W/6L/20T p=0.000117
+
+wrote cluster/runs/049-org-rescore/org-report.json
+12-04 12:23 organization rescore done
+12-04 12:23 plan done

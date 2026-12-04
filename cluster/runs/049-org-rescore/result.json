@@ -1,0 +1,9 @@
+{
+  "request": "049-org-rescore",
+  "state": "completed",
+  "exit_code": 0,
+  "reason": null,
+  "watcher_job": "35659795",
+  "ran_at_commit": "bc00244211694fc30d4ca4f98a524712f0ab60c6",
+  "finished": "2026-12-04T17:23:53.304315+00:00"
+}
