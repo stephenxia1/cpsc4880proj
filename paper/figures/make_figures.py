@@ -36,12 +36,12 @@ def study1():
     # metric: (DeepScholar-base, ours). Judged metrics give (Selene-1-Mini, Mistral-Small-24B);
     # bars show their mean.
     metrics = [
-        ("Reference\ncoverage", (0.192,), (0.276,)),
-        ("Document\nimportance", (0.223,), (0.424,)),
-        ("Nugget\ncoverage", (0.187, 0.311), (0.216, 0.311)),
-        ("Organization", (0.655, 0.509), (0.866, 0.634)),
-        ("Citation\nprecision", (0.413, 0.527), (0.698, 0.814)),
-        ("Claim\ncoverage", (0.234, 0.578), (0.382, 0.850)),
+        ("Reference\ncoverage", (0.191,), (0.278,)),
+        ("Document\nimportance", (0.224,), (0.424,)),
+        ("Nugget\ncoverage", (0.187, 0.311), (0.218, 0.308)),
+        ("Organization", (0.655, 0.509), (0.873, 0.645)),
+        ("Citation\nprecision", (0.413, 0.527), (0.699, 0.817)),
+        ("Claim\ncoverage", (0.234, 0.578), (0.386, 0.854)),
     ]
     mean = lambda v: sum(v) / len(v)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 1.68), constrained_layout=True,
