@@ -9,7 +9,7 @@
 # scripts/v5/org_report.py compares every session with the original scores.
 # Restartable: finished sessions are skipped, and judge jobs still queued or running are waited for.
 source scripts/common.sh
-OUT="${ORG_OUT:-cluster/runs/048-org-rescore}"
+OUT="${DS_ORG_OUT:-cluster/runs/049-org-rescore}"   # requests may only set DS_* variables
 mkdir -p "$OUT"
 export ORG_OUT="$OUT"
 export ORG_ROOT="${ORG_ROOT:-/nfs/roberts/scratch/cpsc4880/$(id -un)/org-rescore}"
