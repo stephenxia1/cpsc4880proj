@@ -1,0 +1,868 @@
+12-03 19:24 plan scripts/plans/v5_prep.sh
+===== 1. scorer code: v4 suite's frozen code vs commit 2816e7b =====
+  ok   experiments/deepscholar_quality/dsbench.py identical
+  ok   experiments/deepscholar_quality/judge_resilience.py identical
+  ok   mot/scorer_shims/sitecustomize.py identical
+  ok   experiments/deepscholar_baseline/exports.py identical
+  ok   experiments/deepscholar_baseline/integration.py identical
+  ok   experiments/deepscholar_baseline/budget.py identical
+  ok   experiments/deepscholar_baseline/launch.py identical
+  ok   experiments/deepscholar_baseline/runtime.py identical
+  ok   experiments/deepscholar_baseline/environment.py identical
+  ok   mot/policy.py identical
+  .venv: symlink=True -> /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.venv
+  python: /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin/python3.12
+  pyvenv.cfg: home = /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin | implementation = CPython | uv = 0.12.5 | version_info = 3.12.16 | include-system-site-packages = false | 
+  ok   frozen venv python executable
+  judge script, 2816e7b -> v4 frozen code:
+    --- 2816e7b
+    +++ v4-code
+    @@ -31,6 +31,2 @@
+     assert os.environ.get("DS_SCORE_METRICS", "").split() == release.get("score_metrics", [])
+    -retry_rows = next((p["retry_rows"] for p in release["phases"]
+    -                   if "retry_rows" in p and p["name"] == Path(os.environ["DS_OUTPUT_ROOT"]).name), None)
+    -if retry_rows is not None or os.environ.get("DS_SCORE_ROWS"):
+    -    assert list(map(int, os.environ.get("DS_SCORE_ROWS", "").split())) == retry_rows
+     runs=Path(os.environ["DS_OUTPUT_ROOT"])/"runs"/arm
+    @@ -82,7 +78,2 @@
+       fi
+    -  if [[ -n "${DS_SCORE_ROWS:-}" ]]; then
+    -    [[ -z "${DS_SCORE_ROW:-}" && "$DS_SCORE_ROWS" =~ ^[0-9]+(\ [0-9]+)*$ ]]
+    -    read -ra SELECTED_ROWS <<< "$DS_SCORE_ROWS"
+    -    SCORE_ROWS=(--rows "${SELECTED_ROWS[@]}")
+    -  fi
+       "$PY" -m experiments.deepscholar_quality.dsbench score \
+
+===== 2. judge resources =====
+  ok   AtlaAI__Selene-1-Mini-Llama-3.1-8B snapshot /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--AtlaAI--Selene-1-Mini-Llama-3.1-8B/snapshots/427792f1c3e2073cb7da216924fd884b1ba496e0
+  ok   mistralai__Mistral-Small-24B-Instruct-2501 snapshot /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/.cache/quality-hf/models--mistralai--Mistral-Small-24B-Instruct-2501/snapshots/9527884be6e5616bdd54de542f9ae13384489724
+  ok   eval repo /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench
+  ok   scorer dependencies and nltk data
+  ok   vLLM binary
+
+===== 3. scorer inputs: copies of the v5 and v4 runs =====
+  files in q00: comparison-source-pool.RESTRICTED.json (260290 B), environment.json (2980 B), intro.md (5314 B), model-trace.RESTRICTED.jsonl (1593748 B), outcome.json (341 B), paper.csv (138686 B), profile-metrics.json (6922 B), report.md (11094 B), request.json (2014 B), resource-journal.jsonl (9186640 B), resources.json (53414 B), retrieval-audit.json (3286 B), runtime-settings.json (519 B), source-findings.json (3 B), sources.json (142739 B), stats.json (10232 B), upstream-overlay.json (2833 B)
+  ok   copy facet_mot_v5/q00/outcome.json
+  ok   copy facet_mot_v5/q00/request.json
+  ok   copy facet_mot_v5/q00/intro.md
+  ok   copy facet_mot_v5/q00/sources.json
+  ok   copy facet_mot_v5/q00/resources.json
+  ok   copy facet_mot_v5/q01/outcome.json
+  ok   copy facet_mot_v5/q01/request.json
+  ok   copy facet_mot_v5/q01/intro.md
+  ok   copy facet_mot_v5/q01/sources.json
+  ok   copy facet_mot_v5/q01/resources.json
+  ok   copy facet_mot_v5/q02/outcome.json
+  ok   copy facet_mot_v5/q02/request.json
+  ok   copy facet_mot_v5/q02/intro.md
+  ok   copy facet_mot_v5/q02/sources.json
+  ok   copy facet_mot_v5/q02/resources.json
+  ok   copy facet_mot_v5/q03/outcome.json
+  ok   copy facet_mot_v5/q03/request.json
+  ok   copy facet_mot_v5/q03/intro.md
+  ok   copy facet_mot_v5/q03/sources.json
+  ok   copy facet_mot_v5/q03/resources.json
+  ok   copy facet_mot_v5/q04/outcome.json
+  ok   copy facet_mot_v5/q04/request.json
+  ok   copy facet_mot_v5/q04/intro.md
+  ok   copy facet_mot_v5/q04/sources.json
+  ok   copy facet_mot_v5/q04/resources.json
+  ok   copy facet_mot_v5/q05/outcome.json
+  ok   copy facet_mot_v5/q05/request.json
+  ok   copy facet_mot_v5/q05/intro.md
+  ok   copy facet_mot_v5/q05/sources.json
+  ok   copy facet_mot_v5/q05/resources.json
+  ok   copy facet_mot_v5/q06/outcome.json
+  ok   copy facet_mot_v5/q06/request.json
+  ok   copy facet_mot_v5/q06/intro.md
+  ok   copy facet_mot_v5/q06/sources.json
+  ok   copy facet_mot_v5/q06/resources.json
+  ok   copy facet_mot_v5/q07/outcome.json
+  ok   copy facet_mot_v5/q07/request.json
+  ok   copy facet_mot_v5/q07/resources.json
+  ok   copy facet_mot_v5/q08/outcome.json
+  ok   copy facet_mot_v5/q08/request.json
+  ok   copy facet_mot_v5/q08/intro.md
+  ok   copy facet_mot_v5/q08/sources.json
+  ok   copy facet_mot_v5/q08/resources.json
+  ok   copy facet_mot_v5/q09/outcome.json
+  ok   copy facet_mot_v5/q09/request.json
+  ok   copy facet_mot_v5/q09/intro.md
+  ok   copy facet_mot_v5/q09/sources.json
+  ok   copy facet_mot_v5/q09/resources.json
+  ok   copy facet_mot_v5/q10/outcome.json
+  ok   copy facet_mot_v5/q10/request.json
+  ok   copy facet_mot_v5/q10/intro.md
+  ok   copy facet_mot_v5/q10/sources.json
+  ok   copy facet_mot_v5/q10/resources.json
+  ok   copy facet_mot_v5/q11/outcome.json
+  ok   copy facet_mot_v5/q11/request.json
+  ok   copy facet_mot_v5/q11/intro.md
+  ok   copy facet_mot_v5/q11/sources.json
+  ok   copy facet_mot_v5/q11/resources.json
+  ok   copy facet_mot_v5/q12/outcome.json
+  ok   copy facet_mot_v5/q12/request.json
+  ok   copy facet_mot_v5/q12/intro.md
+  ok   copy facet_mot_v5/q12/sources.json
+  ok   copy facet_mot_v5/q12/resources.json
+  ok   copy facet_mot_v5/q13/outcome.json
+  ok   copy facet_mot_v5/q13/request.json
+  ok   copy facet_mot_v5/q13/intro.md
+  ok   copy facet_mot_v5/q13/sources.json
+  ok   copy facet_mot_v5/q13/resources.json
+  ok   copy facet_mot_v5/q14/outcome.json
+  ok   copy facet_mot_v5/q14/request.json
+  ok   copy facet_mot_v5/q14/intro.md
+  ok   copy facet_mot_v5/q14/sources.json
+  ok   copy facet_mot_v5/q14/resources.json
+  ok   copy facet_mot_v5/q15/outcome.json
+  ok   copy facet_mot_v5/q15/request.json
+  ok   copy facet_mot_v5/q15/intro.md
+  ok   copy facet_mot_v5/q15/sources.json
+  ok   copy facet_mot_v5/q15/resources.json
+  ok   copy facet_mot_v5/q16/outcome.json
+  ok   copy facet_mot_v5/q16/request.json
+  ok   copy facet_mot_v5/q16/intro.md
+  ok   copy facet_mot_v5/q16/sources.json
+  ok   copy facet_mot_v5/q16/resources.json
+  ok   copy facet_mot_v5/q17/outcome.json
+  ok   copy facet_mot_v5/q17/request.json
+  ok   copy facet_mot_v5/q17/intro.md
+  ok   copy facet_mot_v5/q17/sources.json
+  ok   copy facet_mot_v5/q17/resources.json
+  ok   copy facet_mot_v5/q18/outcome.json
+  ok   copy facet_mot_v5/q18/request.json
+  ok   copy facet_mot_v5/q18/intro.md
+  ok   copy facet_mot_v5/q18/sources.json
+  ok   copy facet_mot_v5/q18/resources.json
+  ok   copy facet_mot_v5/q19/outcome.json
+  ok   copy facet_mot_v5/q19/request.json
+  ok   copy facet_mot_v5/q19/intro.md
+  ok   copy facet_mot_v5/q19/sources.json
+  ok   copy facet_mot_v5/q19/resources.json
+  ok   copy facet_mot_v5/q20/outcome.json
+  ok   copy facet_mot_v5/q20/request.json
+  ok   copy facet_mot_v5/q20/intro.md
+  ok   copy facet_mot_v5/q20/sources.json
+  ok   copy facet_mot_v5/q20/resources.json
+  ok   copy facet_mot_v5/q21/outcome.json
+  ok   copy facet_mot_v5/q21/request.json
+  ok   copy facet_mot_v5/q21/intro.md
+  ok   copy facet_mot_v5/q21/sources.json
+  ok   copy facet_mot_v5/q21/resources.json
+  ok   copy facet_mot_v5/q22/outcome.json
+  ok   copy facet_mot_v5/q22/request.json
+  ok   copy facet_mot_v5/q22/resources.json
+  ok   copy facet_mot_v5/q23/outcome.json
+  ok   copy facet_mot_v5/q23/request.json
+  ok   copy facet_mot_v5/q23/intro.md
+  ok   copy facet_mot_v5/q23/sources.json
+  ok   copy facet_mot_v5/q23/resources.json
+  ok   copy facet_mot_v5/q24/outcome.json
+  ok   copy facet_mot_v5/q24/request.json
+  ok   copy facet_mot_v5/q24/intro.md
+  ok   copy facet_mot_v5/q24/sources.json
+  ok   copy facet_mot_v5/q24/resources.json
+  ok   copy facet_mot_v5/q25/outcome.json
+  ok   copy facet_mot_v5/q25/request.json
+  ok   copy facet_mot_v5/q25/intro.md
+  ok   copy facet_mot_v5/q25/sources.json
+  ok   copy facet_mot_v5/q25/resources.json
+  ok   copy facet_mot_v5/q26/outcome.json
+  ok   copy facet_mot_v5/q26/request.json
+  ok   copy facet_mot_v5/q26/intro.md
+  ok   copy facet_mot_v5/q26/sources.json
+  ok   copy facet_mot_v5/q26/resources.json
+  ok   copy facet_mot_v5/q27/outcome.json
+  ok   copy facet_mot_v5/q27/request.json
+  ok   copy facet_mot_v5/q27/intro.md
+  ok   copy facet_mot_v5/q27/sources.json
+  ok   copy facet_mot_v5/q27/resources.json
+  ok   copy facet_mot_v5/q28/outcome.json
+  ok   copy facet_mot_v5/q28/request.json
+  ok   copy facet_mot_v5/q28/resources.json
+  ok   copy facet_mot_v5/q29/outcome.json
+  ok   copy facet_mot_v5/q29/request.json
+  ok   copy facet_mot_v5/q29/intro.md
+  ok   copy facet_mot_v5/q29/sources.json
+  ok   copy facet_mot_v5/q29/resources.json
+  ok   copy facet_mot_v5/q30/outcome.json
+  ok   copy facet_mot_v5/q30/request.json
+  ok   copy facet_mot_v5/q30/resources.json
+  ok   copy facet_mot_v5/q31/outcome.json
+  ok   copy facet_mot_v5/q31/request.json
+  ok   copy facet_mot_v5/q31/resources.json
+  ok   copy facet_mot_v5/q32/outcome.json
+  ok   copy facet_mot_v5/q32/request.json
+  ok   copy facet_mot_v5/q32/intro.md
+  ok   copy facet_mot_v5/q32/sources.json
+  ok   copy facet_mot_v5/q32/resources.json
+  ok   copy facet_mot_v5/q33/outcome.json
+  ok   copy facet_mot_v5/q33/request.json
+  ok   copy facet_mot_v5/q33/intro.md
+  ok   copy facet_mot_v5/q33/sources.json
+  ok   copy facet_mot_v5/q33/resources.json
+  ok   copy facet_mot_v5/q34/outcome.json
+  ok   copy facet_mot_v5/q34/request.json
+  ok   copy facet_mot_v5/q34/intro.md
+  ok   copy facet_mot_v5/q34/sources.json
+  ok   copy facet_mot_v5/q34/resources.json
+  ok   copy facet_mot_v5/q35/outcome.json
+  ok   copy facet_mot_v5/q35/request.json
+  ok   copy facet_mot_v5/q35/intro.md
+  ok   copy facet_mot_v5/q35/sources.json
+  ok   copy facet_mot_v5/q35/resources.json
+  ok   copy facet_mot_v5/q36/outcome.json
+  ok   copy facet_mot_v5/q36/request.json
+  ok   copy facet_mot_v5/q36/intro.md
+  ok   copy facet_mot_v5/q36/sources.json
+  ok   copy facet_mot_v5/q36/resources.json
+  ok   copy facet_mot_v5/q37/outcome.json
+  ok   copy facet_mot_v5/q37/request.json
+  ok   copy facet_mot_v5/q37/intro.md
+  ok   copy facet_mot_v5/q37/sources.json
+  ok   copy facet_mot_v5/q37/resources.json
+  ok   copy facet_mot_v5/q38/outcome.json
+  ok   copy facet_mot_v5/q38/request.json
+  ok   copy facet_mot_v5/q38/intro.md
+  ok   copy facet_mot_v5/q38/sources.json
+  ok   copy facet_mot_v5/q38/resources.json
+  ok   copy facet_mot_v5/q39/outcome.json
+  ok   copy facet_mot_v5/q39/request.json
+  ok   copy facet_mot_v5/q39/intro.md
+  ok   copy facet_mot_v5/q39/sources.json
+  ok   copy facet_mot_v5/q39/resources.json
+  ok   copy facet_mot_v5/q40/outcome.json
+  ok   copy facet_mot_v5/q40/request.json
+  ok   copy facet_mot_v5/q40/intro.md
+  ok   copy facet_mot_v5/q40/sources.json
+  ok   copy facet_mot_v5/q40/resources.json
+  ok   copy facet_mot_v5/q41/outcome.json
+  ok   copy facet_mot_v5/q41/request.json
+  ok   copy facet_mot_v5/q41/intro.md
+  ok   copy facet_mot_v5/q41/sources.json
+  ok   copy facet_mot_v5/q41/resources.json
+  ok   copy facet_mot_v5/q42/outcome.json
+  ok   copy facet_mot_v5/q42/request.json
+  ok   copy facet_mot_v5/q42/intro.md
+  ok   copy facet_mot_v5/q42/sources.json
+  ok   copy facet_mot_v5/q42/resources.json
+  ok   copy facet_mot_v5/q43/outcome.json
+  ok   copy facet_mot_v5/q43/request.json
+  ok   copy facet_mot_v5/q43/intro.md
+  ok   copy facet_mot_v5/q43/sources.json
+  ok   copy facet_mot_v5/q43/resources.json
+  ok   copy facet_mot_v5/q44/outcome.json
+  ok   copy facet_mot_v5/q44/request.json
+  ok   copy facet_mot_v5/q44/intro.md
+  ok   copy facet_mot_v5/q44/sources.json
+  ok   copy facet_mot_v5/q44/resources.json
+  ok   copy facet_mot_v5/q45/outcome.json
+  ok   copy facet_mot_v5/q45/request.json
+  ok   copy facet_mot_v5/q45/intro.md
+  ok   copy facet_mot_v5/q45/sources.json
+  ok   copy facet_mot_v5/q45/resources.json
+  ok   copy facet_mot_v5/q46/outcome.json
+  ok   copy facet_mot_v5/q46/request.json
+  ok   copy facet_mot_v5/q46/intro.md
+  ok   copy facet_mot_v5/q46/sources.json
+  ok   copy facet_mot_v5/q46/resources.json
+  ok   copy facet_mot_v5/q47/outcome.json
+  ok   copy facet_mot_v5/q47/request.json
+  ok   copy facet_mot_v5/q47/intro.md
+  ok   copy facet_mot_v5/q47/sources.json
+  ok   copy facet_mot_v5/q47/resources.json
+  ok   copy facet_mot_v5/q48/outcome.json
+  ok   copy facet_mot_v5/q48/request.json
+  ok   copy facet_mot_v5/q48/intro.md
+  ok   copy facet_mot_v5/q48/sources.json
+  ok   copy facet_mot_v5/q48/resources.json
+  ok   copy facet_mot_v5/q49/outcome.json
+  ok   copy facet_mot_v5/q49/request.json
+  ok   copy facet_mot_v5/q49/intro.md
+  ok   copy facet_mot_v5/q49/sources.json
+  ok   copy facet_mot_v5/q49/resources.json
+  ok   copy facet_mot_v5/q50/outcome.json
+  ok   copy facet_mot_v5/q50/request.json
+  ok   copy facet_mot_v5/q50/intro.md
+  ok   copy facet_mot_v5/q50/sources.json
+  ok   copy facet_mot_v5/q50/resources.json
+  ok   copy facet_mot_v5/q51/outcome.json
+  ok   copy facet_mot_v5/q51/request.json
+  ok   copy facet_mot_v5/q51/intro.md
+  ok   copy facet_mot_v5/q51/sources.json
+  ok   copy facet_mot_v5/q51/resources.json
+  ok   copy facet_mot_v5/q52/outcome.json
+  ok   copy facet_mot_v5/q52/request.json
+  ok   copy facet_mot_v5/q52/intro.md
+  ok   copy facet_mot_v5/q52/sources.json
+  ok   copy facet_mot_v5/q52/resources.json
+  ok   copy facet_mot_v5/q53/outcome.json
+  ok   copy facet_mot_v5/q53/request.json
+  ok   copy facet_mot_v5/q53/intro.md
+  ok   copy facet_mot_v5/q53/sources.json
+  ok   copy facet_mot_v5/q53/resources.json
+  ok   copy facet_mot_v5/q54/outcome.json
+  ok   copy facet_mot_v5/q54/request.json
+  ok   copy facet_mot_v5/q54/intro.md
+  ok   copy facet_mot_v5/q54/sources.json
+  ok   copy facet_mot_v5/q54/resources.json
+  ok   copy facet_mot_v5/q55/outcome.json
+  ok   copy facet_mot_v5/q55/request.json
+  ok   copy facet_mot_v5/q55/intro.md
+  ok   copy facet_mot_v5/q55/sources.json
+  ok   copy facet_mot_v5/q55/resources.json
+  ok   copy facet_mot_v5/q56/outcome.json
+  ok   copy facet_mot_v5/q56/request.json
+  ok   copy facet_mot_v5/q56/intro.md
+  ok   copy facet_mot_v5/q56/sources.json
+  ok   copy facet_mot_v5/q56/resources.json
+  ok   copy facet_mot_v5/q57/outcome.json
+  ok   copy facet_mot_v5/q57/request.json
+  ok   copy facet_mot_v5/q57/resources.json
+  ok   copy facet_mot_v5/q58/outcome.json
+  ok   copy facet_mot_v5/q58/request.json
+  ok   copy facet_mot_v5/q58/intro.md
+  ok   copy facet_mot_v5/q58/sources.json
+  ok   copy facet_mot_v5/q58/resources.json
+  ok   copy facet_mot_v5/q59/outcome.json
+  ok   copy facet_mot_v5/q59/request.json
+  ok   copy facet_mot_v5/q59/intro.md
+  ok   copy facet_mot_v5/q59/sources.json
+  ok   copy facet_mot_v5/q59/resources.json
+  ok   copy facet_mot_v5/q60/outcome.json
+  ok   copy facet_mot_v5/q60/request.json
+  ok   copy facet_mot_v5/q60/intro.md
+  ok   copy facet_mot_v5/q60/sources.json
+  ok   copy facet_mot_v5/q60/resources.json
+  ok   copy facet_mot_v5/q61/outcome.json
+  ok   copy facet_mot_v5/q61/request.json
+  ok   copy facet_mot_v5/q61/intro.md
+  ok   copy facet_mot_v5/q61/sources.json
+  ok   copy facet_mot_v5/q61/resources.json
+  ok   copy facet_mot_v5/q62/outcome.json
+  ok   copy facet_mot_v5/q62/request.json
+  ok   copy facet_mot_v5/q62/intro.md
+  ok   copy facet_mot_v5/q62/sources.json
+  ok   copy facet_mot_v5/q62/resources.json
+  facet_mot_v5: 63 cases from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v5/dsbench_63/runs/facet_mot_v5; 303 files copied, 0 already there; outcomes {'completed': 57, 'failed': 6}
+  ok   copy facet_mot_v4/q00/outcome.json
+  ok   copy facet_mot_v4/q00/request.json
+  ok   copy facet_mot_v4/q00/intro.md
+  ok   copy facet_mot_v4/q00/sources.json
+  ok   copy facet_mot_v4/q00/resources.json
+  ok   copy facet_mot_v4/q01/outcome.json
+  ok   copy facet_mot_v4/q01/request.json
+  ok   copy facet_mot_v4/q01/intro.md
+  ok   copy facet_mot_v4/q01/sources.json
+  ok   copy facet_mot_v4/q01/resources.json
+  ok   copy facet_mot_v4/q02/outcome.json
+  ok   copy facet_mot_v4/q02/request.json
+  ok   copy facet_mot_v4/q02/intro.md
+  ok   copy facet_mot_v4/q02/sources.json
+  ok   copy facet_mot_v4/q02/resources.json
+  ok   copy facet_mot_v4/q03/outcome.json
+  ok   copy facet_mot_v4/q03/request.json
+  ok   copy facet_mot_v4/q03/intro.md
+  ok   copy facet_mot_v4/q03/sources.json
+  ok   copy facet_mot_v4/q03/resources.json
+  ok   copy facet_mot_v4/q04/outcome.json
+  ok   copy facet_mot_v4/q04/request.json
+  ok   copy facet_mot_v4/q04/intro.md
+  ok   copy facet_mot_v4/q04/sources.json
+  ok   copy facet_mot_v4/q04/resources.json
+  ok   copy facet_mot_v4/q05/outcome.json
+  ok   copy facet_mot_v4/q05/request.json
+  ok   copy facet_mot_v4/q05/intro.md
+  ok   copy facet_mot_v4/q05/sources.json
+  ok   copy facet_mot_v4/q05/resources.json
+  ok   copy facet_mot_v4/q06/outcome.json
+  ok   copy facet_mot_v4/q06/request.json
+  ok   copy facet_mot_v4/q06/intro.md
+  ok   copy facet_mot_v4/q06/sources.json
+  ok   copy facet_mot_v4/q06/resources.json
+  ok   copy facet_mot_v4/q07/outcome.json
+  ok   copy facet_mot_v4/q07/request.json
+  ok   copy facet_mot_v4/q07/resources.json
+  ok   copy facet_mot_v4/q08/outcome.json
+  ok   copy facet_mot_v4/q08/request.json
+  ok   copy facet_mot_v4/q08/intro.md
+  ok   copy facet_mot_v4/q08/sources.json
+  ok   copy facet_mot_v4/q08/resources.json
+  ok   copy facet_mot_v4/q09/outcome.json
+  ok   copy facet_mot_v4/q09/request.json
+  ok   copy facet_mot_v4/q09/intro.md
+  ok   copy facet_mot_v4/q09/sources.json
+  ok   copy facet_mot_v4/q09/resources.json
+  ok   copy facet_mot_v4/q10/outcome.json
+  ok   copy facet_mot_v4/q10/request.json
+  ok   copy facet_mot_v4/q10/intro.md
+  ok   copy facet_mot_v4/q10/sources.json
+  ok   copy facet_mot_v4/q10/resources.json
+  ok   copy facet_mot_v4/q11/outcome.json
+  ok   copy facet_mot_v4/q11/request.json
+  ok   copy facet_mot_v4/q11/intro.md
+  ok   copy facet_mot_v4/q11/sources.json
+  ok   copy facet_mot_v4/q11/resources.json
+  ok   copy facet_mot_v4/q12/outcome.json
+  ok   copy facet_mot_v4/q12/request.json
+  ok   copy facet_mot_v4/q12/intro.md
+  ok   copy facet_mot_v4/q12/sources.json
+  ok   copy facet_mot_v4/q12/resources.json
+  ok   copy facet_mot_v4/q13/outcome.json
+  ok   copy facet_mot_v4/q13/request.json
+  ok   copy facet_mot_v4/q13/intro.md
+  ok   copy facet_mot_v4/q13/sources.json
+  ok   copy facet_mot_v4/q13/resources.json
+  ok   copy facet_mot_v4/q14/outcome.json
+  ok   copy facet_mot_v4/q14/request.json
+  ok   copy facet_mot_v4/q14/intro.md
+  ok   copy facet_mot_v4/q14/sources.json
+  ok   copy facet_mot_v4/q14/resources.json
+  ok   copy facet_mot_v4/q15/outcome.json
+  ok   copy facet_mot_v4/q15/request.json
+  ok   copy facet_mot_v4/q15/intro.md
+  ok   copy facet_mot_v4/q15/sources.json
+  ok   copy facet_mot_v4/q15/resources.json
+  ok   copy facet_mot_v4/q16/outcome.json
+  ok   copy facet_mot_v4/q16/request.json
+  ok   copy facet_mot_v4/q16/intro.md
+  ok   copy facet_mot_v4/q16/sources.json
+  ok   copy facet_mot_v4/q16/resources.json
+  ok   copy facet_mot_v4/q17/outcome.json
+  ok   copy facet_mot_v4/q17/request.json
+  ok   copy facet_mot_v4/q17/intro.md
+  ok   copy facet_mot_v4/q17/sources.json
+  ok   copy facet_mot_v4/q17/resources.json
+  ok   copy facet_mot_v4/q18/outcome.json
+  ok   copy facet_mot_v4/q18/request.json
+  ok   copy facet_mot_v4/q18/intro.md
+  ok   copy facet_mot_v4/q18/sources.json
+  ok   copy facet_mot_v4/q18/resources.json
+  ok   copy facet_mot_v4/q19/outcome.json
+  ok   copy facet_mot_v4/q19/request.json
+  ok   copy facet_mot_v4/q19/intro.md
+  ok   copy facet_mot_v4/q19/sources.json
+  ok   copy facet_mot_v4/q19/resources.json
+  ok   copy facet_mot_v4/q20/outcome.json
+  ok   copy facet_mot_v4/q20/request.json
+  ok   copy facet_mot_v4/q20/intro.md
+  ok   copy facet_mot_v4/q20/sources.json
+  ok   copy facet_mot_v4/q20/resources.json
+  ok   copy facet_mot_v4/q21/outcome.json
+  ok   copy facet_mot_v4/q21/request.json
+  ok   copy facet_mot_v4/q21/intro.md
+  ok   copy facet_mot_v4/q21/sources.json
+  ok   copy facet_mot_v4/q21/resources.json
+  ok   copy facet_mot_v4/q22/outcome.json
+  ok   copy facet_mot_v4/q22/request.json
+  ok   copy facet_mot_v4/q22/resources.json
+  ok   copy facet_mot_v4/q23/outcome.json
+  ok   copy facet_mot_v4/q23/request.json
+  ok   copy facet_mot_v4/q23/intro.md
+  ok   copy facet_mot_v4/q23/sources.json
+  ok   copy facet_mot_v4/q23/resources.json
+  ok   copy facet_mot_v4/q24/outcome.json
+  ok   copy facet_mot_v4/q24/request.json
+  ok   copy facet_mot_v4/q24/intro.md
+  ok   copy facet_mot_v4/q24/sources.json
+  ok   copy facet_mot_v4/q24/resources.json
+  ok   copy facet_mot_v4/q25/outcome.json
+  ok   copy facet_mot_v4/q25/request.json
+  ok   copy facet_mot_v4/q25/intro.md
+  ok   copy facet_mot_v4/q25/sources.json
+  ok   copy facet_mot_v4/q25/resources.json
+  ok   copy facet_mot_v4/q26/outcome.json
+  ok   copy facet_mot_v4/q26/request.json
+  ok   copy facet_mot_v4/q26/intro.md
+  ok   copy facet_mot_v4/q26/sources.json
+  ok   copy facet_mot_v4/q26/resources.json
+  ok   copy facet_mot_v4/q27/outcome.json
+  ok   copy facet_mot_v4/q27/request.json
+  ok   copy facet_mot_v4/q27/intro.md
+  ok   copy facet_mot_v4/q27/sources.json
+  ok   copy facet_mot_v4/q27/resources.json
+  ok   copy facet_mot_v4/q28/outcome.json
+  ok   copy facet_mot_v4/q28/request.json
+  ok   copy facet_mot_v4/q28/resources.json
+  ok   copy facet_mot_v4/q29/outcome.json
+  ok   copy facet_mot_v4/q29/request.json
+  ok   copy facet_mot_v4/q29/intro.md
+  ok   copy facet_mot_v4/q29/sources.json
+  ok   copy facet_mot_v4/q29/resources.json
+  ok   copy facet_mot_v4/q30/outcome.json
+  ok   copy facet_mot_v4/q30/request.json
+  ok   copy facet_mot_v4/q30/resources.json
+  ok   copy facet_mot_v4/q31/outcome.json
+  ok   copy facet_mot_v4/q31/request.json
+  ok   copy facet_mot_v4/q31/resources.json
+  ok   copy facet_mot_v4/q32/outcome.json
+  ok   copy facet_mot_v4/q32/request.json
+  ok   copy facet_mot_v4/q32/intro.md
+  ok   copy facet_mot_v4/q32/sources.json
+  ok   copy facet_mot_v4/q32/resources.json
+  ok   copy facet_mot_v4/q33/outcome.json
+  ok   copy facet_mot_v4/q33/request.json
+  ok   copy facet_mot_v4/q33/intro.md
+  ok   copy facet_mot_v4/q33/sources.json
+  ok   copy facet_mot_v4/q33/resources.json
+  ok   copy facet_mot_v4/q34/outcome.json
+  ok   copy facet_mot_v4/q34/request.json
+  ok   copy facet_mot_v4/q34/intro.md
+  ok   copy facet_mot_v4/q34/sources.json
+  ok   copy facet_mot_v4/q34/resources.json
+  ok   copy facet_mot_v4/q35/outcome.json
+  ok   copy facet_mot_v4/q35/request.json
+  ok   copy facet_mot_v4/q35/intro.md
+  ok   copy facet_mot_v4/q35/sources.json
+  ok   copy facet_mot_v4/q35/resources.json
+  ok   copy facet_mot_v4/q36/outcome.json
+  ok   copy facet_mot_v4/q36/request.json
+  ok   copy facet_mot_v4/q36/intro.md
+  ok   copy facet_mot_v4/q36/sources.json
+  ok   copy facet_mot_v4/q36/resources.json
+  ok   copy facet_mot_v4/q37/outcome.json
+  ok   copy facet_mot_v4/q37/request.json
+  ok   copy facet_mot_v4/q37/intro.md
+  ok   copy facet_mot_v4/q37/sources.json
+  ok   copy facet_mot_v4/q37/resources.json
+  ok   copy facet_mot_v4/q38/outcome.json
+  ok   copy facet_mot_v4/q38/request.json
+  ok   copy facet_mot_v4/q38/intro.md
+  ok   copy facet_mot_v4/q38/sources.json
+  ok   copy facet_mot_v4/q38/resources.json
+  ok   copy facet_mot_v4/q39/outcome.json
+  ok   copy facet_mot_v4/q39/request.json
+  ok   copy facet_mot_v4/q39/intro.md
+  ok   copy facet_mot_v4/q39/sources.json
+  ok   copy facet_mot_v4/q39/resources.json
+  ok   copy facet_mot_v4/q40/outcome.json
+  ok   copy facet_mot_v4/q40/request.json
+  ok   copy facet_mot_v4/q40/intro.md
+  ok   copy facet_mot_v4/q40/sources.json
+  ok   copy facet_mot_v4/q40/resources.json
+  ok   copy facet_mot_v4/q41/outcome.json
+  ok   copy facet_mot_v4/q41/request.json
+  ok   copy facet_mot_v4/q41/intro.md
+  ok   copy facet_mot_v4/q41/sources.json
+  ok   copy facet_mot_v4/q41/resources.json
+  ok   copy facet_mot_v4/q42/outcome.json
+  ok   copy facet_mot_v4/q42/request.json
+  ok   copy facet_mot_v4/q42/intro.md
+  ok   copy facet_mot_v4/q42/sources.json
+  ok   copy facet_mot_v4/q42/resources.json
+  ok   copy facet_mot_v4/q43/outcome.json
+  ok   copy facet_mot_v4/q43/request.json
+  ok   copy facet_mot_v4/q43/intro.md
+  ok   copy facet_mot_v4/q43/sources.json
+  ok   copy facet_mot_v4/q43/resources.json
+  ok   copy facet_mot_v4/q44/outcome.json
+  ok   copy facet_mot_v4/q44/request.json
+  ok   copy facet_mot_v4/q44/intro.md
+  ok   copy facet_mot_v4/q44/sources.json
+  ok   copy facet_mot_v4/q44/resources.json
+  ok   copy facet_mot_v4/q45/outcome.json
+  ok   copy facet_mot_v4/q45/request.json
+  ok   copy facet_mot_v4/q45/intro.md
+  ok   copy facet_mot_v4/q45/sources.json
+  ok   copy facet_mot_v4/q45/resources.json
+  ok   copy facet_mot_v4/q46/outcome.json
+  ok   copy facet_mot_v4/q46/request.json
+  ok   copy facet_mot_v4/q46/intro.md
+  ok   copy facet_mot_v4/q46/sources.json
+  ok   copy facet_mot_v4/q46/resources.json
+  ok   copy facet_mot_v4/q47/outcome.json
+  ok   copy facet_mot_v4/q47/request.json
+  ok   copy facet_mot_v4/q47/intro.md
+  ok   copy facet_mot_v4/q47/sources.json
+  ok   copy facet_mot_v4/q47/resources.json
+  ok   copy facet_mot_v4/q48/outcome.json
+  ok   copy facet_mot_v4/q48/request.json
+  ok   copy facet_mot_v4/q48/intro.md
+  ok   copy facet_mot_v4/q48/sources.json
+  ok   copy facet_mot_v4/q48/resources.json
+  ok   copy facet_mot_v4/q49/outcome.json
+  ok   copy facet_mot_v4/q49/request.json
+  ok   copy facet_mot_v4/q49/intro.md
+  ok   copy facet_mot_v4/q49/sources.json
+  ok   copy facet_mot_v4/q49/resources.json
+  ok   copy facet_mot_v4/q50/outcome.json
+  ok   copy facet_mot_v4/q50/request.json
+  ok   copy facet_mot_v4/q50/intro.md
+  ok   copy facet_mot_v4/q50/sources.json
+  ok   copy facet_mot_v4/q50/resources.json
+  ok   copy facet_mot_v4/q51/outcome.json
+  ok   copy facet_mot_v4/q51/request.json
+  ok   copy facet_mot_v4/q51/intro.md
+  ok   copy facet_mot_v4/q51/sources.json
+  ok   copy facet_mot_v4/q51/resources.json
+  ok   copy facet_mot_v4/q52/outcome.json
+  ok   copy facet_mot_v4/q52/request.json
+  ok   copy facet_mot_v4/q52/intro.md
+  ok   copy facet_mot_v4/q52/sources.json
+  ok   copy facet_mot_v4/q52/resources.json
+  ok   copy facet_mot_v4/q53/outcome.json
+  ok   copy facet_mot_v4/q53/request.json
+  ok   copy facet_mot_v4/q53/intro.md
+  ok   copy facet_mot_v4/q53/sources.json
+  ok   copy facet_mot_v4/q53/resources.json
+  ok   copy facet_mot_v4/q54/outcome.json
+  ok   copy facet_mot_v4/q54/request.json
+  ok   copy facet_mot_v4/q54/intro.md
+  ok   copy facet_mot_v4/q54/sources.json
+  ok   copy facet_mot_v4/q54/resources.json
+  ok   copy facet_mot_v4/q55/outcome.json
+  ok   copy facet_mot_v4/q55/request.json
+  ok   copy facet_mot_v4/q55/intro.md
+  ok   copy facet_mot_v4/q55/sources.json
+  ok   copy facet_mot_v4/q55/resources.json
+  ok   copy facet_mot_v4/q56/outcome.json
+  ok   copy facet_mot_v4/q56/request.json
+  ok   copy facet_mot_v4/q56/intro.md
+  ok   copy facet_mot_v4/q56/sources.json
+  ok   copy facet_mot_v4/q56/resources.json
+  ok   copy facet_mot_v4/q57/outcome.json
+  ok   copy facet_mot_v4/q57/request.json
+  ok   copy facet_mot_v4/q57/resources.json
+  ok   copy facet_mot_v4/q58/outcome.json
+  ok   copy facet_mot_v4/q58/request.json
+  ok   copy facet_mot_v4/q58/intro.md
+  ok   copy facet_mot_v4/q58/sources.json
+  ok   copy facet_mot_v4/q58/resources.json
+  ok   copy facet_mot_v4/q59/outcome.json
+  ok   copy facet_mot_v4/q59/request.json
+  ok   copy facet_mot_v4/q59/intro.md
+  ok   copy facet_mot_v4/q59/sources.json
+  ok   copy facet_mot_v4/q59/resources.json
+  ok   copy facet_mot_v4/q60/outcome.json
+  ok   copy facet_mot_v4/q60/request.json
+  ok   copy facet_mot_v4/q60/intro.md
+  ok   copy facet_mot_v4/q60/sources.json
+  ok   copy facet_mot_v4/q60/resources.json
+  ok   copy facet_mot_v4/q61/outcome.json
+  ok   copy facet_mot_v4/q61/request.json
+  ok   copy facet_mot_v4/q61/intro.md
+  ok   copy facet_mot_v4/q61/sources.json
+  ok   copy facet_mot_v4/q61/resources.json
+  ok   copy facet_mot_v4/q62/outcome.json
+  ok   copy facet_mot_v4/q62/request.json
+  ok   copy facet_mot_v4/q62/intro.md
+  ok   copy facet_mot_v4/q62/sources.json
+  ok   copy facet_mot_v4/q62/resources.json
+  facet_mot_v4: 63 cases from /nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-facet-mot-v4/dsbench_63/runs/facet_mot_v4; 303 files copied, 0 already there; outcomes {'completed': 57, 'failed': 6}
+  re-export of the v5 reports with the frozen code, against the original judges' inputs:
+    {"identical": 57, "differ": [], "no_original": []}
+  ok   57 re-exported v5 reports identical to the originally scored ones
+
+===== 4. OpenAlex scorer cache =====
+    4191 responses,  1714.4 MiB, shared by: qwen35-simple-v1, qwen35-facet-mot-v1, qwen35-facet-mot-v2, qwen35-facet-mot-v3, qwen35-facet-mot-v4, qwen35-facet-mot-outline-v1, qwen35-planner-tools-1m-dsbench-v2, qwen35-postfilter-hop-v1, qwen35-postfilter-hop-provider-retry-v1, qwen35-augmented-hop-v1, qwen35-augmented-hop-provider-retry-v1, nugget-repair
+     358 responses,   152.7 MiB, shared by: qwen35-facet-mot-v5
+       0 responses,     0.0 MiB, shared by: qwen35-baselines-1m-v2
+       0 responses,     0.0 MiB, shared by: qwen35-baselines-1m-v3
+       0 responses,     0.0 MiB, shared by: qwen35-baselines-1m-v4-dsbench
+     145 responses,    51.8 MiB, shared by: qwen35-baselines-1m-v5-dsbench
+     508 responses,   212.9 MiB, shared by: qwen35-baselines-1m-v6-dsbench
+     615 responses,   258.2 MiB, shared by: qwen35-baselines-1m-v7-dsbench
+    1292 responses,   543.9 MiB, shared by: qwen35-baselines-1m-v8-dsbench
+    1292 responses,   543.9 MiB, shared by: qwen35-planner-tools-1m-dsbench-v1
+  merged qwen35-planner-tools-1m-dsbench-v1: +0
+  merged qwen35-baselines-1m-v8-dsbench: +0
+  merged qwen35-baselines-1m-v7-dsbench: +0
+  merged qwen35-baselines-1m-v6-dsbench: +0
+  merged qwen35-facet-mot-v5: +40
+  merged qwen35-baselines-1m-v5-dsbench: +0
+  merged qwen35-baselines-1m-v4-dsbench: +0
+  merged qwen35-baselines-1m-v3: +0
+  merged qwen35-baselines-1m-v2: +0
+  merged cache /nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore/openalex-citation-cache.sqlite: 4231 responses
+
+===== 5. original v5 scoring: failed OpenAlex lookups =====
+  openalex-failures-AtlaAI__Selene-1-Mini-Llama-3.1-8B.jsonl: 757 failures, 740 distinct URLs; errors: [('HTTP N', 757)]
+  openalex-failures-mistralai__Mistral-Small-24B-Instruct-2501.jsonl: 757 failures, 740 distinct URLs; errors: [('HTTP N', 757)]
+  distinct failed URLs: 740; after the URL repair 740; endpoints {'works': 740}
+  answered by the merged cache: 626; still to fetch: 114
+  URLs the repair rewrites: 11
+
+===== 6. DeepScholar-Bench document-importance evaluator =====
+--- eval/evaluator/document_importance.py (146 lines)
+import pandas as pd
+import re
+import time
+import numpy as np
+from typing import Optional
+
+try:
+    from evaluator import Evaluator
+    from parsers import Parser
+    from evaluator import EvaluationFunction
+    from utils import get_citation_count_from_title
+except ImportError:
+    from .evaluator import Evaluator
+    from ..parsers import Parser
+    from .enum import EvaluationFunction
+    from ..utils import get_citation_count_from_title
+
+
+class DocumentImportanceEvaluator(Evaluator):
+    evaluation_function = EvaluationFunction.DOCUMENT_IMPORTANCE
+
+    def __init__(
+        self,
+        important_citations: Optional[dict[str, list[dict[str, str]]]] = None,
+        important_citations_path: Optional[str] = None,
+        **kwargs,
+    ):
+        super().__init__()
+        if important_citations is not None and important_citations_path is not None:
+            raise ValueError(
+                "Only one of important_citations or important_citations_path can be provided"
+            )
+        if important_citations is not None:
+            self.important_citations = important_citations
+        elif important_citations_path is not None:
+            import os
+            if not os.path.exists(important_citations_path):
+                # If file doesn't exist, set to empty dict (will use fallback behavior)
+                self.important_citations = {}
+            else:
+                df = pd.read_csv(important_citations_path)
+                important_citations = {}
+                for _, row in df.iterrows():
+                    parent_arxiv_id = str(row["parent_paper_arxiv_id"]).strip()
+                    cited_arxiv_link = (
+                        str(row["cited_paper_arxiv_link"])
+                        if pd.notna(row["cited_paper_arxiv_link"])
+                        else ""
+                    )
+
+                    # Only include citations that have arXiv links
+                    if cited_arxiv_link.strip():
+                        if parent_arxiv_id not in important_citations:
+                            important_citations[parent_arxiv_id] = []
+
+                        # Handle potential float/NaN values
+                        cited_title = (
+                            str(row["cited_paper_title"])
+                            if pd.notna(row["cited_paper_title"])
+                            else ""
+                        )
+                        cited_abstract = (
+                            str(row["cited_paper_abstract"])
+                            if pd.notna(row["cited_paper_abstract"])
+                            else ""
+                        )
+                        cited_shorthand = (
+                            str(row["citation_shorthand"])
+                            if pd.notna(row["citation_shorthand"])
+                            else ""
+                        )
+
+                        important_citations[parent_arxiv_id].append(
+                            {
+                                "title": cited_title,
+                                "arxiv_link": cited_arxiv_link,
+                                "abstract": cited_abstract,
+                                "shorthand": cited_shorthand,
+                            }
+                        )
+                self.important_citations = important_citations
+        else:
+            # If neither provided, set to empty dict (will use fallback behavior)
+            self.important_citations = {}
+
+    def _get_groundtruth_median_citations(self, parser: Parser) -> float:
+        """Calculate median citation count for ground truth papers."""
+        paper_important_citations = self.important_citations.get(
+            parser.s_map_groundtruth["arxiv_id"], []
+        )
+        if not paper_important_citations:
+            return None
+        
+        gt_citation_counts = []
+        for gt_cite in paper_important_citations:
+            gt_title = str(gt_cite.get("title", "")).strip()
+            if not gt_title:
+                continue
+            time.sleep(0.05)  # Rate limiting
+            count = get_citation_count_from_title(gt_title)
+            if count is not None:
+                gt_citation_counts.append(count)
+        
+        if not gt_citation_counts:
+            return None
+        
+        return np.median(gt_citation_counts)
+
+    def _calculate(self, parser: Parser) -> float:
+        # Get citation counts for generated citations
+        citations = [
+            re.sub(r"[^\w\s]", "", doc["title"].lower()).strip() for doc in parser.docs
+        ]
+        citations = list(set([citation for citation in citations if citation]))
+        results = []
+        for i, citation in enumerate(citations):
+            time.sleep(0.05)  # Rate limiting
+            count = get_citation_count_from_title(citation)
+            if count is not None:
+                results.append(count)
+        
+        if not results:
+            return 0.0
+        
+        generated_median = np.median(results)
+        
+        # Get ground truth median and normalize
+        gt_median = self._get_groundtruth_median_citations(parser)
+        if gt_median is None or gt_median == 0:
+            # If no ground truth citations found, return 0 (can't normalize)
+            return 0.0
+        
+        # Normalize by ground truth median and cap at 1
+        # This ensures scores are between 0 and 1, comparable to benchmark numbers
+        normalized_score = generated_median / gt_median
+        return min(normalized_score, 1.0)
+
+    def calculate(self, parsers: list[Parser]) -> pd.DataFrame:
+        return pd.DataFrame(
+            {
+                "folder_path": [parser.folder_path for parser in parsers],
+                self.evaluation_function.value: [
+                    self._calculate(parser) for parser in parsers
+                ],
+            }
+        )
+
+--- eval/utils.py (344 lines)
+  58: title, mailto="[EMAIL]", similarity_threshold=0.8
+  61: search_url = f"https://api.openalex.org/works?search={title}&mailto=[REDACTED]}"
+  62: response = requests.get(search_url, timeout=10)
+  69: citation_count = top_result.get("cited_by_count", 0)
+  97: response = requests.get(url, timeout=10)
+  128: api_response = requests.get(api_url, timeout=10)
+  171: response = requests.get(search_url, timeout=10)
+  213: api_response = requests.get(api_url, timeout=10)
+  314: response = requests.get(url, headers=headers, timeout=15)
+
+===== 7. papers no Qwen3.5 suite completed: braces in their dataset text =====
+  dataset columns: ['arxiv_id', 'title', 'authors', 'abstract', 'categories', 'published_date', 'updated_date', 'abs_url', 'arxiv_link', 'publication_date', 'raw_latex_related_works', 'clean_latex_related_works', 'pdf_related_works']
+  q07 2506.00085v1 row 7: {"abstract": ["{COSMIC}"], "raw_latex_related_works": ["{Interpretability}", "{Safety:}", "{Steering:}", "{marshall2024refusalllmsaffinefunction}", "{ouyang2022traininglanguagemodelsfollow}", "{pearce2024bilinearmlpsenableweightbased}"], "clean_latex_related_works": ["{Interpretability}", "{Safety:}", "{Steering:}", "{marshall2024refusalllmsaffinefunction}", "{ouyang2022traininglanguagemodelsfollow}", "{pearce2024bilinearmlpsenableweightbased}"]}
+  q22 2505.22458v1 row 22: {"abstract": ["{https://github.com/KU-VGI/UniMAP}", "{this https URL}"], "raw_latex_related_works": ["{-1mm}", "{Semantic Segmentation.}", "{bucci2020effectiveness}", "{chen2017deeplab}", "{fu2020learning}", "{liu2015parsenet}"], "clean_latex_related_works": ["{-1mm}", "{Semantic Segmentation.}", "{bucci2020effectiveness}", "{chen2017deeplab}", "{fu2020learning}", "{liu2015parsenet}"]}
+  q28 2504.17448v1 row 28: {"abstract": ["{}"], "raw_latex_related_works": ["{1) Uncertainty-based methods}", "{10184650}", "{2) Distribution-based methods}", "{3) Loss-based methods}", "{Active Federated Learning}", "{Active Learning (AL)}"], "clean_latex_related_works": ["{1) Uncertainty-based methods}", "{10184650}", "{2) Distribution-based methods}", "{3) Loss-based methods}", "{Active Federated Learning}", "{Active Learning (AL)}"]}
+  q30 2504.06975v1 row 30: {"abstract": ["{3/2}"], "raw_latex_related_works": ["{Baty2011}", "{Biswas2019,Liu2024a}", "{Biswas2019,Papadimitriou1979a}", "{Biswas2019}", "{Bouajjani2017a}", "{Burckhardt2014,Cerone2015}"], "clean_latex_related_works": ["{Baty2011}", "{Biswas2019,Liu2024a}", "{Biswas2019,Papadimitriou1979a}", "{Biswas2019}", "{Bouajjani2017a}", "{Burckhardt2014,Cerone2015}"]}
+  q31 2506.01833v1 row 31: {"abstract": ["{A}", "{C}", "{E}", "{P}", "{S}"], "raw_latex_related_works": ["{DNABert2, NT, sanabria2024dna}", "{DNABert}", "{MoE0, SparseMoE}", "{NT}", "{Supervised genomic profile models}", "{The MoE framework}"], "clean_latex_related_works": ["{DNABert2, NT, sanabria2024dna}", "{DNABert}", "{MoE0, SparseMoE}", "{NT}", "{Supervised genomic profile models}", "{The MoE framework}"]}
+  q57 2504.17519v1 row 57: {"abstract": ["{numeric-based}", "{text-based}"], "raw_latex_related_works": ["{GR over dynamic corpora}", "{Generative retrieval}", "{Text-based}", "{bevilacqua2022autoregressive}", "{chen2023continual}", "{de2020autoregressive}"], "clean_latex_related_works": ["{GR over dynamic corpora}", "{Generative retrieval}", "{Text-based}", "{bevilacqua2022autoregressive}", "{chen2023continual}", "{de2020autoregressive}"]}
+
+===== 8. OpenAlex budget (our key) =====
+  OPENALEX_API_KEY set: yes
+  /rate-limit HTTP 200: {"daily_budget_usd": 1, "daily_used_usd": 0, "daily_remaining_usd": 1, "resets_at": "2026-12-05T00:00:00.000Z"}
+
+problems: none
+12-03 19:24 our scratch copy:
+1.8G	/nfs/roberts/scratch/cpsc4880/cpsc4880_sx279/v5-rescore
+total 1769588
+drwxr-sr-x 2 cpsc4880_sx279 cpsc4880       4096 Dec  3 19:24 .
+drwx--s--x 2 cpsc4880_sx279 cpsc4880       4096 Dec  3 19:24 ..
+drwxr-sr-x 2 cpsc4880_sx279 cpsc4880       4096 Dec  3 19:24 dsbench_63
+-rw-r--r-- 1 cpsc4880_sx279 cpsc4880 1812062208 Dec  3 19:24 openalex-citation-cache.sqlite
+12-03 19:24 v5 prep done
+12-03 19:24 plan done
