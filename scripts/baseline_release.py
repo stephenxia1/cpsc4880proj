@@ -10,9 +10,9 @@ from scripts.run_qwen35_case import verify_release
 
 def released_arm(release):
     arm = release.get("architecture", "deepscholar")
-    if arm not in {"deepscholar", "planner_tools", "planner_search_hop", "planner_search_read",
-                   "planner_augmented_hop", "postfilter_hop", "facet_mot", "facet_mot_outline",
-                   "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}:
+    if arm not in {"deepscholar", "facet_mot", "facet_mot_outline",
+                   "facet_mot_v2", "facet_mot_v3", "facet_mot_v4",
+                   "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}:
         raise GuardError("Unexpected released benchmark arm")
     return arm
 

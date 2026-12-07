@@ -1,7 +1,10 @@
 """Facet-targeted retrieval, filtered multi-seed citation hops, and cheap coverage selection."""
+from collections import Counter
 from contextlib import nullcontext
 import importlib
 import json
+import math
+import re
 from types import SimpleNamespace
 from typing import Literal
 
@@ -11,7 +14,6 @@ from pydantic import BaseModel, ConfigDict, Field, create_model
 from mot.policy import normalize_url
 from .budget import BudgetExhausted
 from .comparison import _format_frame, acquire
-from .planner_tools import source_catalog
 
 
 ARM = "facet_mot"
@@ -162,6 +164,52 @@ async def facet_search(configs, topic, end_date, retrieval, ledger, audit):
         return result
     finally:
         native._multiquery_search, native.generate_section_summary = original_acquire, original_summary
+
+
+STOP_WORDS = frozenset(
+    "a an the and or but if in on at to for of with by from as is are was were be been being "
+    "it its this that these those do does did can could may might will would should "
+    "have has had how what which why when where who their them they we our you your".split()
+)
+
+
+def _terms(text):
+    return [t for t in re.findall(r"[a-z0-9]+", text.lower())
+            if len(t) > 1 and t not in STOP_WORDS]
+
+
+def source_catalog(retrieval, question):
+    """Rank the pool by BM25 and expose up to ten positive-match seed entries."""
+    rows = list(retrieval.sources.values())
+    query = sorted(set(_terms(question)))
+    if not rows or not query:
+        return {}
+    docs = [Counter(_terms(row["title"] + " " + row["title"] + " " + row["snippet"]))
+            for row in rows]
+    lengths = [sum(doc.values()) for doc in docs]
+    mean_length = sum(lengths) / len(docs) or 1
+    frequencies = {term: sum(term in doc for doc in docs) for term in query}
+    scored = []
+    for index, (row, doc, length) in enumerate(zip(rows, docs, lengths)):
+        score = 0.0
+        for term in query:
+            tf = doc[term]
+            if tf:
+                idf = math.log(1 + (len(docs) - frequencies[term] + 0.5) /
+                               (frequencies[term] + 0.5))
+                score += idf * tf * 2.5 / (tf + 1.5 * (0.25 + 0.75 * length / mean_length))
+        if score > 0:
+            scored.append((index, row, score))
+    scored.sort(key=lambda item: (-item[2], item[0]))
+    return {
+        f"S{i + 1}": {
+            "url": row["url"], "title": row["title"], "abstract": row["snippet"][:600],
+            "keyword_match_score": round(score, 4),
+            "fulltext_available": normalize_url(row["url"]) in retrieval.fulltext,
+            "fulltext_excerpt": retrieval.fulltext.get(normalize_url(row["url"]), "")[:1200],
+        }
+        for i, row, score in scored[:10]
+    }
 
 
 def _select_hop_seeds(passed: pd.DataFrame, topic: str, limit: int = HOP_SEEDS) -> list[str]:

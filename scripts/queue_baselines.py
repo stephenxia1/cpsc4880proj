@@ -22,10 +22,7 @@ def main():
     from scripts.baseline_release import released_arm
     verify_release(Path(base["DS_ROOT"]), release)
     arm = released_arm(release)
-    config_arm = "planner_tools" if arm in {"planner_search_hop", "planner_search_read",
-                                          "planner_augmented_hop"} else arm
-    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}:
-        config_arm = "deepscholar"
+    config_arm = "deepscholar"
     job_prefix = "" if arm == "deepscholar" else "tools-"
     journal = suite_root / "submission.jsonl"
     all_jobs = []

@@ -120,27 +120,11 @@ def freeze(request_file, scope_file, config_file, limits_file, destination, prob
             "evidence_access": (
                 "arXiv abstracts and bounded HTML/PDF excerpts; OpenAlex graph edges only, "
                 "at most 30 neighbors hydrated and policy-checked through arXiv"
-                if settings.architecture in {"mot", "tools_adaptive", "tools_fixed", "tools_gap",
-                                             "planner_tools", "planner_fixed"} else
+                if settings.architecture == "mot" else
                 "arXiv titles and abstracts; no full-paper access"
             ),
-            "delegation_bound": (
-                "none; one native planner per round, two rounds of two acquisition slots"
-                if settings.architecture.startswith("planner_") else
-                "two rounds, at most two tasks per round, one acquisition action per task; no recursion"
-            ),
-            "ablation": (
-                "native two-round loop and first-round query planner; round-two planner emits "
-                "two actions; planner_tools chooses search/hop/read, planner_keyword restricts "
-                "actions to search, planner_fixed requires hop/read when seeds exist; "
-                "no gap ledger, specialists, pinning, or new early-stop policy"
-                if settings.architecture.startswith("planner_") else
-                "one coordinator, no specialists or pinning; tools_keyword permits only keyword search; "
-                "tools_fixed enforces search/search/hop/read; tools_adaptive chooses each action; "
-                "tools_gap adds evidence needs, direct-seed checks, outcome feedback and stopping"
-                if settings.architecture.startswith("tools_") else
-                "same router, tasks and backbone; all specialist workflows replaced with broad mapping"
-            ),
+            "delegation_bound": "two rounds, at most two tasks per round, one acquisition action per task; no recursion",
+            "ablation": "same router, tasks and backbone; all specialist workflows replaced with broad mapping",
             "fallback": "none; interrupted filter_rank or synthesis fails rather than substituting unranked sources",
             "quality_evaluation_performed": False,
         } if isinstance(limits, MatchedLimits) else None),

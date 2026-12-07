@@ -38,16 +38,7 @@ def main():
     if os.environ.get("DS_SEARCH_BACKEND", "arxiv") != phases[0].get("search_backend", "arxiv"):
         raise RuntimeError("Search backend outside the released suite")
     arm = released_arm(release)
-    pilot = os.environ.get("DS_PILOT_POLICY")
-    if pilot is not None and (arm != "planner_augmented_hop"
-                              or pilot not in phases[0].get("pilot_policies", ())):
-        raise RuntimeError("Pilot policy was not released")
-    if bool(pilot) != bool(phases[0].get("pilot_policies")):
-        raise RuntimeError("Pilot phase cannot use the report runner")
-    forced = arm in {"planner_search_hop", "planner_search_read"} or bool(pilot)
-    config_arm = "planner_tools" if forced or arm == "planner_augmented_hop" else arm
-    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}:
-        config_arm = "deepscholar"
+    config_arm = "deepscholar"
     if args.config.resolve() != (ROOT / f"configs/deepscholar_baseline/qwen35_{config_arm}.yaml").resolve():
         raise RuntimeError("Configuration outside the released baseline")
     if args.tokenizer.resolve() != (snapshot / "tokenizer.json").resolve():
@@ -74,7 +65,7 @@ def main():
     tokenizer = Tokenizer.from_file(str(args.tokenizer))
     load_runtime(ROOT / "third_party/deepscholar-bench", ROOT / ".cache/deepscholar-overlays")
 
-    runs_dir = args.output_root / "runs" / (pilot or settings.architecture)
+    runs_dir = args.output_root / "runs" / settings.architecture
     runs_dir.mkdir(parents=True, exist_ok=True)
 
     completed = 0
@@ -102,19 +93,6 @@ def main():
             raise RuntimeError("Partial run preserved; do not overwrite: " + str(run_dir))
         req = Request.from_dict(item["request"])
         print(f"[{idx}/{len(items)}] Running {settings.architecture} {case_id} ({req.example_id})", flush=True)
-        extra = {}
-        if forced:
-            replay_path = Path(phases[0]["replay_dir"]) / f"{case_id}.json"
-            verify_artifact(release, replay_path)
-            replay = json.loads(replay_path.read_text())
-            if Request.from_dict(replay["request"]) != req:
-                raise RuntimeError("Replay belongs to a different paper")
-            if pilot:
-                if len(replay["queries"]) != 4 or len(replay["usage"]) != 3:
-                    raise RuntimeError("Pilot requires a complete frozen control")
-                replay["pilot_policy"] = pilot
-                extra["acquisition_only"] = True
-            extra["acquisition_replay"] = replay
         result = asyncio.run(run_guarded(
             req, settings, limits,
             ROOT / "third_party/deepscholar-bench",
@@ -122,7 +100,6 @@ def main():
             run_dir,
             tokenizer=tokenizer,
             model_key="local",
-            **extra,
         ))
         status = result.get("status")
         if status == "completed":

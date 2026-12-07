@@ -105,7 +105,6 @@ async def run_guarded(
     pilot = (acquisition_replay or {}).get("pilot_policy")
     if acquisition_only != bool(pilot) or (pilot and not matched):
         raise GuardError("Acquisition-only mode requires a matched pilot replay")
-    postfilter_hop = settings.architecture == "postfilter_hop"
     facet_mot = settings.architecture == "facet_mot"
     facet_mot_outline = settings.architecture == "facet_mot_outline"
     facet_mot_v2 = settings.architecture == "facet_mot_v2"
@@ -116,7 +115,7 @@ async def run_guarded(
     acquisition_limit = (
         7 if facet_mot_v2 else (
             6 if (facet_mot or facet_mot_outline) else (
-                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5 else 4
+                5 if pilot == "hop_fallback" or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5 else 4
             )
         )
     )
@@ -186,7 +185,7 @@ async def run_guarded(
                     if matched:
                         report, docs, stats = await run_pipeline(
                             module, ledger, retrieval, comparison_audit, acquisition_only=acquisition_only,
-                            postfilter_hop=postfilter_hop, facet_mot=facet_mot,
+                            facet_mot=facet_mot,
                             facet_mot_outline=facet_mot_outline, facet_mot_v2=facet_mot_v2,
                             facet_mot_v3=facet_mot_v3, facet_mot_v4=facet_mot_v4,
                             facet_mot_v4_no_outline=facet_mot_v4_no_outline,
@@ -222,7 +221,7 @@ async def run_guarded(
             _write_json(output / "environment.json", environment, secrets)
             _write_json(output / "profile-metrics.json", {
                 "pipeline_elapsed_seconds": pipeline_seconds, "stages": stage_metrics,
-                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5) else {}),
+                **({"filter_rank_substages": filter_substages} if (facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5) else {}),
                 "mode": "matched" if matched else ("observation" if profile else "guarded"),
                 "architecture": settings.architecture,
                 "comparison_audit": comparison_audit,

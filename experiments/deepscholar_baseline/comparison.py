@@ -257,18 +257,10 @@ def install_search(module, architecture, retrieval, ledger, audit):
         if architecture in {"facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5"}:
             from .facet_mot import facet_search
             return await facet_search(configs, topic, end_date, retrieval, ledger, audit)
-        if architecture.startswith("planner_"):
-            from .planner_tools import planner_search
-            return await planner_search(configs, topic, end_date, retrieval, ledger, audit,
-                                        mode=architecture)
-        if architecture.startswith("tools_"):
-            from .tool_search import tool_search
-            return await tool_search(configs, topic, end_date, retrieval, ledger, audit,
-                                     mode=architecture)
         return await delegated_search(configs, topic, end_date, retrieval, ledger, audit,
                                       ablate=architecture == "mot_no_specialization")
     try:
-        if architecture not in {"deepscholar", "postfilter_hop"}:
+        if architecture != "deepscholar":
             module.search = search
         if architecture == "simple":
             # Plain retrieval-and-generation: no semantic filtering or ranking.
@@ -279,7 +271,7 @@ def install_search(module, architecture, retrieval, ledger, audit):
 
 
 async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, configs,
-                       acquisition_only=False, postfilter_hop=False, facet_mot=False,
+                       acquisition_only=False, facet_mot=False,
                        facet_mot_outline=False, facet_mot_v2=False, facet_mot_v3=False,
                        facet_mot_v4=False, facet_mot_v4_no_outline=False, facet_mot_v5=False,
                        measure=None):
@@ -308,9 +300,6 @@ async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, con
             sort_by_citations=facet_mot_v2,
             use_cocitation=use_cocite,
         )
-    elif postfilter_hop:
-        from .postfilter_hop import filter_expand_rank
-        docs = filter_expand_rank(module.filter, configs, docs.copy(), topic, retrieval, audit, measure)
     else:
         docs = module.filter(configs, docs.copy(), topic)
     ledger._check()
