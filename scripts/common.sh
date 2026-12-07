@@ -2,7 +2,7 @@
 # Settings shared by the setup and job scripts. Source from the repo root:
 #   source scripts/common.sh
 # Override anything by exporting it first, or in scripts/local.sh (gitignored), e.g.
-#   export MOT_DATA=/nfs/roberts/project/<course>/<netid>/cpsc4880
+#   export MOT_DATA=/path/to/project/<netid>/cpsc4880
 
 MOT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export MOT_ROOT

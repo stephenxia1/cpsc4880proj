@@ -4,6 +4,7 @@ import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 from urllib.parse import urlsplit
@@ -41,7 +42,10 @@ def main():
     if endpoint.scheme != "http" or endpoint.hostname != "127.0.0.1" or endpoint.path != "/v1":
         raise ValueError("Local judge endpoint required")
 
-    vendor_dir = Path("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3/vendor/dr-tulu/agent/evaluation/research_qa_eval")
+    vendor_dir = Path(os.environ.get(
+        "DS_RESEARCHQA_EVAL_DIR",
+        Path(__file__).resolve().parents[1] / "third_party/dr-tulu/agent/evaluation/research_qa_eval",
+    ))
     scorer = load_scorer(vendor_dir)
     rubrics = {item.id: item for item in scorer.load_researchqa_data(str(args.rubric_file))}
 

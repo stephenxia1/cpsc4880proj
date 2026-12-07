@@ -3,12 +3,12 @@
 scripts/local.sh
 
 # Pinned upstream code, fetched by scripts/setup/fetch_third_party.sh
-third_party/
+third_party
 
 # Run outputs and caches (large; copy what you need into the report)
 results/*
 logs/
-.cache/
+.cache
 
 # Python
 __pycache__/
@@ -19,7 +19,3 @@ __pycache__/
 .bootstrap/
 venv/
 *.RESTRICTED.*
-!results/retained-*/
-results/retained-*/*
-!results/retained-*/REFERENCE.json
-!results/retained-*/*summary.json

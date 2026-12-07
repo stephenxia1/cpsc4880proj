@@ -29,6 +29,12 @@ ARXIV_MAX_ATTEMPTS = 3
 ARXIV_MAX_BACKOFF = 60.0
 
 
+_OA_WORK_SELECT = (
+    "id,title,doi,publication_date,abstract_inverted_index,"
+    "primary_location,locations,cited_by_count,authorships"
+)
+
+
 class _ArxivRetry(Exception):
     def __init__(self, record, delay):
         self.record, self.delay = record, delay
@@ -37,8 +43,14 @@ class _ArxivRetry(Exception):
 class Retrieval:
     def __init__(self, request, ledger, *, enable_web=False, tavily_key=None, client=None,
                  arxiv_interval=None, clock=time.monotonic, sleep=time.sleep,
-                 shared_state_dir=None):
+                 shared_state_dir=None, search_backend=None):
         self.request, self.ledger, self.enable_web, self.tavily_key = request, ledger, enable_web, tavily_key
+        backend = (search_backend or os.environ.get("DS_SEARCH_BACKEND") or "arxiv").strip().lower()
+        if backend not in {"arxiv", "openalex"}:
+            raise GuardError("Unsupported search backend")
+        if request.benchmark == "deepscholar" and backend != "arxiv":
+            raise GuardError("DeepScholar-Bench requires arXiv-only search")
+        self.search_backend = backend
         self.policy = ToolPolicy.build(
             blocked_urls=[*request.blocked_urls, *ALWAYS_BLOCKED],
             blocked_titles=request.blocked_titles,
@@ -49,10 +61,12 @@ class Retrieval:
             raise GuardError("DeepScholar-Bench requires arXiv-only search")
         self.client = client or httpx.Client(timeout=30, follow_redirects=False, trust_env=False)
         self.sources = {}
+        self.openalex_ids = {}
         self.fulltext = {}
         self.findings = []
         self.audit = []
         self.arxiv_interval = (3.0 if client is None else 0.0) if arxiv_interval is None else arxiv_interval
+        self.graph_interval = 3.0 if backend == "arxiv" else (0.0 if client is not None else 0.25)
         self.clock, self.sleep = clock, sleep
         self.last_arxiv_end = None
         self.last_graph_end = None
@@ -266,7 +280,17 @@ class Retrieval:
             if corpus != "ARXIV" or K > 50:
                 raise GuardError("Matched comparison requires arXiv and at most 50 results")
             self.ledger.acquire_query()
-        if corpus == "ARXIV":
+        if corpus == "ARXIV" and self.search_backend == "openalex":
+            flt = ["has_abstract:true"]
+            if self.request.cutoff:
+                flt.append(f"to_publication_date:{self.request.cutoff}")
+            payload = self._graph_get("works", {
+                "search": query, "filter": ",".join(flt),
+                "per_page": K, "select": _OA_WORK_SELECT,
+            })
+            results = payload.get("results", []) if isinstance(payload, dict) else []
+            rows = [r for r in (self._openalex_row(p) for p in results) if r is not None]
+        elif corpus == "ARXIV":
             params = {"search_query": query, "start": 0, "max_results": K}
             # Bound retrieval on the provider side too; the local admission check
             # below remains authoritative and uses the request's strict cutoff.
@@ -296,13 +320,18 @@ class Retrieval:
             } for row in response.json().get("results", [])]
         else:
             raise GuardError("Corpus disabled or missing explicit search credentials")
-        accepted = [
-            row for row in rows[:K]
-            if (corpus != "ARXIV" or urlsplit(row["url"]).hostname in {"arxiv.org", "www.arxiv.org"})
-            and self._admit(row)
-        ]
+        accepted = []
+        for row in rows[:K]:
+            oid = row.pop("_openalex_id", "")
+            if corpus == "ARXIV" and self.search_backend == "arxiv":
+                if urlsplit(row["url"]).hostname not in {"arxiv.org", "www.arxiv.org"}:
+                    continue
+            admitted = self._admit_row_with_oid(row, oid)
+            if admitted is not None:
+                accepted.append(admitted)
         # Do not log rejected text, query contents, titles, or provider keys.
-        self.audit.append({"operation": "search", "corpus": corpus,
+        provider = "openalex" if (corpus == "ARXIV" and self.search_backend == "openalex") else corpus
+        self.audit.append({"operation": "search", "corpus": corpus, "provider": provider,
                            "returned": len(rows), "accepted": len(accepted)})
         frame = pd.DataFrame(accepted, columns=COLUMNS)
         if corpus == "ARXIV":
@@ -314,6 +343,10 @@ class Retrieval:
         if corpus == "ARXIV":
             aid = arxiv_id(doc_id) or arxiv_id("https://arxiv.org/abs/" + doc_id)
             matches = [row for row in self.sources.values() if arxiv_id(row["url"]) == aid and aid]
+            if not matches and self.search_backend == "openalex":
+                key = normalize_url(doc_id)
+                if key in self.sources:
+                    matches = [self.sources[key]]
             if not matches:
                 raise GuardError("Read requires an already admitted source")
             self.ledger.retrieval("admitted_abstract_read")
@@ -358,8 +391,8 @@ class Retrieval:
                 self.audit.append({"operation": "graph_cache_hit", "provider": "openalex"})
                 return self.graph_cache[cache_key]
             for attempt in range(3):
-                if self.last_graph_end is not None:
-                    wait = 3.0 - (self.clock() - self.last_graph_end)
+                if self.last_graph_end is not None and self.graph_interval > 0:
+                    wait = self.graph_interval - (self.clock() - self.last_graph_end)
                     if wait > 0:
                         self.sleep(wait)
                 try:
@@ -405,6 +438,230 @@ class Retrieval:
                 return aid
         return None
 
+    @staticmethod
+    def _reconstruct_abstract(inv_index):
+        """Reconstruct a whitespace-joined abstract from OpenAlex inverted index."""
+        if not isinstance(inv_index, dict) or not inv_index:
+            return ""
+        positions = []
+        for word, locs in inv_index.items():
+            if not isinstance(word, str) or not isinstance(locs, list):
+                continue
+            for pos in locs:
+                if type(pos) is int and pos >= 0:
+                    positions.append((pos, word))
+        if not positions:
+            return ""
+        positions.sort(key=lambda item: item[0])
+        return " ".join(word for _, word in positions)
+
+    @classmethod
+    def _openalex_row(cls, paper):
+        """Convert an OpenAlex work payload into an adapter source row."""
+        if not isinstance(paper, dict):
+            return None
+        title = " ".join(str(paper.get("title") or "").split())
+        snippet = " ".join(cls._reconstruct_abstract(paper.get("abstract_inverted_index")).split())
+        primary = paper.get("primary_location") or {}
+        candidates = [
+            paper.get("doi"),
+            primary.get("landing_page_url") if isinstance(primary, dict) else None,
+            paper.get("id"),
+        ]
+        url = ""
+        for cand in candidates:
+            if isinstance(cand, str) and cand.strip().startswith(("http://", "https://")):
+                url = cand.strip()
+                break
+        if not url or not title or not snippet:
+            return None
+        authors = []
+        for auth in paper.get("authorships") or []:
+            if isinstance(auth, dict):
+                name = ((auth.get("author") or {}).get("display_name") or "").strip()
+                if name:
+                    authors.append(name)
+        return {
+            "url": url,
+            "title": title,
+            "snippet": snippet,
+            "date": str(paper.get("publication_date") or ""),
+            "authors": authors,
+            "_openalex_id": str(paper.get("id") or ""),
+        }
+
+    def _admit_row_with_oid(self, row, oid=""):
+        if not self._admit(row):
+            return None
+        key = normalize_url(row["url"])
+        if oid and re.fullmatch(r"https://openalex.org/W\d+", oid):
+            self.openalex_ids[key] = oid
+        return self.sources[key]
+
+    def _admit_openalex_rows(self, candidate_rows, *, select=None):
+        """Deduplicate, optionally run select callback, and admit OpenAlex neighbor rows."""
+        accepted, candidates = [], {}
+        existing_keys = set(self.sources) if select else set()
+        for raw_row in candidate_rows:
+            row = dict(raw_row)
+            oid = row.pop("_openalex_id", "")
+            key = normalize_url(row.get("url", ""))
+            if not key or not self._eligible(row):
+                continue
+            if select is not None:
+                if key not in existing_keys and key not in candidates:
+                    candidates[key] = (row, oid)
+            elif key not in {normalize_url(r["url"]) for r in accepted}:
+                admitted = self._admit_row_with_oid(row, oid)
+                if admitted is not None:
+                    accepted.append(admitted)
+        if select is not None and candidates:
+            pairs = list(candidates.values())
+            rows = [p[0] for p in pairs]
+            chosen = tuple(select(rows))
+            if len(set(chosen)) != len(chosen) or any(type(i) is not int or not 0 <= i < len(rows) for i in chosen):
+                raise GuardError("Invalid citation-hop candidate selection")
+            for i in chosen:
+                row, oid = pairs[i]
+                admitted = self._admit_row_with_oid(row, oid)
+                if admitted is not None:
+                    accepted.append(admitted)
+        return accepted, candidates
+
+    def _citation_hop_openalex(self, key, K, direction, *, select=None, sort_by_citations=False):
+        """OpenAlex-native citation hop for general-literature ResearchQA sources."""
+        oid = self.openalex_ids.get(key)
+        if hasattr(self.ledger, "acquire_query"):
+            self.ledger.acquire_query()
+        if not oid or not re.fullmatch(r"https://openalex.org/W\d+", oid):
+            self.audit.append({"operation": "citation_hop", "seed_url": key,
+                               "provider": "openalex", "direction": direction,
+                               "edges": [], "accepted": 0, "seed_missing": True,
+                               **({"eligible_new": 0} if select is not None else {})})
+            return pd.DataFrame([], columns=COLUMNS).rename(
+                columns={"url": "link", "snippet": "abstract", "date": "published"})
+        seed = self._graph_get("works/" + oid.rsplit("/", 1)[-1])
+        if seed is not None and not re.fullmatch(r"https://openalex.org/W\d+", str(seed.get("id", ""))):
+            raise GuardError("Invalid OpenAlex seed identifier")
+        directions = ("references", "citations") if direction == "both" else (direction,)
+        candidate_rows, edges, seen_oids = [], [], {oid}
+        missing = seed is None
+        cutoff_suffix = f",to_publication_date:{self.request.cutoff}" if self.request.cutoff else ""
+        for index, edge_direction in enumerate(directions):
+            if missing:
+                break
+            limit = K // len(directions) + (index < K % len(directions))
+            if not limit:
+                continue
+            if edge_direction == "references":
+                references = seed.get("referenced_works", [])
+                if not isinstance(references, list):
+                    raise GuardError("Invalid OpenAlex references")
+                ref_limit = max(limit, 50) if sort_by_citations else limit
+                references = [r for r in references if isinstance(r, str)
+                              and re.fullmatch(r"https://openalex.org/W\d+", r)][:ref_limit]
+                if not references:
+                    continue
+                work_filter = "openalex_id:" + "|".join(references) + ",has_abstract:true" + cutoff_suffix
+            else:
+                work_filter = "cites:" + seed["id"] + ",has_abstract:true" + cutoff_suffix
+            params = {"filter": work_filter, "per_page": limit, "select": _OA_WORK_SELECT}
+            if sort_by_citations:
+                params["sort"] = "cited_by_count:desc"
+            payload = self._graph_get("works", params)
+            if payload is None or not isinstance(payload.get("results"), list):
+                raise GuardError("Invalid citation graph response")
+            for paper in payload["results"][:limit]:
+                row = self._openalex_row(paper)
+                if not row:
+                    continue
+                n_oid = row.get("_openalex_id", "")
+                if n_oid in seen_oids or not self._safe_url(row["url"]) or self.policy.is_blocked(row["url"], row["title"]):
+                    continue
+                seen_oids.add(n_oid)
+                candidate_rows.append(row)
+                edges.append({"openalex_id": n_oid, "direction": edge_direction})
+        accepted, candidates = self._admit_openalex_rows(candidate_rows, select=select)
+        self.audit.append({"operation": "citation_hop", "seed_url": key,
+                           "provider": "openalex", "direction": direction,
+                           "edges": edges, "accepted": len(accepted), "seed_missing": missing,
+                           **({"eligible_new": len(candidates)} if select is not None else {})})
+        return pd.DataFrame(accepted, columns=COLUMNS).rename(
+            columns={"url": "link", "snippet": "abstract", "date": "published"})
+
+    def _cocitation_hop_openalex(self, seed_urls, K, *, select=None):
+        """OpenAlex-native specificity-ranked co-citation hop across multiple seeds."""
+        seed_oids = []
+        for seed_url in seed_urls:
+            key = normalize_url(seed_url)
+            if key not in self.sources or not self._safe_url(seed_url):
+                raise GuardError("Citation hop requires an already admitted source")
+            oid = self.openalex_ids.get(key)
+            if oid and re.fullmatch(r"https://openalex.org/W\d+", oid) and oid not in seed_oids:
+                seed_oids.append(oid)
+                if len(seed_oids) >= 10:
+                    break
+        if hasattr(self.ledger, "acquire_query"):
+            self.ledger.acquire_query()
+        if not seed_oids:
+            self.audit.append({"operation": "cocitation_hop", "provider": "openalex",
+                               "seed_count": 0, "candidates": 0, "returned": 0,
+                               **({"eligible_new": 0} if select is not None else {})})
+            return pd.DataFrame([], columns=COLUMNS).rename(
+                columns={"url": "link", "snippet": "abstract", "date": "published"})
+        seed_payload = self._graph_get("works", {
+            "filter": "openalex_id:" + "|".join(seed_oids),
+            "per_page": len(seed_oids),
+            "select": "id,referenced_works",
+        })
+        if seed_payload is None or not isinstance(seed_payload.get("results"), list):
+            raise GuardError("Invalid citation graph response")
+        co_counts = {}
+        for work in seed_payload["results"]:
+            if not isinstance(work, dict):
+                continue
+            refs = work.get("referenced_works") or []
+            if not isinstance(refs, list):
+                raise GuardError("Invalid OpenAlex references")
+            for ref in {r for r in refs if isinstance(r, str) and re.fullmatch(r"https://openalex.org/W\d+", r)}:
+                co_counts[ref] = co_counts.get(ref, 0) + 1
+        seed_oid_set = set(seed_oids)
+        top_refs = [r for r, _ in sorted(co_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+                    if r not in seed_oid_set][:50]
+        existing_keys = set(self.sources) if select else set()
+        scored_rows = []
+        if top_refs:
+            cutoff_suffix = f",to_publication_date:{self.request.cutoff}" if self.request.cutoff else ""
+            meta_payload = self._graph_get("works", {
+                "filter": "openalex_id:" + "|".join(top_refs) + ",has_abstract:true" + cutoff_suffix,
+                "per_page": len(top_refs),
+                "select": _OA_WORK_SELECT,
+            })
+            if meta_payload is None or not isinstance(meta_payload.get("results"), list):
+                raise GuardError("Invalid citation graph response")
+            for paper in meta_payload["results"]:
+                row = self._openalex_row(paper)
+                if not row:
+                    continue
+                n_oid = row.get("_openalex_id", "")
+                n_key = normalize_url(row["url"])
+                if (n_oid in seed_oid_set or (select is not None and n_key in existing_keys)
+                        or not self._safe_url(row["url"]) or self.policy.is_blocked(row["url"], row["title"])):
+                    continue
+                local = co_counts.get(n_oid, 1)
+                cites = max(0, int(paper.get("cited_by_count") or 0))
+                specificity = local / ((cites + 10) ** 0.3)
+                scored_rows.append(((specificity, local, cites, n_oid), row))
+        scored_rows.sort(key=lambda item: (-item[0][0], -item[0][1], -item[0][2], item[0][3]))
+        top_rows = [row for _, row in scored_rows[:K]]
+        accepted, candidates = self._admit_openalex_rows(top_rows, select=select)
+        self.audit.append({"operation": "cocitation_hop", "provider": "openalex",
+                           "seed_count": len(seed_oids), "candidates": len(scored_rows),
+                           "returned": len(accepted),
+                           **({"eligible_new": len(candidates)} if select is not None else {})})
+        return pd.DataFrame(accepted, columns=COLUMNS).rename(
+            columns={"url": "link", "snippet": "abstract", "date": "published"})
+
     def citation_hop(self, seed_url, K=30, direction="both", *, select=None, sort_by_citations=False):
         """Traverse graph edges, then hydrate arXiv neighbors under the source policy."""
         key = normalize_url(seed_url)
@@ -413,6 +670,9 @@ class Retrieval:
         if type(K) is not int or not 1 <= K <= 30 or direction not in {
                 "both", "references", "citations"}:
             raise GuardError("Invalid citation-hop bounds")
+        if self.search_backend == "openalex":
+            return self._citation_hop_openalex(
+                key, K, direction, select=select, sort_by_citations=sort_by_citations)
         aid = arxiv_id(self.sources[key]["url"])
         if not aid:
             raise GuardError("Citation hop requires an arXiv seed")
@@ -512,6 +772,8 @@ class Retrieval:
         """Find sub-field seminal arXiv references co-cited by multiple admitted seeds."""
         if not seed_urls or type(K) is not int or not 1 <= K <= 30:
             raise GuardError("Invalid co-citation hop bounds")
+        if self.search_backend == "openalex":
+            return self._cocitation_hop_openalex(seed_urls, K, select=select)
         seed_aids = []
         for seed_url in seed_urls:
             key = normalize_url(seed_url)

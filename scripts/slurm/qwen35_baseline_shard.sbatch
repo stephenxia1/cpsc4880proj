@@ -22,8 +22,8 @@ source scripts/slurm/qwen35_build_env.sh
 export DS_AUTHORIZE_LIVE=yes
 export DS_RETRIEVAL_STATE="$DS_SUITE_ROOT/arxiv-transport"
 PY="$DS_ROOT/.venv/bin/python"
-if [[ "${DS_ARM:-deepscholar}" == planner_tools || "${DS_ARM:-deepscholar}" == planner_search_hop || "${DS_ARM:-deepscholar}" == planner_augmented_hop || "${DS_ARM:-deepscholar}" == postfilter_hop || "${DS_ARM:-deepscholar}" == facet_mot || "${DS_ARM:-deepscholar}" == facet_mot_outline || "${DS_ARM:-deepscholar}" == facet_mot_v2 || "${DS_ARM:-deepscholar}" == facet_mot_v3 || "${DS_ARM:-deepscholar}" == facet_mot_v4 ]]; then
-  export OPENALEX_API_KEY="$("$PY" -c 'from dotenv import dotenv_values; print(dotenv_values("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/.env").get("OPENALEX_API_KEY") or "")')"
+if [[ "${DS_SEARCH_BACKEND:-arxiv}" == openalex || "${DS_ARM:-deepscholar}" == planner_tools || "${DS_ARM:-deepscholar}" == planner_search_hop || "${DS_ARM:-deepscholar}" == planner_augmented_hop || "${DS_ARM:-deepscholar}" == postfilter_hop || "${DS_ARM:-deepscholar}" == facet_mot || "${DS_ARM:-deepscholar}" == facet_mot_outline || "${DS_ARM:-deepscholar}" == facet_mot_v2 || "${DS_ARM:-deepscholar}" == facet_mot_v3 || "${DS_ARM:-deepscholar}" == facet_mot_v4 || "${DS_ARM:-deepscholar}" == facet_mot_v4_no_outline || "${DS_ARM:-deepscholar}" == facet_mot_v5 ]]; then
+  export OPENALEX_API_KEY="${OPENALEX_API_KEY:-$("$PY" -c 'import os; from dotenv import dotenv_values; print(dotenv_values(os.environ.get("DS_ENV_FILE", ".env")).get("OPENALEX_API_KEY") or "")')}"
   [[ -n "$OPENALEX_API_KEY" ]]
 fi
 SNAPSHOT="$("$PY" -c 'from scripts.baseline_release import load_release; print(load_release()[1])')"

@@ -1,6 +1,0 @@
-# Observe the pipeline's use; no aggregate model/token/retrieval ceiling.
-total_model_tokens: null
-model_calls: null
-retrieval_calls: null
-context_tokens: 40960
-output_tokens: 4096

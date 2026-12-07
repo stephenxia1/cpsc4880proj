@@ -64,7 +64,7 @@ def expected_failure(run, outcome):
     if (outcome.get("architecture") in {"deepscholar", "planner_tools", "planner_search_hop",
                                         "planner_search_read", "planner_augmented_hop",
                                         "postfilter_hop", "facet_mot", "facet_mot_outline",
-                                        "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}
+                                        "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}
             and outcome.get("global_budget_enforced") is True
             and outcome.get("retrieval_policy_enforced") is True
             and ledger.get("stage") in {"search", "filter_rank", "synthesis"}

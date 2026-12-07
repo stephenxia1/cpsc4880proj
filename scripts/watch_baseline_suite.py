@@ -6,9 +6,10 @@ import time
 import os
 
 
-SUITE = os.environ.get("DS_WATCH_SUITE", "/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1")
-SSH = ["ssh", "-S", "/tmp/bouchet-control", "-o", "BatchMode=yes",
-       "-o", "ConnectTimeout=20", "bouchet"]
+SUITE = os.environ.get("DS_WATCH_SUITE", str(Path.cwd() / "runs/qwen35-baselines-1m-v1"))
+_SSH_SOCK = os.environ.get("DS_SSH_SOCKET")
+SSH = ["ssh", *(["-S", _SSH_SOCK] if _SSH_SOCK else []), "-o", "BatchMode=yes",
+       "-o", "ConnectTimeout=20", os.environ.get("DS_SSH_HOST", "cluster")]
 DEST = Path("results") / (Path(SUITE).name + "-monitor")
 SCORE_DIRS = os.getenv("DS_WATCH_SCORE_DIRS", "score-llama score-mistral").split()
 

@@ -35,6 +35,8 @@ def main():
     phases = [p for p in release["phases"] if p["manifest"] == str(args.manifest)]
     if len(phases) != 1 or args.output_root != Path(release["output_root"]) / phases[0]["name"]:
         raise RuntimeError("Manifest/output pair outside the released suite")
+    if os.environ.get("DS_SEARCH_BACKEND", "arxiv") != phases[0].get("search_backend", "arxiv"):
+        raise RuntimeError("Search backend outside the released suite")
     arm = released_arm(release)
     pilot = os.environ.get("DS_PILOT_POLICY")
     if pilot is not None and (arm != "planner_augmented_hop"
@@ -44,7 +46,7 @@ def main():
         raise RuntimeError("Pilot phase cannot use the report runner")
     forced = arm in {"planner_search_hop", "planner_search_read"} or bool(pilot)
     config_arm = "planner_tools" if forced or arm == "planner_augmented_hop" else arm
-    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "simple"}:
+    if arm in {"postfilter_hop", "facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5", "simple"}:
         config_arm = "deepscholar"
     if args.config.resolve() != (ROOT / f"configs/deepscholar_baseline/qwen35_{config_arm}.yaml").resolve():
         raise RuntimeError("Configuration outside the released baseline")

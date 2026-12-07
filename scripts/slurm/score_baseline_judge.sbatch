@@ -13,7 +13,7 @@
 set -euo pipefail
 : "${DS_ROOT:?}" "${DS_BENCHMARK:?}" "${DS_OUTPUT_ROOT:?}" "${DS_SCORE_OUTPUT:?}" "${DS_JUDGE_MODEL:?}"
 cd "$DS_ROOT"
-BASE_Q=/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj-deepscholar-baseline/quality/matched-300k-v3
+BASE_Q="${DS_QUALITY_DIR:-$DS_ROOT/quality/matched-300k-v3}"
 export PYTHONPATH="$DS_ROOT/mot/scorer_shims:$BASE_Q/dependencies:$DS_ROOT"
 export NLTK_DATA="$BASE_Q/nltk_data"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 DO_NOT_TRACK=1
@@ -39,8 +39,8 @@ PY
 [[ ! -e "$DS_SCORE_OUTPUT" ]]
 export MOT_OA_SCORER_CACHE="$DS_SUITE_ROOT/openalex-citation-cache.sqlite"
 export MOT_OA_SCORER_FAILURES="$DS_OUTPUT_ROOT/openalex-failures-${DS_JUDGE_MODEL//\//__}.jsonl"
-export OPENALEX_API_KEY="${OPENALEX_API_KEY:-$("$PY" -c 'from dotenv import dotenv_values; print(dotenv_values("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/.env").get("OPENALEX_API_KEY",""))')}"
-VLLM_BIN=/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/ycrc_conda/envs/mot-vllm/bin
+export OPENALEX_API_KEY="${OPENALEX_API_KEY:-$("$PY" -c 'import os; from dotenv import dotenv_values; print(dotenv_values(os.environ.get("DS_ENV_FILE", ".env")).get("OPENALEX_API_KEY",""))')}"
+VLLM_CMD="${VLLM_BIN:+$VLLM_BIN/}vllm"
 SLUG="${DS_JUDGE_MODEL//\//__}"
 MODEL="$("$PY" -c "import json; from pathlib import Path; print(json.loads(Path('$BASE_Q/${SLUG}.model.json').read_text())['snapshot'])")"
 PORT="$("$PY" -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1]); s.close()')"
@@ -56,7 +56,7 @@ fi
 if [[ "$DS_BENCHMARK" == dsbench ]]; then
   EXTRA_ARGS+=(--structured-outputs-config '{"backend":"xgrammar","disable_any_whitespace":true}')
 fi
-"$VLLM_BIN/vllm" serve "$MODEL" --served-model-name "$DS_JUDGE_MODEL" \
+"$VLLM_CMD" serve "$MODEL" --served-model-name "$DS_JUDGE_MODEL" \
   "${EXTRA_ARGS[@]}" --host 127.0.0.1 --port "$PORT" --max-model-len 16384 \
   --dtype bfloat16 --gpu-memory-utilization 0.85 \
   > "logs/${SLURM_JOB_NAME}-vllm-${SLURM_JOB_ID}.log" 2>&1 &
@@ -86,8 +86,8 @@ if [[ "$DS_BENCHMARK" == dsbench ]]; then
     SCORE_ROWS=(--rows "${SELECTED_ROWS[@]}")
   fi
   "$PY" -m experiments.deepscholar_quality.dsbench score \
-    --eval-repo /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench \
-    --dataset-dir /nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/dataset \
+    --eval-repo "$DS_ROOT/third_party/deepscholar-bench" \
+    --dataset-dir "${DS_DATASET_DIR:-$DS_ROOT/third_party/deepscholar-bench/dataset}" \
     --output-root "$DS_OUTPUT_ROOT" \
     --score-output "$DS_SCORE_OUTPUT" \
     --backend "http://127.0.0.1:$PORT/v1" \

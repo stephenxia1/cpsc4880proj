@@ -514,3 +514,107 @@ def test_facet_mot_v3_cocitation_specificity_and_dense_outline():
     )
     assert s_v4.architecture == "facet_mot_v4"
     assert released_arm({"architecture": "facet_mot_v4"}) == "facet_mot_v4"
+
+    s_v4_no = Settings(
+        model="openai/Qwen/Qwen3.5-122B-A10B",
+        api_base="http://127.0.0.1:8000/v1",
+        search_mode="recursive",
+        max_tokens_per_call=4096,
+        max_context_tokens=40960,
+        enable_web_search=False,
+        search_steps=2,
+        queries_per_step=2,
+        results_per_query=50,
+        final_sources=30,
+        architecture="facet_mot_v4_no_outline",
+    )
+    assert s_v4_no.architecture == "facet_mot_v4_no_outline"
+    assert released_arm({"architecture": "facet_mot_v4_no_outline"}) == "facet_mot_v4_no_outline"
+
+    s_v5 = Settings(
+        model="openai/Qwen/Qwen3.5-122B-A10B",
+        api_base="http://127.0.0.1:8000/v1",
+        search_mode="recursive",
+        max_tokens_per_call=4096,
+        max_context_tokens=40960,
+        enable_web_search=False,
+        search_steps=2,
+        queries_per_step=2,
+        results_per_query=50,
+        final_sources=30,
+        architecture="facet_mot_v5",
+    )
+    assert s_v5.architecture == "facet_mot_v5"
+    assert released_arm({"architecture": "facet_mot_v5"}) == "facet_mot_v5"
+
+
+def test_v5_outline_is_task_neutral_and_preserves_prior_background():
+    audit = []
+    docs = frame("AlphaPaper", "BetaPaper")
+
+    class FakeLM:
+        def get_completion(self, instruction, payload, response_format=None):
+            assert "Related Works" not in instruction
+            return response_format(themes=[{
+                "title": "Mechanisms and Outcomes",
+                "summary": "Both papers compare mechanism efficiency.",
+                "paper_ids": ["1", "2"],
+            }])
+
+    configs = SimpleNamespace(filter_lm=FakeLM())
+    retrieval = SimpleNamespace(facets=[{"facet": "efficiency"}])
+    outline = build_facet_outline(
+        configs,
+        docs,
+        "Compare EK vs PKP",
+        retrieval,
+        audit,
+        include_unassigned=False,
+        task_neutral=True,
+        prior_background="Round 1+2 finding X",
+    )
+    assert "Related Works" not in outline
+    assert "Planned thematic structure (cover each theme thoroughly" in outline
+    assert "Key findings from earlier search rounds" in outline
+    assert "Round 1+2 finding X" in outline
+    assert audit[-1]["task_neutral"] is True
+    assert audit[-1]["prior_background_chars"] == len("Round 1+2 finding X")
+
+
+def test_gateway_tokenize_retries_transient_remote_protocol_error():
+    import httpx
+    from experiments.deepscholar_baseline.budget import MatchedLedger, MatchedLimits
+    from experiments.deepscholar_baseline.gateway import ModelGateway
+
+    tok_attempts = 0
+
+    def backend(request):
+        nonlocal tok_attempts
+        if request.method == "GET":
+            return httpx.Response(200, json={"data": [{"id": "fixture", "max_model_len": 1000}]})
+        if request.url.path == "/tokenize":
+            tok_attempts += 1
+            if tok_attempts == 1:
+                raise httpx.RemoteProtocolError("Server disconnected without sending a response.")
+            return httpx.Response(200, json={"count": 12})
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": "ok"}}],
+            "usage": {"prompt_tokens": 12, "completion_tokens": 5, "total_tokens": 17},
+        })
+
+    client = httpx.Client(transport=httpx.MockTransport(backend))
+    gate = ModelGateway(
+        MatchedLedger(MatchedLimits(total_model_tokens=5000, context_tokens=1000, output_tokens=100, synthesis_reserve_tokens=500)),
+        "http://127.0.0.1:9/v1",
+        "openai/fixture",
+        "key",
+        client=client,
+    )
+    gate.verify_backend()
+    resp = gate.complete({
+        "model": "openai/fixture",
+        "messages": [{"role": "user", "content": "hello"}],
+        "max_tokens": 50,
+    })
+    assert tok_attempts == 2
+    assert resp["usage"]["total_tokens"] == 17

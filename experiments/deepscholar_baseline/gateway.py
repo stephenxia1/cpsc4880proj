@@ -81,9 +81,16 @@ class ModelGateway:
             # vLLM renders the SAME chat template as completion; no tokenizer
             # approximation or full-context reservation. No inference occurs.
             try:
-                counted = self.client.post(self.backend.removesuffix("/v1") + "/tokenize",
-                    json={k: body[k] for k in ("model", "messages", "chat_template_kwargs")}
-                        | {"add_generation_prompt": True, "add_special_tokens": False})
+                tok_url = self.backend.removesuffix("/v1") + "/tokenize"
+                tok_payload = ({k: body[k] for k in ("model", "messages", "chat_template_kwargs")}
+                               | {"add_generation_prompt": True, "add_special_tokens": False})
+                for attempt in range(2):
+                    try:
+                        counted = self.client.post(tok_url, json=tok_payload)
+                        break
+                    except (httpx.RemoteProtocolError, httpx.ReadError):
+                        if attempt == 1:
+                            raise
                 counted.raise_for_status()
                 count = counted.json().get("count")
                 if type(count) is not int or count < 0:

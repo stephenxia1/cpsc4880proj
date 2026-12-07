@@ -1,8 +1,0 @@
-{
-  "scope": "approved_nonbiological_development",
-  "request_sha256": "18df155249bd8c0e94420615e878952a48dfebe3ab1b0cc93fccadbecf90a213",
-  "existing_dataset_provenance": "realliyifei/ResearchQA valid.json @87cdd81df0c5ea96de293859233e8e64dac3d168; first dataset row in preselected field; rubric not inspected",
-  "approval_reference": "User: ok can you run on a small questions set, then analyze results after the run",
-  "original_id": "174539435309375376-s24",
-  "non_biological_scope_confirmed": true
-}

@@ -254,7 +254,7 @@ def install_search(module, architecture, retrieval, ledger, audit):
     async def search(configs, topic, end_date=None):
         if architecture == "simple":
             return await simple_search(configs, topic, end_date, retrieval)
-        if architecture in {"facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4"}:
+        if architecture in {"facet_mot", "facet_mot_outline", "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline", "facet_mot_v5"}:
             from .facet_mot import facet_search
             return await facet_search(configs, topic, end_date, retrieval, ledger, audit)
         if architecture.startswith("planner_"):
@@ -281,7 +281,8 @@ def install_search(module, architecture, retrieval, ledger, audit):
 async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, configs,
                        acquisition_only=False, postfilter_hop=False, facet_mot=False,
                        facet_mot_outline=False, facet_mot_v2=False, facet_mot_v3=False,
-                       facet_mot_v4=False, measure=None):
+                       facet_mot_v4=False, facet_mot_v4_no_outline=False, facet_mot_v5=False,
+                       measure=None):
     """Native stages; only search coordination differs across comparison arms.
 
     Native filter/rank and synthesis must complete normally without unranked
@@ -295,11 +296,11 @@ async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, con
         raise RuntimeError("No admitted evidence available for synthesis")
     full_docs = docs.copy()
     ledger.set_stage("filter_rank")
-    if facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4:
+    if facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5:
         from .facet_mot import (
             HOP_SEEDS, V2_HOP_SEEDS, V3_COCITE_SEEDS, build_facet_outline, filter_expand_select,
         )
-        use_cocite = facet_mot_v3 or facet_mot_v4
+        use_cocite = facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5
         hop_seeds = V3_COCITE_SEEDS if use_cocite else (V2_HOP_SEEDS if facet_mot_v2 else HOP_SEEDS)
         docs = filter_expand_select(
             module.filter, configs, docs.copy(), topic, retrieval, audit, measure,
@@ -323,11 +324,13 @@ async def run_pipeline(module, ledger, retrieval, audit, *, topic, end_date, con
         extra = full_docs[full_docs["url"].isin([u for u in pinned if u not in keep])]
         if not extra.empty:
             docs = pd.concat([docs, extra], ignore_index=True).head(configs.final_max_results_count)
-    if facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4:
+    if facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v5:
         background = build_facet_outline(
             configs, docs, topic, retrieval, audit, measure,
-            include_unassigned=not (facet_mot_v2 or facet_mot_v3 or facet_mot_v4),
+            include_unassigned=not (facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v5),
             dense=facet_mot_v3,
+            task_neutral=facet_mot_v5,
+            prior_background=background if facet_mot_v5 else "",
         )
         ledger._check()
     ledger.set_stage("synthesis")

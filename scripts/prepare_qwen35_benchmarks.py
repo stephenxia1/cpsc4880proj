@@ -2,6 +2,7 @@
 import hashlib
 import argparse
 import json
+import os
 import random
 import urllib.request
 from pathlib import Path
@@ -10,9 +11,10 @@ import pandas as pd
 
 from experiments.deepscholar_quality.dsbench import QUERY_TEMPLATE, ensure_fixed_nuggets
 
-DS_DATASET_DIR = Path("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/deepscholar-bench/dataset")
-RQA_VALID_SRC = Path("/nfs/roberts/project/cpsc4880/cpsc4880_hyx2/cpsc4880proj/third_party/dr-tulu/agent/evaluation/research_qa_eval/data/valid.json")
-SCRATCH_ROOT = Path("/nfs/roberts/scratch/cpsc4880/cpsc4880_hyx2/qwen35-baselines-1m-v1")
+ROOT = Path(__file__).resolve().parents[1]
+DS_DATASET_DIR = Path(os.environ.get("DS_DATASET_DIR", ROOT / "third_party/deepscholar-bench/dataset"))
+RQA_VALID_SRC = Path(os.environ.get("RQA_VALID_SRC", ROOT / "third_party/dr-tulu/agent/evaluation/research_qa_eval/data/valid.json"))
+SCRATCH_ROOT = Path(os.environ.get("DS_SCRATCH_ROOT", ROOT / "data/qwen35-baselines-1m-v1"))
 
 RQA_REVISION = "87cdd81df0c5ea96de293859233e8e64dac3d168"
 RQA_TEST_URL = f"https://huggingface.co/datasets/realliyifei/ResearchQA/resolve/{RQA_REVISION}/test.json"
@@ -100,10 +102,74 @@ def build_rqa_test_mini(test_path: Path, subset_ids_path: Path) -> list[dict]:
     return items
 
 
+def build_rqa_test_100(test_path: Path, subset_ids_path: Path, *, n: int = 100, seed: int = 42) -> list[dict]:
+    """Build a deterministic stratified sample of `n` questions from test_mini_776."""
+    from collections import defaultdict
+
+    rows = json.loads(test_path.read_text(encoding="utf-8"))
+    official_ids = set(json.loads(subset_ids_path.read_text(encoding="utf-8")))
+    filtered = sorted((r for r in rows if r["id"] in official_ids), key=lambda r: str(r["id"]))
+    by_domain: dict[str, list[dict]] = defaultdict(list)
+    for row in filtered:
+        by_domain[str(row.get("general_domain") or "unknown")].append(row)
+
+    total = len(filtered)
+    exact = {dom: (len(dom_rows) * n) / total for dom, dom_rows in by_domain.items()}
+    counts = {dom: int(val) for dom, val in exact.items()}
+    remainder = n - sum(counts.values())
+    for dom, _ in sorted(exact.items(), key=lambda kv: (-(kv[1] - int(kv[1])), kv[0]))[:remainder]:
+        counts[dom] += 1
+
+    rng = random.Random(seed)
+    sampled = []
+    for dom in sorted(by_domain):
+        sampled.extend(rng.sample(by_domain[dom], counts[dom]))
+    rng.shuffle(sampled)
+
+    items = []
+    for i, r in enumerate(sampled):
+        eid = hashlib.md5(r["query"].encode()).hexdigest()
+        items.append({
+            "case_id": f"q{i:03d}",
+            "request": {
+                "example_id": eid,
+                "benchmark": "researchqa",
+                "prompt": r["query"],
+                "original_id": r["id"],
+            },
+        })
+    return items
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--root", type=Path, required=False)
+    parser.add_argument("--rqa-test-100-only", action="store_true")
+    parser.add_argument("--datasets-dir", type=Path, default=SCRATCH_ROOT / "datasets")
     args = parser.parse_args()
+    if args.rqa_test_100_only:
+        from collections import Counter
+
+        datasets_dir = args.datasets_dir
+        eval_dir = datasets_dir / "eval_only"
+        test_json = eval_dir / "test.json"
+        subset_json = eval_dir / "researchqa_official_subset_ids.json"
+        items = build_rqa_test_100(test_json, subset_json)
+        assert len(items) == 100
+        out_path = datasets_dir / "researchqa_test_100.json"
+        with out_path.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(items, indent=2) + "\n")
+        by_id = {r["id"]: r for r in json.loads(test_json.read_text(encoding="utf-8"))}
+        domains = Counter(by_id[it["request"]["original_id"]].get("general_domain") for it in items)
+        print(json.dumps({
+            "path": str(out_path),
+            "count": len(items),
+            "sha256": hashlib.sha256(out_path.read_bytes()).hexdigest(),
+            "general_domain_counts": dict(domains),
+        }, indent=2))
+        return
+    if args.root is None:
+        parser.error("--root is required unless --rqa-test-100-only is set")
     datasets_dir = SCRATCH_ROOT / "datasets"
     eval_dir = datasets_dir / "eval_only"
     datasets_dir.mkdir(parents=True, exist_ok=True)

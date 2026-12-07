@@ -1,6 +1,0 @@
-{
-  "example_id": "f24680259fb980a6061249246542f1f8",
-  "benchmark": "researchqa",
-  "prompt": "How does spatial pyramid pooling (SPP) enhance a CNN's ability to handle input images of varying sizes and scales?",
-  "original_id": "174539435613601007-s4"
-}

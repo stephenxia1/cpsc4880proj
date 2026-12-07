@@ -6,6 +6,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import secrets as secret_tokens
 import time
@@ -17,6 +18,13 @@ from .integration import STAGES, _write_json, _redact, build_configs, run_one
 from .overlay import materialize
 from .retrieval import Retrieval
 from mot.policy import normalize_url
+
+_EXPANDED_CITATION_RE = re.compile(r"\\?\[\[[^\]]+\]\([^)]+\)\\?\]")
+
+
+def _narrative_for_length_check(narrative: str) -> str:
+    """Normalize postprocessed citation links back to '[0]' before checking max_report_tokens."""
+    return _EXPANDED_CITATION_RE.sub("[0]", narrative)
 
 
 def load_runtime(upstream: Path, cache: Path):
@@ -103,10 +111,12 @@ async def run_guarded(
     facet_mot_v2 = settings.architecture == "facet_mot_v2"
     facet_mot_v3 = settings.architecture == "facet_mot_v3"
     facet_mot_v4 = settings.architecture == "facet_mot_v4"
+    facet_mot_v4_no_outline = settings.architecture == "facet_mot_v4_no_outline"
+    facet_mot_v5 = settings.architecture == "facet_mot_v5"
     acquisition_limit = (
         7 if facet_mot_v2 else (
             6 if (facet_mot or facet_mot_outline) else (
-                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 else 4
+                5 if pilot == "hop_fallback" or postfilter_hop or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5 else 4
             )
         )
     )
@@ -179,6 +189,8 @@ async def run_guarded(
                             postfilter_hop=postfilter_hop, facet_mot=facet_mot,
                             facet_mot_outline=facet_mot_outline, facet_mot_v2=facet_mot_v2,
                             facet_mot_v3=facet_mot_v3, facet_mot_v4=facet_mot_v4,
+                            facet_mot_v4_no_outline=facet_mot_v4_no_outline,
+                            facet_mot_v5=facet_mot_v5,
                             measure=lambda stage: measure_stage(ledger, filter_substages, stage), **kwargs)
                     else:
                         report, docs, stats = await module.deepscholar_base(**kwargs)
@@ -189,7 +201,7 @@ async def run_guarded(
                     if any(normalize_url(str(url)) not in retrieval.sources for url in docs["url"]):
                         raise GuardError("Upstream returned an unadmitted source")
                 narrative = stats.get("intro_section", "")
-                if settings.max_report_tokens is not None and len(tokenizer.encode(narrative).ids) > settings.max_report_tokens:
+                if settings.max_report_tokens is not None and len(tokenizer.encode(_narrative_for_length_check(narrative)).ids) > settings.max_report_tokens:
                     raise GuardError("Native narrative exceeds the declared output-length limit")
                 return report, docs, stats
             outcome = await run_one(request, configs, pipeline, output, secrets=secrets, on_created=created,
@@ -210,7 +222,7 @@ async def run_guarded(
             _write_json(output / "environment.json", environment, secrets)
             _write_json(output / "profile-metrics.json", {
                 "pipeline_elapsed_seconds": pipeline_seconds, "stages": stage_metrics,
-                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4) else {}),
+                **({"filter_rank_substages": filter_substages} if (postfilter_hop or facet_mot or facet_mot_outline or facet_mot_v2 or facet_mot_v3 or facet_mot_v4 or facet_mot_v4_no_outline or facet_mot_v5) else {}),
                 "mode": "matched" if matched else ("observation" if profile else "guarded"),
                 "architecture": settings.architecture,
                 "comparison_audit": comparison_audit,

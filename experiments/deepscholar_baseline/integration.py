@@ -83,7 +83,8 @@ class Settings:
                 "tools_adaptive", "tools_keyword", "tools_fixed", "tools_gap",
                   "planner_tools", "planner_keyword", "planner_fixed", "planner_search_hop", "planner_search_read",
                   "planner_augmented_hop", "postfilter_hop", "facet_mot", "facet_mot_outline",
-                  "facet_mot_v2", "facet_mot_v3", "facet_mot_v4"}:
+                  "facet_mot_v2", "facet_mot_v3", "facet_mot_v4", "facet_mot_v4_no_outline",
+                  "facet_mot_v5"}:
             raise ValueError("Unknown comparison architecture")
         if not self.model or not self.api_base.startswith(("http://", "https://")):
             raise ValueError("An explicit model and API endpoint are required")

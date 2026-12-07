@@ -26,11 +26,10 @@ def code_manifest(root=ROOT):
     files += [
         root / "experiments/deepscholar_baseline/requirements-linux.lock",
         root / "experiments/deepscholar_baseline/requirements-macos.lock",
-        root / "scripts/slurm/deepscholar_readiness.sbatch",
-        root / "scripts/slurm/deepscholar_offline_preflight.sbatch",
-        root / "scripts/slurm/deepscholar_fix_preflight.sbatch",
-        root / "scripts/slurm/deepscholar_profile.sbatch",
-        root / "scripts/slurm/deepscholar_comparison.sbatch",
+        root / "scripts/slurm/qwen35_baseline_shard.sbatch",
+        root / "scripts/slurm/score_baseline_judge.sbatch",
+        root / "scripts/slurm/baseline_gate.sbatch",
+        root / "scripts/slurm/qwen35_build_env.sh",
     ]
     files += [root / name for name in (
         "mot/__init__.py", "mot/policy.py", "mot/citations.py", "mot/env.py",
