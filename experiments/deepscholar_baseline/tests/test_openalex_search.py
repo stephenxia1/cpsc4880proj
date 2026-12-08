@@ -172,6 +172,7 @@ def test_build_rqa_test_100_stratified(tmp_path):
     manifest = build_rqa_test_100(test_path, ids_path)
     assert len(manifest) == 100
     assert [m["case_id"] for m in manifest] == [f"q{i:03d}" for i in range(100)]
+    # Reusing the same seed must preserve both question selection and order.
     manifest2 = build_rqa_test_100(test_path, ids_path)
     assert manifest == manifest2
 
