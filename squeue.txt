@@ -1,0 +1,5 @@
+             JOBID PARTITION     NAME     USER   ACCOUNT ST      SUBMIT_TIME       TIME TIME_LIMIT NODES  CPUS MIN_MEMORY TRES_PER_N   FEATURES   PRIORITY NODELIST(REASON)
+          34576515       day gtb-watc cpsc4880  cpsc4880 PD 2026-12-08T13:30       0:00      15:00     1     1         2G        N/A     (null) 0.00000451 (BeginTime)
+          34576516       day gtb-watc cpsc4880  cpsc4880 PD 2026-12-08T13:30       0:00      15:00     1     1         2G        N/A     (null) 0.00000451 (BeginTime)
+          36213330       day cpsc4880 cpsc4880  cpsc4880 PD 2026-12-08T13:36       0:00   23:59:00     1     2         8G        N/A     (null) 0.00000451 (Dependency)
+          36056358       day cpsc4880 cpsc4880  cpsc4880  R 2026-12-07T15:32   22:03:42   23:59:00     1     2         8G        N/A     (null) 0.00002114 c1104u11n02
