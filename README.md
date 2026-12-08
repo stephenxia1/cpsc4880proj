@@ -315,6 +315,8 @@ python -m experiments.deepscholar_quality.dsbench score \
   --count 1 --arms facet_mot_v4
 ```
 
+To score a different DeepScholar-Bench item, replace `--count 1` with `--rows N`, where `N` is its zero-based dataset row (for example, `--rows 5` for `q05`).
+
 Document-importance scoring also needs OpenAlex access. For cluster scoring, [`score_baseline_judge.sbatch`](scripts/slurm/score_baseline_judge.sbatch) expects evaluator extras under `DS_QUALITY_DIR/dependencies`, NLTK data under `DS_QUALITY_DIR/nltk_data`, and a `<model-name-with-slashes-replaced-by-__>.model.json` file containing each judge's local `snapshot` path. Installing the generation lock does not create that cluster asset bundle.
 
 Paper metrics are reference coverage, document importance, nugget coverage, organization preference, sentence-averaged citation precision, claim coverage, ResearchQA rubric coverage, and generation tokens. ResearchQA maps five rubric ratings to 0, 0.25, 0.5, 0.75, and 1 and reports the mean as a percentage. Citation precision is not a fraction pooled over all citations in the corpus.
