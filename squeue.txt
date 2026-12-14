@@ -1,0 +1,5 @@
+             JOBID PARTITION     NAME     USER   ACCOUNT ST      SUBMIT_TIME       TIME TIME_LIMIT NODES  CPUS MIN_MEMORY TRES_PER_N   FEATURES   PRIORITY NODELIST(REASON)
+          37207369       day cpsc4880 cpsc4880  cpsc4880 PD 2026-12-14T07:38       0:00   23:59:00     1     2         8G        N/A     (null) 0.00000475 (Dependency)
+          34576516       day gtb-watc cpsc4880  cpsc4880 PD 2026-12-11T12:04       0:00      15:00     1     1         2G        N/A     (null) 0.00000000 (user env retrieval failed requeued held)
+          34576515       day gtb-watc cpsc4880  cpsc4880 PD 2026-12-11T12:04       0:00      15:00     1     1         2G        N/A     (null) 0.00000000 (user env retrieval failed requeued held)
+          36213330       day cpsc4880 cpsc4880  cpsc4880  R 2026-12-08T13:36   22:03:18   23:59:00     1     2         8G        N/A     (null) 0.00000636 a1130u09n01
